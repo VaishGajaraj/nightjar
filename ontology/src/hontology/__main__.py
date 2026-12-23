@@ -7,6 +7,8 @@
   stage BRANCH ACTION JSON [--role agent|owner]
   diff BRANCH
   merge BRANCH [--role reviewer|owner]
+  recheck BRANCH                  stage verify_stats for every finding whose last rerun is out of date (its text, data,
+                                  figure rules or caveats changed) and print what each one found
   query claim FINDING | ready | source SOURCE | area AREA | search TEXT...
 
 Rebuilding US aid where it was cut (aid_rebuild/):
@@ -79,6 +81,9 @@ def run(cmd, rest, store, root, role) -> int:
             print(f"{a.name}({', '.join(p.name + ('' if p.required else '?') for p in a.params)})\n    {a.doc}")
     elif cmd == "stage":
         show(store.stage(rest[0], rest[1], json.loads(rest[2]), role or "agent"))
+    elif cmd == "recheck":
+        for fid, result, note in store.recheck(rest[0], role or "agent"):
+            print(f"{fid}: {result}\n    {note}")
     elif cmd == "diff":
         show(store.diff(rest[0]))
     elif cmd == "merge":

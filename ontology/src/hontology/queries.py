@@ -11,7 +11,7 @@ import math
 import re
 from collections import Counter
 
-from .actions import publishable, tier
+from .actions import current_checks, publishable, tier
 from .graph import Graph
 
 
@@ -33,11 +33,12 @@ def claim_context(g: Graph, fid: str) -> dict:
         raise KeyError(f"no finding {fid!r}")
     datasets = g.out("DRAWS_ON", fid)
     sources = finding_sources(g, fid)
+    current = {v["id"] for v in current_checks(g, fid)[1]}
     checks = []
     for vid in g.into("VALIDATES", fid):
         v = g.get("Validation", vid)
         checks.append({"id": vid, "date": v["date"], "scope": v["scope"], "result": v["result"],
-                       "stale": v.get("finding_digest") not in (None, f["digest"]), "doc": v.get("doc")})
+                       "stale": v["scope"] == "finding" and vid not in current, "doc": v.get("doc")})
     return {
         "finding": {k: f[k] for k in ("id", "title", "label", "text") if k in f} | {"scope": f.get("scope")},
         "caveats": f.get("caveats", []),

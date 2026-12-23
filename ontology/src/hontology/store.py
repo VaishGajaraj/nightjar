@@ -16,6 +16,7 @@ come out different, then appends the lines to main's log.
 from __future__ import annotations
 
 import json
+from datetime import date
 from pathlib import Path
 
 from . import actions as A
@@ -100,6 +101,20 @@ class Store:
         with path.open("a", encoding="utf-8") as handle:
             handle.write(json.dumps(call, sort_keys=True, ensure_ascii=False) + "\n")
         return call
+
+    def recheck(self, name: str, role: str) -> list[tuple[str, str, str]]:
+        """Stage a fresh rerun of every finding that has figures and no current passing one."""
+        main, out = self.main(), []
+        for fid in sorted(main.all("Finding")):
+            if A.latest(A.current_checks(main, fid)[1], A.RERUN) == "pass":
+                continue
+            view = json.loads((self.root / "site" / "views" / f"{fid}.json").read_text(encoding="utf-8"))
+            if not view.get("stats") and not view.get("checks"):
+                continue
+            call = self.stage(name, "verify_stats", {"finding": fid, "date": date.today().isoformat()}, role)
+            check = next(e["props"] for e in call["edits"] if e["op"] == "put")
+            out.append((fid, check["result"], check["note"]))
+        return out
 
     def diff(self, name: str) -> dict:
         main = self.main()

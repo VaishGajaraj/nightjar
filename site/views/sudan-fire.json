@@ -51,7 +51,10 @@
         "radar_used",
         "label"
       ],
-      "rows": ["yale-hrl-2026-03-razing", "yale-hrl-2024-10-kutum"],
+      "rows": [
+        "yale-hrl-2026-03-razing",
+        "yale-hrl-2024-10-kutum"
+      ],
       "source": "Published investigations, read and logged in this repository"
     },
     {
@@ -229,24 +232,81 @@
       "format": "pct"
     },
     {
-      "label": "Kutum, places 5 km away: share flagged",
+      "label": "North Darfur, burned villages flagged",
       "dataset": "flags",
       "where": {
-        "area": "Kutum",
-        "kind": "Same-size places 5 km away"
+        "area": "North Darfur",
+        "kind": "Villages confirmed burned"
       },
-      "col": "share_flagged",
-      "format": "pct"
+      "col": "flagged",
+      "format": "int",
+      "in_text": "In North Darfur, {} of the 41 villages"
     },
     {
-      "label": "Kutum, same places a year later: share flagged",
+      "label": "North Darfur, burned villages checked",
+      "dataset": "flags",
+      "where": {
+        "area": "North Darfur",
+        "kind": "Villages confirmed burned"
+      },
+      "col": "places",
+      "format": "int",
+      "in_text": "of the {} villages Yale"
+    },
+    {
+      "label": "North Darfur, places 5 km away flagged",
+      "dataset": "flags",
+      "where": {
+        "area": "North Darfur",
+        "kind": "Same-size places 5 km away"
+      },
+      "col": "flagged",
+      "format": "int",
+      "in_text": "against {} of 164 discs"
+    },
+    {
+      "label": "North Darfur, places 5 km away checked",
+      "dataset": "flags",
+      "where": {
+        "area": "North Darfur",
+        "kind": "Same-size places 5 km away"
+      },
+      "col": "places",
+      "format": "int",
+      "in_text": "of {} discs of the same size"
+    },
+    {
+      "label": "North Darfur, same places a year later flagged",
+      "dataset": "flags",
+      "where": {
+        "area": "North Darfur",
+        "kind": "Same places, same weeks a year later"
+      },
+      "col": "flagged",
+      "format": "int",
+      "in_text": "(11%) and {} of the same"
+    },
+    {
+      "label": "Kutum, burned villages flagged",
       "dataset": "flags",
       "where": {
         "area": "Kutum",
-        "kind": "Same places, same weeks a year later"
+        "kind": "Villages confirmed burned"
       },
-      "col": "share_flagged",
-      "format": "pct"
+      "col": "flagged",
+      "format": "int",
+      "in_text": "In Kutum, {} of 14"
+    },
+    {
+      "label": "Kutum, burned villages checked",
+      "dataset": "flags",
+      "where": {
+        "area": "Kutum",
+        "kind": "Villages confirmed burned"
+      },
+      "col": "places",
+      "format": "int",
+      "in_text": "of {} burned villages"
     }
   ]
 }

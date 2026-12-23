@@ -3,13 +3,17 @@
 ## What this is, in plain words
 
 This repository studies when free satellites stopped watching places in crisis. It has
-made 13 findings, such as "from 2022 to 2024, 4.5% to 4.9% of the world's people lived
+made 15 findings, such as "from 2022 to 2024, 4.5% to 4.9% of the world's people lived
 where free radar satellites took almost no pictures".
 
 Before a finding goes into a public post, two things must be true:
 
-1. Its numbers come out the same when recomputed from the data saved here.
+1. Its numbers come out the same when recomputed from the data saved here, as that data is now.
 2. The sources it cites still say what the finding says they say.
+
+If the wording changes, both must be done again. If only the data, the figures' rules or the
+caveats change, the numbers must be recomputed: `python -m hontology recheck my-branch` does that
+for every finding that needs it.
 
 This folder keeps a record of every finding, the data and sources behind it, and every
 check done on it. It answers one question: may this finding be used in a post yet, and
@@ -21,6 +25,7 @@ changed in the meantime. The longer design notes are in [`DESIGN.md`](DESIGN.md)
 pip install -e ./common -e "./ontology[test]"
 python -m hontology query ready                  # which findings a post may state, and why not
 python -m hontology query claim sudan-fire       # everything to read before restating a finding
+python -m hontology recheck my-branch            # recompute every finding whose data or wording moved
 python -m hontology actions                      # what an agent may change
 ```
 

@@ -9,9 +9,9 @@ repository's own findings, sources and Sudan event tables. Labels as elsewhere:
 This folder is a bookkeeping layer. It lists each finding the repository has made, the
 data and sources behind it, and the checks done on it. A finding may go into a public post
 only after two checks pass: its numbers are recomputed from the saved data, and its cited
-sources are read again. As of 22 December 2026, 14 of 15 findings pass; only the Sudan fire
-finding does not, because its data (village outlines) is kept out of the repository. The rest of this
-document explains the design in more detail.
+sources are read again. On 23 December 2026 all 15 findings were checked again. Those checks
+are waiting in `branches/` for the owner to approve, and no finding passes until they are.
+The rest of this document explains the design in more detail.
 
 ## 1. The idea in one paragraph
 
@@ -81,7 +81,7 @@ Found on 18 Dec 2026 by building the record from the repository's files. Where e
 stands now (20 Dec):
 
 - **Findings live in site page files, not one table.** Each finding is a file in
-  `site/views/` with a label, scope, caveats and the write-up it comes from (14 on main).
+  `site/views/` with a label, scope, caveats and the write-up it comes from (15 on main).
   The many bold findings in READMEs are not in the record at all. Still true.
 - **Checks were prose.** Each project folder has a `VALIDATION.md` log, but no finding
   was linked to a check by name: on 18 Dec, 0 of 10 were. Fixed: checks are now recorded
@@ -115,8 +115,8 @@ is named by the id the repository already uses.
 | Dataset | `path` | columns | One file in the repository. Row count is kept for CSVs. |
 | Area | `id` (country code, or country code/region) | level (country, admin1), name | Never a point or a shape. |
 | Event | `id` | kind (burned, razed, control), window_start, window_end, label, data_file | Ids and dates only. Positions stay outside git. |
-| Finding | `id` (the site page's id) | tool, title, text, label, doc, digest | `digest` is a fingerprint of the text, label and scope. A check records the digest it saw, so a reworded finding needs a new check. |
-| Correction | `id` | date, kind (corrected, retired), text, doc | |
+| Finding | `id` (the site page's id) | tool, title, text, label, doc, digest | `digest` is a fingerprint of the text, label and scope. A check records the digest it saw, so a reworded finding needs a new check. `data_digest` is a second fingerprint: of every file the page reads, the rules that turn them into figures, the title and the caveats. A rerun records it too, so changed data needs a new rerun. |
+| Correction | `id` | date, kind (corrected, retired), text, doc | One recorded by an action also lists the checks it cancels. |
 | Validation (a check) | `id` | date, method, result (pass, fail, not_stated, area_checked, not_possible), scope (finding, area), note | `not_possible` means this kind of check cannot be done for the finding; the note says why. |
 | Preregistration | `path` | title | A test written down before its data was looked at. |
 | PostDraft | `path` | title, status (draft, approved_by_owner) | There is no "published" status, because publishing happens outside this tool. |
@@ -139,7 +139,7 @@ The count limits apply to each starting object, and are checked after each whole
 | TESTS | Finding → Preregistration | any |
 | STATES | PostDraft → Finding | any |
 
-On 20 Dec the record built from the repository's files held 1,055 objects and 2,183
+On 23 Dec the record built from the repository's files held about 1,130 objects and 2,320
 links.
 
 ## 7. Verbs: actions, their rules and who may run them
@@ -151,9 +151,9 @@ checks on a copy of the record.
 | Action | Must hold first | What it adds |
 |---|---|---|
 | `register_source` | A new lower-case id. A confirmed source needs its address. | Source |
-| `record_validation` | The finding exists, and any document it cites is a file in the repository. | A check of the finding (with its current digest) + VALIDATES |
-| `verify_stats` | The finding's page has figures. Each is worked out again from the saved data with the site's own code (`site/build.py`). A figure the finding states must appear in its text. | as above, method `recomputed_from_dataset` |
-| `record_correction` | The cited document exists. | Correction + CORRECTS |
+| `record_validation` | The finding exists, any document it cites is a file in the repository, and the date is not in the future. It can't say a figure was recomputed: only `verify_stats` can. | A check of the finding (with its current digest) + VALIDATES |
+| `verify_stats` | The finding's page has figures. Each is worked out again from the saved data with the site's own code (`site/build.py`). A figure the finding states must appear in its text, and at least one must be in the finding itself, not only in a caveat. | as above, method `recomputed_from_dataset` |
+| `record_correction` | The cited document exists and the date is not in the future. | Correction + CORRECTS. It cancels every check made before it, even on the same day. |
 | `link_preregistration` | Both exist. | TESTS |
 | `attach_claim_to_post` | The post is a draft. The finding is not unverified, is checked (section 9) on its current wording, has **no correction since**, and has **at least one source** behind its data. | STATES |
 | `approve_post` | Every claim in the post still meets the rule above. | PostDraft status `approved_by_owner` |
@@ -193,10 +193,10 @@ Each answer lists ids, so an agent can cite exactly what it read.
    a post may state it now, and if not, why. **Run this before restating any finding
    anywhere.**
 2. `query ready`: every finding, its tier and what stands between it and a post. On
-   20 Dec, 13 of the 14 findings on main pass in full. Only `sudan-fire` does not: its
-   figures come from village outlines kept out of git.
+   23 Dec, all 15 findings pass in full once that day's checks are approved. `sudan-fire` joined them: its
+   village outlines stay out of git, but the counts per area are now saved.
 3. `query source <source>`: if this source turned out wrong, which data, findings and
-   posts would need checking again. On 20 Dec, Sentinel-1 on Planetary Computer fed 14
+   posts would need checking again. On 23 Dec, Sentinel-1 on Planetary Computer fed 14
    datasets and 9 findings.
 4. `query area <area>`: events in a country and its regions, by kind, by the group that
    reported them and by file, and any reported event without a comparison window. For
@@ -227,8 +227,29 @@ and "0.02" does not match inside "-0.02". A figure listed both as a tile and as 
 is counted once (fixed 20 Dec; the notes on people-dark and sea-indo-pacific from 19 Dec
 count theirs twice, and their results do not change). Claims that are not a single
 figure, such as "China had the largest number in every year", rest on the project's
-write-up and the review notes. Each note in `log/main.jsonl` says which figures were
+write-up and the review notes. A check may give `in_text`, the words around its figure
+("fell {} in FY2025"), and then the figure counts only there. Each note in `log/main.jsonl` says which figures were
 recomputed and which pages were read.
+
+**Ways a finding could pass without being checked (found and closed, 23 Dec).** A reviewer
+tried to get past the gate and could, six ways:
+
+- *Changed data.* Only the words were fingerprinted, so a file could change after the check and
+  the finding stayed "checked". A rerun now records which data it read. Older reruns don't say,
+  so they no longer count, and all 14 findings with figures were rerun.
+- *A number in the text for another reason.* conflict-dark's only recomputed figure, 5.7%,
+  matched a caveat about map outlines, so nothing the finding says had been checked. A match in
+  a caveat alone no longer passes, conflict-dark has two real checks, and the note now shows
+  the words around each match and lists the numbers in the finding that no check covers.
+- *A hand-written "recomputed: pass".* Only `verify_stats` can record that now.
+- *A check dated in the future* would have outranked every later one. Refused.
+- *A correction on the same day as a check* left the check standing. It now cancels it.
+- *A retired finding* could be checked again and pass. It stays out until it is reworded.
+
+What is still not covered: whether a reread really happened, and claims that aren't a single
+number. Those rest on the reviewer reading the note. A change to a caveat forces a new rerun but
+not a new reread, so read the caveats when you merge one. nisar, planted-area and radar-crisis
+list no `checks`, only page tiles, so a figure missing from their text does not fail them.
 
 **What the checks caught, 18 to 19 Dec.**
 
@@ -331,6 +352,7 @@ satellites go dark where aid also stopped?
 pip install -e ./common -e "./ontology[test]"
 python -m hontology check            # what CI runs: the log replays, branches apply, schema.pg is current
 python -m hontology query ready
+python -m hontology recheck my-branch    # verify_stats for every finding whose rerun is out of date
 python -m hontology stage my-branch verify_stats '{"finding":"radar-world","date":"2026-12-18"}'
 python -m hontology diff my-branch
 python -m hontology merge my-branch --role reviewer

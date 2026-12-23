@@ -72,7 +72,12 @@
         "share_deaths_dark"
       ],
       "source": "UCDP Georeferenced Event Dataset 26.1; Sentinel-1 on Microsoft Planetary Computer"
-    }
+    },
+    {"id": "sudan_2024", "path": "gapwatch/ledger/conflict/sudan_by_quarter.csv", "filter": [{"column": "year", "equals": 2024}], "aggregate": {"by": [], "sum": ["weight", "weight_dark"]}, "then_derive": [{"op": "ratio", "out": "share_deaths_dark", "num": "weight_dark", "den": "weight"}], "columns": ["share_deaths_dark"], "source": "UCDP Georeferenced Event Dataset 26.1; Sentinel-1 on Microsoft Planetary Computer"}
+  ],
+  "checks": [
+    {"label": "Highest share of a year's conflict deaths recorded at a known place where radar was dark, 2022 to 2025", "dataset": "world", "where": {"year": {"gte": 2022}}, "col": "share_deaths_dark_10m", "agg": "max", "format": "pct", "in_text": "1 to {} a year of the conflict deaths"},
+    {"label": "Sudan, share of 2024's recorded conflict deaths where radar was dark", "dataset": "sudan_2024", "col": "share_deaths_dark", "format": "pct", "in_text": "{} of its recorded conflict deaths in 2024"}
   ],
   "stats": [
     {
