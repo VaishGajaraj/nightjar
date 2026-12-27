@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 from hontology import actions as A
-from hontology.graph import Graph
+from hontology.graph import Graph, Links
 from hontology.ingest import data_digest
 from hontology.policy import decide
 from hontology.queries import area_events, claim_context, readiness, search, source_impact
@@ -31,6 +31,16 @@ def checked(g, fid):
     g = act(g, "verify_stats", finding=fid)
     g = act(g, "record_validation", finding=fid, method="citation_reread", result="pass", note="test")
     assert A.tier(g, fid) == "full" and A.publishable(g, fid) == []
+    return g
+
+
+def unchecked(g, fid):
+    """The graph as if nobody had checked one finding yet, whatever the log holds today."""
+    g = g.copy()
+    gone = set(g.into("VALIDATES", fid))
+    g.objects = {(t, k): p for (t, k), p in g.objects.items() if not (t == "Validation" and k in gone)}
+    g.links = Links(link for link in g.links if not gone & set(link[1:]))
+    assert A.tier(g, fid) is None and A.publishable(g, fid)
     return g
 
 
@@ -73,8 +83,7 @@ def test_policy():
 
 
 def test_post_guardrail_needs_a_current_passing_check(store):
-    g = checked(store.main(), "radar-crisis")
-    # sudan-fire has only an area-level log, never a check by name
+    g = unchecked(checked(store.main(), "radar-crisis"), "sudan-fire")
     with pytest.raises(A.PreconditionError):
         A.run("attach_claim_to_post", {"post": POST, "finding": "sudan-fire"}, g, ROOT)
     # radar-crisis passes in full until its wording changes after the check
@@ -85,7 +94,7 @@ def test_post_guardrail_needs_a_current_passing_check(store):
 
 
 def test_checked_means_rerun_plus_cited_source(store):
-    g = checked(store.main(), "people-dark")
+    g = unchecked(checked(store.main(), "people-dark"), "sudan-fire")
     # people-dark failed its reread on 18 Dec (old city populations). Rewritten on 19 Dec from the
     # GHSL grid, its new text was rerun and reread: the failure was on the old text, so it no
     # longer counts, and the new checks decide
