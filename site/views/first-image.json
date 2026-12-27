@@ -121,7 +121,7 @@
       "y_label": "Median days to the first image",
       "series_label": "Sensor",
       "title": "Typical (median) days from a recorded event to the first free picture of its place",
-      "notice": "From 2022 to 2025, Ukraine's median wait for radar was 2 days, and Sudan's wait for a cloud-free optical picture was also 2 days.",
+      "notice": "From 2022 to 2025, Ukraine's typical wait for radar was 2 days, and Sudan's wait for a cloud-free optical picture was also 2 days.",
       "caption": "121 means more than half of that year's events got no picture within 120 days."
     }
   ],
