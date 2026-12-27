@@ -1,11 +1,12 @@
-# Hypothesis 2 on real radar: the season signal follows the weather, not the fields
+# Hypothesis 2 on real radar: the season signal does not show planting
 
 This test asked whether free radar from satellites can show how much farmland in
 Darfur, Sudan, was planted in a season, as an early warning of famine. The signal
 tested is how much the radar echo from cropland varies over the growing season. It
 passed its pre-set mark by the smallest margin. But land the map marks as grass, shrub or
-bare ground moved the same way, so the signal mostly follows the season's weather and
-cannot show planting.
+bare ground moved the same way, so the signal cannot show planting. (Corrected 26 December
+2026: this page said the signal follows the season's weather. A check against rain records
+does not support that. See "Is it the weather?" below.)
 
 Run 16 December 2026, with settings fixed in amendment 1 of
 [`../../docs/preregistration.md`](../../docs/preregistration.md) before any radar was
@@ -58,8 +59,7 @@ but are not sown (each with its own 2019 median as threshold).
 
 Unsown land moved in the same direction as cropland in all 10 pairs, by nearly the
 same amount [confirmed: `control_exploratory.json`]. So what this signal measures in
-Darfur is the season (rain, soil moisture, grass), not whether fields were sown. The
-pass above is the weather tracking the harvest.
+Darfur is something the whole land shares in a season, not whether fields were sown.
 
 One hint is left: cropland fell further than unsown land in 2021 in four of five
 states, and the cropland-minus-unsown difference points the way FAO's harvest moved in
@@ -88,6 +88,45 @@ fields, with or without the unsown-land correction. It is not worth a further
 pre-registration on older seasons: the effect is the size of the noise. A different
 signal is needed (see the project roadmap).
 
+## Is it the weather? A camera and three rain records (26 December 2026)
+
+Until now the weather reading had no rain data behind it and no second instrument. The rule
+for what would support it was written first, the same day, in
+[`second_signals.py`](../../scripts/second_signals.py). The squares and years are the same.
+
+| | Same direction, out of 10 changes |
+|---|---|
+| Greenness from a camera (Sentinel-2): fields with other land | 9 |
+| Radar with rain, PERSIANN | 5 |
+| Radar with rain, CMORPH | 7 |
+| Radar with rain, CHIRPS | 2 |
+| Radar with greenness, on fields | 6 |
+| Greenness with FAO's harvest change | 9 |
+
+- **The main result stands, now with a second instrument.** Seen by a camera, fields and the
+  land around them also rise and fall together, in 9 of 10. So neither radar nor
+  greenness, measured this way, shows planting apart from everything else that grows.
+- **The weather reading is in doubt.** The rule needed rain to match the radar in 8 of 10
+  for two of the three records. None reached 8. By the same rule, 5 or fewer in two of them
+  puts the reading in doubt, and that is what came out. Total rain from May to October does
+  not explain the radar signal. When the rain fell, or how wet the soil was, might. That was
+  not tested.
+- **The rain records themselves disagree.** Into 2021, CMORPH falls by 45% to 77% in all five
+  states. CHIRPS rises in four of the five. So rain is hard to pin down here with any of them.
+- **Greenness followed the harvest better than radar did** (9 of 10 against 7), and it got
+  the one state right that went against the year, Central Darfur in 2020. This was not the
+  question asked, and a rule that knows only the year also gets 9. It is a lead, not a finding.
+
+Files: [second_signals.csv](second_signals.csv), [second_signals.json](second_signals.json),
+and the names of the pictures read in
+[second_signals_images.csv](second_signals_images.csv).
+
+## The radar run made again (26 December 2026)
+
+The whole test was run again from the public archives, land map included. Every figure in
+`result.json` came out the same, digit for digit, and all 191 squares loaded. The result and
+the names of the radar images it read are in [rerun_26dec/](rerun_26dec/).
+
 ## FAO's own reports disagree about Darfur in 2019
 
 Found after scoring, while looking for older tables. FAO's 2020 mission report, the
@@ -110,8 +149,9 @@ thousand hectares of sorghum and millet).
 - **"Unsown" is what the map says, not what anyone checked** (added 23 December 2026).
   The same map misses many small fields, as the next line says, so some of the land called
   unsown here may have been sown. That could make it move with the fields for a reason
-  other than weather. FAO's report calls the 2020 rains "exceptionally abundant", which
-  fits the weather reading but does not prove it.
+  other than a shared season. FAO's report calls the 2020 rains "exceptionally abundant". The
+  three rain records do not show that for Darfur: from May to October most states got less
+  rain in 2020 than in 2019.
 - Seven of ten is weak evidence by itself: ten coin flips give seven or more matches 17%
   of the time. Four of the ten (three misses and one match) rest on radar changes of 0.03
   or less.

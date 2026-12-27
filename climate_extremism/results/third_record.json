@@ -1,0 +1,113 @@
+{
+  "chirps and cmorph": {
+    "areas_up": 3,
+    "interval_95": [
+      -0.08487413105653947,
+      0.12297176117822779
+    ],
+    "mean_did": 0.017974852176500203,
+    "pairs": [
+      {
+        "control": "sahel_control",
+        "did_D": 0.08853310116400945,
+        "treated": "lake_chad"
+      },
+      {
+        "control": "sahel_control",
+        "did_D": -0.07236848593149212,
+        "treated": "mali_north_centre"
+      },
+      {
+        "control": "sahel_control",
+        "did_D": 0.04233068834727455,
+        "treated": "liptako_east"
+      },
+      {
+        "control": "horn_control",
+        "did_D": 0.045268759265727834,
+        "treated": "somalia_south"
+      },
+      {
+        "control": "south_iraq_control",
+        "did_D": -0.013889801963018686,
+        "treated": "euphrates_tigris"
+      }
+    ],
+    "passes": false,
+    "same_answer_as_part_1": true
+  },
+  "chirps and persiann": {
+    "areas_up": 4,
+    "interval_95": [
+      -0.0695583068404787,
+      0.0882608626052863
+    ],
+    "mean_did": 0.007950748505824648,
+    "pairs": [
+      {
+        "control": "sahel_control",
+        "did_D": 0.018551334779897462,
+        "treated": "lake_chad"
+      },
+      {
+        "control": "sahel_control",
+        "did_D": 0.031782446835447904,
+        "treated": "mali_north_centre"
+      },
+      {
+        "control": "sahel_control",
+        "did_D": 0.06593902515395508,
+        "treated": "liptako_east"
+      },
+      {
+        "control": "horn_control",
+        "did_D": -0.1334633959866458,
+        "treated": "somalia_south"
+      },
+      {
+        "control": "south_iraq_control",
+        "did_D": 0.05694433174646862,
+        "treated": "euphrates_tigris"
+      }
+    ],
+    "passes": false,
+    "same_answer_as_part_1": true
+  },
+  "persiann and cmorph": {
+    "areas_up": 3,
+    "interval_95": [
+      -0.07313661307178201,
+      0.0782468825634315
+    ],
+    "mean_did": 0.0003034747522128761,
+    "pairs": [
+      {
+        "control": "sahel_control",
+        "did_D": 0.04554823934120823,
+        "treated": "lake_chad"
+      },
+      {
+        "control": "sahel_control",
+        "did_D": -0.019863079058220913,
+        "treated": "mali_north_centre"
+      },
+      {
+        "control": "sahel_control",
+        "did_D": -0.08318728079473701,
+        "treated": "liptako_east"
+      },
+      {
+        "control": "horn_control",
+        "did_D": 0.009262015006493152,
+        "treated": "somalia_south"
+      },
+      {
+        "control": "south_iraq_control",
+        "did_D": 0.049757479266320945,
+        "treated": "euphrates_tigris"
+      }
+    ],
+    "passes": false,
+    "same_answer_as_part_1": true
+  }
+}

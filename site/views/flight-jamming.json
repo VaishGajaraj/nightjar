@@ -11,10 +11,10 @@
     "scope": "computed from the archive",
     "from": "adsb_ledger/results/FINDINGS.md"
   },
-  "checked": "2026-12-26T22:45Z",
+  "checked": "2026-12-27T00:33Z",
   "caveats": [
     "On a GPS-jamming map built from this flight data, blank does not mean no jamming. It means the data cannot tell: no receiver heard planes there, too few planes flew, or jamming was strong enough to wipe out their positions.",
-    "This is one open network, adsb.lol. The best-known jamming maps use other networks, so their gaps can be smaller.",
+    "This is one open network, adsb.lol. A second one, OpenSky, shows the same gap for 12 days of 2025: enough planes heard over 9% of flown land in the middle crisis case, against 100% in Europe. The best-known jamming maps use other networks.",
     "The 2% is a middle value. Quarter by quarter it runs from 0% to 15%.",
     "A country-quarter is one country in one three-month period. The Copernicus countries are the EU's members plus Norway and Iceland.",
     "Days checked: the 15th of every month, January 2024 to November 2026.",
@@ -129,7 +129,7 @@
       "default_period": "2026 Q3",
       "legend": "Share of flown land that cannot be judged",
       "title": "Share of each crisis country's flown land where GPS jamming cannot be checked",
-      "notice": "In the median crisis country-quarter, only 2% of flown land could be checked, and 282 of 323 country-quarters were below half.",
+      "notice": "In a typical crisis country, only 2% of the land planes flew over could be checked in three months. In 282 of 323 such three-month periods, less than half could be.",
       "caption": "A stronger blue means less of the land planes flew over can be checked, the same as on the radar maps. Grey stripes: not a watchlist country, or no flights heard."
     }
   ],

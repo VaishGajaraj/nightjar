@@ -105,8 +105,11 @@ months of 2021 only with 1B's help.** 6% was land 1A had been covering by itself
 
 **North Korea is different.** When 1B failed, 23% of the country went dark, all of it land that had needed 1B.
 Then, from July 2022, it jumped to 66%. About two thirds of that dark land was land 1A had covered by itself in 2021
-and had stopped covering. That lasted until early 2024, and by July 2024 the country was back to 20%. So at its worst, most of
-North Korea's gap came from a change in where the working satellite was pointed, not from the broken one. In China about a
+and had since looked at too rarely. That lasted until early 2024, and by July 2024 the country was back to 20%. So at its worst, most of
+North Korea's gap came from a change in how often the working satellite was told to look, not from the broken one.
+(Corrected 26 December 2026: this said 1A "had stopped covering" that land. It still took one or two pictures of it in most quarters. And the
+thinning began before July: a typical square got 6 passes in early 2022, 3 in spring and 2 in summer, and three is our line.) ESA's own plan for
+27 January to 16 February 2023 shows the same: it skips turns over about half of the country (`../plans/`). In China about a
 quarter of the dark land was of this kind over the whole gap, and at most 41%. We have found no document that says why.
 [confirmed for this archive; the reason is unverified] Every quarter is in `who_by_quarter.csv`.
 
@@ -185,7 +188,9 @@ got none.
   images to none are Russia, Sudan, China, Angola, Chad, Argentina, Kazakhstan, Mongolia and
   Venezuela. In early 2016 about four fifths of Sudan got at least one image a quarter. In
   2023 about four fifths got none. [confirmed for this archive]
-- **North Korea is the only country that went from covered to dark.**
+- **North Korea is the only country that went from covered to dark.** ESA's own maps of what Sentinel-1A was to
+  cover in early 2016 agree on the start. Three of them, for 28 January to 9 February, 4 to 16 March and 21 April to 3 May 2016, colour
+  all of North Korea, in the same colour as South Korea and eastern China. (Added 26 December 2026.)
 - **What this changes.** Sudan was never inside a one-satellite plan, so it was not cut
   from one in 2022. But the 2022 plan was not simply 2016's again. It widened regular
   coverage and dropped the background passes that had still reached Sudan in 2016. For a

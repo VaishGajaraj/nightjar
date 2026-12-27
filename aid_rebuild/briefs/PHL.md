@@ -68,7 +68,7 @@ Rule 2: programs of MCC and the Peace Corps (US volunteers). Across the Asia-Pac
 ## Timeline
 
 - 2025-03: USAID country program, Philippines: money moved (Australia). Part of A$119M shifted to the Pacific and Southeast Asia, including A$5M for HIV programs in PNG, Fiji and the Philippines; moved from multilateral funds, not new money. [a-aus-119m]
-- 2025-03: USAID country program, Philippines: stopped (United States). CGD estimate of cancelled FY24-25 obligations, about 95% of the program. [a-cgd-phl]
+- 2025 (month not known): USAID country program, Philippines: cut back (United States). ForeignAssistance.gov: USAID's new obligations fell 88%, from an average $174.4M a year in FY2023-24 to $21.0M in FY2025. New promises, not ended awards. [fa-usaid-phl]
 - 2026 (month not known): America First bilateral health agreement, Philippines: agreement (United States). Strategic Objective Agreement under the America First health strategy, per KFF's tracker. [a-af-health-mou]
 
 ## Other countries' aid
@@ -94,7 +94,7 @@ Strong means at least two sources and one claim checked twice. Weaker means less
 - **certification-after-election** (strong, 4 sources): After the coups in Thailand (2006, 2014) and Fiji (2006), military aid came back when the State Department certified an elected government, five weeks to four months after the vote. In Thailand in 2008 the first restored amounts were below the pre-cut level. Know the certification route before a restart is needed.
 - **data-gaps-are-permanent** (strong, 5 sources): A missed survey round or months of early-warning data cannot be filled in later; data systems should restart before programs that depend on their baselines.
 - **gains-need-presence** (strong, 3 sources): Stabilization gains rarely outlasted the physical presence of US personnel; build with local authorities that will stay.
-- **local-partners-lost-first** (strong, 4 sources): Local partners are hard to rebuild: they were a small, disputed share of funding before 2025, and in a small 2025 survey over half of local peacebuilding groups had run out of money or expected to.
+- **local-partners-lost-first** (strong, 3 sources): Local partners are hard to rebuild: they were a small, disputed share of funding before 2025, and in a small 2025 survey over half of local peacebuilding groups had run out of money or expected to.
 - **monitoring-from-day-one** (strong, 6 sources): Plan third-party monitoring and vetting from the start in restricted places; when it stopped in 2025, food and medicines spoiled and assets were stranded.
 - **narrow-first-channel** (strong, 5 sources): The long absences studied (Burma, Vietnam, Ecuador) each ended with one narrow, politically safe program first (health, prosthetics or migrant relief), tied to a diplomatic step, before a full mission came back.
 - **ngo-channels-are-the-bridge** (strong, 6 sources): In Cambodia, Thailand, Pakistan and Myanmar, humanitarian, health or NGO programs kept running while aid to the government stopped. In 2025 many local groups ran out of money, so that bridge is weaker now.
@@ -116,25 +116,25 @@ Strong means at least two sources and one claim checked twice. Weaker means less
 
 ## Not settled
 
-11 claims about this place or its region rest on one source or are disputed. The first few:
+9 claims about this place or its region rest on one source or are disputed. The first few:
 - Australia's March 2025 budget shifted A$119M toward the Pacific and Southeast Asia, explicitly to fill US gaps, including A$5M to sustain HIV programs in PNG, Fiji and the Philippines; the money was reallocated from multilateral funds, not new. [a-aus-119m, one source, not yet confirmed]
-- CGD estimated USAID award cancellations cut about 95% of the Philippines country program, about $104M of FY24-25 obligations. [a-cgd-phl, one source, not yet confirmed]
-- Lowy Institute estimates US assistance to Southeast Asia fell 76% in 2025, with terminated projects worth almost $978M; Myanmar ($232M) and the Philippines ($176M) face the largest grant gaps. [a-lowy-sea, one source, not yet confirmed]
 - EDCOR was formally set up on 15 December 1950 to resettle surrendered Huks in Mindanao. A source quoted in the paper (Shalom) says fewer than 1,000 families were resettled and only 246 of them were ex-Huks; other sources give different numbers. The author says land became the main point of conflict between EDCOR and the Moros, with disputes between settlers and natives. [c-037, one source, not yet confirmed]
 - Chinese ODF to Southeast Asia rose by US$1.6B to US$4.9B in 2023 after its lowest recorded level in 2022. [d-010, disputed by d-011]
+- Total Chinese ODF to Southeast Asia fell 22.7% to US$3.67B in 2024 from US$4.74B in 2023; 74% of 2024 Chinese ODF (US$2.7B) was non-concessional; Lowy says China is not filling the gap left by traditional donors' cuts. [d-011, disputed by d-010]
+- The Lowy Institute says the US was the largest grant donor in Southeast Asia, with 23% of all grants to the region in 2024. [d-013, disputed by d-014]
 
 ## Sources
 
 - a-af-health-mou: KFF Tracker: America First MOU Bilateral Global Health Agreements (KFF). https://www.kff.org/global-health-policy/kff-tracker-america-first-mou-bilateral-global-health-agreements/
 - a-aus-119m: Australia redirects foreign aid to Pacific and Southeast Asia after US cuts (SBS News). https://www.sbs.com.au/news/article/budget-redirects-foreign-aid-to-pacific-islands-and-southeast-asia-after-trump-aid-cuts/nneoqzs8t
-- a-cgd-phl: USAID Cuts: New Estimates at the Country Level (Center for Global Development (Sandefur, Kenny)). https://www.cgdev.org/blog/usaid-cuts-new-estimates-country-level
-- a-lowy-sea: US aid cuts are hitting Southeast Asia especially hard (Lowy Institute, The Interpreter). https://www.lowyinstitute.org/the-interpreter/us-aid-cuts-are-hitting-southeast-asia-especially-hard
 - c-037: Land Resettlement Policies in Colonial and Post-Colonial Philippines (BICAS CP 54) (BICAS / Transnational Institute). https://www.iss.nl/sites/corporate/files/CMCP_54-Abaya-Ulindang.pdf
 - d-002: 2026 Pacific Aid Map: Australia expands Pacific aid lead as China shifts strategy (Lowy Institute). https://www.lowyinstitute.org/newsroom/2026-pacific-aid-map-australia-expands-pacific-aid-lead-as-china-shifts-strategy
 - d-007: China now favours frequent small grants as big project lending subsides (2026 Pacific Aid Map Report) (Lowy Institute). https://www.lowyinstitute.org/publications/2026-pacific-aid-map-report/china-now-favours-frequent-small-grants-as-big-project-lending-subsides
 - d-010: Southeast Asia Aid Map: 2025 Key Findings (Lowy Institute). https://seamap.lowyinstitute.org/analysis/2025/key-findings/
 - d-011: China is cutting rather than stepping into the gap (2026 Southeast Asia Aid Map Report) (Lowy Institute). https://www.lowyinstitute.org/publications/2026-southeast-asia-aid-map-report/china-is-cutting-rather-than-stepping-into-the-gap
 - d-012: Bilateral aid in retreat (2026 Southeast Asia Aid Map Report) (Lowy Institute). https://www.lowyinstitute.org/publications/2026-southeast-asia-aid-map-report/bilateral-aid-in-retreat
+- d-013: US aid cuts are hitting Southeast Asia especially hard (Lowy Institute, The Interpreter). https://www.lowyinstitute.org/the-interpreter/us-aid-cuts-are-hitting-southeast-asia-especially-hard
+- d-014: Southeast Asia Aid Map: 2025 Key Findings (Lowy Institute). https://seamap.lowyinstitute.org/analysis/2025/key-findings/
 - d-016: Hedging bets: Southeast Asia's approach to China's aid (Lowy Institute). https://lowyinstitute.org/publications/hedging-bets-southeast-asia-s-approach-china-s-aid
 - d-017: Lowy Institute Southeast Asia Aid Map 2025 Key Findings Report (Lowy Institute). https://seamap.lowyinstitute.org/assets/downloads/Lowy%20Institute%20Southeast%20Asia%20Aid%20Map%20-%202025%20Key%20Findings%20Report.pdf
 - d-021: Hedging bets: Southeast Asia's approach to China's aid (Lowy Institute). https://lowyinstitute.org/publications/hedging-bets-southeast-asia-s-approach-china-s-aid

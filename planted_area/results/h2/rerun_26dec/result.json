@@ -1,0 +1,216 @@
+{
+  "pairs": 10,
+  "agree": 7,
+  "direction_agreement": 0.7,
+  "passes": true,
+  "rank_correlation_by_change": {
+    "2020": 0.3,
+    "2021": 0.7
+  },
+  "states_missing": [],
+  "rows": [
+    {
+      "state": "Central Darfur",
+      "year": 2020,
+      "fao_change": -0.487,
+      "estimated_change": 0.022,
+      "same_direction": false
+    },
+    {
+      "state": "Central Darfur",
+      "year": 2021,
+      "fao_change": -0.195,
+      "estimated_change": -0.006,
+      "same_direction": true
+    },
+    {
+      "state": "East Darfur",
+      "year": 2020,
+      "fao_change": 0.755,
+      "estimated_change": 0.081,
+      "same_direction": true
+    },
+    {
+      "state": "East Darfur",
+      "year": 2021,
+      "fao_change": -0.158,
+      "estimated_change": -0.161,
+      "same_direction": true
+    },
+    {
+      "state": "North Darfur",
+      "year": 2020,
+      "fao_change": 0.636,
+      "estimated_change": -0.005,
+      "same_direction": false
+    },
+    {
+      "state": "North Darfur",
+      "year": 2021,
+      "fao_change": -0.529,
+      "estimated_change": -0.21,
+      "same_direction": true
+    },
+    {
+      "state": "South Darfur",
+      "year": 2020,
+      "fao_change": 0.152,
+      "estimated_change": -0.029,
+      "same_direction": false
+    },
+    {
+      "state": "South Darfur",
+      "year": 2021,
+      "fao_change": -0.034,
+      "estimated_change": -0.149,
+      "same_direction": true
+    },
+    {
+      "state": "West Darfur",
+      "year": 2020,
+      "fao_change": 0.259,
+      "estimated_change": 0.27,
+      "same_direction": true
+    },
+    {
+      "state": "West Darfur",
+      "year": 2021,
+      "fao_change": -0.788,
+      "estimated_change": -0.312,
+      "same_direction": true
+    }
+  ],
+  "states": {
+    "North Darfur": {
+      "squares_sampled": 31,
+      "squares_used": 31,
+      "squares_failed": 0,
+      "scenes_per_year_median": 13.0,
+      "pixels": {
+        "2019": 146034,
+        "2020": 146034,
+        "2021": 146034
+      },
+      "shares": {
+        "2019": 0.5,
+        "2020": 0.49472040757631786,
+        "2021": 0.28505005683607926
+      },
+      "control_pixels": {
+        "2019": 163963,
+        "2020": 163963,
+        "2021": 163963
+      },
+      "control_shares": {
+        "2019": 0.4999969505315224,
+        "2020": 0.46983770728761975,
+        "2021": 0.2977013106615517
+      }
+    },
+    "West Darfur": {
+      "squares_sampled": 40,
+      "squares_used": 40,
+      "squares_failed": 0,
+      "scenes_per_year_median": 13.0,
+      "pixels": {
+        "2019": 168010,
+        "2020": 168059,
+        "2021": 168073
+      },
+      "shares": {
+        "2019": 0.5,
+        "2020": 0.7703247073944269,
+        "2021": 0.4588006401980092
+      },
+      "control_pixels": {
+        "2019": 230498,
+        "2020": 230592,
+        "2021": 230628
+      },
+      "control_shares": {
+        "2019": 0.5,
+        "2020": 0.7574200319178462,
+        "2021": 0.48922940839793955
+      }
+    },
+    "South Darfur": {
+      "squares_sampled": 40,
+      "squares_used": 40,
+      "squares_failed": 0,
+      "scenes_per_year_median": 13.0,
+      "pixels": {
+        "2019": 169151,
+        "2020": 169151,
+        "2021": 169151
+      },
+      "shares": {
+        "2019": 0.4999970440612234,
+        "2020": 0.47088695898930544,
+        "2021": 0.3220081465672683
+      },
+      "control_pixels": {
+        "2019": 229789,
+        "2020": 229789,
+        "2021": 229789
+      },
+      "control_shares": {
+        "2019": 0.49999782409079635,
+        "2020": 0.45437771172684505,
+        "2021": 0.3585680776712549
+      }
+    },
+    "Central Darfur": {
+      "squares_sampled": 40,
+      "squares_used": 40,
+      "squares_failed": 0,
+      "scenes_per_year_median": 12.0,
+      "pixels": {
+        "2019": 191886,
+        "2020": 191886,
+        "2021": 191886
+      },
+      "shares": {
+        "2019": 0.5,
+        "2020": 0.5224716758908936,
+        "2021": 0.5161554256172936
+      },
+      "control_pixels": {
+        "2019": 203509,
+        "2020": 203509,
+        "2021": 203509
+      },
+      "control_shares": {
+        "2019": 0.4999975431062017,
+        "2020": 0.5420939614464225,
+        "2021": 0.5086556368514414
+      }
+    },
+    "East Darfur": {
+      "squares_sampled": 40,
+      "squares_used": 40,
+      "squares_failed": 0,
+      "scenes_per_year_median": 13.0,
+      "pixels": {
+        "2019": 170510,
+        "2020": 170510,
+        "2021": 170510
+      },
+      "shares": {
+        "2019": 0.5,
+        "2020": 0.5811448008914433,
+        "2021": 0.4205325200867984
+      },
+      "control_pixels": {
+        "2019": 229478,
+        "2020": 229478,
+        "2021": 229478
+      },
+      "control_shares": {
+        "2019": 0.5,
+        "2020": 0.5935906710011417,
+        "2021": 0.4675175833848996
+      }
+    }
+  },
+  "scored_run": true
+}

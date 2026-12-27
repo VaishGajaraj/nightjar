@@ -2,13 +2,13 @@
  {
   "id": "phl:terminated-2025",
   "channel": "phl:usaid-bilateral",
-  "kind": "terminated",
-  "when": "2025-03",
+  "kind": "reduced",
+  "when": "2025",
   "actor": "United States",
-  "amount_usd": 104000000,
-  "note": "CGD estimate of cancelled FY24-25 obligations, about 95% of the program.",
+  "amount_usd": 153400000,
+  "note": "ForeignAssistance.gov: USAID's new obligations fell 88%, from an average $174.4M a year in FY2023-24 to $21.0M in FY2025. New promises, not ended awards.",
   "evidence": [
-   "a-cgd-phl"
+   "fa-usaid-phl"
   ]
  },
  {
@@ -37,25 +37,25 @@
  {
   "id": "idn:terminated-2025",
   "channel": "idn:usaid-bilateral",
-  "kind": "terminated",
-  "when": "2025-03",
+  "kind": "reduced",
+  "when": "2025",
   "actor": "United States",
-  "amount_usd": 108000000,
-  "note": "CGD estimate, about 98% of the program.",
+  "amount_usd": 101000000,
+  "note": "ForeignAssistance.gov: USAID's new obligations fell 64%, from an average $158.0M a year in FY2023-24 to $57.0M in FY2025. New promises, not ended awards.",
   "evidence": [
-   "a-cgd-idn"
+   "fa-usaid-idn"
   ]
  },
  {
   "id": "vnm:terminated-2025",
   "channel": "vnm:usaid-bilateral",
   "kind": "reduced",
-  "when": "2025-03",
+  "when": "2025",
   "actor": "United States",
-  "amount_usd": 64000000,
-  "note": "CGD estimate, about 65% of the program.",
+  "amount_usd": 36500000,
+  "note": "ForeignAssistance.gov: USAID's new obligations fell 25%, from an average $146.4M a year in FY2023-24 to $109.9M in FY2025. New promises, not ended awards.",
   "evidence": [
-   "a-cgd-vnm"
+   "fa-usaid-vnm"
   ]
  },
  {
@@ -106,13 +106,13 @@
  {
   "id": "khm:terminated-2025",
   "channel": "khm:usaid-bilateral",
-  "kind": "terminated",
-  "when": "2025-03",
+  "kind": "reduced",
+  "when": "2025",
   "actor": "United States",
-  "amount_usd": 59000000,
-  "note": "CGD estimate, about 98% of the program.",
+  "amount_usd": 67900000,
+  "note": "ForeignAssistance.gov: USAID's new obligations fell 66%, from an average $102.5M a year in FY2023-24 to $34.6M in FY2025. New promises, not ended awards.",
   "evidence": [
-   "a-cgd-khm"
+   "fa-usaid-khm"
   ]
  },
  {
@@ -199,13 +199,12 @@
   "id": "mmr:terminated-2025",
   "channel": "mmr:usaid-bilateral",
   "kind": "reduced",
-  "when": "2025-03",
+  "when": "2025",
   "actor": "United States",
-  "amount_usd": 52000000,
-  "note": "CGD estimate in March 2025: about 34% of the program. In November 2026 Lowy said almost all US projects in Myanmar had ended.",
+  "amount_usd": 223900000,
+  "note": "ForeignAssistance.gov: USAID's new obligations fell 92%, from an average $244.4M a year in FY2023-24 to $20.5M in FY2025. New promises, not ended awards.",
   "evidence": [
-   "a-cgd-mmr",
-   "d-020"
+   "fa-usaid-mmr"
   ]
  },
  {
@@ -249,47 +248,49 @@
   "id": "bgd:terminated-2025",
   "channel": "bgd:usaid-bilateral",
   "kind": "reduced",
-  "when": "2025-03",
+  "when": "2025",
   "actor": "United States",
-  "amount_usd": 229000000,
-  "note": "CGD estimate, about 56% of the program.",
+  "amount_usd": 217200000,
+  "note": "ForeignAssistance.gov: USAID's new obligations fell 54%, from an average $401.8M a year in FY2023-24 to $184.6M in FY2025. New promises, not ended awards.",
   "evidence": [
-   "a-cgd-bgd"
+   "fa-usaid-bgd"
   ]
  },
  {
   "id": "npl:terminated-2025",
   "channel": "npl:usaid-bilateral",
-  "kind": "terminated",
-  "when": "2025-03",
+  "kind": "reduced",
+  "when": "2025",
   "actor": "United States",
-  "amount_usd": 128000000,
+  "amount_usd": 171700000,
   "evidence": [
-   "a-cgd-npl"
-  ]
+   "fa-usaid-npl"
+  ],
+  "note": "ForeignAssistance.gov: USAID's new obligations fell 98%, from an average $175.6M a year in FY2023-24 to $3.9M in FY2025. New promises, not ended awards."
  },
  {
   "id": "lka:terminated-2025",
   "channel": "lka:usaid-bilateral",
-  "kind": "terminated",
-  "when": "2025-03",
+  "kind": "reduced",
+  "when": "2025",
   "actor": "United States",
-  "amount_usd": 53000000,
+  "amount_usd": 51400000,
   "evidence": [
-   "a-cgd-lka"
-  ]
+   "fa-usaid-lka"
+  ],
+  "note": "ForeignAssistance.gov: USAID's new obligations fell 77%, from an average $66.7M a year in FY2023-24 to $15.3M in FY2025. New promises, not ended awards."
  },
  {
   "id": "png:terminated-2025",
   "channel": "png:usaid-bilateral",
-  "kind": "terminated",
-  "when": "2025-03",
+  "kind": "reduced",
+  "when": "2025",
   "actor": "United States",
-  "amount_usd": 23000000,
+  "amount_usd": 38600000,
   "evidence": [
-   "a-cgd-png",
-   "f-012"
-  ]
+   "fa-usaid-png"
+  ],
+  "note": "ForeignAssistance.gov: USAID's new obligations fell 81%, from an average $47.4M a year in FY2023-24 to $8.8M in FY2025. New promises, not ended awards."
  },
  {
   "id": "png:australia-hiv",
@@ -305,13 +306,13 @@
  {
   "id": "pacific:terminated-2025",
   "channel": "pacific:usaid-small",
-  "kind": "terminated",
-  "when": "2025-03",
+  "kind": "reduced",
+  "when": "2025",
   "actor": "United States",
-  "amount_usd": 6000000,
-  "note": "Palau $2M, Vanuatu $2M, Solomon Islands $1M, Fiji $1M (CGD).",
+  "amount_usd": 9200000,
+  "note": "ForeignAssistance.gov: USAID's new obligations fell 79%, from an average $11.7M a year in FY2023-24 to $2.5M in FY2025. New promises, not ended awards.",
   "evidence": [
-   "a-cgd-pacific"
+   "fa-usaid-pacific"
   ]
  },
  {

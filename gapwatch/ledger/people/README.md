@@ -107,6 +107,12 @@ quarter (19 December 2026, with the grid's first and last columns wrapped around
 before that fix, two squares of about 19 people beyond 180 degrees were left out of the
 yearly run). Country and year totals only: no square's position is published.
 
+The last step, laying out these four tables, was not saved as code at the time. It was written on 26 December 2026
+(`scripts/ghsl_tables.py`) from the tables themselves. `ghsl_tables.py check` adds the country rows up again: they match the world rows to
+within 3 people in every year and exactly in every quarter of 2025, and the four quarters of 2025 match the year in all 175 countries. That
+shows the tables agree with each other. It does not show that the count was right, because the EU's server is still down and the
+map could not be read again.
+
 ## Listed city-dwellers (Natural Earth), 2021 to 2023
 
 Built on 16 December 2026 with `gapwatch exposure`, run on Natural Earth's public list of

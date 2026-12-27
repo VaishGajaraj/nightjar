@@ -1,0 +1,25 @@
+list,measure,area,period,total,low,middle,high,no_state_known
+Insecurity Insight,incidents,Sudan,2021,67,0.0,0.0001,0.0149,16
+Insecurity Insight,named groups killed,Sudan,2021,260,0.0,0.0,0.0,0
+"UCDP, same method",events,Sudan,2021,67,0.0,0.0118,0.0299,1
+"UCDP, same method",deaths,Sudan,2021,790,0.0,0.02,0.0506,48
+Insecurity Insight,incidents,Sudan,2022,94,0.5532,0.7535,0.9362,9
+Insecurity Insight,named groups killed,Sudan,2022,54,0.4815,0.6244,0.9815,2
+"UCDP, same method",events,Sudan,2022,103,0.6311,0.7873,0.9126,0
+"UCDP, same method",deaths,Sudan,2022,1385,0.2152,0.3436,0.6549,0
+Insecurity Insight,incidents,Sudan,2023,402,0.597,0.7081,0.8781,26
+Insecurity Insight,named groups killed,Sudan,2023,283,0.1802,0.2677,0.735,5
+"UCDP, same method",events,Sudan,2023,370,0.573,0.6796,0.9486,0
+"UCDP, same method",deaths,Sudan,2023,14140,0.1413,0.2224,0.9824,0
+Insecurity Insight,incidents,Sudan,2024,456,0.4167,0.8733,0.9693,7
+Insecurity Insight,named groups killed,Sudan,2024,441,0.2132,0.8941,0.9728,3
+"UCDP, same method",events,Sudan,2024,647,0.4884,0.9056,0.9876,1
+"UCDP, same method",deaths,Sudan,2024,6278,0.4731,0.9011,0.9753,3
+Insecurity Insight,incidents,Sudan,2025,430,0.1372,0.3558,0.5395,6
+Insecurity Insight,named groups killed,Sudan,2025,1099,0.0282,0.3672,0.6424,2
+"UCDP, same method",events,Sudan,2025,665,0.1263,0.3001,0.4376,2
+"UCDP, same method",deaths,Sudan,2025,74217,0.0167,0.0582,0.093,7
+Insecurity Insight,incidents,Sudan,15 April 2023 to 31 March 2025,982,0.4969,0.8153,0.9399,36
+Insecurity Insight,named groups killed,Sudan,15 April 2023 to 31 March 2025,1018,0.1719,0.7215,0.9175,10
+"UCDP, same method",events,Sudan,15 April 2023 to 31 March 2025,1202,0.5075,0.8355,0.9759,1
+"UCDP, same method",deaths,Sudan,15 April 2023 to 31 March 2025,23860,0.26,0.5037,0.9829,3
