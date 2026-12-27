@@ -69,10 +69,10 @@ Rule 2: programs of MCC and the Peace Corps (US volunteers). Across the Asia-Pac
 - 2021-02-02: US assistance benefiting Burma's government after the 2021 coup: removed (United States). Coup determination under section 7008. [e-011]
 - 2021-02-11: US assistance benefiting Burma's government after the 2021 coup: money moved (United States). $42.4M redirected away from work benefiting the government, toward civil society and the private sector. [e-012]
 - 2022-12-23: US assistance benefiting Burma's government after the 2021 coup: new law (US Congress). BURMA Act enacted; authorises non-lethal aid to non-state groups for FY2023-2027. [e-013, e-014]
-- 2025-03: USAID program for Burma/Myanmar: cut back (United States). CGD estimate in March 2025: about 34% of the program. In November 2026 Lowy said almost all US projects in Myanmar had ended. [a-cgd-mmr, d-020]
 - 2025-04: US disaster response to the March 2025 earthquake: not sent (United States). US pledged $2M then $7M more. Three USAID staff went and got termination notices days later; no full disaster team (DART) was there about ten days after the quake. [a-mmr-quake-us, c-046]
 - 2025-04-10: US disaster response to the March 2025 earthquake: another donor promised money (China). 1 billion yuan pledged after a first batch of about $13.9M; CSIS counted $13.8M and 135+ rescuers. Pledge, not confirmed disbursement. [a-chn-mmr, a-csis-chn]
 - 2025-05-10: US disaster response to the March 2025 earthquake: another donor paid (China). Thirteenth batch handed over (prefabricated houses); no cumulative value published. WFP also bought rice with a Chinese contribution. [d-033, d-034]
+- 2025 (month not known): USAID program for Burma/Myanmar: cut back (United States). ForeignAssistance.gov: USAID's new obligations fell 92%, from an average $244.4M a year in FY2023-24 to $20.5M in FY2025. New promises, not ended awards. [fa-usaid-mmr]
 
 ## Other countries' aid
 
@@ -101,7 +101,7 @@ Strong means at least two sources and one claim checked twice. Weaker means less
 - **dod-cannot-substitute** (strong, 10 sources; disputed by c-049): DoD's own aid authorities are narrow, small and shrinking, and need a civilian partner to assess needs and distribute; military lift helps only beside a civilian team.
 - **exercises-build-trust** (strong, 3 sources): Fast disaster response in allied Asia-Pacific countries came from trust built in earlier joint exercises, with a civilian disaster team leading.
 - **gains-need-presence** (strong, 3 sources): Stabilization gains rarely outlasted the physical presence of US personnel; build with local authorities that will stay.
-- **local-partners-lost-first** (strong, 4 sources): Local partners are hard to rebuild: they were a small, disputed share of funding before 2025, and in a small 2025 survey over half of local peacebuilding groups had run out of money or expected to.
+- **local-partners-lost-first** (strong, 3 sources): Local partners are hard to rebuild: they were a small, disputed share of funding before 2025, and in a small 2025 survey over half of local peacebuilding groups had run out of money or expected to.
 - **monitoring-from-day-one** (strong, 6 sources): Plan third-party monitoring and vetting from the start in restricted places; when it stopped in 2025, food and medicines spoiled and assets were stranded.
 - **narrow-first-channel** (strong, 5 sources): The long absences studied (Burma, Vietnam, Ecuador) each ended with one narrow, politically safe program first (health, prosthetics or migrant relief), tied to a diplomatic step, before a full mission came back.
 - **ngo-channels-are-the-bridge** (strong, 6 sources): In Cambodia, Thailand, Pakistan and Myanmar, humanitarian, health or NGO programs kept running while aid to the government stopped. In 2025 many local groups ran out of money, so that bridge is weaker now.
@@ -127,20 +127,18 @@ Strong means at least two sources and one claim checked twice. Weaker means less
 
 ## Not settled
 
-14 claims about this place or its region rest on one source or are disputed. The first few:
-- CGD estimated USAID award cancellations cut about 34% of the Myanmar country program, about $52M of FY24-25 obligations. [a-cgd-mmr, one source, not yet confirmed]
+12 claims about this place or its region rest on one source or are disputed. The first few:
 - China pledged 1 billion yuan (~$137M) for Myanmar quake relief on 10 Apr 2025 after a first batch of ~$13.9M, versus $9M from the US; UN appealed for $275M. [a-chn-mmr, disputed by a-csis-chn]
 - CSIS counted China's Myanmar quake pledge at $13.8M with 135+ rescuers, Russia 120 rescuers, the EU $2.7M and a joint Quad pledge of over $20M. [a-csis-chn, disputed by a-chn-mmr]
-- Lowy Institute estimates US assistance to Southeast Asia fell 76% in 2025, with terminated projects worth almost $978M; Myanmar ($232M) and the Philippines ($176M) face the largest grant gaps. [a-lowy-sea, one source, not yet confirmed]
 - After the 28 Mar 2025 Myanmar earthquake the US pledged $2M then $7M more ($9M). A three-person USAID assessment team went to Myanmar and got termination notices on 4 Apr. No full disaster team (DART) was on the ground about ten days after the quake. [a-mmr-quake-us, one source, not yet confirmed]
+- Chinese ODF to Southeast Asia rose by US$1.6B to US$4.9B in 2023 after its lowest recorded level in 2022. [d-010, disputed by d-011]
+- Total Chinese ODF to Southeast Asia fell 22.7% to US$3.67B in 2024 from US$4.74B in 2023; 74% of 2024 Chinese ODF (US$2.7B) was non-concessional; Lowy says China is not filling the gap left by traditional donors' cuts. [d-011, disputed by d-010]
 
 ## Sources
 
 - a-aus-119m: Australia redirects foreign aid to Pacific and Southeast Asia after US cuts (SBS News). https://www.sbs.com.au/news/article/budget-redirects-foreign-aid-to-pacific-islands-and-southeast-asia-after-trump-aid-cuts/nneoqzs8t
-- a-cgd-mmr: USAID Cuts: New Estimates at the Country Level (Center for Global Development (Sandefur, Kenny)). https://www.cgdev.org/blog/usaid-cuts-new-estimates-country-level
 - a-chn-mmr: As UN appeals for $275M for quake-hit Myanmar, China weighs in with major donation (Radio Free Asia). https://rfa.org/english/myanmar/2025/04/11/china-aid-myanmar-earthquake/
 - a-csis-chn: Where Is the United States? An Earthquake in Myanmar ... (CSIS). https://www.csis.org/analysis/where-united-states-earthquake-myanmar-first-test-president-trumps-emergency-aid-cuts
-- a-lowy-sea: US aid cuts are hitting Southeast Asia especially hard (Lowy Institute, The Interpreter). https://www.lowyinstitute.org/the-interpreter/us-aid-cuts-are-hitting-southeast-asia-especially-hard
 - a-mmr-2012: Statement of the USAID Assistant Administrator for Asia, Senate Foreign Relations Subcommittee on East Asian and Pacific Affairs (U.S. Senate Committee on Foreign Relations). https://foreign.senate.gov/download/biswal-testimony-042612
 - a-mmr-quake-us: Where Is the United States? An Earthquake in Myanmar ... (CSIS). https://www.csis.org/analysis/where-united-states-earthquake-myanmar-first-test-president-trumps-emergency-aid-cuts
 - b-045: The State Department Does Foreign Aid Better (German Marshall Fund). https://www.gmfus.org/download/article/24191
@@ -154,7 +152,6 @@ Strong means at least two sources and one claim checked twice. Weaker means less
 - d-016: Hedging bets: Southeast Asia's approach to China's aid (Lowy Institute). https://lowyinstitute.org/publications/hedging-bets-southeast-asia-s-approach-china-s-aid
 - d-017: Lowy Institute Southeast Asia Aid Map 2025 Key Findings Report (Lowy Institute). https://seamap.lowyinstitute.org/assets/downloads/Lowy%20Institute%20Southeast%20Asia%20Aid%20Map%20-%202025%20Key%20Findings%20Report.pdf
 - d-019: Lowy Institute Southeast Asia Aid Map 2025 Key Findings Report (Lowy Institute). https://seamap.lowyinstitute.org/assets/downloads/Lowy%20Institute%20Southeast%20Asia%20Aid%20Map%20-%202025%20Key%20Findings%20Report.pdf
-- d-020: US aid cuts are hitting Southeast Asia especially hard (Lowy Institute, The Interpreter). https://www.lowyinstitute.org/the-interpreter/us-aid-cuts-are-hitting-southeast-asia-especially-hard
 - d-026: AidData's Global Chinese Development Finance Dataset, Version 3.0 (AidData (William & Mary)). https://www.aiddata.org/data/aiddatas-global-chinese-development-finance-dataset-version-3-0
 - d-027: Chasing China: Executive Summary (AidData (William & Mary)). https://docs.aiddata.org/reports/chasing-china/Chasing_China_Executive_Summary.pdf
 - d-028: Chinese Assistance Won't Replace USAID. That's a Problem (Center for Global Development). https://www.cgdev.org/blog/chinese-assistance-wont-replace-usaid-thats-problem

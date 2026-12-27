@@ -63,10 +63,10 @@ Rule 2: programs of MCC and the Peace Corps (US volunteers). Across the Asia-Pac
 
 ## Timeline
 
-- 2025-03: USAID country program, Bangladesh: cut back (United States). CGD estimate, about 56% of the program. [a-cgd-bgd]
 - 2025-03-27: Food for Rohingya refugees through WFP: restarted (United States). [a-bgd-73m]
 - 2025-06: Food for Rohingya refugees through WFP: another donor paid (China). Chinese government contribution enabling WFP to buy 2,100 metric tons of food, about three months of rations for 45,000 refugees. [d-038]
 - 2025-12: Food for Rohingya refugees through WFP: another donor promised money (China). Contribution to UNHCR for cooking gas; not food. [d-040]
+- 2025 (month not known): USAID country program, Bangladesh: cut back (United States). ForeignAssistance.gov: USAID's new obligations fell 54%, from an average $401.8M a year in FY2023-24 to $184.6M in FY2025. New promises, not ended awards. [fa-usaid-bgd]
 
 ## Other countries' aid
 
@@ -80,7 +80,7 @@ Strong means at least two sources and one claim checked twice. Weaker means less
 
 - **appropriations-not-the-limit** (strong, 4 sources): After 2025 Congress kept foreign-aid money near prior levels under new accounts, but obligations and disbursements collapsed; delivery capacity, not legal authority, is the binding limit.
 - **gains-need-presence** (strong, 3 sources): Stabilization gains rarely outlasted the physical presence of US personnel; build with local authorities that will stay.
-- **local-partners-lost-first** (strong, 4 sources): Local partners are hard to rebuild: they were a small, disputed share of funding before 2025, and in a small 2025 survey over half of local peacebuilding groups had run out of money or expected to.
+- **local-partners-lost-first** (strong, 3 sources): Local partners are hard to rebuild: they were a small, disputed share of funding before 2025, and in a small 2025 survey over half of local peacebuilding groups had run out of money or expected to.
 - **monitoring-from-day-one** (strong, 6 sources): Plan third-party monitoring and vetting from the start in restricted places; when it stopped in 2025, food and medicines spoiled and assets were stranded.
 - **ngo-channels-are-the-bridge** (strong, 6 sources): In Cambodia, Thailand, Pakistan and Myanmar, humanitarian, health or NGO programs kept running while aid to the government stopped. In 2025 many local groups ran out of money, so that bridge is weaker now.
 - **restorations-reverse** (strong, 4 sources): Restored aid is often cut again (Cambodia 2018, Burma 2021, Pakistan 2018). A rebuild plan needs a fallback channel that survives the next break.
@@ -100,14 +100,12 @@ Strong means at least two sources and one claim checked twice. Weaker means less
 
 ## Not settled
 
-2 claims about this place or its region rest on one source or are disputed. The first few:
+1 claims about this place or its region rest on one source or are disputed. The first few:
 - After two UN agencies warned a funding deficit would curb Rohingya rations, the State Department announced $73M through WFP on 27 Mar 2025 for food and nutrition aid for more than one million Rohingya refugees. [a-bgd-73m, one source, not yet confirmed]
-- CGD estimated USAID award cancellations cut about 56% of the Bangladesh country program, about $229M of FY24-25 obligations. [a-cgd-bgd, one source, not yet confirmed]
 
 ## Sources
 
 - a-bgd-73m: US to give $73 million to aid Rohingya refugees: State Dept (The Daily Star (Reuters)). https://www.thedailystar.net/rohingya-influx/news/us-give-73-million-aid-rohingya-refugees-state-dept-3859101
-- a-cgd-bgd: USAID Cuts: New Estimates at the Country Level (Center for Global Development (Sandefur, Kenny)). https://www.cgdev.org/blog/usaid-cuts-new-estimates-country-level
 - b-045: The State Department Does Foreign Aid Better (German Marshall Fund). https://www.gmfus.org/download/article/24191
 - d-017: Lowy Institute Southeast Asia Aid Map 2025 Key Findings Report (Lowy Institute). https://seamap.lowyinstitute.org/assets/downloads/Lowy%20Institute%20Southeast%20Asia%20Aid%20Map%20-%202025%20Key%20Findings%20Report.pdf
 - d-038: China contributes to WFP's lifesaving food assistance for Rohingya refugees in Bangladesh (WFP). https://www.wfp.org/news/china-contributes-wfps-lifesaving-food-assistance-rohingya-refugees-bangladesh
