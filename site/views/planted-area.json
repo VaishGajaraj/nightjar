@@ -84,7 +84,7 @@
       "group_label": "Land",
       "value_label": "Change in the radar signal",
       "title": "Fields and the land around them moved together",
-      "notice": "The fields and the land around them moved the same way in all 10 state-years, so the signal cannot show planting.",
+      "notice": "The fields and the land around them moved the same way in all 10 cases (five states, two years), so the signal cannot show planting.",
       "caption": "Each pair of bars is one Darfur state in one season: the change in the radar signal over fields, then over nearby grass, shrub and bare ground. Bars to the left are falls. The two move the same way every time. This is a second run that lost one map square in North Darfur, so its first bar differs a little from the table below."
     }
   ],

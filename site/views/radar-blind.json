@@ -53,7 +53,7 @@
       "row_label": "Country",
       "legend": "Share of land with fewer than three looks of either kind",
       "title": "Share of each country's land that neither radar nor clear photos covered three times",
-      "notice": "At their worst quarter, 56% of Guyana, 42% of Venezuela, 33% of Angola and 28% of Colombia had neither, counting Sentinel-2 photos only.",
+      "notice": "In their worst three months, 56% of Guyana, 42% of Venezuela, 33% of Angola and 28% of Colombia had neither, counting Sentinel-2 photos only.",
       "caption": "One row per country, one column per quarter from 2022 to 2024. Worst quarter first."
     },
     {
