@@ -64,6 +64,9 @@ Where it and the older lists below differ, this ranking wins.
    Vaish). The flight study's map script (`adsb_ledger/scripts/country_squares.py`) now
    uses the same loader; its output was checked against the old copy on the same map
    file and is identical, line for line (27,630 rows).
+   The access ledger's satellite-search counter (`access_ledger/scripts/stac_count.py`)
+   now uses the shared retries too, with its first tests; on three real searches (zero,
+   one and three pages of results) its counts match the old code exactly.
 10. to 14. **Park or retire**: climate's question of cause (keep a rain-gauge ledger;
     Stimson's Mekong Dam Monitor already covers the Mekong), planted area (except the
     controlled 82% crop-loss test, reviewed before any post), geolocate headline tests,

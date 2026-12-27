@@ -4,20 +4,21 @@
 
 Metadata only (ids and dates), paging through the results. With MAX_CLOUD, only items whose
 eo:cloud_cover is below it are counted. Stops with an error past MAX_PAGES pages, because a
-count cut short must not look like a full one."""
+count cut short must not look like a full one. Each page request goes through the shared
+retry code in common/src/hcommon/http.py, so one dropped connection does not end a long
+count (install it with `pip install -e ./common`)."""
 import json
 import sys
-import urllib.request
 
 URL = "https://planetarycomputer.microsoft.com/api/stac/v1/search"
 MAX_PAGES = 200
 
 
 def _fetch(url, body, method="POST"):
-    data = json.dumps(body).encode() if method == "POST" else None
-    req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json"}, method=method)
-    with urllib.request.urlopen(req, timeout=120) as r:  # noqa: S310 (fixed https host)
-        return json.load(r)
+    from hcommon.http import fetch  # imported here so the counting code can be tested without it
+
+    data = json.dumps(body).encode() if method.upper() == "POST" else None
+    return json.loads(fetch(url, body=data, headers={"Content-Type": "application/json"}, timeout=120))
 
 
 def count(coll, bbox, start, end, max_cloud=None, fetch=_fetch, max_pages=MAX_PAGES):
