@@ -40,6 +40,7 @@ ALLOWED = {
     "gapwatch/tests/test_latency.py",  # made-up squares in the open South Atlantic
     "gapwatch/ledger/latency/latency.csv",  # days and shares per country-year, no coordinates
     "gapwatch/tests/test_sea_ledger.py",  # made-up zones in the open South Atlantic
+    "gapwatch/tests/test_fishing.py",  # made-up rectangles in the open Pacific, on the date line
     "geolocate/tests/test_search.py",  # hand-placed shapes in the open Atlantic
     "geolocate/results/rerun_17dec/coverage.csv",  # shares and counts per city, no coordinates
     "geolocate/results/rerun_17dec/narrowing.csv",  # shares and counts per city, no coordinates
