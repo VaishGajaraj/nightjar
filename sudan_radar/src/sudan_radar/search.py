@@ -1,7 +1,8 @@
 """Find radar scenes for an event window through ASF's public SearchAPI.
 
-Uses only the standard library, so it runs without extra installs. Searching needs
-no login; downloading NISAR needs a NASA Earthdata account.
+Requests go through the shared retry code in common/src/hcommon/http.py (install it
+with ``pip install -e ./common``). Searching needs no login; downloading NISAR needs a
+NASA Earthdata account.
 
 Areas of interest are passed in as WKT read from ``local/``. Nothing here prints or
 stores a geometry: scene summaries keep only time, orbit and track fields.
@@ -10,8 +11,8 @@ stores a geometry: scene summaries keep only time, orbit and track fields.
 from __future__ import annotations
 
 import json
+import time
 import urllib.parse
-import urllib.request
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
@@ -31,10 +32,16 @@ PRODUCTS: dict[str, dict[str, str]] = {
 Transport = Callable[[str], bytes]
 
 
-def _default_transport(url: str) -> bytes:
-    request = urllib.request.Request(url, headers={"User-Agent": "sudan-radar-validation"})
-    with urllib.request.urlopen(request, timeout=120) as response:  # noqa: S310 (fixed https host)
-        return response.read()
+def _default_transport(url: str, *, sleep: Callable[[float], None] = time.sleep) -> bytes:
+    """GET through the shared retry code in common/src/hcommon/http.py."""
+    from hcommon.http import fetch
+
+    try:
+        return fetch(url, retries=3, timeout=120, sleep=sleep)
+    except RuntimeError as error:
+        if isinstance(error.__cause__, Exception):
+            raise error.__cause__ from None
+        raise
 
 
 def build_url(product: str, wkt: str, start: date, end: date, *, output: str = "geojson", max_results: int = 500) -> str:
