@@ -63,7 +63,7 @@ of 2024, all of Gezira and Khartoum and 93% of North Darfur were dark.
   split by state.
 - **The 85% is not confirmed.** That number is Sudan's share of dark deaths. This list gives its
   share of dark incidents, 72%.
-- **The world's 1% to 6% of deaths is not confirmed.** With Sudan included, 4% to 11% of this
+- **The world's share of deaths in the dark is not confirmed.** With Sudan included, 4% to 11% of this
   list's incidents were dark each year. It records more of Sudan than UCDP does.
 - **ACLED was not used.** ACLED keeps the largest other list of war deaths, with counts by district
   on HDX. Its user agreement (1 November 2026) says software may read its data only through its own
