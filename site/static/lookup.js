@@ -13,9 +13,24 @@
   var latest = 0; // ignore replies to an earlier choice that arrive late
 
   // "0%" only when no land was under 3 passes; a small share keeps one decimal.
+  // As the pages write a share (build.py's fmt): one decimal under 10%, rounded half to
+  // even like Python, and never 0 for a share above zero.
   function pct(x) {
     var p = 100 * x;
-    return (p > 0 && p < 1 ? p.toFixed(1) : Math.round(p)) + "%";
+    if (p === 0) return "0%";
+    if (p >= 10) {
+      var low = Math.floor(p);
+      return (p - low === 0.5 ? low + (low % 2) : Math.round(p)) + "%";
+    }
+    var one;
+    if (Number.isInteger(p * 4) && !Number.isInteger(p * 2)) {
+      var tenths = Math.floor(p * 10);
+      one = ((tenths % 2 === 0 ? tenths : tenths + 1) / 10).toFixed(1);
+    } else {
+      one = p.toFixed(1);
+    }
+    if (one === "0.0") return "under 0.1%";
+    return (one.slice(-2) === ".0" ? one.slice(0, -2) : one) + "%";
   }
 
   // The page asks "Was free radar watching?", so the answer starts with that yes or no.
