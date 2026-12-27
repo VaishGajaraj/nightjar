@@ -1242,15 +1242,14 @@
    ],
    "files": [],
    "sources": [
-    "pc-sentinel1",
-    "asf-sentinel1"
+    "pc-sentinel1"
    ],
    "second_check": {
-    "independent": true,
-    "what": "NASA's copy of the archive also showed none in 2023 and 2024 when it was read by hand on 16 December. It gave 18 April 2025 as the first image back. That reading was not saved."
+    "independent": false,
+    "what": "One archive. A search of NASA's copy on 16 December 2026 was read by hand and never saved, so it no longer counts. NASA's saved table of city counts shows Khartoum was dark (under three passes) for at least three quarters of 2023, which fits but does not prove zero."
    },
    "doubts": [
-    "The two copies differ on the day the images came back: 6 April or 18 April 2025.",
+    "Only Microsoft's copy of the archive backs the zero and the day.",
     "ESA's own catalogue has not been checked."
    ],
    "verdict": "holds",

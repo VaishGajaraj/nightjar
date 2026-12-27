@@ -15,7 +15,7 @@
   "caveats": [
     "Counting only the radar setting used to map damage on land, the share was 26% to 30% of the land of 139 countries, depending on the quarter, and 28 to 29% on average in both copies of the archive.",
     "The figures here come from Microsoft's copy of the archive. NASA's copy, searched in the land setting only, gives 25% to 28% for 175 countries. North Korea is missing from it.",
-    "One broken satellite does not explain all of it. Worldwide, 92% of the land dark in mid-2023 had needed Sentinel-1B two years before. In North Korea most of the dark land at its worst was land the working satellite had covered and then stopped covering. We don't know why.",
+    "One broken satellite does not explain all of it. Worldwide, 92% of the land dark in mid-2023 had needed Sentinel-1B two years before. In North Korea most of the dark land at its worst was land the working satellite had covered and then looked at too rarely. ESA's own plan for early 2023 shows it skipping turns there. We don't know why.",
     "Dark means fewer than three passes in a quarter over a 0.25 degree map square. It is about the free Sentinel-1 archive, not commercial or military satellites.",
     "Results are by country only. No locations are stored.",
     "Land areas are approximate: map squares counted inside Natural Earth's country outlines.",

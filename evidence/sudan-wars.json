@@ -1040,7 +1040,6 @@
    ],
    "sources": [
     "pc-sentinel1",
-    "asf-cities-by-hand",
     "esa-1c-open"
    ],
    "second_check": {
@@ -1056,14 +1055,14 @@
    "how_checked": "Searched the live archive over Khartoum: two frames from one pass on 6 April 2025, then 18 April."
   },
   {
-   "id": "el-fasher-one-image-2024",
-   "claim": "In 2024, during the siege of El Fasher, free radar imaged the city once, on 5 October, and only NASA's copy holds it.",
+   "id": "el-fasher-no-image-2024",
+   "claim": "In 2024, while El Fasher was under siege, Microsoft's copy of the archive got no free radar image of the city.",
    "sensitive": true,
    "pages": [],
    "said_in": [
     {
      "file": "EDITORIAL.md",
-     "words": "From the start of the siege of El Fasher in spring 2024 to the end of that year, free radar imaged the city once, on 5 October 2024."
+     "words": "From the start of the siege of El Fasher in spring 2024 to the end of that year, Microsoft's copy of the archive holds no free radar image of the city."
     }
    ],
    "figures": [
@@ -1076,10 +1075,6 @@
      },
      "col": "images",
      "format": "int"
-    },
-    {
-     "says": "once, on 5 October 2024",
-     "source": "asf-cities-by-hand"
     },
     {
      "says": "the siege was still going on in August 2025",
@@ -1109,7 +1104,6 @@
     }
    ],
    "sources": [
-    "asf-cities-by-hand",
     "pc-sentinel1",
     "siege-el-fasher"
    ],
@@ -1119,11 +1113,9 @@
     "what": "The date has no saved record. It was read by hand from NASA's copy on 16 December 2026. We looked in every run log, committed file and earlier version, and nothing holds it. One saved table fits it: from October to December 2024, 78% of Sudan had no image in NASA's copy against 82% in Microsoft's. So NASA held at least one pass over part of Sudan that Microsoft lacks. The table does not say where or on which day."
    },
    "doubts": [
-    "We propose to take this claim out of public text until the search can be run again and saved. The image's date has no saved file, and NASA's archive can't be reached from here.",
-    "The city sits near the edge of a strip of images, so the picture may not show all of it.",
-    "An earlier version said the siege was seen once. It was seen again from 2 July 2025 on, before the city fell in October 2025."
+    "We used to say radar imaged the city once, on 5 October 2024, from a search of NASA's copy. That search was read by hand and never saved, so the claim was withdrawn. NASA's copy may hold an image that Microsoft's lacks."
    ],
-   "verdict": "weak",
+   "verdict": "corrected",
    "checked": "2026-12-26",
    "how_checked": "Searched the live archive over El Fasher: nothing in 2024, then seven days with images from 2 July to 18 October 2025. NASA's archive refused the connection."
   },

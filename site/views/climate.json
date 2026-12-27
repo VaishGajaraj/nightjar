@@ -5,7 +5,7 @@
   "title": "Is the rainfall record broken where armed groups rule?",
   "question": "Where armed groups take over an area, do two free rainfall records start to disagree, and do rain gauges stop reporting?",
   "finding": {
-    "text": "The pre-registered tests did not pass. Disagreement between the two rainfall records rose in 3 of 5 areas, with a mean change of +0.000. A large loss of agreement would have shown up; a small one could have been missed, with five pairs only. The open gauge record did thin out in central and northern Mali, from about 165 gauge-days a season before 2012 to about 38 after.",
+    "text": "The pre-registered tests did not pass. Disagreement between the two rainfall records rose in 3 of 5 areas, with a mean change of +0.000. A third record, CHIRPS, gave the same answer. A large loss of agreement would have shown up; a small one could have been missed, with five pairs only. The open gauge record did thin out in central and northern Mali, from about 165 gauge-days a season before 2012 to about 38 after.",
     "short": "We found no sign that rainfall records disagreed more where armed groups took hold; open rain-gauge records thinned in central and northern Mali from 2012.",
     "label": "likely",
     "scope": "with five pairs only",
@@ -21,6 +21,7 @@
   ],
   "checked": "2026-12-26T22:45Z",
   "caveats": [
+    "The rain-gauge drop in Mali shows in a second set of lists too: the gauges behind the CHIRPS record fell from 7 in 2011 to 2 in 2012.",
     "This measures the rainfall records. It does not test whether climate change causes extremism.",
     "The gauge counts rest on very few stations: six in central and northern Mali and two along the Euphrates and Tigris. In Mali, five of the six stopped sending both rain and temperature readings in 2012, the year armed groups took the north. Nobody has confirmed why.",
     "The gauge drop along the Euphrates and Tigris is not tied to the Islamic State. It came in 2006, eight years before that group took hold, and both stations kept sending temperature readings for years afterwards.",

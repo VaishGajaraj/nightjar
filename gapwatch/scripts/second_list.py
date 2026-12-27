@@ -17,7 +17,7 @@ What would count as agreement, written on 26 December 2026 (the same day as the 
 seeing the column names and row counts but before counting anything by state, year or radar:
 
 1. Control. The same state method on UCDP's own events lands within 10 points of UCDP's count at
-   the exact point (63% of events dark in 2023, 91% in 2024, 37% in 2025). If it does not, the
+   the exact place: 63% of events dark in 2023, 91% in 2024 and 37% in 2025. If it does not, the
    method is too rough and the rest proves nothing.
 2. Sudan 2024: at least 80% of the second list's incidents were dark.
 3. Order: 2024 is darker than 2023 and darker than 2025.

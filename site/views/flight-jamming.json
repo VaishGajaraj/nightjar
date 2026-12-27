@@ -14,7 +14,7 @@
   "checked": "2026-12-26T22:45Z",
   "caveats": [
     "On a GPS-jamming map built from this flight data, blank does not mean no jamming. It means the data cannot tell: no receiver heard planes there, too few planes flew, or jamming was strong enough to wipe out their positions.",
-    "This is one open network, adsb.lol. The best-known jamming maps use other networks, so their gaps can be smaller.",
+    "This is one open network, adsb.lol. A second one, OpenSky, shows the same gap for 12 days of 2025: enough planes heard over 9% of flown land in the middle crisis case, against 100% in Europe. The best-known jamming maps use other networks.",
     "The 2% is a middle value. Quarter by quarter it runs from 0% to 15%.",
     "A country-quarter is one country in one three-month period. The Copernicus countries are the EU's members plus Norway and Iceland.",
     "Days checked: the 15th of every month, January 2024 to November 2026.",

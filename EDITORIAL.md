@@ -70,9 +70,9 @@ Planetary Computer and NASA's Alaska Satellite Facility (ASF).
 - **Hook.** In 2023 and 2024 Europe's free radar satellites took zero images of
   Khartoum. The same archive holds 222 of Kyiv over those two years.
 - **Evidence (confirmed).** Khartoum, Wad Madani and El Obeid had no image in 2023 or
-  2024 in either copy of the archive (Microsoft's Planetary Computer and NASA's ASF). El
-  Fasher had one, in NASA's copy only. In Microsoft's copy, 77% of Sudan and 66% of Darfur
-  had no image in either year. Counted again 26 December 2026 with new code:
+  2024 in Microsoft's copy of the archive, and neither did El Fasher. In the same copy, 77% of
+  Sudan and 66% of Darfur had no image in either year. NASA's saved country table shows the
+  same share of Sudan dark in 2024. Counted again 26 December 2026 with new code:
   `sudan_radar/results/recount/`. (An earlier version said two thirds of Sudan and three
   quarters of Darfur. That was 2023 only, over a box that took in parts of Sudan's
   neighbours.)
@@ -114,24 +114,22 @@ Planetary Computer and NASA's Alaska Satellite Facility (ASF).
   6 April 2025 by a brand-new satellite, Sentinel-1C. The war began on 15 April
   2023.
 - **Evidence (confirmed, one archive).** Planetary Computer, rechecked 17 December 2026.
-  ASF's catalogue, searched on 16 December, gave 18 April 2025 as its first. That
-  earlier date in this file was wrong for Planetary Computer (`gapwatch/VALIDATION.md`).
+  An earlier date in this file, 18 April, came from a search of NASA's copy that was never
+  saved, so it is no longer used.
 - **Use.** A strong opening scene for post A, or a short standalone note.
 - **Unconfirmed.** Nothing important; check the date once more against ESA's own
   catalogue before publishing.
 
-### C. El Fasher's siege, seen once in its first year
+### C. El Fasher's siege, with no radar in its first year
 
 - **Hook.** From the start of the siege of El Fasher in spring 2024 to the end of that
-  year, free radar imaged the city once, on 5 October 2024.
-- **Evidence (confirmed in one archive).** ASF's count of standard images for 2022 to 2024
-  is one, read on 16 December 2026; it was not saved to a file. Planetary Computer shows
-  none. ASF also lists raw data from a pass whose processed strip of ground stops just
-  short of the city (RETRO.md section 1).
-- **Corrected 26 December 2026.** This said the siege was imaged once. The siege went on
-  until October 2025, and Planetary Computer holds radar images of the city on seven days
-  from 2 July 2025 until its fall.
-- **Unconfirmed.** Whether that single image is usable over the city.
+  year, Microsoft's copy of the archive holds no free radar image of the city.
+- **Evidence (confirmed in one archive).** `sudan_radar/results/recount/city_images.csv`.
+  The same copy holds images of the city on seven days from 2 July 2025 until it fell in
+  October 2025.
+- **Withdrawn 26 December 2026.** This said radar imaged the city once, on 5 October 2024. That
+  came from a search of NASA's copy that was read by hand and never saved, so nobody can
+  check it. One saved table from NASA's copy fits an extra pass over part of Sudan that quarter.
 - **Safety.** City level only; no imagery of the city in the post.
 
 ### D. The first faint signal: burned villages may go dark in cross-polarised radar
@@ -213,7 +211,7 @@ mode used near the poles; in the land mode about four fifths of Russia went with
 to 64% when the sea-ice mode is counted); the capitals and Novosibirsk are confirmed in
 two. Worldwide, 92% of the land dark in mid-2023 had needed the failed satellite in mid-2021. North Korea is the
 exception: from mid-2022 to early 2024 about two thirds of its dark land was land the working satellite had covered
-and then dropped (26 Dec) [confirmed for one archive]. The United States kept coverage. Strongest as the wide shot that opens or closes
+and then looked at too rarely (26 Dec) [confirmed for one archive, and in ESA's own plan for 19 days of 2023]. The United States kept coverage. Strongest as the wide shot that opens or closes
 post 2 ("Sudan was not the only place; it was the place with the war"), or as a
 standalone data note with the quarterly table. Country and city level only.
 
@@ -221,7 +219,7 @@ standalone data note with the quarterly table. Country and city level only.
 
 ### I. Where the radar cut left ground barely watched: northern South America
 
-Dark to radar is not the same as unseen. In the dry countries that lost radar (Sudan, Chad, Libya, Egypt, Algeria, Namibia, Botswana, Paraguay), free optical pictures (ordinary photographs from Sentinel-2) kept coming, and almost no land fell below three looks of both kinds. In the cloudy north of South America they did not. At the worst quarter from 2022 to 2024, 56% of Guyana, 42% of Venezuela and 28% of Colombia had neither three radar passes nor three mostly clear optical days, and Colombia and Venezuela had blind ground in all 12 quarters. Angola's rainy first quarter of 2023 was 33% blind. "Blind" means fewer than three of each, not none: a recount on 23 Dec found that land with no radar pass and no clear photo day at all was about 47% of Guyana in its worst quarter, but only about 4% of Venezuela, 4% of Angola and 8% of Colombia. The comparison case makes the point: Gabon's sky was even cloudier (84 to 97% dark to optical through 2023), but its radar was never cut, so none of it was blind; Malaysia, Indonesia, Peru and Papua New Guinea likewise kept radar. Source: `gapwatch/ledger/blind/`. Status: [confirmed for one archive and these thresholds]; scene cloud is approximate. This also sharpens post 2: Sudan's war was seen by free optical; what Sudan lost was the night-and-cloud record and the radar methods. A standalone data note could lead with Guyana and Gabon side by side. Country level only; Guyana and Venezuela have their own border dispute, so no map of the blind ground. Added 16 Dec: Russia, the biggest piece of the radar hole, stayed seen by optical most of the year but was 13 to 23% blind each October to December, likely because optical needs daylight and the far north has little then [likely]; inland Australia, Mongolia, Kazakhstan and North Korea stayed almost fully seen.
+Dark to radar is not the same as unseen. In the dry countries that lost radar (Sudan, Chad, Libya, Egypt, Algeria, Namibia, Botswana, Paraguay), free optical pictures (ordinary photographs from Sentinel-2) kept coming, and almost no land fell below three looks of both kinds. In the cloudy north of South America they did not. At the worst quarter from 2022 to 2024, 56% of Guyana, 42% of Venezuela and 28% of Colombia had neither three radar passes nor three mostly clear optical days, and Colombia and Venezuela had blind ground in all 12 quarters. Angola's rainy first quarter of 2023 was 33% blind. Corrected 26 Dec: with free Landsat photos counted too, the worst quarters are 53% for Guyana, 21% for Venezuela, 16% for Colombia and 11% for Angola. Only Guyana is firm. "Blind" means fewer than three of each, not none: a recount on 23 Dec found that land with no radar pass and no clear photo day at all was about 47% of Guyana in its worst quarter, but only about 4% of Venezuela, 4% of Angola and 8% of Colombia. The comparison case makes the point: Gabon's sky was even cloudier (84 to 97% dark to optical through 2023), but its radar was never cut, so none of it was blind; Malaysia, Indonesia, Peru and Papua New Guinea likewise kept radar. Source: `gapwatch/ledger/blind/`. Status: [confirmed for one archive and these thresholds]; scene cloud is approximate. This also sharpens post 2: Sudan's war was seen by free optical; what Sudan lost was the night-and-cloud record and the radar methods. A standalone data note could lead with Guyana and Gabon side by side. Country level only; Guyana and Venezuela have their own border dispute, so no map of the blind ground. Added 16 Dec: Russia, the biggest piece of the radar hole, stayed seen by optical most of the year but was 13 to 23% blind each October to December, likely because optical needs daylight and the far north has little then [likely]; inland Australia, Mongolia, Kazakhstan and North Korea stayed almost fully seen.
 
 ### J. Rio de Janeiro went without free radar for two and a half years: the hole by people, not land
 
