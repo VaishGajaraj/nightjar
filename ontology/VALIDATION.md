@@ -22,3 +22,18 @@ says what each hole was.
 
 The old reruns do not say which data they read, so none of them counts any more. Until the new
 ones are merged, no finding passes the gate. That is the safe side to fail on.
+
+## 27 December 2026: the new checks approved
+
+The repository's owner approved the 27 waiting checks on 27 December 2026, in the words "Approve
+and merge 211". Claude, which wrote the checks, then ran the merge command, so the log marks them
+"owner". The approval is a yes to counting them, given on a summary. It is not a second person
+redoing the sums.
+
+- 15 of 15 findings now pass the gate.
+- 15 checks recompute each finding's figures from the saved data. 12 say which sources were
+  reopened. Three findings keep a source check from earlier in December.
+- Two of the 27 were remade after the question was put to the owner. The Pacific finding gained a
+  sentence on what the averages for Japan and South Korea hide. Its seven figures and its result
+  did not change.
+- A check shows that a number matches its saved data. It does not show that the source was right.
