@@ -39,8 +39,13 @@ Where it and the older lists below differ, this ranking wins.
 3. **Indo-Pacific and allies coverage watch** in gapwatch: an allied watchlist,
    first-image latency (direction 5), plan against archive (direction 4), and a monthly
    refresh that runs with nobody watching and opens a pull request when a watched place
-   goes dark or comes back. Needs Vaish: whether China's rows may appear in public output
-   (`ontology/public.json`).
+   goes dark or comes back. China's rows are public since 19 Dec (his "Add China").
+   26 Dec: the toolkit now lists stretches of quarters with too few free radar pictures,
+   the countries with too few in a quarter, and each quarter a country crossed that line
+   (`python -m hontology changes`), with the same stretch rule as gapwatch (shared in
+   `hcommon/runs.py`). 27 Dec: the same commands answer for the seventeen sea zones
+   (`--sea`, from item 4's sea ledger). The monthly run that
+   would act on those changes is not built yet.
 4. **Sea coverage ledger**: free radar per quarter over the South China Sea, Taiwan
    Strait and Pacific zones, built on Global Fishing Watch's published scene outlines.
    Zone-level counts only.

@@ -23,6 +23,7 @@ from . import assess, boundaries, catalogue, coverage, report
 # Shared with the other studies; see common/src/hcommon/periods.py.
 from hcommon.periods import QUARTER_MONTHS, quarter_bounds, quarter_of  # noqa: E402,F401
 from hcommon.grid import grouped_search_boxes  # noqa: E402
+from hcommon.runs import consecutive_runs  # noqa: E402
 
 # More parts than any country has at 110m (Canada, 30): only fine outlines of archipelagos
 # switch to grouped search boxes, so the committed 110m ledgers are searched as before.
@@ -181,30 +182,15 @@ def dark_spells(rows: list[dict], *, threshold: float = assess.DARK_SHARE) -> li
     """Runs of consecutive quarters in which at least `threshold` of a country's cells
     fell below the minimum. Longest and darkest first."""
 
-    spells: list[dict] = []
-    by_area: dict[str, list[dict]] = {}
-    for row in rows:
-        by_area.setdefault(row["iso3"], []).append(row)
-    for iso3, area_rows in by_area.items():
-        area_rows.sort(key=lambda r: (r["year"], r["quarter"]))
-        current: list[dict] = []
-        previous_index = None
-        for row in area_rows + [None]:
-            index = None if row is None else row["year"] * 4 + row["quarter"]
-            dark = row is not None and (row["share_below_minimum"] or 0) >= threshold
-            contiguous = previous_index is not None and index == previous_index + 1
-            if current and (not dark or not contiguous):
-                spells.append({
-                    "iso3": iso3, "name": current[0]["name"],
-                    "from": f"{current[0]['year']} Q{current[0]['quarter']}",
-                    "to": f"{current[-1]['year']} Q{current[-1]['quarter']}",
-                    "quarters": len(current),
-                    "worst_share": max(r["share_below_minimum"] for r in current),
-                })
-                current = []
-            if dark:
-                current.append(row)
-            previous_index = index
+    runs = consecutive_runs(rows, group=lambda r: r["iso3"], index=lambda r: r["year"] * 4 + r["quarter"],
+                            holds=lambda r: (r["share_below_minimum"] or 0) >= threshold)
+    spells = [{
+        "iso3": run[0]["iso3"], "name": run[0]["name"],
+        "from": f"{run[0]['year']} Q{run[0]['quarter']}",
+        "to": f"{run[-1]['year']} Q{run[-1]['quarter']}",
+        "quarters": len(run),
+        "worst_share": max(r["share_below_minimum"] for r in run),
+    } for run in runs]
     spells.sort(key=lambda s: (-s["quarters"], -s["worst_share"], s["iso3"]))
     return spells
 
