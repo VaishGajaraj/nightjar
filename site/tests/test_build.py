@@ -152,6 +152,16 @@ def test_front_page_links_each_topic_and_pages_say_their_topic(repo):
     assert f'index.html#{anchor}"' in b.html
 
 
+def test_corrections_page_lists_every_notice_newest_first(repo):
+    older = {**NOTICE, "date": "2026-01-01"}
+    a = make(view(id="a", title="Page A", notices=[older]))
+    b = make(view(id="b", title="Page B", notices=[NOTICE]))
+    html = build.corrections_page([a, b], CONFIG)
+    assert html.index("Page B") < html.index("Page A")  # 2 Jan before 1 Jan
+    assert 'href="views/a.html"' in html and "1 Jan 2026" in html
+    assert "No page has been corrected yet" in build.corrections_page([make(view())], CONFIG)
+
+
 def test_group_anchor():
     assert build.group_anchor("US aid") == "g-us-aid"
     assert build.group_anchor("Tests against confirmed harm") == "g-tests-against-confirmed-harm"
@@ -445,6 +455,133 @@ def test_doc_changed_later_on_the_checked_day_is_stale(git_repo):
     assert [d["path"] for d in make(v).stale] == ["doc.md"]
 
 
+def test_editing_a_view_without_rechecking_keeps_it_stale(git_repo):
+    """A rename or a new caption is not a re-read of the sources; only a new checked day is."""
+    v = view(checked="2026-01-05")
+    path = git_repo / "site" / "views" / "v.json"
+    path.write_text(json.dumps(v), encoding="utf-8")
+    _commit(git_repo, "2026-01-05T09:00:00Z", "site/views/v.json")
+    (git_repo / "doc.md").write_text("Share 40% across 3 areas, revised.\n", encoding="utf-8")
+    _commit(git_repo, "2026-01-07T10:00:00Z", "doc.md")
+    v["title"] = "A new title"
+    path.write_text(json.dumps(v), encoding="utf-8")
+    _commit(git_repo, "2026-01-08T10:00:00Z", "site/views/v.json")
+    assert [d["path"] for d in make(v).stale] == ["doc.md"]
+    v["checked"] = "2026-01-08"
+    path.write_text(json.dumps(v), encoding="utf-8")
+    _commit(git_repo, "2026-01-08T11:00:00Z", "site/views/v.json")
+    assert make(v).stale == []
+
+
+def test_a_checked_time_records_a_second_read_on_the_same_day(git_repo):
+    """A day can't be moved forward twice in one day; a UTC time can."""
+    v = view(checked="2026-01-05")
+    path = git_repo / "site" / "views" / "v.json"
+    path.write_text(json.dumps(v), encoding="utf-8")
+    _commit(git_repo, "2026-01-05T09:00:00Z", "site/views/v.json")
+    (git_repo / "doc.md").write_text("Share 40% across 3 areas, revised.\n", encoding="utf-8")
+    _commit(git_repo, "2026-01-05T18:00:00Z", "doc.md")
+    assert make(v).stale
+    v["checked"] = "2026-01-05T19:30Z"
+    b = make(v)
+    assert b.stale == [] and "Page last checked against its sources 5 Jan 2026" in b.html
+    v["checked"] = "2026-01-05T17:00Z"
+    assert [d["path"] for d in make(v).stale] == ["doc.md"]
+    with pytest.raises(build.ViewError, match="checked"):
+        make(view(checked="2026-01-05 19:30"))
+    with pytest.raises(build.ViewError, match="future"):
+        make(view(checked="2999-01-01T00:00Z"))
+
+
+def test_finding_numbers_must_be_in_the_document_it_is_from(repo):
+    """A headline figure can't lean on a number that only a method note gives."""
+    (repo / "method.md").write_text("We used 77 places.\n", encoding="utf-8")
+    method = [{"path": "method.md", "text": "Method"}]
+    with pytest.raises(build.ViewError, match="the document the finding is from"):
+        make(view(finding={"text": "Share was 40% in 77 places.", "label": "confirmed", "from": "doc.md"},
+                  method=method))
+    # a caveat may still cite the method note
+    make(view(caveats=["The method used 77 places."], method=method))
+
+
+def test_a_doc_change_merged_after_the_check_is_stale_though_written_before(git_repo):
+    """A branch commit keeps its own older date; it reached the page's branch at the merge."""
+    import os
+    import subprocess
+    env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@example.com",
+               GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@example.com")
+    run = lambda *a, when: subprocess.run(["git", *a], cwd=git_repo, check=True, capture_output=True,
+                                          env=dict(env, GIT_AUTHOR_DATE=when, GIT_COMMITTER_DATE=when))
+    main = subprocess.run(["git", "branch", "--show-current"], cwd=git_repo, capture_output=True, text=True).stdout.strip()
+    run("checkout", "-q", "-b", "side", when="2026-01-05T08:00:00Z")
+    (git_repo / "doc.md").write_text("Share 40% across 3 areas, revised.\n", encoding="utf-8")
+    run("add", "doc.md", when="2026-01-05T08:00:00Z")
+    run("commit", "-qm", "doc", when="2026-01-05T08:00:00Z")
+    run("checkout", "-q", main, when="2026-01-05T08:00:00Z")
+    v = view(checked="2026-01-05T09:00Z")
+    (git_repo / "site" / "views" / "v.json").write_text(json.dumps(v), encoding="utf-8")
+    run("add", ".", when="2026-01-05T09:00:00Z")
+    run("commit", "-qm", "view", when="2026-01-05T09:00:00Z")
+    run("merge", "-q", "--no-ff", "--no-edit", "side", when="2026-01-05T10:00:00Z")
+    assert [d["path"] for d in make(v).stale] == ["doc.md"]
+
+
+def test_a_shared_link_shows_the_finding(repo):
+    """Chat apps show og:title and og:description; the preview gives the answer, not the question."""
+    v = view(finding={"text": "Share was 40% in the long text.", "short": "Share was 40%.", "label": "confirmed",
+                      "from": "doc.md"})
+    html = make(v).html
+    url = build.pages_url(CONFIG["repo"]) + "/views/v.html"
+    assert f'<link rel="canonical" href="{url}">' in html
+    assert '<meta property="og:title" content="A test view">' in html
+    assert '<meta property="og:description" content="Share was 40%.">' in html
+    assert '<meta name="description" content="How much?">' in html
+    home = build.page("All findings", "", dict(CONFIG, built="2026-01-01", commit="abc1234"), path="index.html")
+    assert f'<meta property="og:url" content="{build.pages_url(CONFIG["repo"])}/">' in home
+
+
+def test_every_page_shows_its_evidence_chain_and_its_gaps(repo, monkeypatch):
+    """Each file a page reads is traced to the code that wrote it and its source record,
+    and a gap in that chain is shown on the page, not hidden."""
+    (repo / "make.py").write_text("print('x')\n", encoding="utf-8")
+    (repo / "prov.json").write_text("{}\n", encoding="utf-8")
+    monkeypatch.setattr(build, "EVIDENCE", {"a.csv": {"made_by": ["make.py"], "record": "prov.json",
+                                                     "rebuild": {"doc": "doc.md", "line": 1},
+                                                     "gaps": ["The download date is not recorded."]}})
+    html = make(view()).html
+    chain = html.split("Evidence chain", 1)[1]
+    assert "<code>make.py</code>" in chain and "<code>prov.json</code>" in chain and "doc.md#L1" in chain
+    assert "The download date is not recorded." in chain and "Gaps found in this record: 1." in chain
+
+
+def test_a_file_with_no_evidence_entry_says_so_and_fails_strict(repo, monkeypatch):
+    monkeypatch.setattr(build, "EVIDENCE", {})
+    b = make(view())
+    assert b.untraced == ["a.csv"]
+    assert "Not yet traced" in b.html.split("Evidence chain", 1)[1]
+
+
+def test_evidence_entries_must_point_to_real_files(repo, monkeypatch):
+    monkeypatch.setattr(build, "EVIDENCE", {"a.csv": {"made_by": ["gone.py"], "record": None, "rebuild": None, "gaps": []}})
+    with pytest.raises(build.ViewError, match="gone.py"):
+        make(view())
+
+
+def test_a_stat_tile_says_where_its_number_is(repo):
+    v = view(stats=[{"label": "Share", "dataset": "d", "col": "share", "agg": "max", "format": "pct"}])
+    tile = make(v).html.split('class="stat-source"', 1)[1].split("</p>", 1)[0]
+    assert "<code>a.csv</code>" in tile and "the largest value in column <code>share</code>" in tile
+
+
+def test_the_real_evidence_registry_points_to_committed_files():
+    for rel, entry in build.evidence_registry().items():
+        refs = [rel] + entry["made_by"] + [r for r in (entry["record"], (entry["rebuild"] or {}).get("doc")) if r]
+        for ref in refs:
+            assert (build.ROOT / ref).exists(), f"{rel}: {ref}"
+        if not entry["made_by"] and not entry.get("by_hand"):
+            assert entry["gaps"], f"{rel}: no code recorded, so a gap must say so"
+
+
 def test_scope_and_legend_numbers_are_checked_too(repo):
     finding = {"text": "Share was 40%.", "label": "likely", "from": "doc.md", "scope": "for 77 places"}
     with pytest.raises(build.ViewError, match="77"):
@@ -528,3 +665,89 @@ def test_public_figures_cover_every_row_the_text_covers(repo, monkeypatch):
     assert build.LEAVE_OUT is not None
     with pytest.raises(build.ViewError, match="leaves out"):
         make(view(stats=[{**count, "where": {"iso3": "BBB"}}]))
+
+
+def test_site_terms_link_once_to_their_definition_and_never_inside_a_link():
+    terms = [{"id": "dark", "match": ["dark"], "means": "Few passes."},
+             {"id": "s1b", "match": ["Sentinel-1B"], "means": "A satellite."}]
+    out = build.link_terms('Dark, then dark again after Sentinel-1B. <a href="x">dark</a> darkness', terms, "h.html")
+    assert out.count('href="h.html#t-dark"') == 1 and out.startswith('<a class="term" href="h.html#t-dark"')
+    assert 'href="h.html#t-s1b"' in out and '<a href="x">dark</a>' in out and out.endswith(" darkness")
+
+
+def test_every_site_term_with_a_source_points_to_a_committed_file():
+    for t in json.loads((build.SITE / "site.json").read_text(encoding="utf-8"))["terms"]:
+        assert t["means"].strip()
+        if t.get("from"):
+            assert (build.ROOT / t["from"]).exists(), t["from"]
+
+
+def test_a_long_page_lists_its_charts_and_record_sections(repo):
+    html = make(view()).html
+    nav = html.split('class="on-page"', 1)[1].split("</nav>", 1)[0]
+    assert 'href="#v-table-1-fig">Rows<' in nav
+    assert 'href="#evidence-h"' in nav and 'href="#cite-h"' in nav
+
+
+def test_a_chart_notice_is_shown_and_its_numbers_come_from_the_finding_document(repo):
+    chart = {"type": "bars", "dataset": "d", "title": "Shares", "notice": "Share was 40%.",
+             "category": "iso3", "value": "share"}
+    html = make(view(charts=[chart])).html
+    assert "What to notice:</strong> Share was 40%." in html
+    chart["notice"] = "Share was 99%."
+    with pytest.raises(build.ViewError, match="notice above"):
+        make(view(charts=[chart]))
+
+
+def test_a_shared_link_shows_a_picture_only_when_the_pictures_are_made(repo):
+    with_pictures = dict(CONFIG, og=True)
+    html = build.build_view(view(), build.Names(), build.WorldMap(Path("/nonexistent"), enabled=False), with_pictures).html
+    assert '/og/v.png">' in html and 'summary_large_image' in html
+    assert "og:image" not in make(view()).html  # no picture made, so no tag pointing at one
+
+
+def test_the_preview_picture_holds_the_title_and_answer(tmp_path):
+    pytest.importorskip("PIL")
+    from PIL import Image
+    maker = build.og_maker()
+    out = tmp_path / "og" / "v.png"
+    maker(out, site="Nightjar", title="A title " * 12, text="An answer " * 40, label="likely", as_of="1 Jan 2026")
+    with Image.open(out) as img:
+        assert img.size == (1200, 630)
+
+
+def test_map_regions_are_boxes_inside_the_map():
+    world = build.WorldMap(build.SITE / ".cache", enabled=(build.SITE / ".cache" / "ne_110m_admin_0_countries.geojson").exists())
+    if not world.paths:
+        pytest.skip("no Natural Earth outlines here")
+    regions = world.regions(866)
+    assert "East and Southeast Asia" in regions
+    for name, (x, y, w, h) in regions.items():
+        assert 0 < w < 866 * 0.7 and h > 0, name  # a region is smaller than the world
+
+
+def test_the_front_page_says_what_a_reader_can_do_and_how_new_the_data_is():
+    built = build.build(None)
+    html = build.index_page(built, dict(build.json.loads((build.SITE / "site.json").read_text()),
+                                         repo="o/r", repo_url="https://github.com/o/r", commit="c" * 40, built="2026-12-26"))
+    assert "What you can do here" in html and "Newest data on this site:" in html
+
+
+def test_a_page_links_each_of_its_claims_to_its_evidence_record():
+    claims = build.evidence_claims("radar-crisis")
+    assert claims, "radar-crisis has records in evidence/"
+    html = build.render_claims("radar-crisis", "https://github.com/o/r", "c" * 40)
+    assert html.count("/evidence/README.md#") == len(claims)
+    assert "one method only" in html or "checked a second way" in html
+
+
+def test_a_finding_waiting_for_a_recheck_says_so_beside_its_label(repo):
+    waiting = dict(CONFIG, recheck={"v": "its wording changed after it was last checked"})
+    html = build.build_view(view(), build.Names(), build.WorldMap(Path("/nonexistent"), enabled=False), waiting).html
+    assert "Recheck pending:</strong> its wording changed after it was last checked." in html
+    assert "Recheck pending" not in make(view()).html
+
+
+def test_every_unready_finding_gets_a_plain_reason():
+    for fid, why in build.recheck_pending({}).items():
+        assert why and "_" not in why, fid

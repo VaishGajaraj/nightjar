@@ -41,8 +41,8 @@ the gap, and a new $675,000 US grant followed in September.
   (`gap_pledged`, not `gap_delivered`), so a query for "who filled the gap" can tell a
   pledge from money that arrived.
 
-**Myanmar earthquake, 2025** tested whether capabilities need their own type. No US
-disaster team deployed. The gap was not a missing program but a missing capability
+**Myanmar earthquake, 2025** tested whether capabilities need their own type. No full US
+disaster team was there ten days after the quake. The gap was not a missing program but a missing capability
 (`disaster_response`), which doctrine (JP 3-29) assumes a civilian agency supplies. Only
 the capability axis records that; so capabilities are kept as their own type and linked
 from channels and lessons.

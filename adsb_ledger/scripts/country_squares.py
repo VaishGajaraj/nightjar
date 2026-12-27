@@ -4,35 +4,27 @@
 
 Writes lat0,lon0,iso3,frac,area_km2: the share of the square's area inside the country
 and the land area of that part, using a spherical cos(latitude) area for each square.
-Squares with no land are left out. Outlines are downloaded each run and not kept.
+Squares with no land are left out. Outlines are downloaded each run into a temporary
+folder and not kept. The download and reading use the shared loader in
+common/src/hcommon/regions.py (retries, and one entry per country code).
 """
 from __future__ import annotations
 
-import json
 import math
 import sys
-import urllib.request
+import tempfile
+from pathlib import Path
 
-from shapely.geometry import box, shape
+from hcommon.regions import load_countries
+from shapely.geometry import box
 from shapely.strtree import STRtree
 
-URL = (
-    "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/"
-    "ne_50m_admin_0_countries.geojson"
-)
 
-
-def main(out: str) -> None:
-    with urllib.request.urlopen(URL, timeout=180) as r:  # noqa: S310 (fixed https host)
-        data = json.loads(r.read())
-    geoms, codes = [], []
-    for f in data["features"]:
-        p = f["properties"]
-        code = next((str(p.get(k) or "").upper() for k in ("ISO_A3", "ADM0_A3")
-                     if len(str(p.get(k) or "")) == 3 and str(p.get(k)) != "-99"), None)
-        if code:
-            geoms.append(shape(f["geometry"]).buffer(0))
-            codes.append(code)
+def main(out: str, *, fetch=None) -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        countries = load_countries(Path(tmp) / "ne_50m.geojson", resolution="50m", fetch=fetch)
+    codes = list(countries)
+    geoms = [countries[c].buffer(0) for c in codes]
     tree = STRtree(geoms)
     R = 6371.0
     with open(out, "w") as fh:

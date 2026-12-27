@@ -17,7 +17,7 @@ radar passes):
 
 | Country | Spell | Worst share dark | Reading |
 |---|---|---|---|
-| Sudan | 2022 Q1 to 2025 Q1 | 91% | The known gap. Median cell got 0 passes for 13 quarters. 92% weighed by land (19 Dec 2026). |
+| Sudan | 2022 Q1 to 2025 Q1 | 91% | The known gap. 82 to 85% dark after the first quarter. Median cell got 0 passes for 13 quarters. 92% weighed by land (19 Dec 2026). |
 | Chad | 2022 Q1 to 2025 Q1 | 82% | 46 to 47% dark every quarter from 2022 Q2 to 2025 Q1. |
 | Libya | 2022 Q1 to 2025 Q1 | 72% | The south. Median cell got 0 passes. |
 | South Sudan | 2022 Q1 to 2025 Q1 | 40% | About 30% dark throughout. |
@@ -57,7 +57,15 @@ The quarterly job counted all 36 countries in both Planetary Computer and NASA's
 (Actions run 49734474119, about 1 hour 45 minutes). Of 1,116 country-quarters, one
 disagrees by more than 10 points: Eritrea in 2023 Q4 (16% dark in Planetary Computer, 0%
 in ASF). Both archives give the same seven spells, with the same dates. The worst shares
-differ by at most 10 points (South Sudan 40% against 30%). [confirmed]
+differ by at most 10 points (South Sudan 40% against 30%). [confirmed] The table was read
+back from the job's log and saved on 26 December 2026: `second_archive/crisis.csv`. The spells
+were worked out again from it and are the same.
+
+**Fewer than 3 passes, not none.** The copies agree on the line used here. On squares with
+*no* pass at all they part in one quarter, 2025 Q1: Libya 36% in Microsoft's copy and 70% in
+NASA's, Sudan 67% and 82%, Chad 36% and 46%. In Microsoft's copy, Sentinel-1C's first scenes
+over Sudan are from 28 and 30 March 2025, just after its data opened. NASA's copy likely starts
+later. [likely] So don't quote a "no image at all" share for 2025 Q1.
 
 ## How to read it
 
@@ -74,7 +82,8 @@ differ by at most 10 points (South Sudan 40% against 30%). [confirmed]
 ## Limits
 
 - The country shares are confirmed in a second archive for these 36 countries (above).
-  For the rest of the world (`world/`) they come from one archive.
+  For the rest of the world (`world/`) NASA's copy gives 25% to 28% of the land dark against 21% to
+  25% here, because it leaves out the sea-ice mode; North Korea is in one archive only.
 - The list is 36 crisis countries, so the edges of a gap stop at the list. The rest of the
   world is now in `world/`. The gap ran across about 20 countries and nearly a quarter of
   the world's land outside Antarctica, and eastern Colombia's piece continues into

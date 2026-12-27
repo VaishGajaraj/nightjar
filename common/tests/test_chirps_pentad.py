@@ -19,3 +19,20 @@ def test_previous_pentad_crosses_months_and_years():
 
 def test_url_matches_the_server_layout():
     assert url((2021, 7, 4)).endswith("/pentads/africa/tifs/chirps-v3.0.2021.07.4.tif")
+
+
+def test_download_uses_the_cache_and_names_files_like_the_server(tmp_path, monkeypatch):
+    from hcommon import chirps_pentad, http
+
+    asked = []
+
+    def fake_fetch(u, **kwargs):
+        asked.append(u)
+        return b"tif bytes"
+
+    monkeypatch.setattr(http, "fetch", fake_fetch)
+    monkeypatch.setattr(chirps_pentad.time, "sleep", lambda s: None)
+    first = chirps_pentad.download((2021, 7, 4), tmp_path)
+    second = chirps_pentad.download((2021, 7, 4), tmp_path)
+    assert first == second and first.endswith("chirps-v3.0.2021.07.4.tif")
+    assert len(asked) == 1 and asked[0].endswith("chirps-v3.0.2021.07.4.tif")

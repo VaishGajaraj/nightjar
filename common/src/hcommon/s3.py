@@ -23,11 +23,13 @@ def object_url(bucket: str, key: str) -> str:
 
 
 def parse_listing(xml_bytes: bytes) -> tuple[list[dict], list[str], str | None]:
-    """Objects, common prefixes and the continuation token of one listing page."""
+    """Objects, common prefixes and the continuation token of one listing page. The etag is
+    the bucket's own fingerprint of a file: its MD5, unless it holds a "-" (sent in parts)."""
 
     root = ET.fromstring(xml_bytes)
     objects = [{"key": node.findtext("s3:Key", namespaces=_NS),
-                "size": int(node.findtext("s3:Size", default="0", namespaces=_NS))}
+                "size": int(node.findtext("s3:Size", default="0", namespaces=_NS)),
+                "etag": node.findtext("s3:ETag", default="", namespaces=_NS).strip('"')}
                for node in root.findall("s3:Contents", _NS)]
     prefixes = [node.findtext("s3:Prefix", namespaces=_NS) for node in root.findall("s3:CommonPrefixes", _NS)]
     truncated = root.findtext("s3:IsTruncated", default="false", namespaces=_NS) == "true"

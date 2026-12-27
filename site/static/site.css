@@ -249,3 +249,47 @@ figcaption { margin-bottom: 0.5rem; }
 .jump a { font-weight: 600; }
 .jump .count { color: var(--ink-3); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
 .group { scroll-margin-top: 1rem; }
+
+/* The corrections page: the same notes the pages carry, as one list. */
+.corrections { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; gap: 1rem; }
+.corrections > li { margin: 0; }
+
+/* Evidence chain: every file a page reads, the code that wrote it and its source record */
+.evidence { margin-top: 2rem; }
+.evidence h2 { font-size: 1.3rem; }
+.chain { font-size: 0.92rem; }
+.chain { list-style: none; padding-left: 0 !important; }
+.chain > li { border-left: 3px solid var(--axis); padding: 0.2rem 0 0.2rem 0.8rem; }
+.chain > li + li { margin-top: 0.8rem; }
+.chain p { margin: 0.15rem 0; overflow-wrap: anywhere; }
+.chain .gaps { margin: 0.3rem 0 0; padding-left: 1.1rem; color: var(--ink-2); }
+.gap-word { font-weight: 600; }
+.stat-source { overflow-wrap: anywhere; }
+.cite { margin-top: 2rem; }
+.cite h2 { font-size: 1.3rem; }
+.citation { margin: 0.5rem 0 0; padding: 0.6rem 0.9rem; border-left: 3px solid var(--axis); background: var(--surface); font-size: 0.92rem; overflow-wrap: anywhere; }
+a.term { color: inherit; text-decoration: underline dotted; text-underline-offset: 0.2em; }
+a.term:hover, a.term:focus-visible { color: var(--link, inherit); text-decoration-style: solid; }
+.on-page { margin: 1.25rem 0 0.5rem; padding: 0.7rem 1rem; border: 1px solid var(--hair); border-radius: var(--radius); background: var(--surface); }
+.on-page .kicker { margin-bottom: 0.3rem; }
+.on-page ol { margin: 0; padding-left: 1.3rem; font-size: 0.95rem; columns: 2 16rem; column-gap: 2rem; }
+.on-page li { break-inside: avoid; margin: 0.15rem 0; }
+.lead { margin: 0.75rem 0 1.25rem; padding: 1rem 1.2rem; background: var(--surface); border: 1px solid var(--hair); border-left: 4px solid var(--ink); border-radius: var(--radius); }
+.lead .kicker { margin: 0 0 0.3rem; }
+.lead-text { font-size: 1.25rem; line-height: 1.35; margin: 0 0 0.6rem; color: var(--ink); }
+.lead-meta { margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; align-items: center; font-size: 0.9rem; }
+.chart-notice { margin: 0.2rem 0 0.4rem; font-size: 1.02rem; color: var(--ink); max-width: 46rem; }
+.zoom-control { display: flex; gap: 0.4rem; margin: 0.4rem 0; }
+.zoom-control button { min-width: 2.75rem; min-height: 2.75rem; padding: 0 0.7rem; font: inherit; border: 1px solid var(--axis); border-radius: var(--radius); background: var(--surface); color: var(--ink); cursor: pointer; }
+.zoom-control button:disabled { opacity: 0.45; cursor: default; }
+svg.map .country { vector-effect: non-scaling-stroke; }
+svg.map.zoomed { cursor: grab; touch-action: none; }
+.zoom-control { flex-wrap: wrap; }
+.zoom-control select { min-height: 2.75rem; font: inherit; padding: 0 0.5rem; border: 1px solid var(--axis); border-radius: var(--radius); background: var(--surface); color: var(--ink); }
+.uses { margin: 0 0 1rem; }
+.uses ul { margin: 0.2rem 0 0.4rem; padding-left: 1.2rem; }
+.uses li { margin: 0.15rem 0; }
+.claims { padding-left: 1.2rem; font-size: 0.95rem; }
+.claims li { margin: 0.35rem 0; }
+.claim-state { color: var(--ink-3); font-size: 0.9rem; }
+.recheck { margin: 0.4rem 0 0; padding: 0.4rem 0.6rem; border-left: 3px solid var(--empty-edge); background: var(--empty-bg); font-size: 0.92rem; }

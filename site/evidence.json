@@ -1,0 +1,380 @@
+{
+  "_about": "For each data file a page reads: the code that wrote it, the record of where its inputs came from, where the rebuild steps are written, and any gap in that chain. Pages show this as their evidence chain. Every path here must be a committed file. Mapped 26 Dec 2026 from the files' own READMEs and code. The exact command, inputs, rerun and doubts for each file are in evidence/*.json, which every file here must also be in. In a rebuild step, \"starts\" is how the line it points to begins, so a check can tell when the line has moved.",
+  "files": {
+    "aid_rebuild/fa_ledger/obligations.csv": {
+      "made_by": [
+        "aid_rebuild/fa_ledger/measure.py"
+      ],
+      "record": "evidence/aid.json",
+      "rebuild": {
+        "doc": "aid_rebuild/ROADMAP.md",
+        "line": 100,
+        "starts": "(`python aid_rebuild/fa_ledger/build.py FILE --new"
+      },
+      "gaps": []
+    },
+    "aid_rebuild/fa_ledger/large_items.csv": {
+      "made_by": [
+        "aid_rebuild/fa_ledger/extract_complete.py"
+      ],
+      "record": "evidence/aid.json",
+      "rebuild": {
+        "doc": "aid_rebuild/ROADMAP.md",
+        "line": 100,
+        "starts": "(`python aid_rebuild/fa_ledger/build.py FILE --new"
+      },
+      "gaps": []
+    },
+    "aid_rebuild/fa_ledger/measured_channels.csv": {
+      "made_by": [
+        "aid_rebuild/fa_ledger/measure.py"
+      ],
+      "record": "evidence/aid.json",
+      "rebuild": {
+        "doc": "aid_rebuild/ROADMAP.md",
+        "line": 100,
+        "starts": "(`python aid_rebuild/fa_ledger/build.py FILE --new"
+      },
+      "gaps": []
+    },
+    "climate_extremism/results/area_years.csv": {
+      "made_by": [
+        "climate_extremism/src/climex/cli.py"
+      ],
+      "record": "climate_extremism/results/provenance.json",
+      "rebuild": {
+        "doc": "climate_extremism/README.md",
+        "line": 134,
+        "starts": "pip install -e ../common -e \".[test]\""
+      },
+      "gaps": []
+    },
+    "climate_extremism/results/tests.json": {
+      "made_by": [
+        "climate_extremism/src/climex/cli.py"
+      ],
+      "record": "climate_extremism/results/provenance.json",
+      "rebuild": {
+        "doc": "climate_extremism/README.md",
+        "line": 134,
+        "starts": "pip install -e ../common -e \".[test]\""
+      },
+      "gaps": []
+    },
+    "gapwatch/ledger/conflict/finer_outlines/totals.csv": {
+      "made_by": [
+        "gapwatch/scripts/finer_outlines.py"
+      ],
+      "record": "evidence/sudan-wars.json",
+      "rebuild": {
+        "doc": "gapwatch/ledger/conflict/README.md",
+        "line": 215,
+        "starts": "recounted with Natural Earth's most detailed outli"
+      },
+      "gaps": []
+    },
+    "gapwatch/ledger/conflict/sudan_by_quarter.csv": {
+      "made_by": [
+        "gapwatch/scripts/exposure_split.py"
+      ],
+      "record": "evidence/sudan-wars.json",
+      "rebuild": {
+        "doc": "gapwatch/ledger/conflict/README.md",
+        "line": 141,
+        "starts": "The same kept verdicts, regrouped by each event's "
+      },
+      "gaps": []
+    },
+    "gapwatch/ledger/latency/latency.csv": {
+      "made_by": [
+        "gapwatch/scripts/latency.py"
+      ],
+      "record": "evidence/sudan-wars.json",
+      "rebuild": {
+        "doc": "gapwatch/ledger/latency/README.md",
+        "line": 83,
+        "starts": "python gapwatch/scripts/latency.py --events local/"
+      },
+      "gaps": []
+    },
+    "gapwatch/ledger/latency/tests.json": {
+      "made_by": [
+        "gapwatch/scripts/latency.py"
+      ],
+      "record": "evidence/sudan-wars.json",
+      "rebuild": {
+        "doc": "gapwatch/ledger/latency/README.md",
+        "line": 83,
+        "starts": "python gapwatch/scripts/latency.py --events local/"
+      },
+      "gaps": []
+    },
+    "gapwatch/data/watchlist.csv": {
+      "made_by": [],
+      "by_hand": true,
+      "record": "evidence/shared.json",
+      "rebuild": null,
+      "gaps": []
+    },
+    "adsb_ledger/results/ledger.csv": {
+      "made_by": [
+        "adsb_ledger/scripts/aggregate.py"
+      ],
+      "record": "adsb_ledger/results/days.csv",
+      "rebuild": {
+        "doc": "adsb_ledger/README.md",
+        "line": 224,
+        "starts": "python scripts/country_squares.py cache/squares.cs"
+      },
+      "gaps": []
+    },
+    "geolocate/results/rerun_17dec/all_clues.csv": {
+      "made_by": [
+        "geolocate/scripts/all_clues.py"
+      ],
+      "record": "geolocate/results/rerun_17dec/RUN.md",
+      "rebuild": {
+        "doc": "geolocate/scripts/all_clues.py",
+        "line": 3,
+        "starts": "python scripts/all_clues.py --events /path/to/even"
+      },
+      "gaps": []
+    },
+    "gapwatch/ledger/nisar/countries.csv": {
+      "made_by": [
+        "gapwatch/scripts/nisar_table.py"
+      ],
+      "record": "evidence/field-tests.json",
+      "rebuild": {
+        "doc": "gapwatch/ledger/nisar/README.md",
+        "line": 39,
+        "starts": "- `gapwatch ledger --archive asf-nisar --from-year"
+      },
+      "gaps": [
+        "One archive only, and it can't be reached from where this was checked. The table was rebuilt from GitHub's log of the first run, and is the same. NASA's general catalogue can't be reached from here either."
+      ]
+    },
+    "gapwatch/ledger/indopacific/ledger.csv": {
+      "made_by": [
+        "gapwatch/src/gapwatch/ledger.py"
+      ],
+      "record": "gapwatch/ledger/indopacific/provenance.json",
+      "rebuild": {
+        "doc": "gapwatch/ledger/indopacific/README.md",
+        "line": 100,
+        "starts": "gapwatch ledger --watchlist gapwatch/data/indo_pac"
+      },
+      "gaps": []
+    },
+    "gapwatch/ledger/indopacific/spells.csv": {
+      "made_by": [
+        "gapwatch/src/gapwatch/ledger.py"
+      ],
+      "record": "gapwatch/ledger/indopacific/provenance.json",
+      "rebuild": {
+        "doc": "gapwatch/ledger/indopacific/README.md",
+        "line": 100,
+        "starts": "gapwatch ledger --watchlist gapwatch/data/indo_pac"
+      },
+      "gaps": []
+    },
+    "gapwatch/ledger/people/ghsl_global.csv": {
+      "made_by": [
+        "gapwatch/scripts/ghsl_cells.py",
+        "gapwatch/src/gapwatch/exposure.py",
+        "gapwatch/scripts/ghsl_tables.py"
+      ],
+      "record": "evidence/asia-world.json",
+      "rebuild": {
+        "doc": "gapwatch/ledger/people/README.md",
+        "line": 102,
+        "starts": "`ghsl_2025_quarter_countries.csv` (2025 by quarter"
+      },
+      "gaps": [
+        "The last step was written as code a week later, worked out from the table. The saved tables add up, but the count itself has not been run again.",
+        "The EU's download server for the population map has been down since at least 23 Dec 2026, so this can't be rebuilt from the source now. No checksum of the map was kept. A second population map gives close totals (second_map.csv)."
+      ]
+    },
+    "gapwatch/ledger/people/ghsl_countries.csv": {
+      "made_by": [
+        "gapwatch/scripts/ghsl_cells.py",
+        "gapwatch/src/gapwatch/exposure.py",
+        "gapwatch/scripts/ghsl_tables.py"
+      ],
+      "record": "evidence/asia-world.json",
+      "rebuild": {
+        "doc": "gapwatch/ledger/people/README.md",
+        "line": 102,
+        "starts": "`ghsl_2025_quarter_countries.csv` (2025 by quarter"
+      },
+      "gaps": [
+        "The last step was written as code a week later, worked out from the table. The saved tables add up, but the count itself has not been run again.",
+        "The EU's download server for the population map has been down since at least 23 Dec 2026, so this can't be rebuilt from the source now. No checksum of the map was kept. A second population map gives close totals (second_map.csv)."
+      ]
+    },
+    "gapwatch/ledger/people/ghsl_2025_quarters.csv": {
+      "made_by": [
+        "gapwatch/scripts/ghsl_cells.py",
+        "gapwatch/src/gapwatch/exposure.py",
+        "gapwatch/scripts/ghsl_tables.py"
+      ],
+      "record": "evidence/asia-world.json",
+      "rebuild": {
+        "doc": "gapwatch/ledger/people/README.md",
+        "line": 102,
+        "starts": "`ghsl_2025_quarter_countries.csv` (2025 by quarter"
+      },
+      "gaps": [
+        "The last step was written as code a week later, worked out from the table. The saved tables add up, but the count itself has not been run again.",
+        "The EU's download server for the population map has been down since at least 23 Dec 2026, so this can't be rebuilt from the source now. No checksum of the map was kept. A second population map gives close totals (second_map.csv)."
+      ]
+    },
+    "gapwatch/ledger/people/ghsl_2025_quarter_countries.csv": {
+      "made_by": [
+        "gapwatch/scripts/ghsl_cells.py",
+        "gapwatch/src/gapwatch/exposure.py",
+        "gapwatch/scripts/ghsl_tables.py"
+      ],
+      "record": "evidence/asia-world.json",
+      "rebuild": {
+        "doc": "gapwatch/ledger/people/README.md",
+        "line": 102,
+        "starts": "`ghsl_2025_quarter_countries.csv` (2025 by quarter"
+      },
+      "gaps": [
+        "The last step was written as code a week later, worked out from the table. The saved tables add up, but the count itself has not been run again.",
+        "The EU's download server for the population map has been down since at least 23 Dec 2026, so this can't be rebuilt from the source now. No checksum of the map was kept. A second population map gives close totals (second_map.csv)."
+      ]
+    },
+    "planted_area/results/h2/result.json": {
+      "made_by": [
+        "planted_area/scripts/run_h2.py"
+      ],
+      "record": "evidence/field-tests.json",
+      "rebuild": {
+        "doc": "planted_area/scripts/run_h2.py",
+        "line": 12,
+        "starts": "python planted_area/scripts/run_h2.py            #"
+      },
+      "gaps": []
+    },
+    "planted_area/results/h2/RESULT.md": {
+      "made_by": [],
+      "by_hand": true,
+      "record": "evidence/field-tests.json",
+      "rebuild": null,
+      "gaps": []
+    },
+    "gapwatch/ledger/blind/blind.csv": {
+      "made_by": [
+        "gapwatch/src/gapwatch/ledger.py"
+      ],
+      "record": "evidence/field-tests.json",
+      "rebuild": {
+        "doc": "gapwatch/ledger/blind/README.md",
+        "line": 95,
+        "starts": "gapwatch blind --watchlist gapwatch/data/world_wat"
+      },
+      "gaps": [
+        "Run again on 26 December 2026: 268 of 288 rows, all the same. Russia, and Australia for 2022 and 2023, did not finish."
+      ]
+    },
+    "gapwatch/ledger/ledger.csv": {
+      "made_by": [
+        "gapwatch/src/gapwatch/ledger.py"
+      ],
+      "record": "gapwatch/ledger/provenance.json",
+      "rebuild": {
+        "doc": "gapwatch/README.md",
+        "line": 73,
+        "starts": "gapwatch ledger --watchlist gapwatch/data/watchlis"
+      },
+      "gaps": []
+    },
+    "gapwatch/ledger/spells.csv": {
+      "made_by": [
+        "gapwatch/src/gapwatch/ledger.py"
+      ],
+      "record": "gapwatch/ledger/provenance.json",
+      "rebuild": {
+        "doc": "gapwatch/README.md",
+        "line": 73,
+        "starts": "gapwatch ledger --watchlist gapwatch/data/watchlis"
+      },
+      "gaps": []
+    },
+    "gapwatch/ledger/world/global.csv": {
+      "made_by": [
+        "gapwatch/scripts/global_share.py"
+      ],
+      "record": "gapwatch/ledger/world/provenance.json",
+      "rebuild": {
+        "doc": "gapwatch/scripts/global_share.py",
+        "line": 3,
+        "starts": "python scripts/global_share.py OUTLINES.geojson OU"
+      },
+      "gaps": []
+    },
+    "gapwatch/ledger/world/ledger.csv": {
+      "made_by": [
+        "gapwatch/src/gapwatch/ledger.py"
+      ],
+      "record": "gapwatch/ledger/world/provenance.json",
+      "rebuild": {
+        "doc": ".github/workflows/gapwatch.yml",
+        "line": 164,
+        "starts": "gapwatch ledger --archive \"$archive\" --watchlist g"
+      },
+      "gaps": []
+    },
+    "gapwatch/ledger/sea/ledger.csv": {
+      "made_by": [
+        "gapwatch/scripts/sea_ledger.py",
+        "gapwatch/src/gapwatch/ledger.py"
+      ],
+      "record": "gapwatch/ledger/sea/provenance.json",
+      "rebuild": {
+        "doc": "gapwatch/ledger/sea/README.md",
+        "line": 95,
+        "starts": "python gapwatch/scripts/sea_ledger.py --zones gapw"
+      },
+      "gaps": []
+    },
+    "gapwatch/ledger/sea/spells.csv": {
+      "made_by": [
+        "gapwatch/scripts/sea_ledger.py",
+        "gapwatch/src/gapwatch/ledger.py"
+      ],
+      "record": "gapwatch/ledger/sea/provenance.json",
+      "rebuild": {
+        "doc": "gapwatch/ledger/sea/README.md",
+        "line": 95,
+        "starts": "python gapwatch/scripts/sea_ledger.py --zones gapw"
+      },
+      "gaps": []
+    },
+    "sudan_radar/data/sources.csv": {
+      "made_by": [],
+      "by_hand": true,
+      "record": "evidence/field-tests.json",
+      "rebuild": null,
+      "gaps": [
+        "Typed in by hand. All four reports were opened on 26 December 2026 and match."
+      ]
+    },
+    "sudan_radar/results/fire/totals.csv": {
+      "made_by": [
+        "sudan_radar/scripts/fire_check.py"
+      ],
+      "record": "evidence/field-tests.json",
+      "rebuild": {
+        "doc": "sudan_radar/docs/fire_flags.md",
+        "line": 206,
+        "starts": "Rerun: `python3 sudan_radar/scripts/build_aois.py`"
+      },
+      "gaps": [
+        "The files read are listed by day in files_read.csv. The village outlines are private, so a reader has to rebuild them from Yale's reports."
+      ]
+    }
+  }
+}

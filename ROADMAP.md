@@ -55,6 +55,15 @@ Where it and the older lists below differ, this ranking wins.
    radio occultation where flight data is deaf; allied hotspots.
 8. **Access ledger as a maintained dataset**, Indo-Pacific rules and direction 13 added.
 9. **Shared parts into `hcommon`**, tests before and after.
+   Started 24 Dec: gapwatch's catalogue search and the rain-file downloader now use the
+   shared retry code in `hcommon.http` (it also waits when a server says "too many
+   requests"). 26 Dec: gapwatch's country map loader was a second copy of the one in
+   `hcommon.regions`; gapwatch now uses the shared one. A map download that breaks off
+   halfway no longer leaves a broken file behind. Next: the radar downloaders in
+   `sudan_radar`, which would make `hcommon` a required install there (a choice for
+   Vaish). The flight study's map script (`adsb_ledger/scripts/country_squares.py`) now
+   uses the same loader; its output was checked against the old copy on the same map
+   file and is identical, line for line (27,630 rows).
 10. to 14. **Park or retire**: climate's question of cause (keep a rain-gauge ledger;
     Stimson's Mekong Dam Monitor already covers the Mekong), planted area (except the
     controlled 82% crop-loss test, reviewed before any post), geolocate headline tests,
@@ -102,7 +111,7 @@ pass on 17 December read 212 sources against our findings
 (`research/2026-12-17-reading-list/`, `research/2026-12-17-findings-in-context.md`) and
 ranks thirteen directions under "Next directions from the literature" below.
 
-- **Access ledger (started).** `access_ledger/`: 41 dated rows on restrictions, delays and
+- **Access ledger (started).** `access_ledger/`: 39 dated rows on restrictions, delays and
   changes of priority in Earth observation, sourced and labelled. First measured
   counterfactual (what the free archives saw during a restriction) done for Iran and the
   Gulf, March to April 2026. Gaza from 22 October 2023 and Ukraine 7 to 12 March 2025

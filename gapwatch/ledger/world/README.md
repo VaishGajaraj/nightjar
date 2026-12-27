@@ -23,9 +23,11 @@ Redraw it with `gapwatch chart gapwatch/ledger/world/global.csv --out gapwatch/l
 **From 2022 to early 2025, nearly a quarter of the world's land outside Antarctica (21% to
 25%, depending on the quarter) got fewer than three free radar passes a quarter.** In 2019
 to 2021 it was between 0.7% and 2.9%.
-[confirmed for this archive] Counting only the land-imaging mode used to map damage (IW,
-"Interferometric Wide"), it was more than a quarter: 28 to 29% of the land of 139
-countries, in both archives (below). [confirmed in two archives]
+[confirmed for this archive] NASA's copy of the archive gives 25% to 28% over 175 countries, and 0.8% to
+3.9% before. It reads a little darker because it was searched in the land mode only. [confirmed in two archives]
+Counting only the land-imaging mode used to map damage (IW, "Interferometric Wide"), it was more
+than a quarter in both: 26% to 30% of the land of 139 countries by quarter, 28 to 29% on average
+(below). [confirmed in two archives]
 
 **Most of that land got no image at all, not just a few.** [confirmed for this archive]
 Over 2022 Q1 to 2025 Q1, 21.9% of the land had no pass in a quarter, against 23.5% with
@@ -94,7 +96,22 @@ Sentinel-1 flew as a pair, 1A and 1B, until 1B failed on 23 December 2021. If th
 caused the gap, the dark land should be land that only 1B was covering. So one quarter with
 both satellites (July to September 2021) was set beside the same quarter with 1A alone
 (2023), square by square, for eight countries with big gaps
-(`scripts/which_satellite.py`, `which_satellite.csv`).
+(`scripts/which_satellite.py`, `which_satellite.csv`). The whole world was counted the same way on
+26 December 2026, with separate code (`scripts/world_recount.py`, `who_covered.csv`).
+
+**Worldwide, 92% of the land that was dark in July to September 2023 had been covered in the same
+months of 2021 only with 1B's help.** 6% was land 1A had been covering by itself and then stopped.
+2% was dark already. [confirmed for this archive and these two quarters]
+
+**North Korea is different.** When 1B failed, 23% of the country went dark, all of it land that had needed 1B.
+Then, from July 2022, it jumped to 66%. About two thirds of that dark land was land 1A had covered by itself in 2021
+and had since looked at too rarely. That lasted until early 2024, and by July 2024 the country was back to 20%. So at its worst, most of
+North Korea's gap came from a change in how often the working satellite was told to look, not from the broken one.
+(Corrected 26 December 2026: this said 1A "had stopped covering" that land. It still took one or two pictures of it in most quarters. And the
+thinning began before July: a typical square got 6 passes in early 2022, 3 in spring and 2 in summer, and three is our line.) ESA's own plan for
+27 January to 16 February 2023 shows the same: it skips turns over about half of the country (`../plans/`). In China about a
+quarter of the dark land was of this kind over the whole gap, and at most 41%. We have found no document that says why.
+[confirmed for this archive; the reason is unverified] Every quarter is in `who_by_quarter.csv`.
 
 | Country | Dark in 2023 | Of that dark land, share only 1B was covering in 2021 | Of the land 1A was covering in 2021, share dark in 2023 |
 |---|---|---|---|
@@ -111,7 +128,7 @@ both satellites (July to September 2021) was set beside the same quarter with 1A
 dark land had been 1B's alone, and nothing 1A was covering was dropped.
 [confirmed for this archive, these countries and these two quarters]
 
-Russia is the exception, and only in part. 93% of its dark land had been 1B's alone, but 13%
+Of these eight, Russia is the exception, and only in part. 93% of its dark land had been 1B's alone, but 13%
 of the land 1A was covering in 2021 had also gone dark by 2023, so 1A's plan there did
 change. The war did not start the gap: from 1 January to 23 February 2022, the weeks before
 the invasion, 64% of Russia already had no pass at all, the same as in those weeks of 2023
@@ -171,7 +188,9 @@ got none.
   images to none are Russia, Sudan, China, Angola, Chad, Argentina, Kazakhstan, Mongolia and
   Venezuela. In early 2016 about four fifths of Sudan got at least one image a quarter. In
   2023 about four fifths got none. [confirmed for this archive]
-- **North Korea is the only country that went from covered to dark.**
+- **North Korea is the only country that went from covered to dark.** ESA's own maps of what Sentinel-1A was to
+  cover in early 2016 agree on the start. Three of them, for 28 January to 9 February, 4 to 16 March and 21 April to 3 May 2016, colour
+  all of North Korea, in the same colour as South Korea and eastern China. (Added 26 December 2026.)
 - **What this changes.** Sudan was never inside a one-satellite plan, so it was not cut
   from one in 2022. But the 2022 plan was not simply 2016's again. It widened regular
   coverage and dropped the background passes that had still reached Sudan in 2016. For a
@@ -189,6 +208,35 @@ got none.
 - **Limits.** One archive (Microsoft's). The 2016 numbers have not been checked in NASA's
   copy. Early 2016 was Sentinel-1A's second year, so its plan may still have been growing.
   Country shares, not maps.
+
+## Counted again from nothing, and in NASA's copy (26 December 2026)
+
+Two checks on the headline, both saved here so anyone can redo them.
+
+- **A second way of counting** (`recount.csv`, `scripts/world_recount.py`). It asks for every scene of
+  a quarter for the whole world at once, instead of country by country. It uses a finer map of coasts
+  and borders, counts each square by its true size, and shares no counting code with `gapwatch`. It reads
+  the same archive, so it can catch our mistakes but not the archive's.
+- **NASA's copy of the archive** (`../second_archive/`). This is the same European data, listed
+  separately. The count was made on 19 December 2026 and saved a week later. North Korea is missing from it.
+
+| Quarter | Ledger, by square | Ledger, by land | Counted again, by land | NASA's copy, by square |
+|---|---|---|---|---|
+| 2019 Q1 | 2.9% | 3.0% | 3.1% | 3.9% |
+| 2021 Q3 | 0.7% | 0.7% | 0.7% | 1.4% |
+| 2022 Q1 | 25.5% | 26.5% | 26.6% | 28.0% |
+| 2023 Q3 | 23.6% | 24.2% | 24.3% | 26.6% |
+| 2024 Q4 | 22.4% | 23.1% | 23.2% | 25.9% |
+| 2025 Q1 | 21.2% | 22.0% | 22.0% | 24.7% |
+| 2025 Q3 | 0.7% | 0.7% | 0.7% | 1.4% |
+
+In all 31 quarters the second count is within 0.05 points of the ledger by land. [confirmed for this archive; the last column in
+NASA's copy]
+
+The two archives are more than 10 points apart in 49 of 4,309 country-quarters outside the crisis list
+(`../second_archive/compare.csv`): 14 in Canada, 14 in the French Southern Lands, 13 in Russia, 6 in Greenland,
+and one each in South Korea and Western Sahara. For Canada, Russia and Greenland the reason is known: NASA's count
+leaves out the coarse sea-ice mode. Russia reads 76% to 79% dark there, against 59% to 64%. [confirmed in two archives]
 
 ## Capitals that went dark, checked in two archives
 
@@ -208,6 +256,9 @@ Luanda, a city of millions, had no free radar data at all for three years. Windh
 counter-example: it was Sentinel-1B only in 2021, and Sentinel-1A picked it up. Being
 covered only by the dead satellite made a place likely to go dark, not certain.
 [confirmed, 16 December 2026; city-level points only]
+
+NASA's counts for Luanda and Novosibirsk are saved for 2021 to 2023 (`../second_archive/places.csv`). Its 2024 counts,
+and those for Astana, Ulaanbaatar and Windhoek, were read on the day but not saved. (Added 26 December 2026.)
 
 ## The second archive (NASA's ASF), 16 December 2026
 
@@ -271,7 +322,7 @@ Sudan-specific. It was not.
 
 ## Limits
 
-- The country shares here are Planetary Computer's. The second archive agrees within about
+- The country shares here are Planetary Computer's. The second archive (175 countries) agrees within about
   a point outside the polar EW places (above), and within about half a point overall once
   both count the land mode only. North Korea is not in the second archive.
 - Natural Earth 1:110m outlines are coarse (simplified borders). Small islands get few
@@ -291,5 +342,8 @@ Sudan-specific. It was not.
 - `global.csv`: all 176 countries together, one row per quarter.
 - `one_satellite.csv`: per country, the mean dark share in the first half of 2016, 2019 to 2021 and 2023, with its area.
 - `which_satellite.csv`: for eight countries, how much of the dark land only Sentinel-1B had been covering.
+- `who_covered.csv`: the same question for the world and 33 countries, counted with separate code.
+- `who_by_quarter.csv`: that question for every quarter from 2022 to early 2025, for the world, Russia, China and North Korea.
+- `recount.csv`: the world's dark share by quarter, counted a second way.
 - `global_by_area.csv`, `land_mode_global.csv`, `land_mode_countries.csv`: the same shares weighed by land, and counted in the land mode only.
 - `provenance.json`: every catalogue search, without its search box.

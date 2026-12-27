@@ -2,18 +2,20 @@
   "id": "radar-world",
   "tool": "gapwatch ledger",
   "group": "Satellite coverage",
-  "title": "A quarter of the world's land lost free radar for three years",
+  "title": "Nearly a quarter of the world's land got too few free radar pictures for three years",
   "question": "How much of the world's land, not counting Antarctica, got fewer than three free radar pictures in three months, and when?",
   "finding": {
-    "text": "From 2022 to early 2025, nearly a quarter of the world's land outside Antarctica (21% to 25%, depending on the quarter) got fewer than three free radar passes a quarter. In 2019 to 2021 it was between 0.7% and 2.9%. Most of that land got no image at all.",
-    "short": "From 2022 to early 2025, nearly a quarter of the world's land got fewer than three free radar passes a quarter.",
+    "text": "From 2022 to early 2025, nearly a quarter of the world's land outside Antarctica (21% to 25%, depending on the period) got fewer than three free radar passes every three months. In 2019 to 2021 it was between 0.7% and 2.9%. Most of that land got no image at all.",
+    "short": "From 2022 to early 2025, nearly a quarter of the world's land got fewer than three free radar pictures every three months.",
     "label": "confirmed",
-    "scope": "for this archive",
+    "scope": "in two archives",
     "from": "gapwatch/ledger/world/README.md"
   },
-  "checked": "2026-12-23",
+  "checked": "2026-12-27T00:33Z",
   "caveats": [
-    "Counting only the radar setting used to map damage on land, the share was 28 to 29% of the land of 139 countries, in both copies of the archive.",
+    "Counting only the radar setting used to map damage on land, the share was 26% to 30% of the land of 139 countries, depending on the quarter, and 28 to 29% on average in both copies of the archive.",
+    "The figures here come from Microsoft's copy of the archive. NASA's copy, searched in the land setting only, gives 25% to 28% for 175 countries. North Korea is missing from it.",
+    "One broken satellite does not explain all of it. Worldwide, 92% of the land dark in mid-2023 had needed Sentinel-1B two years before. In North Korea most of the dark land at its worst was land the working satellite had covered and then looked at too rarely. ESA's own plan for early 2023 shows it skipping turns there. We don't know why.",
     "Dark means fewer than three passes in a quarter over a 0.25 degree map square. It is about the free Sentinel-1 archive, not commercial or military satellites.",
     "Results are by country only. No locations are stored.",
     "Land areas are approximate: map squares counted inside Natural Earth's country outlines.",
@@ -105,6 +107,7 @@
       "y_label": "Share of land dark",
       "format": "pct",
       "title": "Share of the world's land with fewer than three free radar passes",
+      "notice": "The share was 0.7% to 2.9% in 2019 to 2021, then 21% to 25% from 2022 to early 2025.",
       "caption": "Every country except Antarctica, by quarter. The jump in 2022 Q1 came after the Sentinel-1B satellite failed. The drop in 2025 came after Sentinel-1C started."
     },
     {
@@ -116,6 +119,7 @@
       "default_period": "2023 Q3",
       "legend": "Share of land with fewer than three passes",
       "title": "Every country, quarter by quarter",
+      "notice": "Pick a quarter from 2022 Q1 to 2025 Q1 to see the gap at its widest; any quarter from 2019 to 2021 shows how little was dark before.",
       "caption": "Move the slider to see a quarter."
     },
     {
@@ -128,6 +132,7 @@
       "row_label": "Country",
       "legend": "Share of land with fewer than three passes",
       "title": "Countries that reached 50% dark in any quarter",
+      "notice": "Most rows go dark in 2022 Q1, after Sentinel-1B failed.",
       "caption": "A stronger blue means more of the country got fewer than three passes."
     }
   ],

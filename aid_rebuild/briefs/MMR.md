@@ -5,8 +5,8 @@ public records say about restarting them. A program builds it from the data in t
 (`python -m hontology brief`). It does not give advice. It applies two simple rules, explained below.
 
 Years are US government budget years (2026 means October 2025 to September 2026). The 2026
-numbers only go to about August. Dollar amounts from the US spending database are adjusted
-to 2025 dollars. Amounts inside quoted sources are as the source gave them.
+numbers go to June at the latest, and less for some agencies. Dollar amounts from the US
+spending database are adjusted to 2025 dollars. Amounts inside quoted sources are as the source gave them.
 
 ## How much US aid there was
 
@@ -67,10 +67,10 @@ Rule 2: programs of MCC and the Peace Corps (US volunteers). Across the Asia-Pac
 - 2003 (month not known): USAID mission re-established in Burma: restarted (USAID). Limited health programs through NGOs, managed from the regional mission in Bangkok. [a-mmr-2012]
 - 2012-04-04: USAID mission re-established in Burma: reopened (United States). Start-up cost; 5-7 US direct hires and 8-10 local staff planned; about $38M a year through US and international organizations only. [a-mmr-2012]
 - 2021-02-02: US assistance benefiting Burma's government after the 2021 coup: removed (United States). Coup determination under section 7008. [e-011]
-- 2021-02-11: US assistance benefiting Burma's government after the 2021 coup: another donor moved money (United States). $42.4M redirected away from work benefiting the government, toward civil society and the private sector. [e-012]
+- 2021-02-11: US assistance benefiting Burma's government after the 2021 coup: money moved (United States). $42.4M redirected away from work benefiting the government, toward civil society and the private sector. [e-012]
 - 2022-12-23: US assistance benefiting Burma's government after the 2021 coup: new law (US Congress). BURMA Act enacted; authorises non-lethal aid to non-state groups for FY2023-2027. [e-013, e-014]
-- 2025-03: USAID program for Burma/Myanmar: stopped (United States). CGD estimate, about 34% of the program. [a-cgd-mmr]
-- 2025-04: US disaster response to the March 2025 earthquake: not sent (United States). US pledged $2M then $7M more; no disaster team was on the ground about ten days after the quake. [a-mmr-quake-us, c-046]
+- 2025-03: USAID program for Burma/Myanmar: cut back (United States). CGD estimate in March 2025: about 34% of the program. In November 2026 Lowy said almost all US projects in Myanmar had ended. [a-cgd-mmr, d-020]
+- 2025-04: US disaster response to the March 2025 earthquake: not sent (United States). US pledged $2M then $7M more. Three USAID staff went and got termination notices days later; no full disaster team (DART) was there about ten days after the quake. [a-mmr-quake-us, c-046]
 - 2025-04-10: US disaster response to the March 2025 earthquake: another donor promised money (China). 1 billion yuan pledged after a first batch of about $13.9M; CSIS counted $13.8M and 135+ rescuers. Pledge, not confirmed disbursement. [a-chn-mmr, a-csis-chn]
 - 2025-05-10: US disaster response to the March 2025 earthquake: another donor paid (China). Thirteenth batch handed over (prefabricated houses); no cumulative value published. WFP also bought rice with a Chinese contribution. [d-033, d-034]
 
@@ -97,33 +97,33 @@ Across the region:
 Strong means at least two sources and one claim checked twice. Weaker means less than that.
 
 - **appropriations-not-the-limit** (strong, 4 sources): After 2025 Congress kept foreign-aid money near prior levels under new accounts, but obligations and disbursements collapsed; delivery capacity, not legal authority, is the binding limit.
-- **certification-after-election** (strong, 4 sources): After coups, aid came back by an executive certification weeks to months after an election, and the first restored amounts were below the pre-cut level. Know the certification route before a restart is needed.
+- **certification-after-election** (strong, 4 sources): After the coups in Thailand (2006, 2014) and Fiji (2006), military aid came back when the State Department certified an elected government, five weeks to four months after the vote. In Thailand in 2008 the first restored amounts were below the pre-cut level. Know the certification route before a restart is needed.
 - **dod-cannot-substitute** (strong, 10 sources; disputed by c-049): DoD's own aid authorities are narrow, small and shrinking, and need a civilian partner to assess needs and distribute; military lift helps only beside a civilian team.
 - **exercises-build-trust** (strong, 3 sources): Fast disaster response in allied Asia-Pacific countries came from trust built in earlier joint exercises, with a civilian disaster team leading.
 - **gains-need-presence** (strong, 3 sources): Stabilization gains rarely outlasted the physical presence of US personnel; build with local authorities that will stay.
-- **local-partners-lost-first** (strong, 4 sources): Local partners are the hardest network to rebuild: they were a small, disputed share of funding before 2025 and closed first when it stopped.
+- **local-partners-lost-first** (strong, 4 sources): Local partners are hard to rebuild: they were a small, disputed share of funding before 2025, and in a small 2025 survey over half of local peacebuilding groups had run out of money or expected to.
 - **monitoring-from-day-one** (strong, 6 sources): Plan third-party monitoring and vetting from the start in restricted places; when it stopped in 2025, food and medicines spoiled and assets were stranded.
-- **narrow-first-channel** (strong, 5 sources): Every recorded return began with one narrow, politically safe channel (humanitarian, health, migrants or counternarcotics), tied to a diplomatic step, before a full mission came back.
-- **ngo-channels-are-the-bridge** (strong, 6 sources): In every coup or sanctions case checked, humanitarian, health and NGO channels kept running while government aid stopped, and the return was built on them. Where those channels were cut too, as for many local NGOs in 2025, the bridge back is gone.
+- **narrow-first-channel** (strong, 5 sources): The long absences studied (Burma, Vietnam, Ecuador) each ended with one narrow, politically safe program first (health, prosthetics or migrant relief), tied to a diplomatic step, before a full mission came back.
+- **ngo-channels-are-the-bridge** (strong, 6 sources): In Cambodia, Thailand, Pakistan and Myanmar, humanitarian, health or NGO programs kept running while aid to the government stopped. In 2025 many local groups ran out of money, so that bridge is weaker now.
 - **political-foundation-first** (strong, 2 sources): Put a political strategy and local governance in place before high-cost sector programs; aid conditioned on results, shared with other donors.
 - **restorations-reverse** (strong, 4 sources): Restored aid is often cut again (Cambodia 2018, Burma 2021, Pakistan 2018). A rebuild plan needs a fallback channel that survives the next break.
-- **rivals-pledge-fast-deliver-less** (strong, 13 sources; disputed by a-aus-119m, d-002, d-007): China did not fill the 2025 US gap in the Asia-Pacific. It pledged fast and visibly after disasters and gave a few small grants (Cambodian demining, Rohingya cooking gas), but delivered far less than it announced, and every quantitative source found says the health, governance and civil-society work the US cut was left unfunded.
+- **rivals-pledge-fast-deliver-less** (strong, 13 sources; disputed by a-aus-119m, d-002, d-007): We found no sign that China filled the 2025 US gap in the Asia-Pacific. It pledged fast and visibly after disasters and gave a few small grants (Cambodian demining, Rohingya cooking gas). How much of its 2025 pledges it has paid is not known. Lowy, CGD and the experts Devex asked all say it has not replaced the US work.
 - **start-small** (strong, 5 sources; disputed by b-045): Large, fast reconstruction spending in a live conflict fed waste and corruption; money cannot stand in for time. Start small and grow with absorptive capacity.
-- **surge-corps-never-funded** (strong, 7 sources): Staff, not money, binds a rebuild. Every attempt since 2004 at a standing civilian surge force was underfunded, and rotations erased memory.
+- **surge-corps-never-funded** (strong, 7 sources): Staff, not money, binds a rebuild. The standing civilian surge forces set up after 2004 were never fully staffed or funded, and rotations erased memory.
 - **us-edge-is-grants** (strong, 5 sources; disputed by d-017): Where China is the larger financier, its money is mostly non-concessional loans and much of it was never spent; the US was the region's largest grant donor. A rebuild competes best on grants in health, governance and civil society, not on infrastructure lending.
+- **waivers-saved-ally-work** (strong, 4 sources): Ally-relevant war-legacy work (demining, dioxin, Rohingya food) survived through waivers and quick restarts; these are the cheapest footholds for a wider return.
 - **where-aid-sits-is-contested** (strong, 6 sources): Whether rebuilt aid should sit inside State or in its own agency is contested. Analysts who weigh the merger route warn it lasts only with a statute and protected specialist staff; the 1999 USIA merger is the cautionary case.
-- **waivers-saved-ally-work** (weaker, 3 sources): Ally-relevant war-legacy work (demining, dioxin, Rohingya food) survived through waivers and quick restarts; these are the cheapest footholds for a wider return.
 
 ## Similar past cases
 
 - Here: Burma: aid halted in 1988, mission re-established in 2012. First step back: Limited health programs through NGOs, run from the Bangkok regional mission from 2003.
 - Here: Myanmar: 2021 coup determination; aid redirected to civil society; BURMA Act 2022. First step back: Civil society, private sector and humanitarian channels kept.
-- Here: Myanmar earthquake 2025: no US disaster team; China and others filled the visible gap. First step back: None: $9M pledged, no team deployed.
+- Here: Myanmar earthquake 2025: no full US disaster team; China, Russia and others sent rescuers. First step back: None: $9M pledged; three USAID staff went and got termination notices days later.
 - In the region: Cambodia: aid suspended after the 1997 coup, government aid barred 1998-2007, curtailed again in 2018. First step back: Humanitarian aid within about a month; health, HIV and education through NGOs throughout the bar.
 - In the region: Cambodia: demining frozen, waived and refunded in 2025; China pledged in the gap. First step back: Waiver for scheduled demining money, then a small new grant.
 - In the region: Indonesia: military training cut in 1992, narrowed back in 1996, restored in 2005. First step back: Expanded IMET limited to human rights and civilian control.
+- In the region: Laos: US-funded bomb clearance stopped in January 2025 and restarted about two months later. First step back: State Department grants to the same clearance groups.
 - In the region: Thailand: military aid suspended after the 2006 coup, certified back in 2008. First step back: Military programs restored by certification 45 days after the election, at lower amounts.
-- In the region: Thailand: military aid suspended after the 2014 coup, certified back in 2019. First step back: Certification after an elected government took office.
 
 ## Not settled
 
@@ -132,7 +132,7 @@ Strong means at least two sources and one claim checked twice. Weaker means less
 - China pledged 1 billion yuan (~$137M) for Myanmar quake relief on 10 Apr 2025 after a first batch of ~$13.9M, versus $9M from the US; UN appealed for $275M. [a-chn-mmr, disputed by a-csis-chn]
 - CSIS counted China's Myanmar quake pledge at $13.8M with 135+ rescuers, Russia 120 rescuers, the EU $2.7M and a joint Quad pledge of over $20M. [a-csis-chn, disputed by a-chn-mmr]
 - Lowy Institute estimates US assistance to Southeast Asia fell 76% in 2025, with terminated projects worth almost $978M; Myanmar ($232M) and the Philippines ($176M) face the largest grant gaps. [a-lowy-sea, one source, not yet confirmed]
-- After the 28 Mar 2025 Myanmar earthquake the US pledged $2M then $7M more ($9M); a three-person USAID assessment team got termination notices on 4 Apr and no DART deployed. [a-mmr-quake-us, one source, not yet confirmed]
+- After the 28 Mar 2025 Myanmar earthquake the US pledged $2M then $7M more ($9M). A three-person USAID assessment team went to Myanmar and got termination notices on 4 Apr. No full disaster team (DART) was on the ground about ten days after the quake. [a-mmr-quake-us, one source, not yet confirmed]
 
 ## Sources
 
@@ -154,6 +154,7 @@ Strong means at least two sources and one claim checked twice. Weaker means less
 - d-016: Hedging bets: Southeast Asia's approach to China's aid (Lowy Institute). https://lowyinstitute.org/publications/hedging-bets-southeast-asia-s-approach-china-s-aid
 - d-017: Lowy Institute Southeast Asia Aid Map 2025 Key Findings Report (Lowy Institute). https://seamap.lowyinstitute.org/assets/downloads/Lowy%20Institute%20Southeast%20Asia%20Aid%20Map%20-%202025%20Key%20Findings%20Report.pdf
 - d-019: Lowy Institute Southeast Asia Aid Map 2025 Key Findings Report (Lowy Institute). https://seamap.lowyinstitute.org/assets/downloads/Lowy%20Institute%20Southeast%20Asia%20Aid%20Map%20-%202025%20Key%20Findings%20Report.pdf
+- d-020: US aid cuts are hitting Southeast Asia especially hard (Lowy Institute, The Interpreter). https://www.lowyinstitute.org/the-interpreter/us-aid-cuts-are-hitting-southeast-asia-especially-hard
 - d-026: AidData's Global Chinese Development Finance Dataset, Version 3.0 (AidData (William & Mary)). https://www.aiddata.org/data/aiddatas-global-chinese-development-finance-dataset-version-3-0
 - d-027: Chasing China: Executive Summary (AidData (William & Mary)). https://docs.aiddata.org/reports/chasing-china/Chasing_China_Executive_Summary.pdf
 - d-028: Chinese Assistance Won't Replace USAID. That's a Problem (Center for Global Development). https://www.cgdev.org/blog/chinese-assistance-wont-replace-usaid-thats-problem

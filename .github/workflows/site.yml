@@ -29,8 +29,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install test runner
-        run: python -m pip install pytest
+      - name: Install test runner and the preview-picture maker
+        run: python -m pip install pytest pillow
       - name: Site builder tests
         run: python -m pytest -q site/tests
       - name: Build the full edition
@@ -67,6 +67,13 @@ jobs:
         run: npm install --no-audit --no-fund && npx playwright install --with-deps chromium
       - name: Check every page in a browser
         run: node site/tests/browser/check.mjs built browser-check
+      # The full edition has every page, including the ones not yet public; check those too.
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-full
+          path: built-full
+      - name: Check every page of the full edition in a browser
+        run: node site/tests/browser/check.mjs built-full browser-check/full
       - if: always()
         uses: actions/upload-artifact@v4
         with:

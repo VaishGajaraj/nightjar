@@ -104,7 +104,7 @@ maritime ledger (item 4) as they land, and the automatic stale-citation notice (
 7. Done 19 December: a US aid page from the ForeignAssistance.gov ledger (Asia-Pacific
    obligations before and after the 2025 cuts), with reusable `aggregate`, `melt` and
    `change` steps. Next: the channel statuses once they are a committed table.
-8. The China rows in the lookup, once the toolkit thread commits them; check the answer
+8. Done 25 December (see item 21). The China rows in the lookup, once the toolkit thread commits them; check the answer
    wording reads right for a country outside the crisis list.
 9. Done 19 December: a sea coverage page from the maritime ledger (17 Indo-Pacific zones and
    a North Sea control). Row labels on grids and bar charts now size to the longest name;
@@ -123,8 +123,8 @@ maritime ledger (item 4) as they land, and the automatic stale-citation notice (
     line (they drew a sliver to the right before), with a `points` format for changes in
     a share. Seven pages were re-read after the plain-English rewrite of their sources;
     no number or label changed.
-15. Next: the access ledger page once its Gaza rows can be left out by rule; the aid
-    channel statuses once they are a committed table.
+15. Next: the access ledger page once its Gaza rows can be left out by rule. (The aid
+    channel statuses are done: item 22.)
 16. Done 22 December: the site is called Nightjar. The repository is now
     `VaishGajaraj/nightjar`, so links, the sample download command and the site address
     (`vaishgajaraj.github.io/nightjar`) follow the new name. In GitHub Actions the build
@@ -143,5 +143,124 @@ maritime ledger (item 4) as they land, and the automatic stale-citation notice (
 - **What the checks missed.** Staleness was judged by day, so documents rewritten 17 minutes
   after a page was checked passed as read: five pages. Numbers in a finding's scope and a
   chart's legend were not checked. All fixed, each with a test.
-- **Still weak.** A number in the text only has to appear somewhere in a cited document.
-  Editing a view for any reason, even a rename, clears its stale mark.
+- **Still weak.** A number in the text only has to appear somewhere in a cited document. (Narrowed 24 December, item 20: a finding's own numbers must be in the document it is from.)
+  (Fixed 24 December, item 18: editing a view no longer clears its stale mark.)
+17. Done 24 December: a Corrections page lists every dated correction and retirement on the
+    site, newest first, with a link to each page, and the top menu links to it. It lists
+    only the pages in the edition being built.
+18. Done 24 December: a page now counts as checked from the commit that set its `checked`
+    day, not from its last edit. Before, any edit to a page (a rename, a new caption) hid
+    every source change made before it. Turning this on showed two pages whose sources had
+    changed on 23 December after their last check: the conflict page and the planted-area
+    page. Both were re-read; neither needed a change.
+19. Done 24 December: `checked` can also be a UTC time (`2026-12-24T21:19Z`), so a page
+    re-read twice in one day can say so. Item 18 had made that impossible: a day can't move
+    forward twice in a day. A time in the future is refused, since it would hide changes.
+20. Done 24 December: a finding's numbers (its text, short line and scope) must now appear in
+    the one document the finding names as its source, not just in any document the page
+    cites. Only the climate page failed: it said disagreement "fell in 2" of 5 areas, which
+    is true from the table but not written in the results file. That clause was cut; the
+    page still says it rose in 3 of 5. Caveats and captions keep the wider rule.
+21. Done 25 December: China's rows are in the lookup (item 8). The page's answer reads right
+    for it, but the same answer from the command line and the Python toolkit
+    (`python -m hontology coverage CHN 2024Q1`) still began "No. Free Sentinel-1 radar
+    could see China": it answered "was it dark?" while the page asks "was free radar
+    watching?". It now uses the page's words, and shows a share under 1% with one decimal
+    as the page does. A test holds the two to the same words.
+22. Done 25 December: the US aid page has a table of each kind of aid in each country, with
+    its status (running, cut back or stopped), from `aid_rebuild/fa_ledger/measured_channels.csv`.
+    The caption gives the rule from `measure.py`, which the page now cites. MCC's channels
+    are left out of the table because they are measured on money paid out, not promised.
+    Every row's status was checked against its own two figures; none disagreed.
+23. Done 26 December: a page is out of date when the commit that recorded its check did not
+    yet hold a source's latest change. Dates alone failed both ways: the US aid research's
+    Malaysia change was written on 24 December and merged on 26 December, after the US aid
+    page was last read, yet carried the older date, so it would have passed; and dating
+    changes by their merge flagged 15 documents that the 23 December review had read on its
+    own branch. Asking git whether the check's commit contains the change gets both right.
+    A check not yet committed is still compared by day or time. The US aid page was
+    re-read (only the research's claim counts changed, which the page does not use).
+24. Done 26 December: a link to any page, pasted into a chat app or a social post, now shows
+    a preview with the page's title and its short answer (for a finding page, the finding's
+    short line, not the question). Each page also names its own address, so a copy of a
+    page found elsewhere points back to the original. There is no preview picture yet.
+25. Done 26 December: every finding page ends with an evidence chain. For each data file the
+    page reads it names the code that wrote it, the record of where its inputs came from,
+    where the rebuild steps are written, and each known gap in that chain. The links open
+    each file as it was at its last commit. The list lives in `site/evidence.json`; a file
+    with no entry is shown as "not yet traced" and fails the strict build. Each stat tile
+    now names the file and column its number comes from, and a "Cite this page" box names
+    the exact commit. 46 gaps are listed across the 30 files; closing them is the data
+    owners' work (see the list in that file). The browser check now also opens every page
+    of the full edition, and fails a page with no evidence chain or an unpinned link.
+    The video geolocation page's title and question now say plainly that it is a
+    best-case test using map features near each known spot, not clues read from videos.
+26. Done 26 December: findings used words like "dark", "passes", "Sentinel-1B" and
+    "pre-registered" with no explanation on the page. Each such word's first use in a
+    finding now links to its plain definition on the How to read page (hover shows it too).
+    The definitions live once, in `site/site.json` under `terms`, and the two satellite
+    dates cite the research note they come from. "Pass" is matched only as "passes", since
+    "pass" alone also means passing a test.
+27. Done 26 December, from a reader-first review against Our World in Data, Global Fishing
+    Watch and Bellingcat (studied 17 December, see DESIGN.md):
+    - The front page opened with a question and a 70-word paragraph; the answer was three
+      screens down on a phone. It now shows the main finding, with its label and a link to
+      the evidence, right under the headline. Which page leads is `lead` in `site.json`.
+    - Long pages (the climate page has over 300 table rows) had no way to jump around. Each
+      finding page now lists its charts, tables and record sections under the finding.
+    - Stat tiles read "how many different column iso3"; they now say "how many different
+      values in column iso3", and the same for the other kinds of number.
+    - The browser check now fails a card whose summary runs into its label line, and an
+      "On this page" link that leads nowhere.
+    Still poor, not fixed here: charts have no headline that says what to see in them
+    (the Guardian pattern; titles name the measure, not the result); there is no picture
+    for shared links; maps are drawn only at build time, with no zoom.
+28. Done 26 December: every chart now has a "What to notice" line above it, as the
+    Guardian does, so a reader knows what the chart shows before reading it. Each line's
+    numbers must appear in the page's finding document, the same rule as the finding, and a
+    chart with no such line fails the strict build. Each line was also checked by hand
+    against the chart's own numbers. Two first drafts failed that check and were rewritten:
+    the war-deaths chart includes 2021 (0.1%), so "1 to 6% each year" now says 2022 to
+    2025; and the geolocation chart shows the current tool's results (28% to 71%), not the
+    earlier "a fifth to a half".
+29. Done 26 December: maps can be zoomed and moved. Buttons for zoom in, zoom out and the
+    whole map sit above each map, double-click zooms in at a point, and a zoomed map can be
+    dragged. On a phone the page still scrolls normally until the map is zoomed in, and
+    country borders stay thin at any zoom. The browser check clicks zoom in and whole map
+    on every map page.
+30. Done 26 December: a link to any page, shared in a chat or a social post, now shows a
+    picture: the page's title, its short answer, its label and the data date, on a plain
+    1200 by 630 card (`site/og_image.py`). The words are the page's own checked title and
+    finding, so the picture adds no claim. Pillow draws it; a build without Pillow makes
+    no picture and leaves out the picture tag, so no link points at a missing file. The
+    browser check fails a page whose picture tag points at a missing file.
+31. Done 26 December, from a live look at Our World in Data and Global Fishing Watch
+    (Bellingcat's page did not load for us this time):
+    - Our World in Data lets a reader focus a world map on a region. Each map now has a
+      "Zoom to a region" list, East and Southeast Asia first. The regions are Natural
+      Earth's UN subregions, grouped; a country wider than two fifths of the map (Russia)
+      is left out of its region's box so the zoom stays useful.
+    - Global Fishing Watch says on its front page who the map is for, what a reader can do
+      with it and how new the data is. The front page now lists what a reader can do here
+      and gives the newest data date. The list says plainly that the code and source are
+      recorded only for some files, since the evidence chain still has gaps.
+    Not taken: Our World in Data's chart-picture download (our charts use the page's
+    colours and would draw wrong on their own) and its chart, map and table tabs (every
+    page already has the table under each chart).
+32. Done 26 December, after the evidence audit (PR 234):
+    - Each finding page's evidence chain now opens with the claims on that page, each
+      linked to its record in `evidence/README.md` at the page's commit, with how it stands
+      (holds, corrected, weak, a failed test) and whether a second method checked it.
+    - Wording that said more than the data: "a quarter" meant both a fraction and three
+      months, so the time is now "every three months" in the short answers; titles and
+      card lines no longer say a country "went dark" or radar "stopped seeing" it, since
+      the measure is fewer than three pictures in three months, not none; the front page
+      says most pages are about one kind of satellite, free radar, and no longer says
+      every file has its source recorded.
+33. Done 26 December: a page whose finding is waiting for a recheck now says so beside its
+    label ("Recheck pending", with the plain reason), and its front-page card says
+    "recheck pending". Before, 14 of 15 cards said "confirmed" while only 3 pages passed
+    the check for the public site. The label itself is unchanged: it says how the claim
+    was found; the note says it has not been checked again since its wording changed.
+    Card lines with jargon ("median crisis country-quarter", "FY2025", "state-years",
+    an unexplained "NISAR") are rewritten in plain words.

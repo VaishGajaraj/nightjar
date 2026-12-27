@@ -5,8 +5,8 @@ public records say about restarting them. A program builds it from the data in t
 (`python -m hontology brief`). It does not give advice. It applies two simple rules, explained below.
 
 Years are US government budget years (2026 means October 2025 to September 2026). The 2026
-numbers only go to about August. Dollar amounts from the US spending database are adjusted
-to 2025 dollars. Amounts inside quoted sources are as the source gave them.
+numbers go to June at the latest, and less for some agencies. Dollar amounts from the US
+spending database are adjusted to 2025 dollars. Amounts inside quoted sources are as the source gave them.
 
 ## How much US aid there was
 
@@ -63,7 +63,7 @@ Rule 2: programs of MCC and the Peace Corps (US volunteers). Across the Asia-Pac
 
 ## Timeline
 
-- 2025-03: USAID country program, Bangladesh: stopped (United States). CGD estimate, about 56% of the program. [a-cgd-bgd]
+- 2025-03: USAID country program, Bangladesh: cut back (United States). CGD estimate, about 56% of the program. [a-cgd-bgd]
 - 2025-03-27: Food for Rohingya refugees through WFP: restarted (United States). [a-bgd-73m]
 - 2025-06: Food for Rohingya refugees through WFP: another donor paid (China). Chinese government contribution enabling WFP to buy 2,100 metric tons of food, about three months of rations for 45,000 refugees. [d-038]
 - 2025-12: Food for Rohingya refugees through WFP: another donor promised money (China). Contribution to UNHCR for cooking gas; not food. [d-040]
@@ -80,15 +80,15 @@ Strong means at least two sources and one claim checked twice. Weaker means less
 
 - **appropriations-not-the-limit** (strong, 4 sources): After 2025 Congress kept foreign-aid money near prior levels under new accounts, but obligations and disbursements collapsed; delivery capacity, not legal authority, is the binding limit.
 - **gains-need-presence** (strong, 3 sources): Stabilization gains rarely outlasted the physical presence of US personnel; build with local authorities that will stay.
-- **local-partners-lost-first** (strong, 4 sources): Local partners are the hardest network to rebuild: they were a small, disputed share of funding before 2025 and closed first when it stopped.
+- **local-partners-lost-first** (strong, 4 sources): Local partners are hard to rebuild: they were a small, disputed share of funding before 2025, and in a small 2025 survey over half of local peacebuilding groups had run out of money or expected to.
 - **monitoring-from-day-one** (strong, 6 sources): Plan third-party monitoring and vetting from the start in restricted places; when it stopped in 2025, food and medicines spoiled and assets were stranded.
-- **ngo-channels-are-the-bridge** (strong, 6 sources): In every coup or sanctions case checked, humanitarian, health and NGO channels kept running while government aid stopped, and the return was built on them. Where those channels were cut too, as for many local NGOs in 2025, the bridge back is gone.
+- **ngo-channels-are-the-bridge** (strong, 6 sources): In Cambodia, Thailand, Pakistan and Myanmar, humanitarian, health or NGO programs kept running while aid to the government stopped. In 2025 many local groups ran out of money, so that bridge is weaker now.
 - **restorations-reverse** (strong, 4 sources): Restored aid is often cut again (Cambodia 2018, Burma 2021, Pakistan 2018). A rebuild plan needs a fallback channel that survives the next break.
 - **start-small** (strong, 5 sources; disputed by b-045): Large, fast reconstruction spending in a live conflict fed waste and corruption; money cannot stand in for time. Start small and grow with absorptive capacity.
-- **surge-corps-never-funded** (strong, 7 sources): Staff, not money, binds a rebuild. Every attempt since 2004 at a standing civilian surge force was underfunded, and rotations erased memory.
+- **surge-corps-never-funded** (strong, 7 sources): Staff, not money, binds a rebuild. The standing civilian surge forces set up after 2004 were never fully staffed or funded, and rotations erased memory.
 - **us-edge-is-grants** (strong, 5 sources; disputed by d-017): Where China is the larger financier, its money is mostly non-concessional loans and much of it was never spent; the US was the region's largest grant donor. A rebuild competes best on grants in health, governance and civil society, not on infrastructure lending.
+- **waivers-saved-ally-work** (strong, 4 sources): Ally-relevant war-legacy work (demining, dioxin, Rohingya food) survived through waivers and quick restarts; these are the cheapest footholds for a wider return.
 - **where-aid-sits-is-contested** (strong, 6 sources): Whether rebuilt aid should sit inside State or in its own agency is contested. Analysts who weigh the merger route warn it lasts only with a statute and protected specialist staff; the 1999 USIA merger is the cautionary case.
-- **waivers-saved-ally-work** (weaker, 3 sources): Ally-relevant war-legacy work (demining, dioxin, Rohingya food) survived through waivers and quick restarts; these are the cheapest footholds for a wider return.
 
 ## Similar past cases
 

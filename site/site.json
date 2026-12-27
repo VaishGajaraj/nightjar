@@ -2,8 +2,15 @@
   "repo": "VaishGajaraj/nightjar",
   "title": "Nightjar",
   "tagline": "Where free satellites and flight trackers could see, and where they could not",
-  "headline": "Where could the free satellites see?",
-  "intro": "Reporters and aid workers use free satellite pictures and public flight tracking to check what happens in wars and disasters. These pages show where those free tools were watching and where they were not, country by country, every three months. Some pages also test the tools against attacks that other groups have already confirmed. Every number comes from a file in this project, with its source and the date it last changed.",
+  "headline": "Where could free satellite radar see, and where could it not?",
+  "intro": "Reporters and aid workers use free satellite pictures and public flight tracking to check what happens in wars and disasters. Most pages here are about one kind: free radar pictures from Europe's Sentinel-1 satellites, which see through cloud and at night. The pages show where these free tools were watching and where they were not, country by country, every three months. Some pages also test the tools against attacks that other groups have already confirmed. Every number comes from a file saved in this project, and each page names that file and the date it last changed. Where the code or the original source behind a file is not yet recorded, the page says so.",
+  "lead": "radar-world",
+  "uses": [
+    "See which countries free satellites could and could not see, three months at a time.",
+    "Download every table, and the files behind it.",
+    "Follow each number back to its file and, where it is recorded, the code that made it and the original source.",
+    "Read every correction, with the date it was made."
+  ],
   "footer": "Free data and open code. Every finding says how sure we are: confirmed, likely or unverified. Failed tests are shown too.",
   "groups": [
     "Satellite coverage",
@@ -24,5 +31,89 @@
     "Nothing new that could help someone attack a place or find people.",
     "No made-up data. Every chart comes from a saved result file. A page with no real data yet says so.",
     "Country outlines on the maps come from Natural Earth, which is free to use. They are added when the site is built and are not stored in the project."
+  ],
+  "terms": [
+    {
+      "id": "pass",
+      "term": "Pass",
+      "match": [
+        "passes"
+      ],
+      "means": "One satellite flying over a place and taking a picture of it."
+    },
+    {
+      "id": "quarter",
+      "term": "Quarter",
+      "match": [],
+      "means": "Three months. 2024 Q1 is January to March 2024."
+    },
+    {
+      "id": "dark",
+      "term": "Dark",
+      "match": [
+        "dark"
+      ],
+      "means": "A place got fewer than three passes in a quarter, so the free pictures could not show what changed there. A country counts as dark when a quarter or more of its land was dark."
+    },
+    {
+      "id": "country-quarter",
+      "term": "Country-quarter",
+      "match": [
+        "country-quarters",
+        "country-quarter"
+      ],
+      "means": "One country in one three-month period. Ten countries over a year make 40 country-quarters."
+    },
+    {
+      "id": "archive",
+      "term": "Archive",
+      "match": [
+        "archives",
+        "archive"
+      ],
+      "means": "A public store of satellite pictures. The same pictures are kept in two copies, by Microsoft and by NASA. \"In two archives\" means both copies gave the same answer."
+    },
+    {
+      "id": "pre-registered",
+      "term": "Pre-registered",
+      "match": [
+        "pre-registered"
+      ],
+      "means": "We wrote down the test, and what would count as a pass, before looking at the data. That way we cannot pick a test because it gives a good answer."
+    },
+    {
+      "id": "radar",
+      "term": "Radar",
+      "match": [
+        "radar"
+      ],
+      "means": "Satellite pictures made with radio waves. They see through cloud and at night. Sentinel-1 is Europe's free radar satellite."
+    },
+    {
+      "id": "sentinel-1b",
+      "term": "Sentinel-1B",
+      "match": [
+        "Sentinel-1B"
+      ],
+      "means": "One of Europe's free radar satellites. It stopped taking pictures on 23 December 2021, which left large areas with fewer passes.",
+      "from": "gapwatch/ledger/README.md"
+    },
+    {
+      "id": "sentinel-1c",
+      "term": "Sentinel-1C",
+      "match": [
+        "Sentinel-1C"
+      ],
+      "means": "The radar satellite that replaced Sentinel-1B. Its pictures became free to download on 26 March 2025.",
+      "from": "gapwatch/ledger/README.md"
+    },
+    {
+      "id": "optical",
+      "term": "Optical",
+      "match": [
+        "optical"
+      ],
+      "means": "Ordinary photos from space. Cloud blocks them. Sentinel-2 is Europe's free optical satellite."
+    }
   ]
 }

@@ -64,7 +64,7 @@
   "sector": "multi",
   "mechanism": "USAID awards",
   "partner_kind": "mixed",
-  "status": "terminated",
+  "status": "reduced",
   "since": "2025",
   "needs": [
    "people",
@@ -164,9 +164,10 @@
   ],
   "evidence": [
    "a-cgd-mmr",
-   "a-lowy-sea"
+   "a-lowy-sea",
+   "d-020"
   ],
-  "note": "About 34% cut by CGD's estimate."
+  "note": "About 34% cut by CGD's estimate of March 2025; Lowy said in November 2026 that almost all US projects had ended."
  },
  {
   "id": "mmr:mission-2012",
@@ -236,7 +237,7 @@
   "sector": "multi",
   "mechanism": "USAID awards",
   "partner_kind": "mixed",
-  "status": "terminated",
+  "status": "reduced",
   "since": "2025",
   "needs": [
    "people",
@@ -866,5 +867,145 @@
    "f-015",
    "f-017"
   ]
+ },
+ {
+  "id": "tha:border-camps",
+  "area": "THA",
+  "name": "Health care and food in the refugee camps on the Thai-Myanmar border",
+  "sector": "health",
+  "mechanism": "State Department grants to aid groups (IRC for health)",
+  "partner_kind": "ngo",
+  "status": "terminated",
+  "since": "2025-07",
+  "needs": [
+   "partners",
+   "supply",
+   "consent"
+  ],
+  "evidence": [
+   "g-001",
+   "g-002",
+   "g-003"
+  ],
+  "note": "Paused in January 2025, partly reopened in February, ended on 31 July 2025."
+ },
+ {
+  "id": "lao:uxo-clearance",
+  "area": "LAO",
+  "name": "Clearing unexploded US bombs",
+  "sector": "peace_security",
+  "mechanism": "State Department grants to clearance groups and the national clearance agency",
+  "partner_kind": "mixed",
+  "status": "restarted",
+  "since": "2025",
+  "needs": [
+   "partners",
+   "consent"
+  ],
+  "evidence": [
+   "g-004",
+   "g-005"
+  ],
+  "note": "Stopped in January 2025 for about two months; the US was still the biggest donor in 2025."
+ },
+ {
+  "id": "vut:peace-corps",
+  "area": "VUT",
+  "name": "Peace Corps volunteers, Vanuatu",
+  "sector": "education_social",
+  "mechanism": "Peace Corps volunteers",
+  "partner_kind": "host_government",
+  "status": "restarted",
+  "since": "2024-07",
+  "needs": [
+   "people",
+   "presence",
+   "consent"
+  ],
+  "evidence": [
+   "h-001",
+   "h-002"
+  ],
+  "note": "Back in July 2024, a year or more after Fiji, Samoa and Tonga, the same week a US embassy opened in Port Vila."
+ },
+ {
+  "id": "tls:mcc-compact",
+  "area": "TLS",
+  "name": "MCC compact, Timor-Leste (Dili sewage and water, teacher training)",
+  "sector": "multi",
+  "mechanism": "MCC compact",
+  "partner_kind": "host_government",
+  "status": "terminated",
+  "since": "2025-12",
+  "needs": [
+   "authority",
+   "consent"
+  ],
+  "evidence": [
+   "h-003",
+   "h-004",
+   "h-005"
+  ],
+  "note": "MCC still paid out money in 2025 and 2026 while it closed the compact (closure date 20 April 2026), so the spending data shows it as running."
+ },
+ {
+  "id": "mng:mcc-compact",
+  "area": "MNG",
+  "name": "MCC water compact, Mongolia (water for Ulaanbaatar)",
+  "sector": "multi",
+  "mechanism": "MCC compact",
+  "partner_kind": "host_government",
+  "status": "completed",
+  "since": "2026-03-31",
+  "needs": [
+   "authority",
+   "consent"
+  ],
+  "evidence": [
+   "i-001",
+   "i-002",
+   "i-003"
+  ],
+  "note": "Told to wind down in April 2025, but finished on its planned end date. The 2026 spending rows cover months both before and after it finished."
+ },
+ {
+  "id": "mdv:usaid-programs",
+  "area": "MDV",
+  "name": "USAID programs through aid groups, Maldives (democracy, disaster preparedness)",
+  "sector": "multi",
+  "mechanism": "USAID awards to US and local aid groups",
+  "partner_kind": "ngo",
+  "status": "terminated",
+  "since": "2025",
+  "needs": [
+   "partners",
+   "people"
+  ],
+  "evidence": [
+   "j-001",
+   "j-003"
+  ],
+  "note": "The Red Crescent kept some disaster-preparedness work going with the national disaster agency, at a smaller scale."
+ },
+ {
+  "id": "mys:refugee-aid",
+  "area": "MYS",
+  "name": "Help for refugees in Malaysia through UNHCR and aid groups (protection, health)",
+  "sector": "humanitarian",
+  "mechanism": "US grants to UNHCR and to refugee health groups",
+  "partner_kind": "mixed",
+  "status": "reduced",
+  "since": "2025",
+  "needs": [
+   "partners",
+   "supply"
+  ],
+  "evidence": [
+   "k-001",
+   "k-002",
+   "k-003",
+   "k-004"
+  ],
+  "note": "US money to UNHCR in Malaysia fell from $1.76M in 2023 to $0.63M in 2025; one refugee health group lost its US grant in January 2025."
  }
 ]

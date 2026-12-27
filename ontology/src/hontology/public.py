@@ -12,7 +12,7 @@ applied to every row.
     from hontology.public import Toolkit
     kit = Toolkit(Path("."))
     kit.findings()                 # findings that pass the gate, with sources and checks
-    kit.coverage("SDN", "2024 Q1") # was free radar dark over Sudan that quarter?
+    kit.coverage("SDN", "2024 Q1") # was free radar watching Sudan that quarter?
     kit.write(Path("out"))         # findings.json, coverage.csv/json, one JSON file per country
 """
 
@@ -168,7 +168,7 @@ class Toolkit:
         return [{"iso3": k, "name": v} for k, v in sorted(seen.items(), key=lambda kv: kv[1])]
 
     def coverage(self, country: str, period: str | None = None) -> dict:
-        """Answer 'was free radar dark over this country in this quarter?' with its source."""
+        """Answer 'was free radar watching this country in this quarter?' with its source."""
         want = country.strip().upper()
         rows = [r for r in self.coverage_rows() if r["iso3"] == want or r["name"].upper() == want]
         if not rows:
@@ -184,17 +184,22 @@ class Toolkit:
 
     @staticmethod
     def sentence(r: dict) -> str:
-        share = r["sentinel1_share_under_3_passes"]
-        pct = f"{round(100 * share)}%"
+        """Answers "Was free radar watching?", in the same words as the site's lookup
+        (site/static/lookup.js), so the command line and the page never disagree."""
+
+        def pct(x: float) -> str:
+            p = 100 * x
+            return f"{p:.1f}%" if 0 < p < 1 else f"{round(p)}%"  # "0%" only when no land was under
+
         if r["sentinel1_dark"]:
-            head = f"Yes. Free Sentinel-1 radar was dark over {r['name']} in {r['period']}"
+            head = f"Not well. Free Sentinel-1 radar was dark over {r['name']} in {r['period']}"
         else:
-            head = f"No. Free Sentinel-1 radar could see {r['name']} in {r['period']}"
-        text = (f"{head}: {pct} of its land got fewer than {MIN_PASSES} passes "
+            head = f"Yes. Free Sentinel-1 radar could see {r['name']} in {r['period']}"
+        text = (f"{head}: {pct(r['sentinel1_share_under_3_passes'])} of its land got fewer than {MIN_PASSES} passes "
                 f"(the ledger calls a country dark at {round(100 * DARK_SHARE)}% or more).")
         if r["nisar_share_under_3_passes"] is not None:
             text += (f" The newer radar satellite NISAR left "
-                     f"{round(100 * r['nisar_share_under_3_passes'])}% under {MIN_PASSES}.")
+                     f"{pct(r['nisar_share_under_3_passes'])} of the land under {MIN_PASSES}.")
         return text
 
     def provenance(self) -> dict:

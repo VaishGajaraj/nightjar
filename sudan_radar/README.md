@@ -11,10 +11,10 @@ blind under cloud and smoke, and Sudan's rainy season runs from June to Septembe
 Radar sends out its own microwave signal and records the echo, so it sees through both.
 
 We found no published test of whether free radar can detect burned mud and thatch
-villages in rural Sudan (searched 15 December 2026). The two free radars are Sentinel-1, a European satellite that
-uses shorter C-band waves, and NISAR (a radar satellite built jointly by NASA and ISRO,
+villages in rural Sudan (searched 15 December 2026). The two free radars
+studied here are Sentinel-1, a European satellite that uses shorter C-band waves, and NISAR (a radar satellite built jointly by NASA and ISRO,
 the US and Indian space agencies), which uses longer L-band waves. The open radar damage
-tools that exist were checked on cities in Ukraine, Gaza, Syria and Iraq. This project
+tools that exist were checked on cities, not villages. This project
 runs that test. See [the novelty check](../research/2026-12-15-sudan-radar-novelty-check.md)
 for who does what today.
 
@@ -116,7 +116,9 @@ scripts/build_aois.py     rebuilds the private outlines from Yale's public repor
 scripts/date_by_date.py   what each radar date looked like, and which dates drive the AUC
 scripts/fire_check.py     fire satellite flags at confirmed burned villages (VIIRS)
 scripts/fire_modis.py     the same for the older MODIS sensor
-results/fire/             flag counts per group, written by fire_check.py
+results/fire/             flag counts per group, written by fire_check.py; clear_looks.csv
+                          is typed from what the two summary commands print
+results/radar_test/       totals of the radar tests, written by scripts/radar_totals.py
 VALIDATION.md             what was rechecked, when and how
 docs/critique.md          running critique of this study, newest first
 tests/                    tests for every module; invented inputs only in tests/fixtures/
@@ -180,7 +182,8 @@ how, is in [`VALIDATION.md`](VALIDATION.md).
 Fire flags (17 December 2026, recounted 23 December): NOAA's VIIRS fire product flagged 56 to 57% of the 55
 confirmed burned villages within 1 km, against about one in ten nearby or a year later.
 The ground was clear on most passes, so cloud
-does not explain the misses. The villages were partly found with fire data, so read the
+does not explain the misses. Yale's own check, on NASA's data and in places at twice the
+distance, found a fire at 39 of the 55 (71%). The villages were partly found with fire data, so read the
 rate as an upper bound. See `docs/fire_flags.md`.
 
 - [x] Novelty check
@@ -285,7 +288,8 @@ The full path, including NISAR, needs an Earthdata login:
        --signal backscatter --reader geotiff --sensor "Sentinel-1 RTC (C-band)" \
        --threshold 3.0 --out sudan_radar/local/results/scores_s1.json
    ```
-   Per-event scores stay in `local/`. What it prints (AUC, detection and false alarm
+   Per-event scores stay in `local/`. `scripts/radar_totals.py` turns them into the
+   totals in `results/radar_test/totals.csv`. What it prints (AUC, detection and false alarm
    rates by season, small groups held back) is the only part meant to be shared.
    For NISAR backscatter use `--reader nisar_gcov`; for L-band coherence use
    `--signal coherence --reader nisar_gslc_pair`. Their internal dataset paths are
@@ -309,9 +313,10 @@ Notes:
   by terrain height) already removed (label: likely; to be confirmed on a real pair).
   The NISAR file reading and coherence come from `understory-core` in the Understory
   repo, which owns NISAR code; the `nisar` extra installs it.
-- **NISAR over Sudan is not yet confirmed.** The mission's reference plan shows global
-  ascending and descending passes, but I could not confirm acquisitions over Sudan
-  from pages readable here. Step 4 answers it.
+- **NISAR does look at Sudan.** From July to September 2026 almost no land in Sudan got
+  fewer than three NISAR passes (`../gapwatch/ledger/nisar/`, counted from NASA's
+  catalogue). An earlier version of this page said this was not confirmed. No NISAR image
+  of Sudan has been opened yet.
 - The 2024 Yale events came before NISAR's public data (passes from 17 June 2026,
   released from 20 July 2026), so they can only test Sentinel-1. Most windows are the
   report's overall 31 March to 12 June 2024.

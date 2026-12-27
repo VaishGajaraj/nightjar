@@ -321,3 +321,33 @@ grid cell when they were judged at their own position. `latency.py` would have c
 event from the last 120 days as "no image", and reused a scene list saved in the middle of
 a year. `sea_ledger.py` would have reused an old count after a zone's box was redrawn. Each
 has a test that fails on the old code.
+
+## 26 December 2026: chain of evidence for the war and first-image claims
+
+All counted with `tools/recount.py`, which shares no code with `gapwatch`. Still one archive,
+Microsoft Planetary Computer, unless the row says otherwise.
+
+| Finding | What was redone | Verdict |
+|---|---|---|
+| Conflict: 1 to 6% of placed deaths dark a year, 2022 to 2025 | All 103,143 placed events of 2021 to 2025, everywhere, against the live archive (`ledger/conflict/recount.csv`) | Holds: 1.2%, 2.3%, 5.7%, 3.9% |
+| Conflict: Sudan 90% in 2024, 85% of dark deaths | Same count, by UCDP's own country name | Holds. 89% this way, 90% inside the coarse outline. 2024 only: 17% in 2023, 8% in 2025 |
+| First image: 53%, 88%, 2 days, 2 days | Every Sudan and Ukraine event for radar, every Sudan event for photos (`ledger/latency/recount.csv`) | Holds |
+| Seven dark spells | Worked out again from NASA's table, now saved (`ledger/second_archive/crisis.csv`) | Holds in both archives |
+| Libya: 69% dark in late 2024, none in 2025 | Read from the ledger | **Corrected.** 70% in the last quarter of 2024 and still 70% in the first quarter of 2025; none from April 2025 |
+
+## 26 December 2026: chain of evidence for the world, people, Pacific, sea and forecast claims
+
+Counted with `scripts/world_recount.py`, which shares no counting code with `gapwatch`: every scene of all 31 quarters,
+worldwide, from the live archive. NASA's copy was read from saved job logs (`ledger/second_archive/`).
+
+| Finding | What was redone | Verdict |
+|---|---|---|
+| World: 21% to 25% of land dark | All 31 quarters counted again, and NASA's rows for 175 countries added up | Holds. By land it is 22% to 27% both ways. NASA's copy gives 25% to 28%, and 0.8% to 3.9% before 2022 |
+| World: land mode "28 to 29% in both archives" | Read by quarter | **Corrected.** That is the average. By quarter it is 26% to 30% |
+| World: the failed satellite explains the gap | New test for the whole world (`ledger/world/who_covered.csv`) | Holds for 92% of the dark land. **Not for North Korea:** from mid-2022 to early 2024 about two thirds of its dark land had been covered by the satellite that kept working |
+| People: 352 to 383 million, China the most | Counted again on Kontur's map, 2022 to 2025. The EU's map could not be downloaded | Holds |
+| Rio "for a year"; 13 to 16 passes a quarter in 2021 | Every pass over the city, 2021 to 2025 | **Corrected.** Two and a half years without a pass; 7 or 8 passes a quarter in 2021 |
+| Pacific: "US territories and Compact states went dark" | Thirteen places counted again live; seven towns read in NASA's copy | **Corrected.** True of Guam, the Northern Marianas and Micronesia. American Samoa did not change and Palau got better |
+| Japan 1%, South Korea 7% | Same | Holds as averages. They hide Okinawa and a quarter when South Korea was 31% dark |
+| South China Sea about half, Spratlys 79%, Paracels 98% to 100% | All 17 zones, all 31 quarters | Holds |
+| The forecast for 17 December to 3 January | First nine days laid over the live archive (`ledger/plans/forecast_test_2026-12-25.csv`) | **Failed** for North Korea and China |

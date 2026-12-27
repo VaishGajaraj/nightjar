@@ -5,6 +5,58 @@ show, and when) was checked against its sources. Two earlier passes, on 17 Decem
 are in [`../adsb_ledger/VALIDATION.md`](../adsb_ledger/VALIDATION.md) and
 [`../RETRO.md`](../RETRO.md).
 
+## 26 December 2026: a second source for each row that had one
+
+I looked for a separate public source for every row that rested on one, apart from the rows on
+Israel and Gaza, where no new work is done. A law or an official notice is its own best source,
+so those rows needed none. All pages were read through the same web fetch tool.
+
+**Two rows changed because the sources disagree:**
+
+| Row | What was found | What changed |
+|---|---|---|
+| 7 (Ukraine's memorandum) | We said the ministry had signed a memorandum with several companies. That came from one outlet. Five others carry the deputy minister's words: one company was "willing to sign" | Corrected. The row now gives her words and says the outlets conflict |
+| 24 (Russia's old limit) | A Russian news agency also says 0.5 m. A trade paper in 2014 says 1 m | The row gives both |
+
+**One open question was answered.** Row 15b said the reports on Planet's hold clashed. Middle East
+Eye (28 August 2026) says Planet lifted some limits on 1 July, mainly over Iran, and kept most of
+the hold over the Gulf. That fits both older reports. It is still one outlet, and no statement by
+Planet was found.
+
+**A second source agrees:** rows 6 (with the company's denial, now in the row), 8, 10, 21, 23, 25,
+26, 28, 30, 32, 33 and 34. Row 30's second source is one of the listed companies, which showed the
+US notice in its own job advert. Row 33 now rests on two English translations of the law.
+
+**Still one source in effect:** row 27. CGTN and CCTV News both report the Hainan review, but they
+are one state broadcaster and cite one office.
+
+No source found here says it rests on a leak. Planet's hold (rows 11 to 15) is known from emails
+the company sent to its customers, and from its spokesperson.
+
+A test now stops rows 14 and 15a from coming back, and stops any row that says it rests on leaked
+material.
+
+## 26 December 2026: chain of evidence
+
+The sources of all 39 remaining rows were opened again, through the same web fetch tool and with
+the same limits as below. Row 18a's page is still gone; its quote was found in a stored copy.
+
+| Row | What was found | What changed |
+|---|---|---|
+| 14 | It rested on a leaked document. The project's rule is public data only, nothing leaked. No public official statement says the same | Withdrawn. The reason is in the README |
+| 15a | A copied news item. It gives no document, and CJR (11 May 2026) says the power was never formally used | Withdrawn |
+| 10 | The row gave the US accusation but not the company's denial | Denial added, with its source |
+| 15 | The government's request is known only from Planet's email | Reuters' line added: the Pentagon would not comment |
+| 15b | The House committee's plan was quoted second-hand | Replaced by the committee's own statement of 20 July 2026 |
+| 17 | 3 August 2022 is the day the end of the mission was announced | Says so |
+| 22 | The guidelines keep some exceptions to "no prior approval" | Says so |
+
+The README called Planet's 2026 hold "the largest restriction on record" and one US law "the
+only" one of its kind. Both now say what we can support: the widest in this table, and the one
+we found.
+
+All 42 image counts were asked of Planetary Computer again with separate code. All 42 match.
+
 ## 23 December 2026: fresh re-review
 
 Sources were opened through the web fetch tool, which gives answers about a page and often

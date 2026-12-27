@@ -12,13 +12,11 @@ counts only; no village, camp or person is located anywhere in this post.
 
 *Field Test, no. 2. Draft, December 2026.*
 
-In 2023 and 2024, Europe's free radar satellites produced 243 image products of Kyiv
-and 182 of Gaza. Of Khartoum, they produced none. Not a processed image, not even raw
-data [confirmed].[^1]
+In 2023 and 2024, Europe's free radar satellites produced 222 image products of Kyiv.
+Of Khartoum, they produced none [confirmed for one archive].[^1]
 
-Not a few. None. The same is true of Wad Madani and El Obeid. El Fasher, under
-siege for most of 2024, appears once, on 5 October, and only in NASA's copy of the
-archive [confirmed].[^1]
+Not a few. None. The same is true of Wad Madani and El Obeid. So is El Fasher,
+under siege for most of 2024 [confirmed for one archive].[^1]
 
 The war in Sudan began on 15 April 2023. The first free radar image of Khartoum after
 that was taken on 6 April 2025, nine days before the war's second anniversary, by a
@@ -36,8 +34,7 @@ echo, so it works at night and through cloud and smoke.
 
 Europe's two Sentinel-1 satellites did this for most of the world's land, every six to
 twelve days, and gave the data away. For anyone who could not buy commercial pictures,
-they were the free all-weather record of what changed on the ground. Researchers used
-them to estimate building damage across Gaza week by week [confirmed].[^8]
+they were the free all-weather record of what changed on the ground.
 
 ## What happened
 
@@ -46,19 +43,20 @@ Space Agency (ESA), which runs it, declared its mission over in July 2022
 [confirmed].[^2][^14]
 
 Here is the detail that explains everything after it. Every image of Khartoum, Wad
-Madani, El Obeid and El Fasher in 2021 came from Sentinel-1B [confirmed].[^1] Central
-Sudan was never on the surviving satellite's plan. ESA said Sentinel-1A was already
+Madani, El Obeid and El Fasher in 2021 came from Sentinel-1B [confirmed].[^1] The
+surviving satellite had imaged those cities in 2016, but it was not turned back to them
+[confirmed for one archive].[^1] ESA said Sentinel-1A was already
 running close to its limit. It used what room it had to add earthquake zones (some in
 Africa), volcanoes, Antarctic ice and some small targets [confirmed].[^2] Sudan is not
 mentioned.
 
 The archive shows what that meant. I laid a grid of squares over the country and checked
-each one. Two thirds of Sudan had no radar image at all in 2023, and three quarters of
-Darfur [confirmed].[^1] The western and eastern edges kept their passes, around El
+each one. More than four fifths of Sudan had no radar image at all in 2023, and nearly three
+quarters of Darfur [confirmed].[^1] The western and eastern edges kept their passes, around El
 Geneina, Nyala and Port Sudan. The middle, where the war began, went dark.
 
-It was not the Sahel in general. Over the same years Mali, Burkina Faso and Niger kept
-25 to 30 passes a year. So did Tigray and eastern Congo. But Sudan was not alone either.
+It was not the Sahel in general. Over the same years Mali, Burkina Faso, Niger
+and Tigray kept 23 to 29 passes a year, and eastern Congo about 50. But Sudan was not alone either.
 When I counted every country, the hole turned out to be enormous. From 2022 to early
 2025, nearly a quarter of the world's land outside Antarctica got fewer than three radar
 passes a quarter, against 1 to 3% before the satellite failed. Counting only the mode
@@ -68,7 +66,7 @@ The hole covered the interior of southern Africa, the eastern Sahara, central So
 America, Kazakhstan, Mongolia and most of Russia. Luanda, a capital of millions, got no
 free radar data at all for three years [confirmed in two archives].[^13] Next door to
 Sudan, nearly half of Chad went dark, about a third of South Sudan, and most of southern
-Libya, where the city of Sabha got no data for three years [confirmed for Sabha in two archives; the shares in one].[^12]
+Libya, where the city of Sabha got no data for three years [confirmed for Sabha in two archives; the shares in two].[^12]
 
 ![Share of the world's land without free radar, by quarter: under 3% before 2022, about a quarter from 2022 to early 2025](../../gapwatch/ledger/world/chart.svg)
 
@@ -77,17 +75,19 @@ million people in an average quarter lived where free radar went dark, 4.5% to 4
 everyone alive [confirmed for one archive].[^20]
 
 Most of the hole lay over desert and steppe. But where it reached cities it took whole
-ones: the centre of Rio de Janeiro got no pass in any quarter of 2023, and neither did
-Pyongyang or Harare [confirmed in two archives].[^15] The big disasters of those years,
+ones: the centre of Rio de Janeiro got no pass from April 2022 to October 2024, and
+Pyongyang and Harare got none in any quarter of 2022 to 2024 [confirmed in one archive].[^15] The big disasters of those years,
 the Turkey and Syria earthquakes and the flood in Derna among them, all fell where radar
 kept looking [confirmed for one archive].[^15]
 
 Counted by the fighting, the hole was narrow, and nearly all of it was Sudan. The
 Uppsala Conflict Data Program records conflict events around the world. Of the events
 it could place on the map from 2022 to 2024, about 2% fell where free radar was dark, with about 3% of
-the deaths in them, while a quarter of the land was dark [confirmed for one archive].[^19] Ukraine, Gaza, Syria, Somalia and Mali had no dark events at
+the deaths in them, while a quarter of the land was dark [confirmed for one archive].[^19] Ukraine, Syria, Somalia and Mali had no dark events at
 all. Sudan alone holds 85% of the dark deaths. In 2024, 90% of the deaths recorded in
-Sudan fell where free radar took fewer than three looks that quarter [confirmed for one archive].[^19]
+Sudan fell where free radar took fewer than three looks that quarter [confirmed for one archive].[^19] That is one year. In 2023 it was 17%, because most
+of the recorded deaths were in West Darfur, which kept its radar, and over the war's first
+two years it was just under half [confirmed for one archive].[^19]
 
 Sudan was one of the darkest pieces of that hole, and the only one with a war of its
 size. Being covered only by the dead satellite made a place likely to go dark, not
@@ -95,7 +95,7 @@ certain. Windhoek, Bogotá and Cúcuta were seen only by Sentinel-1B in 2021, an
 surviving satellite picked them up again [confirmed].[^12][^13] Somebody chose which
 places to pick up. The plans are public, the reasons are not [likely].
 
-I don't think anyone chose to stop watching Sudan. Nobody took it off a plan. It went
+I found no sign that anyone chose to stop watching Sudan. It went
 dark when the one satellite that covered it died, more than a year before the war
 [likely]. But nobody added it once the war started, and the war happened inside the
 gap.
@@ -182,8 +182,7 @@ V.
 [^1]: Archive counts from Microsoft Planetary Computer (Sentinel-1 GRD) and NASA's
     Alaska Satellite Facility search API, 16 December 2026. Method and tables:
     `sudan_radar/docs/radar_blind_spot.md`. The 6 April 2025 date is from Planetary
-    Computer, rechecked 17 December 2026; NASA's copy, searched on 16 December, listed
-    18 April 2025 as its first image, and could not be rechecked (`gapwatch/VALIDATION.md`).
+    Computer, rechecked 26 December 2026.
 [^2]: ESA, Sentinel-1 mission status talk (Potin and others), Living Planet Symposium,
     25 May 2022: Sentinel-1B unavailable from 23 December 2021, recovery attempts
     unsuccessful (slides 4 and 5), Sentinel-1A "close to its max. capacity" (slide 7).
@@ -231,8 +230,6 @@ V.
 [^17]: ESA, Sentinel-1 mission status talk (Potin first of nine ESA authors), Living
     Planet Symposium, 25 May 2022, slides 7 and 8. https://earth.esa.int/living-planet-symposium-2022-presentations/25.05.Wednesday/Bangkok/1330-1510/01_Potin.pdf
     Read on 16 December 2026.
-[^8]: Corey Scher and Jamon Van Den Hoek, "Active InSAR monitoring of building
-    damage in Gaza during the Israel-Hamas War", arXiv 2506.14730, 2025.
 [^18]: `gapwatch` one-satellite comparison, `gapwatch/ledger/world/one_satellite.csv`:
     share of each country's 0.25 degree squares with no Sentinel-1 pass, and with fewer
     than three, in a quarter, first half of 2016 against 2023, Microsoft Planetary

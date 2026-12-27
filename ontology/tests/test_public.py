@@ -117,3 +117,17 @@ def test_added_countries_match_the_world_ledger(kit):
         w = world[(r["iso3"], r["period"])]
         assert r["sentinel1_share_under_3_passes"] == float(w["share_below_minimum"])
         assert not [k for k in r if k.endswith("_passes") and "median" not in k and "share" not in k]  # counts of the search box
+
+
+def test_answer_says_yes_when_radar_was_watching_and_keeps_small_shares():
+    """Same question and words as the site's lookup: "Yes" means free radar could see."""
+    row = {"name": "Testland", "period": "2024 Q1", "sentinel1_dark": False,
+           "sentinel1_share_under_3_passes": 0.003, "nisar_share_under_3_passes": None}
+    text = Toolkit.sentence(row)
+    assert text.startswith("Yes. Free Sentinel-1 radar could see Testland") and "0.3% of its land" in text
+    dark = Toolkit.sentence(dict(row, sentinel1_dark=True, sentinel1_share_under_3_passes=0.6,
+                                       nisar_share_under_3_passes=0.0))
+    assert dark.startswith("Not well. Free Sentinel-1 radar was dark over Testland") and "60% of its land" in dark
+    assert dark.endswith("NISAR left 0% of the land under 3.")
+    js = (ROOT / "site/static/lookup.js").read_text(encoding="utf-8")
+    assert '"Yes. Free Sentinel-1 radar could see "' in js and '"Not well. Free Sentinel-1 radar was dark over "' in js

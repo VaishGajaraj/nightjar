@@ -7,7 +7,7 @@
   "question": "Which Indo-Pacific seas did Europe's free radar satellite, the main free source for spotting ships, picture fewer than three times in three months?",
   "finding": {
     "text": "About half of the South China Sea's sea squares had fewer than three passes a quarter in every period: 53% on average in 2019 to 2021 and 52% in 2022 to 2024. Around the Spratly Islands it was 79%, and around the Paracels 98% to 100%. The North Sea, the control, was never dark. When Sentinel-1B failed, the waters around the Solomon Islands lost the most, from 54% to 99%; around Guam, already 73%, it reached 90%.",
-    "short": "About half of the South China Sea, and 79% of the Spratly area, got fewer than three free radar passes a quarter, before and after the 2022 satellite loss.",
+    "short": "About half of the South China Sea, and 79% of the Spratly area, got fewer than three free radar pictures every three months, before and after the 2022 satellite loss.",
     "label": "confirmed",
     "scope": "for this archive",
     "from": "gapwatch/ledger/sea/README.md"
@@ -15,10 +15,10 @@
   "notices": [
     {"kind": "corrected", "date": "2026-12-19", "from": "gapwatch/ledger/sea/README.md", "text": "This page said the waters around Guam and the Solomon Islands lost the most when Sentinel-1B failed. The Solomon Islands did (54% to 99%), but Guam's rise (73% to 90%) was smaller than the Korea Strait's, the Sea of Japan's and the East China Sea's."}
   ],
-  "checked": "2026-12-23",
+  "checked": "2026-12-27T00:33Z",
   "caveats": [
     "This counts where the satellite looked, not where ships were.",
-    "One archive only. NASA's copy could not be reached, and the two copies have not been compared at sea.",
+    "One archive only. The two copies have been compared at one reef only, where they agreed.",
     "Zones are rough boxes drawn for this study, not legal or claimed borders. Open ocean in the corners of a box pushes its share up.",
     "Not counted: Sentinel-1's open-ocean wave setting, NISAR, Japan's radar satellites and commercial radar.",
     "Results are by zone only. No locations are published."
@@ -111,6 +111,7 @@
       "row_label": "Sea zone",
       "legend": "Share of sea squares with fewer than three passes",
       "title": "Share of each sea zone with fewer than three free radar passes, by quarter",
+      "notice": "Around the Paracels 98% to 100% of the sea was dark. The North Sea, the control, never was.",
       "caption": "One row per zone, one column per quarter, darkest zones first. A stronger blue means more of the zone got fewer than three passes."
     }
   ],

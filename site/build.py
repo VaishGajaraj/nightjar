@@ -38,7 +38,7 @@ import subprocess
 import sys
 import urllib.request
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent
@@ -51,10 +51,11 @@ LABELS = ("confirmed", "likely", "unverified")
 # A notice tells a reader of an old link that the page changed after a check.
 NOTICE_KINDS = {"corrected": "Corrected", "retired": "Part retired"}
 DAY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+CHECKED = re.compile(r"^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}Z)?$")  # a day, or a UTC time for a same-day re-read
 # The same words tools/check_real_data.py looks for (a test holds the two together).
 MADE_UP = re.compile(r"(?<![a-z])(simulat\w*|synthetic\w*|made[- ]up|fake\w*|fabricat\w*|dummy|mock(?:ed|s|ing|_\w+)?)\b", re.I)
 NUMBER = re.compile(r"(?<![\w.])(\d[\d,]*(?:\.\d+)?)")
-NE_110M = ("https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/"
+NE_110M = ("https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/"
            "geojson/ne_110m_admin_0_countries.geojson")
 # Bins for shares (0 to 1). The 25% edge is the ledgers' own "dark spell" rule.
 SHARE_EDGES = (0.05, 0.10, 0.25, 0.50, 0.75)
@@ -91,6 +92,20 @@ def git(*args: str) -> str:
     return answer
 
 
+def git_ok(*args: str) -> bool:
+    """Whether a git command succeeds, such as ``merge-base --is-ancestor A B``."""
+    key = ("ok?",) + args
+    if GIT_ANSWERS is not None and key in GIT_ANSWERS:
+        return GIT_ANSWERS[key] == "yes"
+    try:
+        ok = subprocess.run(["git", *args], cwd=ROOT, capture_output=True).returncode == 0
+    except FileNotFoundError:
+        ok = False
+    if GIT_ANSWERS is not None:
+        GIT_ANSWERS[key] = "yes" if ok else "no"
+    return ok
+
+
 @dataclass
 class FileStamp:
     path: str
@@ -121,18 +136,50 @@ def history(paths: list[str], limit: int = 6) -> list[dict]:
     return rows
 
 
-def stale_docs(view: dict, docs: list[str]) -> list[dict]:
-    """Cited documents changed in a commit after the view file, and after the view's
-    ``checked`` day. Such a page may now say something its sources no longer do. When the
-    ``checked`` day is already in the committed view, the check was made before that commit,
-    so a document changed later on the same day counts too."""
+def checked_since(rel: str) -> tuple[str, str]:
+    """The commit that set the view's current ``checked`` value (or created the view, when
+    it has none), and its time. A later edit that leaves ``checked`` alone, such as a rename
+    or a new caption, does not count as re-reading the sources."""
 
-    view_ts = git("log", "-1", "--format=%ct", "--", f"site/views/{view['id']}.json")
-    if not view_ts:
+    history = git("log", "--format=%H|%ct", "--", rel).splitlines()
+    if not history:
+        return "", ""
+
+    def checked_at(commit: str) -> str:
+        try:
+            return json.loads(git("show", f"{commit}:{rel}") or "{}").get("checked", "")
+        except ValueError:
+            return ""
+
+    commit, since = history[0].split("|")
+    current = checked_at(commit)
+    for line in history[1:]:
+        older, ts = line.split("|")
+        if checked_at(older) != current:
+            break
+        commit, since = older, ts
+    return commit, since
+
+
+def stale_docs(view: dict, docs: list[str]) -> list[dict]:
+    """Cited documents that changed after the page was last checked against them. Such a
+    page may now say something its sources no longer do.
+
+    When the page's ``checked`` value is committed, the question is whether the commit that
+    set it already held the document as it is now: if the document's last change is not in
+    that commit's history, nobody checking the page saw it. This holds however the work was
+    merged, and whatever dates the commits carry (a change written on another branch on
+    Monday and merged on Wednesday keeps Monday's date). When ``checked`` has just been
+    changed and is not yet committed, it is compared by date: a day, or a UTC time such as
+    2026-12-24T21:30Z for a second read on the same day."""
+
+    rel_view = f"site/views/{view['id']}.json"
+    check_commit, _ = checked_since(rel_view)
+    if not check_commit:
         return []
     checked = view.get("checked", "")
     try:
-        committed = json.loads(git("show", f"HEAD:site/views/{view['id']}.json") or "{}").get("checked", "")
+        committed = json.loads(git("show", f"HEAD:{rel_view}") or "{}").get("checked", "")
     except ValueError:
         committed = ""
     out = []
@@ -141,14 +188,20 @@ def stale_docs(view: dict, docs: list[str]) -> list[dict]:
         if not line:
             continue
         ts, day, commit = line.split("|")
-        if int(ts) > int(view_ts) and (not checked or day > checked or (day == checked == committed)):
+        if checked == committed:
+            seen = commit == check_commit or git_ok("merge-base", "--is-ancestor", commit, check_commit)
+        elif "T" in checked:  # a time of day: anything committed after it was not read
+            seen = int(ts) <= int(datetime.strptime(checked, "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc).timestamp())
+        else:
+            seen = day <= checked
+        if not seen:
             out.append({"path": rel, "date": day, "commit": commit})
     return out
 
 
 def human_date(day: str) -> str:
     try:
-        d = date.fromisoformat(day)
+        d = date.fromisoformat(day[:10])
     except ValueError:
         return day
     return f"{d.day} {d.strftime('%b')} {d.year}"
@@ -774,6 +827,7 @@ class WorldMap:
     def __init__(self, cache: Path, enabled: bool = True) -> None:
         self.paths: dict[str, str] = {}
         self.names: dict[str, str] = {}
+        self.boxes: dict[str, tuple] = {}  # code -> (x0, y0, x1, y1, Natural Earth's UN subregion)
         self.error = ""
         self.top, self.bottom = 400.0, 0.0  # vertical extent of the land drawn, to crop the frame
         if not enabled:
@@ -817,6 +871,35 @@ class WorldMap:
                         d.append("M" + "L".join(f"{x:g},{y:g}" for x, y in pts) + "Z")
             self.paths[code] = "".join(d)
             self.names[code] = props.get("NAME", code)
+            xs = [float(v) for part in d for v in re.findall(r"[ML](-?[\d.]+),", part)]
+            ys = [float(v) for part in d for v in re.findall(r",(-?[\d.]+)", part)]
+            if xs:
+                self.boxes[code] = (min(xs), min(ys), max(xs), max(ys), props.get("SUBREGION", ""))
+
+    # Natural Earth's UN subregions, grouped; the US and its allies' Asia-Pacific first
+    REGIONS = {"East and Southeast Asia": ("Eastern Asia", "South-Eastern Asia"),
+               "Australia and the Pacific islands": ("Melanesia", "Australia and New Zealand"),
+               "South and Central Asia": ("Southern Asia", "Central Asia"),
+               "North and West Africa": ("Northern Africa", "Western Africa"),
+               "Central and East Africa": ("Middle Africa", "Eastern Africa"),
+               "South America": ("South America",),
+               "Central America and the Caribbean": ("Central America", "Caribbean")}
+
+    def regions(self, width: float) -> dict[str, list[float]]:
+        """A box around each region, for the map's region buttons. A country wider than two
+        fifths of the map (Russia, or one that crosses the date line) would stretch its
+        region's box across the world, so it is left out of the box, not off the map."""
+
+        out = {}
+        for label, members in self.REGIONS.items():
+            boxes = [b for b in self.boxes.values() if b[4] in members and b[2] - b[0] < width * 0.4]
+            if not boxes:
+                continue
+            x0, y0 = min(b[0] for b in boxes), min(b[1] for b in boxes)
+            x1, y1 = max(b[2] for b in boxes), max(b[3] for b in boxes)
+            pad = 0.04 * max(x1 - x0, y1 - y0)
+            out[label] = [round(x0 - pad, 1), round(y0 - pad, 1), round(x1 - x0 + 2 * pad, 1), round(y1 - y0 + 2 * pad, 1)]
+        return out
 
     def render(self, chart: dict, data: Dataset, names: Names) -> tuple[str, list[str], list[list]]:
         iso_col, period_col, val_col = chart["iso3"], chart["period"], chart["value"]
@@ -846,7 +929,8 @@ class WorldMap:
             parts.append(f'<path class="country {cls}" data-iso="{esc(code)}" data-name="{esc(name)}" d="{d}"'
                          f' data-tip="{esc(tip)}"><title>{esc(tip)}</title></path>')
         parts.append("</svg>")
-        payload = {"periods": periods, "format": kind, "values": by_period, "default": default}
+        payload = {"periods": periods, "format": kind, "values": by_period, "default": default,
+                   "regions": self.regions(866)}
         control = ""
         if len(periods) > 1:
             control = (f'<div class="period-control"><label>Quarter <output>{esc(default)}</output>'
@@ -854,7 +938,8 @@ class WorldMap:
                        f' step="1" aria-label="Quarter shown on the map"></label>'
                        f'<button type="button" class="play" aria-pressed="false">Play</button></div>')
         missing = sorted(set(self.paths) - set().union(*[set(v) for v in by_period.values()]))
-        note = (f'<p class="note">Hatched: no number here ({len(missing)} map outlines). '
+        note = (f'<p class="note">Use + and − to zoom, or double-click a place; drag to move a zoomed map. '
+                f'Hatched: no number here ({len(missing)} map outlines). '
                 'Outlines: Natural Earth 110m (public domain), drawn at build time and not stored in the repository.</p>')
         out = (f'<div class="map-wrap" data-map=\'{esc(json.dumps(payload, separators=(",", ":")))}\'>'
                f'{control}' + scroll_box("".join(parts), chart["title"] + ", scrolls sideways") + f'</div>{note}'
@@ -960,13 +1045,32 @@ def stat_value(item: dict, datasets: dict[str, Dataset]):
     return pick[agg](values)
 
 
+def stat_where(item: dict, data: Dataset) -> str:
+    """Where in which file a tile's number is, so a reader can find it: the file at its
+    commit, the column, and the rows it was taken from."""
+
+    files = " and ".join(f'<a href="{{repo}}/blob/{st.commit}/{esc(st.path)}"><code>{esc(st.path)}</code></a>'
+                         for st in data.stamps)
+    col = item.get("col", "")
+    where = ", ".join(f"{k} = {v}" for k, v in item.get("where", {}).items())
+    how = {"sum": "the total of", "mean": "the average of", "median": "the middle value of", "max": "the largest value in",
+           "min": "the smallest value in", "count": "the number of rows with a value in", "count_distinct": "how many different values in"}.get(item.get("agg", ""), "")
+    part = f", {how} column <code>{esc(col)}</code>" if how else (f", column <code>{esc(col)}</code>" if col else "")
+    if "ratio" in item:
+        r = item["ratio"]
+        part = (f", {how or esc(item.get('agg', ''))} over <code>{esc(r['by'])}</code> of the total of "
+                f"<code>{esc(r['num'])}</code> divided by the total of <code>{esc(r['den'])}</code>")
+    rows = f" where {esc(where)}" if where else ""
+    return f"{files}{part}{rows}"
+
+
 def render_stats(items: list[dict], datasets: dict[str, Dataset]) -> str:
     tiles = []
     for item in items:
         value = stat_value(item, datasets)
         tiles.append(f'<div class="stat"><p class="stat-value">{esc(fmt(value, item.get("format", "auto")))}</p>'
                      f'<p class="stat-label">{esc(item["label"])}</p>'
-                     f'<p class="stat-source">From <code>{esc(datasets[item["dataset"]].path)}</code></p></div>')
+                     f'<p class="stat-source">From {stat_where(item, datasets[item["dataset"]])}</p></div>')
     return f'<div class="stats">{"".join(tiles)}</div>'
 
 
@@ -977,6 +1081,32 @@ def source_line(data: Dataset) -> str:
     word = "Files" if len(data.stamps) > 1 else "File"
     return (f'<p class="source">Source: {upstream}{word} {files}, last changed {esc(human_date(data.stamp.date))}'
             f' (<code>{esc(data.stamp.commit[:7])}</code>).</p>')
+
+
+def link_terms(text_html: str, terms: list[dict], href: str) -> str:
+    """Link the first use of each site term in already-escaped text to its plain definition
+    on the how-to-read page. Matches whole words only and never inside a tag or a link."""
+
+    used: set[str] = set()
+    pats = sorted(((w, t) for t in terms for w in t.get("match", [])), key=lambda wt: -len(wt[0]))
+    if not pats:
+        return text_html
+    rx = re.compile(r"<a\b.*?</a>|<[^>]+>|(?<![\w-])(" + "|".join(re.escape(w) for w, _ in pats) + r")(?![\w-])",
+                    re.IGNORECASE | re.DOTALL)
+    by_word = {w.lower(): t for w, t in pats}
+
+    def sub(m: re.Match) -> str:
+        word = m.group(1)
+        if word is None:
+            return m.group(0)
+        t = by_word[word.lower()]
+        if t["id"] in used:
+            return word
+        used.add(t["id"])
+        return (f'<a class="term" href="{href}#t-{esc(t["id"])}" '
+                f'title="{esc(t["means"])}">{word}</a>')
+
+    return rx.sub(sub, text_html)
 
 
 def data_table_details(headers: list[str], rows: list[list], label: str = "Show the numbers as a table") -> str:
@@ -995,13 +1125,31 @@ def numbers_in(text: str) -> set[str]:
     return {m.replace(",", "") for m in NUMBER.findall(text)}
 
 
-def check_prose(view: dict, docs_text: str) -> None:
-    """Every number written in a view's prose must appear in a document the view cites."""
+def check_prose(view: dict, docs_text: str, finding_text: str | None = None) -> None:
+    """Every number written in a view's prose must appear in a document the view cites. The
+    finding's own numbers (its text, short line and scope) must appear in the one document
+    it says it is from, so a headline figure can't lean on a number that only turns up in
+    a method note."""
 
     corpus = numbers_in(docs_text)
+    if finding_text is not None:
+        own = numbers_in(finding_text)
+        for key in ("text", "short", "scope"):
+            for number in numbers_in(view["finding"].get(key, "")):
+                short = number.rstrip("0").rstrip(".") if "." in number else number
+                if number not in own and short not in own:
+                    raise ViewError(f"view {view['id']}: the number {number} in the finding's {key} is not in"
+                                    f" {view['finding']['from']}, the document the finding is from")
+        # a chart's "what to notice" line is a claim too: held to the finding's own document
+        for chart in view.get("charts", []):
+            for number in numbers_in(chart.get("notice", "")):
+                short = number.rstrip("0").rstrip(".") if "." in number else number
+                if number not in own and short not in own:
+                    raise ViewError(f"view {view['id']}: the number {number} in the notice above "
+                                    f"{chart['title'][:40]!r} is not in {view['finding']['from']}")
     fields = [view["title"], view.get("question", ""), view["finding"]["text"], view["finding"].get("short", ""),
               view["finding"].get("scope", ""), view.get("waiting_for", ""), *view.get("caveats", [])]
-    fields += [" ".join(str(c.get(k, "")) for k in ("title", "caption", "legend", "marker_label")) for c in view.get("charts", [])]
+    fields += [" ".join(str(c.get(k, "")) for k in ("title", "notice", "caption", "legend", "marker_label")) for c in view.get("charts", [])]
     fields += [t.get("title", "") + " " + t.get("caption", "") for t in view.get("tables", [])]
     fields += [s["label"] for s in view.get("stats", []) + view.get("checks", [])]
     fields += [n["text"] for n in view.get("notices", [])]
@@ -1022,7 +1170,7 @@ KEYS = {
              "datasets", "stats", "checks", "charts", "tables", "method", "sources", "waiting_for"},
     "datasets": {"id", "path", "table", "records", "rows", "filter", "derive", "aggregate", "melt", "then_derive", "columns",
                  "source", "note"},
-    "charts": {"type", "dataset", "title", "caption", "legend", "format", "label_width", "row", "col", "row_label",
+    "charts": {"type", "dataset", "title", "notice", "caption", "legend", "format", "label_width", "row", "col", "row_label",
                "rows_min_peak", "sort", "x", "y", "x_label", "y_label", "y_max", "facet", "facet_label", "series",
                "series_label", "markers", "marker_x", "marker_match", "marker_label", "category", "category_label",
                "value", "value_label", "group", "group_label", "x_max", "iso3", "period", "default_period"},
@@ -1079,18 +1227,38 @@ def latest_notice(view: dict) -> dict | None:
 
 # ---------------------------------------------------------------- pages
 
-def page(title: str, body: str, config: dict, depth: int = 0, description: str = "") -> str:
+def page(title: str, body: str, config: dict, depth: int = 0, description: str = "", path: str = "",
+         preview: str = "", image: str = "") -> str:
+    """One HTML page. ``path`` is where it is served from the site's root; with it the page
+    carries a canonical address and the tags that chat apps and social sites read to show a
+    link preview (title and ``preview``, which defaults to ``description``)."""
+
     up = "../" * depth
+    meta = ""
+    if path:
+        url = f"{pages_url(config['repo'])}/{'' if path == 'index.html' else path}"
+        said = preview or description or config["tagline"]
+        meta = (f'\n<link rel="canonical" href="{esc(url)}">'
+                f'\n<meta property="og:type" content="website">'
+                f'\n<meta property="og:site_name" content="{esc(config["title"])}">'
+                f'\n<meta property="og:title" content="{esc(title)}">'
+                f'\n<meta property="og:description" content="{esc(said)}">'
+                f'\n<meta property="og:url" content="{esc(url)}">'
+                + (f'\n<meta property="og:image" content="{esc(pages_url(config["repo"]))}/{esc(image)}">'
+                   f'\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">'
+                   f'\n<meta property="og:image:alt" content="{esc(title)}: {esc(said)}">'
+                   f'\n<meta name="twitter:card" content="summary_large_image">'
+                   if image and config.get("og") else '\n<meta name="twitter:card" content="summary">'))
     data_link = f'<a href="{up}data.html">Lookup and data</a>' if config.get("public") else ""
     nav = (f'<a href="{up}index.html">All findings</a>{data_link}<a href="{up}how-to-read.html">How to read this</a>'
-           f'<a href="{esc(config['repo_url'])}">Code and data</a>')
+           f'<a href="{up}corrections.html">Corrections</a><a href="{esc(config['repo_url'])}">Code and data</a>')
     return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)} | {esc(config["title"])}</title>
-<meta name="description" content="{esc(description or config["tagline"])}">
+<meta name="description" content="{esc(description or config["tagline"])}">{meta}
 <link rel="stylesheet" href="{up}static/site.css">
 </head>
 <body>
@@ -1113,6 +1281,98 @@ No position of a person, village or site is published here.</p>
 </body>
 </html>
 """
+
+
+EVIDENCE: dict | None = None
+
+
+def evidence_registry() -> dict:
+    """site/evidence.json: for each data file, the code that wrote it, the record of where its
+    inputs came from, where the rebuild steps are written and any gap in that chain."""
+
+    global EVIDENCE
+    if EVIDENCE is None:
+        path = SITE / "evidence.json"
+        EVIDENCE = json.loads(path.read_text(encoding="utf-8"))["files"] if path.exists() else {}
+    return EVIDENCE
+
+
+def evidence_for(rel: str) -> dict:
+    entry = evidence_registry().get(rel)
+    if entry is None:
+        return {"made_by": [], "record": None, "rebuild": None, "missing": True,
+                "gaps": ["Not yet traced: which code wrote this file and where its inputs came from."]}
+    for ref in entry.get("made_by", []) + [r for r in (entry.get("record"), (entry.get("rebuild") or {}).get("doc")) if r]:
+        if not (ROOT / ref).exists():
+            raise ViewError(f"site/evidence.json: {rel} points to {ref}, which does not exist")
+    return entry
+
+
+EVIDENCE_STATES = {"holds": "Holds", "corrected": "Corrected", "weak": "Weak: read the doubts",
+                   "failed-test": "A test that failed, reported as failed", "withdrawn": "Withdrawn"}
+
+
+def evidence_claims(vid: str) -> list[dict]:
+    """The records in evidence/*.json that name this page: each claim, how it stands, and
+    whether a second method checked it. The page links each one to evidence/README.md."""
+
+    out = []
+    for path in sorted((ROOT / "evidence").glob("*.json")):
+        for c in json.loads(path.read_text(encoding="utf-8")).get("claims", []):
+            if vid in (c.get("pages") or []) and c.get("verdict") != "withdrawn":
+                out.append(c)
+    return out
+
+
+def render_claims(vid: str, repo: str, commit: str) -> str:
+    items = []
+    for c in evidence_claims(vid):
+        slug = re.sub(r"[^\w\- ]", "", c["claim"].lower()).replace(" ", "-")  # as tools/evidence.py writes it
+        second = "checked a second way" if c["second_check"]["independent"] else "one method only"
+        items.append(f'<li><a href="{repo}/blob/{commit}/evidence/README.md#{esc(slug)}">{esc(c["claim"])}</a> '
+                     f'<span class="claim-state">{esc(EVIDENCE_STATES.get(c["verdict"], c["verdict"]))}; {second}.</span></li>')
+    if not items:
+        return '<p class="note">No claim on this page has a record in the evidence folder yet.</p>'
+    return f'<ul class="claims">{"".join(items)}</ul>'
+
+
+def pinned(repo: str, rel: str, line: int | None = None) -> str:
+    """A link to a file as it stands at the commit that last changed it."""
+    st = stamp(rel)
+    anchor = f"#L{line}" if line else ""
+    return f'<a href="{repo}/blob/{st.commit}/{esc(rel)}{anchor}"><code>{esc(rel)}</code></a>'
+
+
+def render_evidence(datasets: list, repo: str) -> tuple[str, int]:
+    """One entry per data file on the page: file, code, source record, rebuild steps, gaps.
+    Returns the HTML and how many gaps it shows."""
+
+    seen: set[str] = set()
+    items, gaps = [], 0
+    for d in datasets:
+        for st in d.stamps:
+            if st.path in seen:
+                continue
+            seen.add(st.path)
+            e = evidence_for(st.path)
+            if e.get("by_hand"):
+                code = "Made by hand, not by code."
+            elif e["made_by"]:
+                code = "Written by " + " and ".join(pinned(repo, m) for m in e["made_by"]) + "."
+            else:
+                code = 'Code that wrote it: <span class="gap-word">not recorded.</span>'
+            record = (f"Source record: {pinned(repo, e['record'])}." if e.get("record")
+                      else 'Source record: <span class="gap-word">none committed.</span>')
+            rb = e.get("rebuild")
+            rebuild = f" Rebuild steps: {pinned(repo, rb['doc'], rb.get('line'))}." if rb else ""
+            gap_list = "".join(f'<li><strong>Gap:</strong> {esc(g)}</li>' for g in e.get("gaps", []))
+            gaps += len(e.get("gaps", []))
+            gap_html = f'<ul class="gaps" aria-label="Gaps in the record">{gap_list}</ul>' if gap_list else ""
+            items.append(f'<li><p><a href="{repo}/blob/{st.commit}/{esc(st.path)}"><code>{esc(st.path)}</code></a> '
+                         f'<span class="hash" title="SHA-256 of the file">sha256 {esc(st.sha256[:12])}</span>, '
+                         f'last changed {esc(human_date(st.date))}.</p>'
+                         f'<p>{code} {record}{rebuild}</p>{gap_html}</li>')
+    return "".join(items), gaps
 
 
 def render_downloads(vid: str, datasets: list, repo: str) -> str:
@@ -1150,6 +1410,7 @@ class BuiltView:
     as_of: str
     files: list[dict] = field(default_factory=list)
     stale: list[dict] = field(default_factory=list)
+    untraced: list[str] = field(default_factory=list)  # data files with no entry in site/evidence.json
 
 
 def whole_datasets(view: dict, names: Names, datasets: dict[str, Dataset]) -> dict[str, Dataset]:
@@ -1183,15 +1444,17 @@ def build_view(view: dict, names: Names, world: WorldMap, config: dict) -> Built
         raise ViewError(f"view {vid}: the finding needs a label, one of {', '.join(LABELS)}")
     check_keys(view)
     check_notices(view)
-    if "checked" in view and not DAY.match(str(view["checked"])):
-        raise ViewError(f"view {vid}: checked must be YYYY-MM-DD, not {view['checked']!r}")
+    if "checked" in view and not CHECKED.match(str(view["checked"])):
+        raise ViewError(f"view {vid}: checked must be YYYY-MM-DD or YYYY-MM-DDTHH:MMZ, not {view['checked']!r}")
+    if "T" in str(view.get("checked", "")) and view["checked"] > datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"):
+        raise ViewError(f"view {vid}: checked {view['checked']} is in the future; it would hide later changes")
     docs = cited_docs(view)
     docs_text = ""
     for rel in docs:
         if not (ROOT / rel).exists():
             raise ViewError(f"view {vid}: cites {rel}, which does not exist")
         docs_text += (ROOT / rel).read_text(encoding="utf-8") + "\n"
-    check_prose(view, docs_text)
+    check_prose(view, docs_text, (ROOT / view["finding"]["from"]).read_text(encoding="utf-8"))
 
     datasets: dict[str, Dataset] = {}
     missing: list[str] = []
@@ -1213,6 +1476,7 @@ def build_view(view: dict, names: Names, world: WorldMap, config: dict) -> Built
             blocks.append(render_stats(view["stats"], whole))
         for item in view.get("checks", []):
             stat_value(item, whole)  # a check that no longer computes fails the build
+    toc: list[tuple[str, str]] = []
     for n, chart in enumerate(view.get("charts", [])):
         data = datasets.get(chart["dataset"])
         if data is None:
@@ -1227,13 +1491,19 @@ def build_view(view: dict, names: Names, world: WorldMap, config: dict) -> Built
             body, headers, table = world.render(chart, data, names)
         else:
             raise ViewError(f"view {vid}: unknown chart type {chart['type']!r}")
-        caption = f'<p class="caption">{esc(chart["caption"])}</p>' if chart.get("caption") else ""
+        caption = (f'<p class="chart-notice"><strong>What to notice:</strong> '
+                   f'{link_terms(esc(chart["notice"]), config.get("terms", []), "../how-to-read.html")}</p>'
+                   if chart.get("notice") else "")
+        caption += f'<p class="caption">{esc(chart["caption"])}</p>' if chart.get("caption") else ""
+        toc.append((f"{vid}-chart-{n + 1}", chart["title"]))
         blocks.append(f'<figure class="chart-figure" id="{esc(vid)}-chart-{n + 1}"><h2 class="figure-title">{esc(chart["title"])}</h2>'
                       f'{caption}{body}{data_table_details(headers, table)}{source_line(data)}</figure>')
     for n, spec in enumerate(view.get("tables", [])):
         data = datasets.get(spec["dataset"])
         if data is not None:
-            blocks.append(render_table(spec, data, f"{vid}-table-{n + 1}"))
+            toc.append((f"{vid}-table-{n + 1}-fig", spec["title"]))
+            blocks.append(render_table(spec, data, f"{vid}-table-{n + 1}").replace(
+                '<figure class="table-figure">', f'<figure class="table-figure" id="{esc(vid)}-table-{n + 1}-fig">', 1))
 
     stamps = [st for d in datasets.values() for st in d.stamps] + [stamp(rel) for rel in docs]
     as_of = max((s.date for s in stamps if s.date != "uncommitted"), default="uncommitted")
@@ -1246,6 +1516,12 @@ def build_view(view: dict, names: Names, world: WorldMap, config: dict) -> Built
                                                    if s.get("url") else "") + "</li>"
                       for s in view.get("sources", []))
     downloads = render_downloads(vid, list(datasets.values()), repo)
+    evidence, gap_count = render_evidence(list(datasets.values()), repo)
+    why = config.get("recheck", {}).get(vid)
+    recheck_html = (f'<p class="recheck"><strong>Recheck pending:</strong> {esc(why)}. Until its numbers and '
+                    'source are checked again, this page stays off the public site.</p>' if why else "")
+    gap_note = (f"Gaps found in this record: {gap_count}. Each is listed under its file." if gap_count
+                else "No gap is known in this record.")
     changelog = "".join(f'<li><time datetime="{esc(c["date"])}">{esc(human_date(c["date"]))}</time> '
                         f'<a href="{repo}/commit/{esc(c["commit"])}">{esc(c["subject"])}</a></li>' for c in changes)
     status = "waiting" if missing else "live"
@@ -1267,8 +1543,8 @@ def build_view(view: dict, names: Names, world: WorldMap, config: dict) -> Built
 <div class="view-grid">
 <section class="finding" aria-labelledby="finding-h">
 <h2 id="finding-h" class="kicker">What we found</h2>
-<p>{badge(finding["label"], finding.get("scope", ""))}</p>
-<p class="finding-text">{esc(finding["text"])}</p>
+<p>{badge(finding["label"], finding.get("scope", ""))}</p>{recheck_html}
+<p class="finding-text">{link_terms(esc(finding["text"]), config.get("terms", []), "../how-to-read.html")}</p>
 <p class="finding-from">Stated in <a href="{repo}/blob/{config["commit"]}/{esc(finding["from"])}"><code>{esc(finding["from"])}</code></a>.
 Data as of {esc(human_date(as_of))}.{checked_html}</p>
 </section>
@@ -1277,6 +1553,7 @@ Data as of {esc(human_date(as_of))}.{checked_html}</p>
 <ul>{caveats}</ul>
 </aside>
 </div>
+{on_this_page(toc)}
 {"".join(blocks)}
 <section class="provenance" aria-labelledby="prov-h">
 <h2 id="prov-h">How we got this</h2>
@@ -1287,9 +1564,27 @@ Data as of {esc(human_date(as_of))}.{checked_html}</p>
 <div><h3>Changes</h3>{stale_html}<ul class="changelog">{changelog}</ul></div>
 </div>
 </section>
+<section class="cite" aria-labelledby="cite-h">
+<h2 id="cite-h">Cite this page</h2>
+<p class="note">The page and its data can change. This names the exact version you read.</p>
+<blockquote class="citation">Nightjar, &ldquo;{esc(view["title"])}&rdquo;, data as of {esc(human_date(as_of))}, built from commit
+<code>{esc(config["commit"][:7])}</code>. {esc(pages_url(config["repo"]))}/views/{esc(vid)}.html.
+Code and data at that commit: <a href="{repo}/tree/{esc(config["commit"])}">{repo}/tree/{esc(config["commit"][:7])}</a>.</blockquote>
+</section>
+<section class="evidence" aria-labelledby="evidence-h">
+<h2 id="evidence-h">Evidence chain</h2>
+<h3>The claims on this page, and their records</h3>
+<p class="note">Each record runs from the sentence to the original source, with its web address and the day it was read.</p>
+{render_claims(vid, repo, config["commit"])}
+<h3>The files this page reads</h3>
+<p class="note">For each file this page reads: the code that wrote it, the record of where its inputs came from,
+and where the steps to rebuild it are written. Links open each file as it was at the commit shown. {gap_note}</p>
+<ul class="chain">{evidence}</ul>
+</section>
 </article>
 """
-    page_html = page(view["title"], body, config, depth=1, description=view["question"]).replace("{repo}", repo)
+    page_html = page(view["title"], body, config, depth=1, description=view["question"],
+                     path=f"views/{view['id']}.html", preview=view["finding"].get("short") or view["finding"]["text"], image=f"og/{view['id']}.png").replace("{repo}", repo)
     files = []
     for d in datasets.values():
         buffer = io.StringIO()
@@ -1297,13 +1592,24 @@ Data as of {esc(human_date(as_of))}.{checked_html}</p>
         writer.writeheader()
         writer.writerows(d.rows)
         files.append({"name": f"{d.id}.csv", "text": buffer.getvalue(), "stamp": d.stamp.as_dict(), "files": [st.as_dict() for st in d.stamps]})
-    return BuiltView(view, page_html, status, as_of, files, stale)
+    untraced = sorted({st.path for d in datasets.values() for st in d.stamps if st.path not in evidence_registry()})
+    return BuiltView(view, page_html, status, as_of, files, stale, untraced)
 
 
 def pages_url(repo: str) -> str:
     """Where GitHub Pages serves a project site: "Owner/name" -> https://owner.github.io/name."""
     owner, name = repo.split("/", 1)
     return f"https://{owner.lower()}.github.io/{name}"
+
+
+def on_this_page(toc: list[tuple[str, str]]) -> str:
+    """A short list of links to each chart and table, then the record sections, so a long
+    page can be read in pieces, above all on a phone."""
+
+    links = [(i, t) for i, t in toc] + [("prov-h", "How we got this"), ("evidence-h", "Evidence chain"),
+                                        ("cite-h", "Cite this page")]
+    items = "".join(f'<li><a href="#{esc(i)}">{esc(t)}</a></li>' for i, t in links)
+    return f'<nav class="on-page" aria-label="On this page"><p class="kicker">On this page</p><ol>{items}</ol></nav>'
 
 
 def group_anchor(group: str) -> str:
@@ -1321,6 +1627,8 @@ def index_page(built: list[BuiltView], config: dict) -> str:
         for b in sorted(groups.get(group, []), key=lambda b: (b.view.get("order", 99), b.view["id"])):
             v = b.view
             state = ('<span class="state waiting">waiting for data</span>' if b.status == "waiting" else "")
+            if v["id"] in config.get("recheck", {}):
+                state += '<span class="state waiting">recheck pending</span>'
             note = latest_notice(v)
             if note:
                 state += (f'<span class="state {esc(note["kind"])}">{esc(NOTICE_KINDS[note["kind"]].lower())} '
@@ -1335,36 +1643,77 @@ def index_page(built: list[BuiltView], config: dict) -> str:
             jumps.append(f'<li><a href="#{anchor}">{esc(group)}</a> <span class="count">{len(cards)} page{"s" if len(cards) > 1 else ""}</span></li>')
             sections.append(f'<section class="group" id="{anchor}" aria-labelledby="{anchor}-h">'
                             f'<h2 id="{anchor}-h">{esc(group)}</h2><ul class="cards">{"".join(cards)}</ul></section>')
+    lead = next((b for b in built if b.view["id"] == config.get("lead")), None)
+    lead_html = ""
+    if lead is not None:
+        lv = lead.view
+        lead_html = f"""<div class="lead">
+<p class="kicker">The main finding</p>
+<p class="lead-text">{esc(lv["finding"].get("short", lv["finding"]["text"]))}</p>
+<p class="lead-meta">{badge(lv["finding"]["label"])} <span>Data as of {esc(human_date(lead.as_of))}</span>
+<a href="views/{esc(lv["id"])}.html">See the evidence</a></p>
+</div>"""
+    newest = max((b.as_of for b in built if b.as_of != "uncommitted"), default="")
+    uses = "".join(f"<li>{esc(u)}</li>" for u in config.get("uses", []))
+    uses_html = (f'<div class="uses"><p class="kicker">What you can do here</p><ul>{uses}</ul>'
+                 + (f'<p class="note">Newest data on this site: {esc(human_date(newest))}.</p>' if newest else "")
+                 + "</div>") if uses else ""
     body = f"""
 <section class="intro">
 <h1>{esc(config["headline"])}</h1>
+{lead_html}
 <p class="lede">{esc(config["intro"])}</p>
+{uses_html}
 <p class="label-key">Every finding carries a label: {badge("confirmed")} {badge("likely")} {badge("unverified")}
 <a href="how-to-read.html">What the labels mean</a></p>
 </section>
 <nav class="jump" aria-label="Topics"><ul>{"".join(jumps)}</ul></nav>
 {"".join(sections)}
 """
-    return page("All findings", body, config)
+    return page("All findings", body, config, path="index.html", image="og/index.png" if lead is not None else "")
+
+
+def corrections_page(built: list[BuiltView], config: dict) -> str:
+    """Every correction and retirement on the site in one list, newest first, so a reader
+    can see what changed without opening each page. Only pages in this edition are listed."""
+
+    rows = []
+    for b in built:
+        for n in b.view.get("notices", []):
+            rows.append((n["date"], b.view["title"], b.view["id"], n))
+    rows.sort(key=lambda r: (r[0], r[1]), reverse=True)
+    items = "".join(
+        f'<li class="notice {esc(n["kind"])}"><p class="notice-head"><strong>{esc(NOTICE_KINDS[n["kind"]])}</strong> '
+        f'<time datetime="{esc(day)}">{esc(human_date(day))}</time>: <a href="views/{esc(vid)}.html">{esc(title)}</a></p>'
+        f'<p>{esc(n["text"])}</p>'
+        f'<p class="notice-from">Recorded in <a href="{esc(config["repo_url"])}/blob/{config["commit"]}/{esc(n["from"])}">'
+        f'<code>{esc(n["from"])}</code></a>.</p></li>'
+        for day, title, vid, n in rows)
+    listing = f'<ol class="corrections">{items}</ol>' if rows else "<p>No page has been corrected yet.</p>"
+    body = f"""
+<article class="view prose">
+<h1>Corrections</h1>
+<p>When a check finds that a page said something wrong, the page is fixed and keeps a dated note saying what
+changed. When part of a finding no longer holds, it is marked retired. This list gathers those notes from every
+page, newest first.</p>
+{listing}
+</article>
+"""
+    return page("Corrections", body, config, path="corrections.html")
 
 
 def how_to_read_page(config: dict) -> str:
     rules = "".join(f"<li>{esc(r)}</li>" for r in config["rules"])
     labels = "".join(f"<dt>{badge(k)}</dt><dd>{esc(v)}</dd>" for k, v in config["labels"].items())
+    glossary = "".join(f'<dt id="t-{esc(t["id"])}">{esc(t["term"])}</dt><dd>{esc(t["means"])}'
+                       + (f' Source: <a href="{esc(config["repo_url"])}/blob/{config["commit"]}/{esc(t["from"])}">'
+                          f'<code>{esc(t["from"])}</code></a>.' if t.get("from") else "") + "</dd>"
+                       for t in config.get("terms", []))
     body = f"""
 <article class="view prose">
 <h1>How to read this site</h1>
 <h2>Words used on every page</h2>
-<dl class="labels">
-<dt>Pass</dt><dd>One satellite flying over a place and taking a picture of it.</dd>
-<dt>Quarter</dt><dd>Three months. 2024 Q1 is January to March 2024.</dd>
-<dt>Dark</dt><dd>A place got fewer than three passes in a quarter, so the free pictures could not show what changed there. A country counts as dark when a quarter or more of its land was dark.</dd>
-<dt>Country-quarter</dt><dd>One country in one three-month period. Ten countries over a year make 40 country-quarters.</dd>
-<dt>Archive</dt><dd>A public store of satellite pictures. The same pictures are kept in two copies, by Microsoft and by NASA. "In two archives" means both copies gave the same answer.</dd>
-<dt>Pre-registered</dt><dd>We wrote down the test, and what would count as a pass, before looking at the data. That way we cannot pick a test because it gives a good answer.</dd>
-<dt>Radar</dt><dd>Satellite pictures made with radio waves. They see through cloud and at night. Sentinel-1 is Europe's free radar satellite.</dd>
-<dt>Optical</dt><dd>Ordinary photos from space. Cloud blocks them. Sentinel-2 is Europe's free optical satellite.</dd>
-</dl>
+<dl class="labels">{glossary}</dl>
 <h2>How sure we are</h2>
 <p>Every finding carries one of three labels, the same ones used in
 <a href="{esc(config['repo_url'])}/blob/{config["commit"]}/MANIFESTO.md"><code>MANIFESTO.md</code></a>.</p>
@@ -1378,9 +1727,13 @@ def how_to_read_page(config: dict) -> str:
 <p>Every chart is drawn from a file saved in the project. The file is named under the chart, with the
 date it last changed. The site will not build if a page's text has a number that is not in the
 document the page points to, or if a table holds a location.</p>
+<p>At the end of each finding page, the evidence chain lists every file the page reads: the code that
+wrote it, the record of where its inputs came from, and where the steps to rebuild it are written.
+Anything missing from that chain is listed there as a gap, not hidden. The "Cite this page" box names
+the exact version you read.</p>
 </article>
 """
-    return page("How to read this site", body, config)
+    return page("How to read this site", body, config, path="how-to-read.html")
 
 
 # ---------------------------------------------------------------- main
@@ -1405,6 +1758,34 @@ def public_toolkit():
     from hontology.public import Toolkit  # noqa: PLC0415
 
     return Toolkit(ROOT)
+
+
+RECHECK_WORDS = {
+    "its text changed after the last passing check": "its wording changed after it was last checked",
+    "corrected after the last passing check": "it was corrected after it was last checked",
+    "no check of this finding by name": "it has not been checked a second time yet",
+    "labelled unverified": "it is labelled unverified",
+}
+
+
+def recheck_pending(config: dict) -> dict[str, str]:
+    """Findings that are not (or no longer) cleared for the public site, with the plain reason,
+    so their pages and cards say a recheck is pending beside the label. Empty when the
+    ontology cannot be read, which only hides the note; the public gate itself still holds."""
+
+    try:
+        kit = public_toolkit()  # puts the ontology on the import path
+        from hontology.queries import readiness  # noqa: PLC0415
+        rows = readiness(kit.graph)
+    except Exception:  # noqa: BLE001
+        return {}
+    out = {}
+    for r in rows:
+        if r["tier"] == "full" and not r["why_not"]:
+            continue
+        reason = next((RECHECK_WORDS[w] for w in r["why_not"] if w in RECHECK_WORDS), "its latest check did not pass")
+        out[r["finding"]] = reason
+    return out
 
 
 def build(out: Path | None, *, use_map: bool = True, cache: Path | None = None, only=None,
@@ -1437,6 +1818,8 @@ def _build(out: Path | None, *, use_map: bool, cache: Path | None, only, public:
     config["repo_url"] = f"https://github.com/{config['repo']}"
     config["commit"] = git("rev-parse", "HEAD") or "uncommitted"
     config["built"] = git("log", "-1", "--format=%cs") or date.today().isoformat()
+    config["og"] = out is not None and og_maker() is not None
+    config["recheck"] = {} if public else recheck_pending(config)
     names = Names()
     world = WorldMap(cache or SITE / ".cache", enabled=use_map and out is not None)
     if public and not only:
@@ -1467,14 +1850,40 @@ def _build(out: Path | None, *, use_map: bool, cache: Path | None, only, public:
                                   "as_of": b.as_of, "label": b.view["finding"]["label"]})
     (out / "index.html").write_text(index_page(built, config), encoding="utf-8")
     (out / "how-to-read.html").write_text(how_to_read_page(config), encoding="utf-8")
+    (out / "corrections.html").write_text(corrections_page(built, config), encoding="utf-8")
     (out / "data" / "index.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
     if kit is not None:
         outlines = (cache or SITE / ".cache") / "ne_110m_admin_0_countries.geojson"
         files = kit.write(out / "api", outlines if world.paths else None)
         page_config = dict(config, extra_script='\n<script src="static/lookup.js" defer></script>')
         (out / "data.html").write_text(data_page(kit, files, page_config), encoding="utf-8")
+    if config["og"]:
+        make = og_maker()
+        for b in built:
+            f = b.view["finding"]
+            make(out / "og" / f"{b.view['id']}.png", site=config["title"], title=b.view["title"],
+                 text=f.get("short") or f["text"], label=f["label"], as_of=human_date(b.as_of))
+        lead = next((b for b in built if b.view["id"] == config.get("lead")), None)
+        if lead is not None:
+            f = lead.view["finding"]
+            make(out / "og" / "index.png", site=config["title"], title=config["headline"],
+                 text=f.get("short") or f["text"], label=f["label"], as_of=human_date(lead.as_of))
     (out / ".nojekyll").write_text("", encoding="utf-8")
     return built
+
+
+def og_maker():
+    """The preview-picture maker in site/og_image.py, or None where Pillow is not installed;
+    the pages then carry no picture tag, so no link points at a missing file."""
+
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("og_image", SITE / "og_image.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module.card
+    except ImportError:
+        return None
 
 
 def data_page(kit, files: list[str], config: dict) -> str:
@@ -1537,7 +1946,8 @@ python -m hontology export out/</code></pre>
 </section>
 </div>
 """
-    return page("Lookup and data", body, config, description="Was free satellite radar watching a crisis country in a given quarter?")
+    return page("Lookup and data", body, config, description="Was free satellite radar watching a crisis country in a given quarter?",
+                path="data.html")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -1571,6 +1981,18 @@ def main(argv: list[str] | None = None) -> int:
                 # shows on the pull request as a warning beside the view file
                 print(f"::warning file=site/views/{b.view['id']}.json::{d['path']} changed {d['date']},"
                       f" after this page was last checked. Re-read it, then update the view or set checked.")
+    unread = [f"{b.view['id']}: {c['title']}" for b in built for c in b.view.get("charts", []) if not c.get("notice")]
+    for u in unread:
+        print(f"  no what-to-notice line: {u}")
+    if unread and args.strict:
+        print(f"error: {len(unread)} chart(s) with no what-to-notice line", file=sys.stderr)
+        return 1
+    untraced = sorted({p for b in built for p in b.untraced})
+    for p in untraced:
+        print(f"  untraced: {p} is not in site/evidence.json; record the code that wrote it and its source record")
+    if untraced and args.strict:
+        print(f"error: {len(untraced)} data file(s) with no evidence entry", file=sys.stderr)
+        return 1
     if stale and args.strict:
         print(f"error: {stale} cited document(s) changed after their pages were checked", file=sys.stderr)
         return 1

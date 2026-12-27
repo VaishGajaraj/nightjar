@@ -15,7 +15,7 @@ import AxeBuilder from "@axe-core/playwright";
 const [root, out] = process.argv.slice(2);
 if (!root || !out) { console.error("usage: node check.mjs <site> <out>"); process.exit(2); }
 
-const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".csv": "text/csv", ".json": "application/json", ".svg": "image/svg+xml" };
+const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".csv": "text/csv", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png" };
 const server = createServer(async (req, res) => {
   const path = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)).replace(/^([.][.][/\\])+/, "");
   try {
@@ -27,7 +27,7 @@ const server = createServer(async (req, res) => {
 await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
 const base = `http://127.0.0.1:${server.address().port}/`;
 
-const pages = ["index.html", "how-to-read.html", ...(existsSync(join(root, "data.html")) ? ["data.html"] : []), ...(await readdir(join(root, "views"))).filter((f) => f.endsWith(".html")).sort().map((f) => "views/" + f)];
+const pages = ["index.html", "how-to-read.html", "corrections.html", ...(existsSync(join(root, "data.html")) ? ["data.html"] : []), ...(await readdir(join(root, "views"))).filter((f) => f.endsWith(".html")).sort().map((f) => "views/" + f)];
 const modes = [
   { name: "phone-light", width: 390, height: 844, scheme: "light" },
   { name: "desktop-light", width: 1280, height: 900, scheme: "light" },
@@ -51,6 +51,50 @@ for (const mode of modes) {
 
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     if (overflow > 1) errors.push(`page is ${overflow}px wider than the screen`);
+
+    // text must not run into other text: a card's summary stays above its label line,
+    // and every "On this page" link leads to something on the page
+    const layout = await page.evaluate(() => {
+      const out = [];
+      for (const card of document.querySelectorAll(".card")) {
+        const f = card.querySelector(".card-finding"), m = card.querySelector(".card-meta");
+        if (f && m && f.getBoundingClientRect().bottom > m.getBoundingClientRect().top + 1)
+          out.push("card text runs into its label: " + card.querySelector("h3").textContent.slice(0, 50));
+      }
+      for (const a of document.querySelectorAll(".on-page a"))
+        if (!document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))))
+          out.push("on-this-page link leads nowhere: " + a.getAttribute("href"));
+      return out;
+    });
+    errors.push(...layout);
+
+    // a page that names a preview picture for shared links must have that picture
+    const og = await page.$eval('meta[property="og:image"]', (m) => m.content).catch(() => null);
+    if (og) {
+      const file = og.replace(/^.*?\/og\//, "og/");
+      const res = await page.request.get(base + file);
+      if (!res.ok() || !(res.headers()["content-type"] || "").includes("png")) errors.push("preview picture missing: " + file);
+    }
+
+    // every map zooms in, and "Whole map" brings it back
+    if (await page.$(".map-wrap svg.map")) {
+      const width = () => page.$eval(".map-wrap svg.map", (s) => Number(s.getAttribute("viewBox").split(/[ ,]+/)[2]));
+      const before = await width();
+      await page.click('.zoom-control button[aria-label="Zoom in"]');
+      const zoomed = await width();
+      await page.click('.zoom-control button[aria-label="Show the whole map"]');
+      const after = await width();
+      if (!(zoomed < before * 0.6)) errors.push(`map did not zoom in (${before} to ${zoomed})`);
+      if (Math.abs(after - before) > 0.5) errors.push(`map did not return to the whole map (${after})`);
+      const pick = await page.$('.zoom-control select');
+      if (!pick) errors.push("map has no region list");
+      else {
+        await page.selectOption('.zoom-control select', { index: 1 });
+        const region = await width();
+        if (!(region < before * 0.8)) errors.push(`region list did not zoom the map (${region})`);
+        await page.click('.zoom-control button[aria-label="Show the whole map"]');
+      }
+    }
 
     if (mode.name === "desktop-light") {
       // a sort button must reorder its column
@@ -106,6 +150,18 @@ for (const mode of modes) {
         if (state.period && (got.output !== state.period || got.valuetext !== state.period))
           errors.push(`map did not open on ${state.period} from the address (shows ${got.output}, reads ${got.valuetext})`);
         if (state.table && got.sort !== "descending") errors.push("table sort was not restored from the address");
+      }
+
+      // every finding page must show its evidence chain, with links pinned to a commit
+      if (rel.startsWith("views/")) {
+        const chain = await page.evaluate(() => {
+          const items = document.querySelectorAll("#evidence-h ~ .chain > li");
+          const links = Array.from(document.querySelectorAll("#evidence-h ~ .chain a"));
+          const unpinned = links.filter((a) => !/\/blob\/[0-9a-f]{40}\//.test(a.getAttribute("href")));
+          return { items: items.length, unpinned: unpinned.map((a) => a.getAttribute("href")) };
+        });
+        if (!chain.items) errors.push("no evidence chain on the page");
+        if (chain.unpinned.length) errors.push("evidence links not pinned to a commit: " + chain.unpinned.slice(0, 2).join(", "));
       }
 
       // the lookup must answer the page's question the right way round, from the

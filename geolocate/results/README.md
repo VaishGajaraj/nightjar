@@ -16,6 +16,20 @@ planned"). Files:
 - `coverage.csv`: how much of each city has any clue mapped near it;
 - `per_event.csv`: event ids, no coordinates.
 
+To make them again, download the event table and run the two scripts (map data is fetched
+from Overture's public store; the first version's tables need commit 67e8b4b):
+
+```bash
+curl -o events.csv https://raw.githubusercontent.com/mauforonda/ukraine/master/events.csv
+python geolocate/scripts/evaluate.py --events events.csv --out geolocate/results/rerun_17dec
+python geolocate/scripts/all_clues.py --events events.csv --out geolocate/results/rerun_17dec
+```
+
+The event table is someone else's copy and could change. Check it with
+`sha256sum events.csv`: on 26 December 2026 it was
+`06533b65d4090fd88f9e2732107da74b2c3c7cdc7d8df33c5fc5e8d92de848c9`. With that table,
+`rerun_17dec/all_clues.csv` came out the same that day, all 20 rows, byte for byte.
+
 Every figure here is an upper bound (the best the method could possibly do): the clues are
 the map features within 100 m of the true point, as if a perfect analyst had named all of
 them and only them. A "site" is a group of touching 50 m map cells that match every clue.

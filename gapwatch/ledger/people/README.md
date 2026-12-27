@@ -73,6 +73,8 @@ Limits of this count:
   falls outside the coarse country outlines used to assign countries (coasts, islands, and
   some small countries the outlines miss). They are not counted.
 - One archive only. The city count below was checked in NASA's archive too and agreed.
+- The EU's site and download server could not be opened on 23 or 26 December 2026, so the count has not been run again
+  with the EU's map since 19 December. A second map stands in for it (next).
 
 **A second population map gives the same answer (23 December 2026).** Kontur's free map
 (June 2022, 7.67 billion people in hexagons a few km across, from the UN's Humanitarian Data
@@ -80,6 +82,20 @@ Exchange) was laid over all 195,932 Sentinel-1 scenes of 2023, with each hexagon
 its own centre and new code written for the check. It gives 4.5% of people dark in an
 average quarter of 2023, or 344 million, against 4.5% and 352 million here.
 [confirmed for this archive]
+
+**All of 2022 to 2025, counted again on the second map (26 December 2026).** Every scene of every quarter was
+searched again, worldwide, and Kontur's people were laid over it (`second_map.csv`, `scripts/world_recount.py`). Here each
+person is judged at the centre of their map square. [confirmed for this archive]
+
+| Year | World, EU's map | World, Kontur's map | China, EU's map | China, Kontur's map |
+|---|---|---|---|---|
+| 2022 | 383 million, 4.9% | 382 million, 5.0% | 70 million | 71 million |
+| 2023 | 352 million, 4.5% | 346 million, 4.5% | 79 million | 79 million |
+| 2024 | 370 million, 4.7% | 359 million, 4.7% | 96 million | 97 million |
+| 2025 | 121 million, 1.5% | 119 million, 1.6% | 56 million | 57 million |
+
+China has the largest number on both maps in every year. North Korea reads 48%, 55%, 34% on Kontur's map in 2022, 2023 and 2024,
+against 48%, 58%, 40% here.
 
 Files: `ghsl_global.csv` (per year), `ghsl_countries.csv` (per country and year: squares,
 people per quarter, people dark per quarter, share), and `ghsl_2025_quarters.csv` and
@@ -90,6 +106,12 @@ local/ghsl/quarters.csv --from-year 2022 --to-year 2025 --at point --part N/6` a
 quarter (19 December 2026, with the grid's first and last columns wrapped around the globe;
 before that fix, two squares of about 19 people beyond 180 degrees were left out of the
 yearly run). Country and year totals only: no square's position is published.
+
+The last step, laying out these four tables, was not saved as code at the time. It was written on 26 December 2026
+(`scripts/ghsl_tables.py`) from the tables themselves. `ghsl_tables.py check` adds the country rows up again: they match the world rows to
+within 3 people in every year and exactly in every quarter of 2025, and the four quarters of 2025 match the year in all 175 countries. That
+shows the tables agree with each other. It does not show that the count was right, because the EU's server is still down and the
+map could not be read again.
 
 ## Listed city-dwellers (Natural Earth), 2021 to 2023
 
@@ -136,9 +158,12 @@ it covered whole ones. In 2023, by share of each country's listed city populatio
 Single cities checked directly (the square around the centre, Sentinel-1 passes in each
 quarter of 2023): Rio de Janeiro 0, 0, 0, 0; Pyongyang 0, 0, 0, 0; Luanda 0, 0, 0, 0;
 Harare 0, 0, 0, 0; Novosibirsk 0, 0, 0, 0. For contrast, São Paulo 21, 22, 18, 15; Los
-Angeles 22, 24, 17, 20; Shanghai 8, 7, 7, 8. [confirmed for this archive] Rio's area had 13
-to 16 passes a quarter in 2021 and none in the second half of 2022. Coverage was back in
-2024.
+Angeles 14, 16, 18, 20; Shanghai 8, 7, 7, 8. [confirmed for this archive] Rio's area had 7
+or 8 passes a quarter in 2021, 2 in each of the first two quarters of 2022, and then none until October
+2024: no pass at all from 14 April 2022 to 10 October 2024, two and a half years. Pyongyang got none from
+12 December 2021 to 23 July 2025. [confirmed for this archive; in NASA's copy too, to the end of 2023]
+Counts per quarter are in `city_passes.csv`. (Corrected 26 December 2026: this said 13 to 16 passes a quarter for Rio in
+2021, "back in 2024", and 22, 24, 17 and 20 for Los Angeles.)
 
 The big disasters of those years were not in the hole. The quarters of the Turkey and Syria
 earthquakes (2023 Q1), Pakistan's floods (2022 Q3), Morocco's earthquake (2023 Q3) and

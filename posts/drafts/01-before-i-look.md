@@ -1,5 +1,7 @@
 <!--
-Draft only, not published. Every claim below carries a label (confirmed, likely,
+Draft only, not published. Out of date in one way: the test described here has since
+run and failed (AUC 0.21; `sudan_radar/`). Rewrite the ending before any use.
+Corrected 26 December 2026. Every claim below carries a label (confirmed, likely,
 unverified) and a footnote. Every number comes from a real public source.
 Footnotes 2 to 4 were read on 16 December 2026; footnote 1 on 15 December.
 -->
@@ -34,7 +36,7 @@ already confirmed.
 ## The instrument
 
 A radar satellite sends out its own microwave pulse and records the echo. So it works
-at night and through cloud. Two of them are free.
+at night and through cloud. I use two that are free.
 
 Europe's Sentinel-1 has flown since April 2014. It uses C-band, a wavelength of about
 5.5 cm [confirmed].[^2] One of its two satellites broke and was declared finished in
@@ -50,7 +52,7 @@ place twice every 12 days [confirmed].[^3]
 
 Radar has been used to map war damage before, mostly in cities. Concrete buildings give
 a strong echo, and when they collapse the echo changes a lot. One open method, which my
-code borrows from, was tested on twelve cities in Ukraine, Gaza, Syria and Iraq
+code borrows from, was tested on twelve cities in several countries
 [confirmed].[^4] In Sudan I found radar damage work for Khartoum, but nothing that
 tested it on rural villages [likely; this is a claim about my own search].[^5]
 
@@ -60,15 +62,15 @@ any different to a radar satellite is an open question, and that is the question
 
 ## The test
 
-I am comparing radar change at the 41 burned communities with radar change at nearby
-villages that no monitor reported as damaged over the same dates. If radar is useful,
-burned places should look more changed than these comparison villages. The usual score
+I am comparing radar change at the 41 burned communities in 2024 with radar change at
+the same places over the same weeks of 2021 and 2020, before the war. If radar is useful,
+they should look more changed in the year they burned. The usual score
 for how well a measure separates two groups is the AUC: 0.5 is a coin flip, 1.0 is
 perfect. <!-- not a claim -->
 
 I wrote the rules down before touching any real data.[^6] The main ones:
 
-- Sentinel-1 should separate burned villages from comparison villages in the dry season
+- Sentinel-1 should separate burned villages from the same villages in earlier years, in the dry season
   with an AUC of at least 0.70. Below that, I will say it failed. <!-- not a claim -->
 - It should do worse in the rainy season, when wet soil and growing plants change the
   whole scene.
@@ -105,7 +107,8 @@ meant to help the people documenting harm, not anyone looking for targets.
 The code, the rules and a running critique of my own work are public.[^8] If you work
 on this and see a mistake, I would like to hear it.
 
-The real data comes next.
+The real data came next, and the test failed: AUC 0.21 on the 39 villages that had enough
+images. The next post in this series is about why [confirmed].[^9]
 
 V.
 
@@ -126,8 +129,8 @@ V.
     https://asf.alaska.edu/notices/nisar-l-band-data-now-publicly-available/
     Both accessed 16 December 2026.
 [^4]: Ollie Ballinger, "Open Access Battle Damage Detection via Pixel-Wise T-Test on
-    Sentinel-1 Imagery", arXiv:2405.06323, May 2024. Tested on twelve cities in
-    Ukraine, Palestine, Syria and Iraq; AUC 0.88 in Ukraine and 0.81 in Gaza.
+    Sentinel-1 Imagery", arXiv:2405.06323, May 2024. Tested on twelve cities; AUC 0.88
+    in Ukraine.
     https://arxiv.org/abs/2405.06323 Accessed 16 December 2026.
 [^5]: The novelty check, with every source searched and its label:
     `research/2026-12-15-sudan-radar-novelty-check.md` in
@@ -138,3 +141,4 @@ V.
     `sudan_radar/docs/preregistration.md`.
 [^7]: Amendment 1, 16 December 2026, in the same file.
 [^8]: https://github.com/VaishGajaraj/nightjar
+[^9]: `sudan_radar/results/radar_test/totals.csv` and `sudan_radar/docs/critique.md`.

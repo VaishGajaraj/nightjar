@@ -69,9 +69,11 @@ A test that finds nothing only means something if it could have found something.
 happening after 2014. The yearly counts show it happened in 2006.*
 
 - **confirmed** in the open archive: GHCN-Daily rain-gauge days in central and northern
-  Mali fell from about 165 a season before 2012 to about 38 after. The fall is sudden: 188
-  in 2011, 50 in 2012. It comes from six stations. Five of them stopped sending both rain and
-  temperature readings in 2012 (two sent some temperature readings again from 2024). The sixth kept going, and its rain reports
+  Mali fell from about 165 a season before 2012 to about 38 after. The fall is sudden: 188 in 2011, 50 in 2012. It comes from six stations. It is
+  not a fall across Mali: of 18 stations in the whole country, 13 kept sending rain reports
+  after 2012, and all five that stopped are in the centre and north (counted 26 December
+  2026). Five of them stopped sending both rain and
+  temperature readings in 2012 (two sent some temperature readings in 2014 and 2015, and two from 2024). The sixth kept going, and its rain reports
   ended after 2023. The Sahel comparison area had no such fall.
 - **confirmed**: in the Euphrates and Tigris area the average was about 69 before 2014 and
   about 5 after, but the fall came in 2006, eight years before the Islamic State took hold:
@@ -85,12 +87,66 @@ happening after 2014. The yearly counts show it happened in 2006.*
 - **unverified**: why the Mali stations went silent. The timing fits the armed takeover of
   the north, but a change in which stations a country sends to NOAA (the US National
   Oceanic and Atmospheric Administration, which runs the archive) could look the same. This
-  study does not tell them apart.
+  study does not tell them apart. (Added 26 December 2026: a second collection shows the
+  same drop, so it is not a fault of one archive. See below.)
+
+## A third record gives the same answer (26 December 2026)
+
+One pair of records can't show whether one of the two is odd. So the main test was run again
+with CHIRPS v3, a record made by another group (UC Santa Barbara) from other satellite data.
+What would count as the same answer was written first, the same day, in
+[`../scripts/third_record.py`](../scripts/third_record.py).
+
+| Records compared | Areas where disagreement rose | Mean change in D | 95% interval | Test passed |
+|---|---|---|---|---|
+| PERSIANN and CMORPH (part 1) | 3 of 5 | +0.000 | -0.073 to +0.078 | no |
+| CHIRPS and PERSIANN | 4 of 5 | +0.008 | -0.070 to +0.088 | no |
+| CHIRPS and CMORPH | 3 of 5 | +0.018 | -0.085 to +0.123 | no |
+
+**No pair shows drift.** Both new intervals hold zero. The areas that rise are not the same
+from pair to pair, which is what chance looks like. All three records are corrected with rain
+gauges, and some of the gauges are shared. So this still can't see all three getting worse
+together. Numbers: [third_record.csv](third_record.csv) and [third_record.json](third_record.json).
+
+The 17 GB of PERSIANN and CMORPH files were also read again that day. `area_years.csv` and
+`tests.json` came out the same, byte for byte. [rain_files_list.csv.gz](rain_files_list.csv.gz)
+lists all 20,454 files with the size and fingerprint NOAA's bucket gives for each, and
+[rain_files.csv](rain_files.csv) has the totals by year.
+
+## Mali's gauges in other archives (26 December 2026)
+
+**First, a weakness we had not seen.** Of the 2,854 rain days counted above for the centre and
+north, 2,640 (and all since 2004) carry a mark in GHCN-Daily that means "taken from GSOD",
+NOAA's other daily archive. So GSOD can't confirm the count. It is where the count comes from.
+
+So the count was made again in the gauge collection behind CHIRPS v3. UC Santa Barbara
+gathers it from many places, some of them regional collections and monthly reports that
+countries send separately. What would count as agreement was written first, in
+[`../scripts/gauges_other_archives.py`](../scripts/gauges_other_archives.py).
+
+| Central and northern Mali, June to September | 1998 to 2011, a season | 2011 | 2012 | 2013 to 2025, a season |
+|---|---|---|---|---|
+| GHCN-Daily, days with rain data | 165 | 188 | 50 | 38 |
+| GSOD, days with rain data | 264 | 242 | 59 | 53 |
+| GSOD, days with any weather report | 477 | 596 | 95 | 136 |
+| CHIRPS v3, months with a gauge (all gauges it used) | 61 | 24 | 6 | 5 |
+| Monthly reports sent for the world climate bulletin (MCDW), months with a gauge | 13 | 9 | 2 | 3 |
+
+**The stations went quiet everywhere we can look, not in one archive only.** The number of
+gauges CHIRPS could use in the area fell from 7 in 2011 to 2 in 2012, and to 1 from 2020. In
+the rest of Mali the daily reports did not fall: days with any report went from 946 a season
+to 1,371. The stations stopped sending everything, not only rain. Three were sending weather
+reports again by 2024, but almost no rain data.
+
+Two cautions. Part of the CHIRPS fall from 61 came before the war, because one old collection
+in it stops for all of Mali after 2009. The drop from 2011 to 2012 is the cleaner sign. And Mali's own weather
+service may hold readings that it never sent out: none of these archives would show them.
+Numbers: [gauges_other_archives.csv](gauges_other_archives.csv).
 
 ## What this does and does not say
 
 - It does not say whether climate drives armed groups; it was not built to.
-- It says the two open satellite rainfall records that climate-conflict studies use did
+- It says the open satellite rainfall records that climate-conflict studies use did
   not drift far apart where armed groups took hold. That is some comfort for those studies.
 - **likely**: it cannot see a loss both records share. Both are corrected with
   gauge-based products (CMORPH-CDR with NOAA CPC's gauge analysis, PERSIANN-CDR with

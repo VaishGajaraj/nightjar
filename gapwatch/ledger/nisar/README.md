@@ -20,8 +20,8 @@ almost everywhere.** No country had more than 0.2% of its land below three looks
 | July to September | under 0.2% in every country | full public coverage, despite a two-week instrument gap |
 
 Sentinel-1 covered the same countries fully in the same quarter (`countries.csv` puts the
-two side by side). So by late 2026 the crisis countries are watched by two free radars,
-not one. The hole that opened in 2022 had closed in April 2025, when Sentinel-1C began
+two side by side). So by late 2026 the crisis countries are watched by at least two free
+radars. The hole that opened in 2022 had closed in April 2025, when Sentinel-1C began
 work (`../world/README.md`). NISAR adds a second, longer wavelength on top.
 [confirmed for the catalogue counts]
 
@@ -54,6 +54,11 @@ this work does not have yet.
   September 2026 and 140 of them touched Sudan. The shares are not affected: they test each
   grid square on its own.
 - These are catalogue entries. No image was downloaded or checked for quality.
+- One archive only. This count uses NASA's catalogue, which can't be reached from the
+  machine this work is written on, so the count runs on GitHub's machines. On 26 December
+  2026 all 108 rows of `countries.csv` were compared with the log GitHub kept of that run,
+  and all 108 are the same. GitHub deletes such logs after a while, so the lasting check is
+  to run it again.
 - A NISAR "pass" is grouped the same way as Sentinel-1's (day, satellite, track), but
   NISAR images are cut into pieces differently, so pass counts cannot be compared between
   the two satellites. Shares below three looks can.

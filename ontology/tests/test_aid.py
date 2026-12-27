@@ -234,7 +234,8 @@ def test_brief_rules_list_exactly_the_qualifying_ledger_rows(g):
         listed = lambda rule: [l for l in _section(text, rule) if l != "- None found here."]
         assert len(listed("Rule 1:")) == len(r1), area
         volunteers = [r for r in r2 if r["managing_agency"] == "PC"]  # one country program, however many rows
-        assert len(listed("Rule 2:")) == len(r2) - len(volunteers) + bool(volunteers), area
+        top = [l for l in listed("Rule 2:") if l.startswith("- ")]  # "  - " lines are caveats under a row
+        assert len(top) == len(r2) - len(volunteers) + bool(volunteers), area
 
 
 def test_brief_sector_table_adds_up_to_the_headline(g):
@@ -339,3 +340,48 @@ def test_mcc_and_the_peace_corps_paid_out_more_in_2025():
             k = (r["managing_agency"], r["fiscal_year"])
             paid[k] = paid.get(k, 0) + float(r["disbursements"])
     assert all(paid[(a, "2025")] > paid[(a, "2024")] for a in aidbrief.RULE2_AGENCIES)
+
+
+def test_thai_camp_history_runs_in_date_order(g):
+    timeline = aidbrief.brief(g, "THA", ROOT).split("## Timeline")[1].split("\n## ")[0]
+    lines = [l for l in timeline.splitlines() if "Thai-Myanmar border" in l]
+    assert [l.split(":")[0] for l in lines] == ["- 2025-01-24", "- 2025-02", "- 2025-07-31"]
+    assert ": stopped " in lines[-1]
+
+
+def test_new_channels_rest_on_claims_about_their_place(g):
+    for chid, area in (("tha:border-camps", "THA"), ("lao:uxo-clearance", "LAO")):
+        assert g.out("CHANNEL_IN", chid) == [area]
+        for cid in g.out("CHANNEL_EVIDENCE", chid):
+            assert area in g.out("CLAIM_ABOUT", cid)
+
+
+def test_rule_two_flags_an_agency_program_that_was_ended(g):
+    rule2 = aidbrief.brief(g, "TLS", ROOT).split("Rule 2:")[1].split("\n## ")[0].splitlines()
+    mcc = next(i for i, l in enumerate(rule2) if l.startswith("- Millennium Challenge Corporation"))
+    assert rule2[mcc + 1].startswith("  - Not a starting point: the record `tls:mcc-compact`")
+    assert all("Not a starting point" not in l for l in rule2 if l.startswith("- Peace Corps"))
+
+
+def test_vanuatu_peace_corps_restart_is_dated(g):
+    timeline = aidbrief.brief(g, "VUT", ROOT).split("## Timeline")[1].split("\n## ")[0]
+    assert "- 2024-07-22: Peace Corps volunteers, Vanuatu: restarted" in timeline
+
+
+def test_a_finished_program_is_not_called_cut(g):
+    text = aidbrief.brief(g, "MNG", ROOT)
+    assert "  - Not a starting point: the record `mng:mcc-compact` says this program was finished as planned" in text
+    assert "- 2026-03-31: MCC water compact, Mongolia (water for Ulaanbaatar): finished as planned (MCC)." in text
+
+
+def test_maldives_brief_cites_the_crs_record(g):
+    text = aidbrief.brief(g, "MDV", ROOT)
+    timeline = text.split("## Timeline")[1].split("\n## ")[0]
+    assert timeline.index("2024 (month not known)") < timeline.index("2025-01-27")
+    assert "- j-001: Maldives: Background and Issues Facing Congress" in text
+
+
+def test_a_cut_that_is_not_a_stop_reads_as_cut_back(g):
+    timeline = aidbrief.brief(g, "MYS", ROOT).split("## Timeline")[1].split("\n## ")[0]
+    line = next(l for l in timeline.splitlines() if "UNHCR in Malaysia was" in l)
+    assert ": cut back (US government)." in line and "removed" not in line

@@ -6,6 +6,14 @@ Each pass reruns the headline numbers from the real sources, reads every citatio
 at its source, and checks that nothing rests on invented data. Claims are labelled
 confirmed, likely or unverified, as elsewhere in the repo.
 
+## 26 December 2026: the chain of evidence
+
+The event table and the maps were downloaded again and `scripts/all_clues.py` was run for
+Kharkiv, Kyiv and Mykolaiv: all 12 rows of `results/rerun_17dec/all_clues.csv` came out the
+same. A separate filter gave the same 527 events (374, 108 and 45), dated February to
+November 2022. The event table is a copy on GitHub, not the original, and has not been
+compared with it. The commands were not written down beside the results. They are now.
+
 ## 23 December 2026: fresh re-review
 
 Every script read line by line. The first test was run again for all 527 events with a

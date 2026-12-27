@@ -2,7 +2,7 @@
  {
   "id": "lesson:narrow-first-channel",
   "theme": "sequencing",
-  "text": "Every recorded return began with one narrow, politically safe channel (humanitarian, health, migrants or counternarcotics), tied to a diplomatic step, before a full mission came back.",
+  "text": "The long absences studied (Burma, Vietnam, Ecuador) each ended with one narrow, politically safe program first (health, prosthetics or migrant relief), tied to a diplomatic step, before a full mission came back.",
   "supported_by": [
    "a-mmr-2012",
    "a-vnm-return",
@@ -67,7 +67,7 @@
  {
   "id": "lesson:surge-corps-never-funded",
   "theme": "people",
-  "text": "Staff, not money, binds a rebuild. Every attempt since 2004 at a standing civilian surge force was underfunded, and rotations erased memory.",
+  "text": "Staff, not money, binds a rebuild. The standing civilian surge forces set up after 2004 were never fully staffed or funded, and rotations erased memory.",
   "supported_by": [
    "b-030",
    "b-031",
@@ -107,7 +107,7 @@
  {
   "id": "lesson:local-partners-lost-first",
   "theme": "local_partners",
-  "text": "Local partners are the hardest network to rebuild: they were a small, disputed share of funding before 2025 and closed first when it stopped.",
+  "text": "Local partners are hard to rebuild: they were a small, disputed share of funding before 2025, and in a small 2025 survey over half of local peacebuilding groups had run out of money or expected to.",
   "supported_by": [
    "b-048",
    "b-049",
@@ -249,7 +249,7 @@
  {
   "id": "lesson:rivals-pledge-fast-deliver-less",
   "theme": "legitimacy",
-  "text": "China did not fill the 2025 US gap in the Asia-Pacific. It pledged fast and visibly after disasters and gave a few small grants (Cambodian demining, Rohingya cooking gas), but delivered far less than it announced, and every quantitative source found says the health, governance and civil-society work the US cut was left unfunded.",
+  "text": "We found no sign that China filled the 2025 US gap in the Asia-Pacific. It pledged fast and visibly after disasters and gave a few small grants (Cambodian demining, Rohingya cooking gas). How much of its 2025 pledges it has paid is not known. Lowy, CGD and the experts Devex asked all say it has not replaced the US work.",
   "supported_by": [
    "a-cfr-cutters",
    "a-chn-khm",
@@ -290,7 +290,8 @@
   "supported_by": [
    "a-vnm-legacy",
    "a-khm-waiver",
-   "a-bgd-73m"
+   "a-bgd-73m",
+   "g-004"
   ],
   "contested_by": [],
   "capabilities": [
@@ -351,7 +352,7 @@
  {
   "id": "lesson:ngo-channels-are-the-bridge",
   "theme": "sequencing",
-  "text": "In every coup or sanctions case checked, humanitarian, health and NGO channels kept running while government aid stopped, and the return was built on them. Where those channels were cut too, as for many local NGOs in 2025, the bridge back is gone.",
+  "text": "In Cambodia, Thailand, Pakistan and Myanmar, humanitarian, health or NGO programs kept running while aid to the government stopped. In 2025 many local groups ran out of money, so that bridge is weaker now.",
   "supported_by": [
    "e-005",
    "e-008",
@@ -377,7 +378,7 @@
  {
   "id": "lesson:certification-after-election",
   "theme": "authorities_money",
-  "text": "After coups, aid came back by an executive certification weeks to months after an election, and the first restored amounts were below the pre-cut level. Know the certification route before a restart is needed.",
+  "text": "After the coups in Thailand (2006, 2014) and Fiji (2006), military aid came back when the State Department certified an elected government, five weeks to four months after the vote. In Thailand in 2008 the first restored amounts were below the pre-cut level. Know the certification route before a restart is needed.",
   "supported_by": [
    "e-021",
    "e-022",

@@ -8,23 +8,35 @@ from __future__ import annotations
 
 import json
 import unicodedata
+from hashlib import sha256
 from pathlib import Path
 
 from .http import fetch_cached
 
-_BASE = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/"
+# Pinned to one release, with a fingerprint for each file, so every count is made on the same map.
+RELEASE = "v5.1.2"
+_BASE = f"https://raw.githubusercontent.com/nvkelso/natural-earth-vector/{RELEASE}/geojson/"
 COUNTRIES_URL = {"110m": _BASE + "ne_110m_admin_0_countries.geojson",
                  "50m": _BASE + "ne_50m_admin_0_countries.geojson",
                  "10m": _BASE + "ne_10m_admin_0_countries.geojson"}
 ADMIN1_URL = _BASE + "ne_10m_admin_1_states_provinces.geojson"
+SHA256 = {
+    _BASE + "ne_110m_admin_0_countries.geojson": "6866c877d39cba9c357620878839b336d569f8c662d3cfab4cb1dbe2d39c977f",
+    _BASE + "ne_50m_admin_0_countries.geojson": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+    _BASE + "ne_10m_admin_0_countries.geojson": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+    _BASE + "ne_10m_admin_1_states_provinces.geojson": "22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5",
+}
 
 
 def _features(cache: Path, url: str, fetch=None) -> list[dict]:
+    # Written whole or not at all, so a download cut off halfway never leaves a broken
+    # file that later runs would read as the map.
     if fetch is None:
         fetch_cached(url, cache)
-    elif not cache.exists():
-        cache.parent.mkdir(parents=True, exist_ok=True)
-        cache.write_bytes(fetch(url))
+        if sha256(cache.read_bytes()).hexdigest() != SHA256[url]:
+            raise SystemExit(f"{cache} is not Natural Earth {RELEASE}'s {url.rsplit('/', 1)[1]}: delete it and run again")
+    else:
+        fetch_cached(url, cache, fetcher=lambda u: fetch(u))
     return json.loads(cache.read_text(encoding="utf-8"))["features"]
 
 

@@ -6,19 +6,23 @@
   "title": "New US aid promises to the Asia-Pacific fell by two fifths in 2025",
   "question": "How much did new US aid promises to Asia-Pacific countries fall in 2025, and which kinds of aid fell most?",
   "finding": {
-    "text": "New US aid promises (obligations) to 26 Asia-Pacific countries fell 39% in FY2025, to $2,011M from an average of $3,299M a year in FY2023 and FY2024. Without the three Compact states they fell 54%. Among the named kinds of aid, health fell least (-13%). The small environment budget (-88%), democracy and governance (-81%) and education (-77%) fell most. Agencies have reported $71M so far for FY2026, to about August.",
-    "short": "New US aid promises to 26 Asia-Pacific countries fell 39% in FY2025, 54% without the Compact states; health fell least.",
+    "text": "New US aid promises (obligations) to 26 Asia-Pacific countries fell 39% in FY2025, to $2,011M from an average of $3,299M a year in FY2023 and FY2024. Without the three Compact states they fell 54%. Among the named kinds of aid, health fell least (-13%). The small environment budget (-88%), democracy and governance (-81%) and education (-77%) fell most. Agencies have reported $71M so far for FY2026, in entries that run to June 2026 at the latest.",
+    "short": "New US aid promises to 26 Asia-Pacific countries fell 39% in the 2025 budget year, or 54% leaving out three Pacific states tied to the US by treaty; health fell least.",
     "label": "confirmed",
     "scope": "in ForeignAssistance.gov's data",
     "from": "aid_rebuild/fa_ledger/summary.md"
   },
-  "checked": "2026-12-23",
+  "checked": "2026-12-27T00:33Z",
+  "notices": [
+    {"kind": "corrected", "date": "2026-12-26", "from": "aid_rebuild/VALIDATION.md", "text": "This page said the FY2026 figures ran to about August. The newest entry for any country is from June 2026."}
+  ],
   "caveats": [
     "An obligation is money the US promised in a year, minus old promises it took back. It is not money paid out, which fell less: about 25% by the same measure. FY is the US government's budget year, which starts in October.",
     "One record makes the fall look bigger. In September 2024 the US booked $554M of military financing for the Philippines, from a special law. Without it the fall is 33%, or 48% without the Compact states, and the Philippines' own fall is 44% instead of 74%.",
     "The size of the fall depends on the starting year: 26% from FY2023, 48% from FY2024. The page uses the average of the two.",
     "Micronesia, the Marshall Islands and Palau got more than their average before, because new payments under long-term treaties with the US (the Compacts of Free Association) began in FY2024. Most of the \"multi-sector\" bar is those payments.",
-    "FY2026 is not over. The file was last updated on 2 September 2026, and agencies report late, so the real FY2026 figure will be higher. It can't be compared with a full year.",
+    "FY2026 is not over. The file was last updated on 2 September 2026, but its newest entry for any country is from June, and some agencies stop earlier. The real FY2026 figure will be higher. It can't be compared with a full year.",
+    "FY2025 may still be missing some money. For the US aid agency USAID worldwide, this database shows $13.7B of promises, and another US government site, USAspending.gov, shows $15.8B. Later reports could make the fall a little smaller.",
     "Every US agency is counted except the Millennium Challenge Corporation (MCC). It promises a whole five-year project in one go, so its promises jump from year to year. Counted by money paid out, MCC spent more in FY2025 than in FY2024.",
     "Amounts are in 2025 dollars, adjusted for inflation, as published. Those under half a million dollars show as under $1M, and small amounts taken back show as $0M. The download keeps the exact figures.",
     "ForeignAssistance.gov, the US government's aid website, could not be reached from here. The file came from the server behind its download page. Its world totals match the ones Pew published for FY2024 and FY2025 to within 1%."
@@ -166,7 +170,8 @@
     },
     {"id": "category_change", "path": "aid_rebuild/fa_ledger/obligations.csv", "derive": [{"op": "rename", "out": "category", "column": "us_category", "values": {"health": "Health", "democracy_governance": "Democracy and governance", "education_social": "Education and social", "environment": "Environment"}}], "aggregate": {"by": ["category"], "sum": ["obl_base", "obl_2025"]}, "then_derive": [{"op": "change", "out": "change", "from": "obl_base", "to": "obl_2025"}], "columns": ["category", "change"], "source": "ForeignAssistance.gov, US Department of State (constant 2025 dollars)"},
     {"id": "without_compact", "path": "aid_rebuild/fa_ledger/obligations.csv", "filter": [{"column": "country_code", "not_in": ["FSM", "MHL", "PLW"]}], "aggregate": {"by": [], "sum": ["obl_base", "obl_2025"]}, "then_derive": [{"op": "change", "out": "change", "from": "obl_base", "to": "obl_2025"}], "columns": ["change"], "source": "ForeignAssistance.gov, US Department of State (constant 2025 dollars)"},
-    {"id": "one_record", "path": "aid_rebuild/fa_ledger/large_items.csv", "filter": [{"column": "country_code", "equals": "PHL"}, {"column": "fiscal_year", "equals": "2024"}], "columns": ["funding_account", "obligations"], "source": "ForeignAssistance.gov, US Department of State (constant 2025 dollars)"}
+    {"id": "one_record", "path": "aid_rebuild/fa_ledger/large_items.csv", "filter": [{"column": "country_code", "equals": "PHL"}, {"column": "fiscal_year", "equals": "2024"}], "columns": ["funding_account", "obligations"], "source": "ForeignAssistance.gov, US Department of State (constant 2025 dollars)"},
+    {"id": "channels", "path": "aid_rebuild/fa_ledger/measured_channels.csv", "filter": [{"column": "agency", "equals": "all but MCC"}], "derive": [{"op": "rename", "out": "category", "column": "us_category", "values": {"economic_development": "Economic development", "multi_sector": "Multi-sector", "peace_security": "Peace and security", "health": "Health", "humanitarian": "Humanitarian", "program_support": "Program support", "democracy_governance": "Democracy and governance", "education_social": "Education and social", "environment": "Environment"}}, {"op": "rename", "out": "state", "column": "status", "values": {"operating": "Running", "reduced": "Cut back", "terminated": "Stopped"}}, {"op": "change", "out": "change", "from": "obl_base", "to": "obl_2025"}], "columns": ["country_name", "category", "obl_base", "obl_2025", "change", "state"], "source": "ForeignAssistance.gov, US Department of State (constant 2025 dollars)"}
   ],
   "stats": [
     {
@@ -204,6 +209,7 @@
       "group_label": "Year",
       "value_label": "New obligations",
       "title": "Money promised, by kind of aid, before and after the cuts",
+      "notice": "Health fell least (-13%). The small environment budget (-88%), democracy and governance (-81%) and education (-77%) fell most.",
       "caption": "Each pair of bars is one kind of aid: the FY2023-24 average, then FY2025. Among named kinds, health fell least. Peace and security was high before the cuts partly because of one $554M record for the Philippines."
     },
     {
@@ -218,6 +224,7 @@
       "group_label": "Year",
       "value_label": "New obligations",
       "title": "Money promised, by region, before and after the cuts",
+      "notice": "Without the three Compact states, whose payments rose, promises fell 54% rather than 39%.",
       "caption": "The Pacific Islands total includes the three treaty countries, whose payments rose."
     }
   ],
@@ -256,6 +263,20 @@
           "format": "usd_m"
         }
       ]
+    },
+    {
+      "dataset": "channels",
+      "title": "Each kind of aid in each country",
+      "caption": "Running means FY2025 promises were at least 75% of the FY2023-24 average, cut back means 10% to 75%, and stopped means under 10%, or more taken back than promised. Kinds of aid that averaged under $1M a year are left out, so don't add this table up. The Millennium Challenge Corporation (MCC) is not in it: it promises a whole project in one year, so its aid is measured on money paid out.",
+      "sort": "country_name",
+      "columns": [
+        {"col": "country_name", "label": "Country"},
+        {"col": "category", "label": "Kind of aid"},
+        {"col": "obl_base", "label": "FY2023-24 average", "format": "usd_m"},
+        {"col": "obl_2025", "label": "FY2025", "format": "usd_m"},
+        {"col": "change", "label": "Change", "format": "change"},
+        {"col": "state", "label": "Status"}
+      ]
     }
   ],
   "method": [
@@ -266,6 +287,10 @@
     {
       "path": "aid_rebuild/fa_ledger/summary.md",
       "text": "Every total on this page, year by year, and how the choice of year changes the fall"
+    },
+    {
+      "path": "aid_rebuild/fa_ledger/measure.py",
+      "text": "How each kind of aid in each country gets its status"
     },
     {
       "path": "aid_rebuild/fa_ledger/provenance.json",
@@ -287,7 +312,9 @@
   ],
   "sources": [
     {
-      "name": "ForeignAssistance.gov sector summary and activity file, US Department of State (files last updated 2 September 2026, downloaded 19 December 2026 and again on 23 December, unchanged)"
+      "name": "ForeignAssistance.gov sector summary and activity file, US Department of State (files last updated 2 September 2026, downloaded 19 December 2026 and again on 23 and 26 December, unchanged)",
+      "url": "https://s3.amazonaws.com/files.explorer.devtechlab.com/us_foreign_aid_complete.csv",
+      "link_text": "activity file, 3.7 GB"
     }
   ]
 }

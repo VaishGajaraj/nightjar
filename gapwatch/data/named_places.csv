@@ -1,0 +1,6 @@
+# Places the single-place check (gapwatch/scripts/city_check.py) can count that are not towns in
+# Natural Earth: reefs, islands and the like. Only places whose position a public gazetteer already
+# prints. Positions are rounded to a tenth of a degree (about 11 km); the loader refuses anything
+# finer. No villages, camps or people.
+name,held_by,x_tenth,y_tenth,source
+Antelope Reef,CHN,111.6,16.5,US National Geospatial-Intelligence Agency GEOnet Names Server; CSIS Asia Maritime Transparency Initiative (both read 24 December 2026)

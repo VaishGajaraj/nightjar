@@ -49,7 +49,7 @@
  {
   "id": "vnm:terminated-2025",
   "channel": "vnm:usaid-bilateral",
-  "kind": "terminated",
+  "kind": "reduced",
   "when": "2025-03",
   "actor": "United States",
   "amount_usd": 64000000,
@@ -198,13 +198,14 @@
  {
   "id": "mmr:terminated-2025",
   "channel": "mmr:usaid-bilateral",
-  "kind": "terminated",
+  "kind": "reduced",
   "when": "2025-03",
   "actor": "United States",
   "amount_usd": 52000000,
-  "note": "CGD estimate, about 34% of the program.",
+  "note": "CGD estimate in March 2025: about 34% of the program. In November 2026 Lowy said almost all US projects in Myanmar had ended.",
   "evidence": [
-   "a-cgd-mmr"
+   "a-cgd-mmr",
+   "d-020"
   ]
  },
  {
@@ -214,7 +215,7 @@
   "when": "2025-04",
   "actor": "United States",
   "amount_usd": 9000000,
-  "note": "US pledged $2M then $7M more; no disaster team was on the ground about ten days after the quake.",
+  "note": "US pledged $2M then $7M more. Three USAID staff went and got termination notices days later; no full disaster team (DART) was there about ten days after the quake.",
   "evidence": [
    "a-mmr-quake-us",
    "c-046"
@@ -247,7 +248,7 @@
  {
   "id": "bgd:terminated-2025",
   "channel": "bgd:usaid-bilateral",
-  "kind": "terminated",
+  "kind": "reduced",
   "when": "2025-03",
   "actor": "United States",
   "amount_usd": 229000000,
@@ -1069,6 +1070,191 @@
   "note": "Board approved the program; MCC's own page dates conflict, so treat the date as unconfirmed.",
   "evidence": [
    "f-017"
+  ]
+ },
+ {
+  "id": "tha:camps-paused-2025",
+  "channel": "tha:border-camps",
+  "kind": "paused",
+  "when": "2025-01-24",
+  "actor": "State Department",
+  "note": "The IRC's 90-day suspension began; clinics were ordered shut.",
+  "evidence": [
+   "g-001",
+   "g-002"
+  ]
+ },
+ {
+  "id": "tha:camps-partly-reopened-2025",
+  "channel": "tha:border-camps",
+  "kind": "restarted",
+  "when": "2025-02",
+  "actor": "State Department",
+  "note": "Some health services allowed again in seven camps; hospital referrals, family planning and mental health care stayed suspended.",
+  "evidence": [
+   "g-002"
+  ]
+ },
+ {
+  "id": "tha:camps-ended-2025",
+  "channel": "tha:border-camps",
+  "kind": "terminated",
+  "when": "2025-07-31",
+  "actor": "State Department",
+  "note": "IRC primary health care and most food aid ended.",
+  "evidence": [
+   "g-003"
+  ]
+ },
+ {
+  "id": "lao:uxo-paused-2025",
+  "channel": "lao:uxo-clearance",
+  "kind": "paused",
+  "when": "2025-01",
+  "actor": "State Department",
+  "note": "Stop-work order during the dry season.",
+  "evidence": [
+   "g-004"
+  ]
+ },
+ {
+  "id": "lao:uxo-restarted-2025",
+  "channel": "lao:uxo-clearance",
+  "kind": "restarted",
+  "when": "2025",
+  "actor": "State Department",
+  "note": "Funding resumed; HALO was stopped for about two months.",
+  "evidence": [
+   "g-004",
+   "g-005"
+  ]
+ },
+ {
+  "id": "vut:pc-restarted",
+  "channel": "vut:peace-corps",
+  "kind": "restarted",
+  "when": "2024-07-22",
+  "actor": "Peace Corps",
+  "note": "First 11 volunteers arrived; none had served since the pandemic.",
+  "evidence": [
+   "h-001",
+   "h-002"
+  ]
+ },
+ {
+  "id": "tls:mcc-signed",
+  "channel": "tls:mcc-compact",
+  "kind": "agreement",
+  "when": "2022-07-19",
+  "actor": "MCC",
+  "note": "Compact signed.",
+  "evidence": [
+   "h-003"
+  ]
+ },
+ {
+  "id": "tls:mcc-vote-2025",
+  "channel": "tls:mcc-compact",
+  "kind": "removed",
+  "when": "2025-08",
+  "actor": "MCC board",
+  "note": "Board voted to end the compact, one of 13 MCC programs ended that month.",
+  "evidence": [
+   "h-003",
+   "h-004",
+   "h-005"
+  ]
+ },
+ {
+  "id": "tls:mcc-terminated",
+  "channel": "tls:mcc-compact",
+  "kind": "terminated",
+  "when": "2025-12-19",
+  "actor": "MCC",
+  "note": "Compact terminated; the local office was dissolved and returned the government's US$11M in March 2026.",
+  "evidence": [
+   "h-003",
+   "h-005"
+  ]
+ },
+ {
+  "id": "mng:mcc-wind-down-2025",
+  "channel": "mng:mcc-compact",
+  "kind": "paused",
+  "when": "2025-04-19",
+  "actor": "MCC",
+  "note": "Staff told MCC's programs would end; the compact was given three months to wind down.",
+  "evidence": [
+   "i-001"
+  ]
+ },
+ {
+  "id": "mng:mcc-completed-2026",
+  "channel": "mng:mcc-compact",
+  "kind": "completed",
+  "when": "2026-03-31",
+  "actor": "MCC",
+  "note": "Finished on its planned end date; the wastewater recycling plant opened on 16 March 2026.",
+  "evidence": [
+   "i-002",
+   "i-003"
+  ]
+ },
+ {
+  "id": "mdv:fy2024-aid",
+  "channel": "mdv:usaid-programs",
+  "kind": "law",
+  "when": "2024",
+  "actor": "Congress",
+  "note": "Congress directed $9.5M of bilateral aid to the Maldives for FY2024 (P.L. 118-47); the US had opened an embassy in Malé in 2023.",
+  "evidence": [
+   "j-001"
+  ]
+ },
+ {
+  "id": "mdv:usaid-halted-2025",
+  "channel": "mdv:usaid-programs",
+  "kind": "paused",
+  "when": "2025-01-27",
+  "actor": "USAID",
+  "note": "The Red Crescent's US-funded disaster-preparedness work halted.",
+  "evidence": [
+   "j-003"
+  ]
+ },
+ {
+  "id": "mdv:iri-ended-2025",
+  "channel": "mdv:usaid-programs",
+  "kind": "terminated",
+  "when": "2025-05",
+  "actor": "USAID",
+  "note": "All 12 local staff of IRI's US$19M democracy program made redundant by the end of May.",
+  "evidence": [
+   "j-003"
+  ]
+ },
+ {
+  "id": "mys:acts-grant-ended-2025",
+  "channel": "mys:refugee-aid",
+  "kind": "terminated",
+  "when": "2025-01",
+  "actor": "US government",
+  "note": "A Call to Serve lost about RM2M a year; a refugee clinic cut its days from five to three.",
+  "evidence": [
+   "k-004"
+  ]
+ },
+ {
+  "id": "mys:unhcr-cut-2025",
+  "channel": "mys:refugee-aid",
+  "kind": "reduced",
+  "when": "2025",
+  "actor": "US government",
+  "note": "US money to UNHCR in Malaysia was $628,588 in 2025 against $1,760,762 in 2023; UNHCR says child protection and gender-based violence work were disrupted.",
+  "evidence": [
+   "k-001",
+   "k-002",
+   "k-003"
   ]
  }
 ]

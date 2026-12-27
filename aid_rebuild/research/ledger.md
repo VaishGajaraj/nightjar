@@ -31,6 +31,20 @@ matched it exactly, but five statements built on them were wrong:
 5. **Activity counts by agency counted some activities twice.** USAID's true figures for the six
    largest cuts are 928, 828 and 84, not 1,015, 907 and 85.
 
+## Correction of 26 December 2026
+
+**"To about August" was wrong.** The file was last changed on 2 September 2026, and we took that to
+mean its FY2026 figures ran to about August. They don't. The newest dated entry for any country is
+June 2026, for USAID and the State Department. For other agencies it is older: December 2025 for the
+Peace Corps and the Interior Department, January 2026 for MCC. So the $71M covers nine months at most.
+
+**A separate check on the size of the fall.** USAspending.gov is filled in by agencies from their own
+budget accounts, not from ForeignAssistance.gov. For USAID alone, worldwide and before inflation, it shows
+$38.2B promised in FY2023, $25.3B in FY2024 and $15.8B in FY2025: a fall of 50% from the two-year
+average. ForeignAssistance.gov shows $36.5B, $25.9B and $13.7B for the same agency's money: a fall of
+56%. So the direction and rough size hold, but ForeignAssistance.gov may still be missing some of
+FY2025. USAspending.gov could only be read for the whole agency here, not by country.
+
 ## Correction to round 2
 
 Round 2 counted all new obligations, including the Millennium Challenge Corporation's.
@@ -43,8 +57,8 @@ in FY2025; Indonesia $14M to $19M). This changes three round-2 statements:
 - Indonesia's fall is 44%, not 79%; Nepal's is 76%, not 88%.
 - The tracked total fell about 40% (54% without the Compact states), not 49% (62%).
 - Nepal's $49M of FY2026 obligations was the MCC compact, not a restart of other aid.
-  Without MCC, about $71M was newly obligated to all the countries in FY2026 to about
-  August. The largest items are economic development in the Philippines ($21M) and Indonesia
+  Without MCC, about $71M was newly obligated to all the countries in FY2026 to
+  June. The largest items are economic development in the Philippines ($21M) and Indonesia
   ($10M), and peace and security in Tuvalu ($10M).
 
 ## Findings
@@ -95,7 +109,7 @@ year (names and ids are not kept). Two readings:
   awards keep receiving close-out payments, so disbursement counts lag the decision.
 - **FY2026 so far shows it.** In the six largest cuts (the Philippines, Bangladesh, Nepal,
   Myanmar, Sri Lanka, Indonesia), 928 USAID-managed activities got money in FY2024, 828 in
-  FY2025 and 84 in FY2026 to about August. The last figure is a floor, because the year was not
+  FY2025 and 84 in FY2026 to June. The last figure is a floor, because the year was not
   over and reporting lags. But State's count over the same part-year is 183 (255 and 313 before)
   and MCC's 38 (40 and 46), so late reporting alone does not explain USAID's.
 - **The Peace Corps' count says nothing about its size.** It books every country as about six
@@ -117,7 +131,7 @@ costs ("Program Support") are kept in the file but marked non-programmatic and l
 the dossier, because they keep offices running rather than deliver aid; they are a large
 share of what is still being paid.
 
-What the programmatic list shows (FY2026 to about August). These add up the rows, so an activity
+What the programmatic list shows (FY2026 to June). These add up the rows, so an activity
 that spans several categories is counted in each:
 - **The Philippines (47), Nepal (44), Vietnam (40), Indonesia (34) and Bangladesh (33)**
   have the most live programs. In Bangladesh most are State-managed health and

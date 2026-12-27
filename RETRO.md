@@ -23,7 +23,7 @@ Computer and NASA's Alaska Satellite Facility (ASF). AUC is a score from 0 to 1 
   plan. When 1B failed, its coverage went with it. ESA's plan for one satellite added
   earthquake and volcano areas in Africa but not central Sudan (confirmed from ESA's
   own slides). "Dropped out of the plan" was the wrong phrase: it was never in 1A's
-  plan.
+  plan. (Wrong too, see 26 December 2026 below: 1A imaged these cities in 2016.)
 - Two claims in the draft post were wrong and had to change before publishing. The
   UNOSAT (UN satellite centre) product I cited is a **cultural heritage** damage
   assessment, not "the UN's comprehensive damage assessment of Sudan". And "coverage
@@ -92,7 +92,7 @@ What I checked and what it showed:
   April 2023. I have not asked ESA.
 - **What I got wrong:** the draft and the blind-spot doc said central Sudan "dropped out
   of the plan". It was never in 1A's plan. That is a better story, not a worse one:
-  nobody removed Sudan; nobody added it.
+  nobody removed Sudan; nobody added it. (Wrong too, see 26 December 2026 below.)
 
 ## 3. The Sahel comparison
 
@@ -705,3 +705,69 @@ over burned villages, the planted-fields test, the footage search and the rainfa
 find slips in copying. The errors above were in the question being asked: what a share is a
 share of, what else changed that year, when the drop began. A check should start from the
 sentence and ask what else could make it true.
+
+## 26 December 2026: the chain of evidence behind the Sudan and war claims
+
+Each claim was followed back to its source, and counted again with new code
+(`tools/recount.py`). The counts held. Some of the words around them did not.
+
+| What we said | What is true |
+|---|---|
+| Central Sudan was never on Sentinel-1A's plan | 1A imaged Khartoum, Wad Madani, El Obeid and El Fasher in 2016, before 1B took over, and Khartoum and Wad Madani three times in 2020. It could reach them. After 1B failed it was not turned back to them |
+| Nobody chose to stop watching Sudan | I found no sign that anyone chose it. But ESA did choose where the one satellite left would look |
+| Free radar saw El Fasher's siege once | Once in 2024. The siege ran until October 2025, and radar images of the city start again on 2 July 2025 |
+| Two thirds of Sudan and three quarters of Darfur had no image in 2023 to 2024 | 77% of Sudan and 66% of Darfur. The old figures were for 2023 alone, over a box that took in neighbours |
+| Eastern Congo kept 25 to 30 passes a year | About 50. The other places named kept 23 to 29 |
+| Four crisis countries lost a third or more of their radar | Three lost about half or more. South Sudan lost 30% |
+| 2024 was the year of Sudan's worst killing outside West Darfur | 2025 was far worse in the same list, most of it in El Fasher, when radar was looking |
+
+**The biggest risk is the 90%.** It is right for 2024 only. It was 17% in 2023 and 8% in 2025.
+Over the war's first two years, 47% of the recorded deaths that could be placed were dark.
+
+**Links that were missing.** NASA's copy of the country table was never saved; it is now. The
+checks of single cities in NASA's copy (16 December) were read by hand and still have no file.
+No script was kept for two small steps in the war-death count: cutting UCDP's file to 2021 to
+2025, and joining in the events the coarse map left out. The new count needs neither and gives
+the same shares.
+
+## 26 December 2026: the chain of evidence behind everything else
+
+The same check was made for every other public claim. Each one now has a record in
+[`evidence/`](evidence/) that runs from the sentence to the source, and a script refuses a new
+finding without one. What was wrong:
+
+| What we said | What is true |
+|---|---|
+| The radar forecast could warn of gaps in North Korea and China | It failed there. After nine days, 27 of the 51 squares it said North Korea would lose had already been seen, and 624 of 1,009 in China |
+| One broken satellite explains the gap | Mostly. 92% of the land dark in mid-2023 had needed it. North Korea is different: most of its dark land at the worst was land the working satellite had stopped covering |
+| US Pacific territories and treaty states went dark | Guam, the Northern Mariana Islands and Micronesia did. American Samoa did not change and Palau improved |
+| Rio de Janeiro went without radar for a year | Two and a half years |
+| Two rows of the access ledger | Withdrawn. One rested only on a leaked document. The other repeated a claim that a signed report contradicts |
+| Our count is "the denominator under the jamming maps" | We counted one open network. The best-known maps use others |
+| US aid figures for the 2026 budget year ran to about August | To June at the latest |
+| Every return of US aid started with one narrow channel | Not in Thailand or Fiji |
+| 298 aid claims, all checked | 117 were opened again today. 8 were wrong, 6 of them written and passed in the last two days |
+| Most of Mali's rain gauges went silent in 2012 | Five of six in the centre and north. Across the whole country it was 5 of 18 |
+| The radar test's score | Right, but it had never been saved to a file. It is now |
+
+**What still can't be followed to the end.** The EU's population map can't be downloaded: its
+server has been down since at least 23 December. The private village outlines are left out on
+purpose. Most counts still come from one copy of an archive or one list of events, and each
+record says so.
+
+### The second round, same day: a separate method for claims that had one
+
+| Claim | Second method | Result |
+|---|---|---|
+| Sudan 2024: 90% of placed deaths in the dark | Another event list, Insecurity Insight | 87% of its incidents. Backed, for where the violence was |
+| Outside Sudan, almost nothing was dark | The same list | One pass mark missed: 3.5% in 2022, the limit was 3% |
+| Flight tracking hears little over crisis countries | Another network, OpenSky, 2025 only | 9% against 100% in Europe. Backed |
+| The gap was in the plan, not only the archive | ESA's own orders for 19 days of 2023 | 24% of land unplanned, 24% not pictured. Backed |
+| North Korea's land was "dropped" by the working satellite | The same orders | Wrong word. It was still looked at, but too rarely |
+| Guyana, Venezuela, Angola and Colombia were barely watched | Landsat photos, and Google's list of the same photos | Only Guyana holds. The others shrink by half or more |
+| Darfur's radar signal "follows the weather" | Rain totals | Not shown. It matched in 5, 7 and 2 of 10. "Cannot show planting" holds |
+| Mali's gauges went silent in 2012 | The gauges behind CHIRPS | 7 in 2011, 2 in 2012. Backed |
+| Radar saw El Fasher once, on 5 October 2024 | None possible | Withdrawn. The search was read by hand and never saved |
+
+ACLED, the largest other list of war deaths, was not used: its terms don't let software read
+its files without a licence.

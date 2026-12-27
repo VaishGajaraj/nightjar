@@ -10,6 +10,57 @@ radio, with a trust score (NIC) that drops when GPS is jammed. "H5", "finding O"
 similar names refer to the tests and findings in `results/FINDINGS.md`. A p-value is the
 chance of a result this strong if there were no real effect.
 
+## 26 December 2026: a second network
+
+Everything here rested on one network, adsb.lol. A researcher's open files (Zenodo 19557474) hold what
+the OpenSky Network heard on every day of 2025, so the main result could be asked of a second one.
+What would count as agreement was written down first, the same day. Code: `scripts/second_network.py`.
+
+| Question | Result |
+|---|---|
+| Is most flown land in crisis countries out of hearing, and nearly all of Europe's within it? | Agrees: 9% against 100% in the middle case (adsb.lol by the same rule: 3% and 100%) |
+| Are most crisis country-quarters below half? | Agrees: 92 of 117 (adsb.lol: 97 of 117) |
+| Do the 15ths stand for the whole year? | Yes on OpenSky: all 365 days give the same 9% and 89 of 117 below half |
+| Are Finland and Sweden short all year? | Agrees, and so are Norway and Iceland |
+| Can one country's figure be trusted? | Not always. Guatemala, Honduras, Cuba and Iraq differ by 20 points or more |
+
+The country totals were worked out a second time with separate code: the same in all 233 rows with
+flown land.
+
+Not settled: 2024 and 2026, and how many flights OpenSky missed. ADS-B Exchange publishes the 1st of
+each month free of charge, which would test the full rule, but its host (samples.adsbexchange.com)
+could not be reached from here.
+
+## 26 December 2026: the whole chain, from the archive to the results
+
+The earlier log said tests O, P and Q were "not rerun", and only one day had been counted by a
+second program. Both gaps are closed.
+
+| What | What was done | Result |
+|---|---|---|
+| The day counts | All 35 days downloaded again (2.24 million aircraft traces, 2.65 billion positions) and counted by a separate program written in C++ | The heard, unheard and aircraft counts match the first run's public day files in all 426,005 square-days. No position came by satellite relay |
+| The repository's own counters | `day_cells.py` and `day_gaps.py` run on three of those days | The cell counts are the same, byte for byte. For 15 March 2026 the gap counts are too. The cruise seconds differ by 1 in 12 squares, from rounding |
+| Every result file | Rebuilt from the new counts with the repository's scripts | `ledger.csv`, `tests.md`, `jamming_check.md`, `overlap_radar.csv`, `overlap_radar.md`, `self_blinding.md`, `self_blinding_ring.md` and `jamming_gaps.md` all the same, byte for byte |
+| Tests O, P and Q | Worked out again with `recount_tests.py`, which shares no code with the first scripts | Same squares, medians and verdicts. All three still fail (`tests_recount.csv`) |
+| The gap rule's background (finding Q) | First 4,000 traces of 15 November 2026 read again | 5.9 million points, none without a position; 98% of intervals at cruise were 20 seconds or less, 0.5% over 60 seconds. Holds |
+
+What this did not settle: it all rested on one network's archive. The entry above, written later the
+same day, adds a second network for 2025.
+
+What changed in the words:
+
+- **The 2% now comes with its spread.** It runs from 0% to 15% from quarter to quarter.
+- **"The jamming maps" are not built from this archive.** gpsjam.org uses airplanes.live and ADS-B
+  Exchange, and Flightradar24 uses its own receivers. The README said this ledger was "the
+  denominator under the jamming maps". Withdrawn.
+- **Finding K left out one reason for a blank:** too few planes. Added.
+- **Finding N's heading said four countries.** Colombia makes five.
+- **Finding O said traffic fell "about 15%" on the worst squares' jammed days.** That is the middle
+  square. Added together, it fell 32%.
+- **The country ranking in `jamming_check.md`** now opens with what it does not show.
+- **Per-square counts from the first run are still public**, on the `adsb-ledger` branch and in the
+  history. The README said only the history.
+
 ## 23 December 2026: fresh re-review
 
 Every script read line by line and every headline figure recomputed with new code that

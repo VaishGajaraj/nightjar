@@ -49,9 +49,9 @@ def year_items(geometry, year: int, *, archive: str = "planetary", source=catalo
         from shapely.prepared import prep
         target = prep(geometry)
     for box_ in boxes:
-        if archive in ("asf", "asf-nisar"):
+        if archive in catalogue.ASF_ARCHIVES:
             found, record = catalogue.search_asf(box_, date(year, 1, 1), date(year, 12, 31), transport=transport,
-                                                 mission="nisar" if archive == "asf-nisar" else "sentinel-1")
+                                                 mission=catalogue.ASF_ARCHIVES[archive])
         else:
             found, record = catalogue.search_split(source, box_, date(year, 1, 1), date(year, 12, 31),
                                                    transport=transport)

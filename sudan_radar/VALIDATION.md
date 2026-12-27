@@ -6,6 +6,33 @@ that a village in Darfur, Sudan, was burned. Its yardstick is villages that Yale
 Humanitarian Research Lab (HRL) confirmed burned in 2024. Earlier checks are recorded in
 `docs/critique.md` and `../gapwatch/VALIDATION.md`.
 
+## 26 December 2026: the chain of evidence
+
+Each claim was followed from the sentence to its source. Records: `../evidence/`.
+
+**What was broken.**
+
+- The radar test's score was never saved to a file. It was only a number in a report.
+  `scripts/radar_totals.py` now writes `results/radar_test/totals.csv`.
+- The clear and cloudy look counts had no file either. Kutum's were counted again and are
+  saved in `results/fire/clear_looks.csv`. North Darfur's (about 280 clear looks a village)
+  were not: the files of the 17 December run are gone and the count takes many hours.
+- "The missed villages were seen clear hundreds of times" was wrong for Kutum, where it was
+  about 40. Fixed.
+- "About half" is NOAA's product within 1 km. Yale's own check of NASA's data found a fire
+  at 39 of the 55 villages (71%). The README now says so.
+
+**What was counted again, from the original files.** Yale's report was downloaded again and
+the 41 positions rebuilt from it: identical. All 18 fire counts, with separate code that
+checks every file from the hours the satellites pass: identical. The radar change score:
+0.203 with the project's code and 0.204 with separate code. The second radar test, on
+images fetched again: 0.45 and 0.38 (first run 0.46 and 0.38), and the same 23 of 37, 8 of
+39 and 5 of 39 for the echo that fell.
+
+**Not possible.** Yale's October 2024 report on Kutum sits on a site that could not be
+reached. Its title, date and count of fourteen were read in Yale's list of reports. The 14
+positions, typed in by hand on an earlier day, were not compared again.
+
 ## 23 December 2026: fresh re-review
 
 AUC is a score from 0 to 1 for how well a test tells two groups apart: 0.5 is a coin flip.

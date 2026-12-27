@@ -98,6 +98,12 @@ disagree by more than 10 points, or where one calls a quarter dark and the other
 The quarterly workflow job runs both archives and the comparison. ASF cannot be reached
 from every machine, so it runs there.
 
+To check one place instead of a country, run `scripts/city_check.py`, or the workflow's
+`city-check` job for ASF. It takes any town in Natural Earth, or any place listed in
+[`data/named_places.csv`](data/named_places.csv), such as a reef. Add a row there for a new
+one, with its position rounded to a tenth of a degree. At sea, use `--archive asf-all`,
+which counts every radar mode and not only the usual land mode.
+
 The published ledger is in [`ledger/`](ledger/). It holds only country codes, counts,
 shares and satellite names.
 

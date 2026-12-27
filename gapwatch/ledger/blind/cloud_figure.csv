@@ -1,0 +1,5 @@
+iso3,year,quarter,pictures_in_both,only_microsoft,only_google,median_cloud_microsoft,median_cloud_google,clear_microsoft,clear_google,blind_as_published,blind_with_googles_extra_pictures,blind_with_googles_cloud_figure
+GUY,2023,2,1585,0,13,76.5,69.5,94,230,0.565,0.565,0.408
+VEN,2024,2,6398,0,19,78.6,76.3,861,1202,0.42,0.42,0.273
+AGO,2023,1,5966,0,883,78.0,61.3,1251,1842,0.331,0.297,0.045
+COL,2022,2,7538,0,7,88.6,84.1,674,1115,0.284,0.281,0.197

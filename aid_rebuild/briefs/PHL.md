@@ -5,8 +5,8 @@ public records say about restarting them. A program builds it from the data in t
 (`python -m hontology brief`). It does not give advice. It applies two simple rules, explained below.
 
 Years are US government budget years (2026 means October 2025 to September 2026). The 2026
-numbers only go to about August. Dollar amounts from the US spending database are adjusted
-to 2025 dollars. Amounts inside quoted sources are as the source gave them.
+numbers go to June at the latest, and less for some agencies. Dollar amounts from the US
+spending database are adjusted to 2025 dollars. Amounts inside quoted sources are as the source gave them.
 
 ## How much US aid there was
 
@@ -67,7 +67,7 @@ Rule 2: programs of MCC and the Peace Corps (US volunteers). Across the Asia-Pac
 
 ## Timeline
 
-- 2025-03: USAID country program, Philippines: another donor moved money (Australia). Part of A$119M shifted to the Pacific and Southeast Asia, including A$5M for HIV programs in PNG, Fiji and the Philippines; moved from multilateral funds, not new money. [a-aus-119m]
+- 2025-03: USAID country program, Philippines: money moved (Australia). Part of A$119M shifted to the Pacific and Southeast Asia, including A$5M for HIV programs in PNG, Fiji and the Philippines; moved from multilateral funds, not new money. [a-aus-119m]
 - 2025-03: USAID country program, Philippines: stopped (United States). CGD estimate of cancelled FY24-25 obligations, about 95% of the program. [a-cgd-phl]
 - 2026 (month not known): America First bilateral health agreement, Philippines: agreement (United States). Strategic Objective Agreement under the America First health strategy, per KFF's tracker. [a-af-health-mou]
 
@@ -91,20 +91,20 @@ Across the region:
 Strong means at least two sources and one claim checked twice. Weaker means less than that.
 
 - **appropriations-not-the-limit** (strong, 4 sources): After 2025 Congress kept foreign-aid money near prior levels under new accounts, but obligations and disbursements collapsed; delivery capacity, not legal authority, is the binding limit.
-- **certification-after-election** (strong, 4 sources): After coups, aid came back by an executive certification weeks to months after an election, and the first restored amounts were below the pre-cut level. Know the certification route before a restart is needed.
+- **certification-after-election** (strong, 4 sources): After the coups in Thailand (2006, 2014) and Fiji (2006), military aid came back when the State Department certified an elected government, five weeks to four months after the vote. In Thailand in 2008 the first restored amounts were below the pre-cut level. Know the certification route before a restart is needed.
 - **data-gaps-are-permanent** (strong, 5 sources): A missed survey round or months of early-warning data cannot be filled in later; data systems should restart before programs that depend on their baselines.
 - **gains-need-presence** (strong, 3 sources): Stabilization gains rarely outlasted the physical presence of US personnel; build with local authorities that will stay.
-- **local-partners-lost-first** (strong, 4 sources): Local partners are the hardest network to rebuild: they were a small, disputed share of funding before 2025 and closed first when it stopped.
+- **local-partners-lost-first** (strong, 4 sources): Local partners are hard to rebuild: they were a small, disputed share of funding before 2025, and in a small 2025 survey over half of local peacebuilding groups had run out of money or expected to.
 - **monitoring-from-day-one** (strong, 6 sources): Plan third-party monitoring and vetting from the start in restricted places; when it stopped in 2025, food and medicines spoiled and assets were stranded.
-- **narrow-first-channel** (strong, 5 sources): Every recorded return began with one narrow, politically safe channel (humanitarian, health, migrants or counternarcotics), tied to a diplomatic step, before a full mission came back.
-- **ngo-channels-are-the-bridge** (strong, 6 sources): In every coup or sanctions case checked, humanitarian, health and NGO channels kept running while government aid stopped, and the return was built on them. Where those channels were cut too, as for many local NGOs in 2025, the bridge back is gone.
+- **narrow-first-channel** (strong, 5 sources): The long absences studied (Burma, Vietnam, Ecuador) each ended with one narrow, politically safe program first (health, prosthetics or migrant relief), tied to a diplomatic step, before a full mission came back.
+- **ngo-channels-are-the-bridge** (strong, 6 sources): In Cambodia, Thailand, Pakistan and Myanmar, humanitarian, health or NGO programs kept running while aid to the government stopped. In 2025 many local groups ran out of money, so that bridge is weaker now.
 - **political-foundation-first** (strong, 2 sources): Put a political strategy and local governance in place before high-cost sector programs; aid conditioned on results, shared with other donors.
 - **restorations-reverse** (strong, 4 sources): Restored aid is often cut again (Cambodia 2018, Burma 2021, Pakistan 2018). A rebuild plan needs a fallback channel that survives the next break.
-- **rivals-pledge-fast-deliver-less** (strong, 13 sources; disputed by a-aus-119m, d-002, d-007): China did not fill the 2025 US gap in the Asia-Pacific. It pledged fast and visibly after disasters and gave a few small grants (Cambodian demining, Rohingya cooking gas), but delivered far less than it announced, and every quantitative source found says the health, governance and civil-society work the US cut was left unfunded.
-- **surge-corps-never-funded** (strong, 7 sources): Staff, not money, binds a rebuild. Every attempt since 2004 at a standing civilian surge force was underfunded, and rotations erased memory.
+- **rivals-pledge-fast-deliver-less** (strong, 13 sources; disputed by a-aus-119m, d-002, d-007): We found no sign that China filled the 2025 US gap in the Asia-Pacific. It pledged fast and visibly after disasters and gave a few small grants (Cambodian demining, Rohingya cooking gas). How much of its 2025 pledges it has paid is not known. Lowy, CGD and the experts Devex asked all say it has not replaced the US work.
+- **surge-corps-never-funded** (strong, 7 sources): Staff, not money, binds a rebuild. The standing civilian surge forces set up after 2004 were never fully staffed or funded, and rotations erased memory.
 - **us-edge-is-grants** (strong, 5 sources; disputed by d-017): Where China is the larger financier, its money is mostly non-concessional loans and much of it was never spent; the US was the region's largest grant donor. A rebuild competes best on grants in health, governance and civil society, not on infrastructure lending.
+- **waivers-saved-ally-work** (strong, 4 sources): Ally-relevant war-legacy work (demining, dioxin, Rohingya food) survived through waivers and quick restarts; these are the cheapest footholds for a wider return.
 - **where-aid-sits-is-contested** (strong, 6 sources): Whether rebuilt aid should sit inside State or in its own agency is contested. Analysts who weigh the merger route warn it lasts only with a statute and protected specialist staff; the 1999 USIA merger is the cautionary case.
-- **waivers-saved-ally-work** (weaker, 3 sources): Ally-relevant war-legacy work (demining, dioxin, Rohingya food) survived through waivers and quick restarts; these are the cheapest footholds for a wider return.
 
 ## Similar past cases
 
@@ -112,7 +112,7 @@ Strong means at least two sources and one claim checked twice. Weaker means less
 - In the region: Cambodia: aid suspended after the 1997 coup, government aid barred 1998-2007, curtailed again in 2018. First step back: Humanitarian aid within about a month; health, HIV and education through NGOs throughout the bar.
 - In the region: Cambodia: demining frozen, waived and refunded in 2025; China pledged in the gap. First step back: Waiver for scheduled demining money, then a small new grant.
 - In the region: Indonesia: military training cut in 1992, narrowed back in 1996, restored in 2005. First step back: Expanded IMET limited to human rights and civilian control.
-- In the region: Thailand: military aid suspended after the 2006 coup, certified back in 2008. First step back: Military programs restored by certification 45 days after the election, at lower amounts.
+- In the region: Laos: US-funded bomb clearance stopped in January 2025 and restarted about two months later. First step back: State Department grants to the same clearance groups.
 
 ## Not settled
 
@@ -120,7 +120,7 @@ Strong means at least two sources and one claim checked twice. Weaker means less
 - Australia's March 2025 budget shifted A$119M toward the Pacific and Southeast Asia, explicitly to fill US gaps, including A$5M to sustain HIV programs in PNG, Fiji and the Philippines; the money was reallocated from multilateral funds, not new. [a-aus-119m, one source, not yet confirmed]
 - CGD estimated USAID award cancellations cut about 95% of the Philippines country program, about $104M of FY24-25 obligations. [a-cgd-phl, one source, not yet confirmed]
 - Lowy Institute estimates US assistance to Southeast Asia fell 76% in 2025, with terminated projects worth almost $978M; Myanmar ($232M) and the Philippines ($176M) face the largest grant gaps. [a-lowy-sea, one source, not yet confirmed]
-- EDCOR (est. 15 Dec 1950) resettled small numbers of ex-Huks in Mindanao (one source: fewer than 1,000 families, 246 ex-Huks); later critics tie it to land conflict with Moro and indigenous communities. [c-037, one source, not yet confirmed]
+- EDCOR was formally set up on 15 December 1950 to resettle surrendered Huks in Mindanao. A source quoted in the paper (Shalom) says fewer than 1,000 families were resettled and only 246 of them were ex-Huks; other sources give different numbers. The author says land became the main point of conflict between EDCOR and the Moros, with disputes between settlers and natives. [c-037, one source, not yet confirmed]
 - Chinese ODF to Southeast Asia rose by US$1.6B to US$4.9B in 2023 after its lowest recorded level in 2022. [d-010, disputed by d-011]
 
 ## Sources

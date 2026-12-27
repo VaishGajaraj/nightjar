@@ -4,13 +4,13 @@ A sourced research base and a working ontology for re-establishing US humanitari
 development aid in places where it was removed, with weight on US allies, the
 Asia-Pacific and competition with China. Public, unclassified sources only.
 
-Built from 278 claims, each tied to the page it was read in (190 pages): official records
+Built from 298 claims, each tied to the page it was read in (208 pages): official records
 (GAO, CRS, inspectors general, statute, appropriations), public joint and DoD doctrine,
 budget documents, aid-tracking datasets, think-tank analysis from across the spectrum, and
-news. 191 claims were read in the primary page; 87 rest on reputable secondary sources. A
-second reader reopened the source of 228 claims, including every one a channel, change, case
-or lesson rests on: 197 matched, 30 had one detail wrong and were rewritten to what the page
-says, and 1 was only partly re-read. Alongside the claims is a ledger of US obligations
+news. 209 claims were read in the primary page; 89 rest on reputable secondary sources. A
+second reader has now reopened the source of all 298 claims. 213 matched as first written, and
+85 had a detail wrong and were rewritten to say only what the page says. Every claim now keeps
+words saved from its page (`claim_gaps.py` checks both). Alongside the claims is a ledger of US obligations
 (money promised) and disbursements (money paid out) from ForeignAssistance.gov's own data
 (`fa_ledger/`), down to agency and partner type.
 
@@ -20,17 +20,22 @@ says, and 1 was only partly re-read. Alongside the claims is a ledger of US obli
    for FY2026 (about $35.0B, down 3.6%) under new account names, but USAID staff went
    from about 13,600 to 241 and about 6,780 of 7,510 awards were terminated (GAO,
    September 2026). A rebuild is limited by people, partners and award mechanisms.
-2. **Every return in the cases studied started with one narrow channel.** Burma 2012
-   (health through NGOs from Bangkok, then a small mission), Vietnam 1991 to 2000
+2. **The three long absences we studied each ended with one narrow program first.** Burma 2012
+   (health through NGOs, run from Bangkok, then a small mission), Vietnam 1991 to 2000
    (prosthetics, then an office nine years later), Ecuador 2014 to 2020 (migrant
-   response, then an MOU, then a presence). Each was tied to a diplomatic step.
-3. **USAID's Asia-Pacific programs were cancelled almost entirely, except where ally
-   interests bought waivers.** CGD estimates 95-100% of the country programs in the Philippines,
-   Indonesia, Cambodia, Nepal, Sri Lanka and Papua New Guinea were cut. Demining in
+   response, then an agreement, then an office). Each was tied to a diplomatic step. Shorter
+   breaks don't fit this: in Thailand and Fiji, military aid came back through a State
+   Department certificate (point 6).
+3. **USAID's programs were cancelled almost entirely in six Asia-Pacific countries and in
+   part in four others.** CGD puts the cut at 95-100% in
+   the Philippines, Indonesia, Cambodia, Nepal, Sri Lanka and Papua New Guinea, but at 72% in
+   Laos, 65% in Vietnam, 56% in Bangladesh and 34% in Myanmar (March 2025). Lowy, writing in
+   November 2026, says almost all US projects in Myanmar had ended. Demining in
    Cambodia, war-legacy work in Vietnam and Rohingya food survived through waivers or
    quick restarts. Those are the cheapest footholds for a wider return.
-4. **China did not fill the gap.** Every quantitative source found (Lowy's 2026 Southeast
-   Asia and Pacific maps, AidData, CGD) says so. China pledged fast after disasters ($137M
+4. **We found no sign that China filled the gap.** Lowy's 2026 Southeast Asia and Pacific
+   reports and CGD say it has not. We found no published total for what China paid out in 2025,
+   so this can still change. China pledged fast after disasters ($137M
    for the Myanmar earthquake, against a $13.9M first batch) and gave a few small grants
    (Cambodian demining, Rohingya cooking gas). Where it is large, its money is mostly
    non-concessional loans, and much of it was never spent: in the Philippines, under $1B
@@ -42,23 +47,28 @@ says, and 1 was only partly re-read. Alongside the claims is a ledger of US obli
    figure; without it the falls are 33% and 48%. Health fell least (-13%); environment (-88%, a
    small budget), governance (-81%) and education (-77%) fell most. UN agencies lost least
    among the large partner types (-18%); non-US NGOs lost 56%. Money paid out fell less (25%).
-   About $71M of new aid has been reported for FY2026, to about August; that year isn't
-   complete. In the six largest cuts 928 USAID activities got money in FY2024, 828 in FY2025
-   and 84 so far in FY2026. State's number held up better, and MCC (the Millennium Challenge
+   About $71M of new aid has been reported for FY2026. The newest entry in the file is from June
+   2026, so that year isn't complete. In the six largest cuts 928 USAID activities got money in
+   FY2024, 828 in FY2025 and 84 so far in FY2026. State's number held up better, and MCC (the Millennium Challenge
    Corporation) and the Peace Corps paid out more in FY2025 than in FY2024, so those are the
    live channels to restart from.
-6. **Past restarts after coups and sanctions** (Cambodia 1997-2007, Thailand 2006 and
-   2014, Fiji 2006-2014, Indonesia 1992-2005, Pakistan 1990-2001, Myanmar 2021) came by an
-   executive certification soon after an election, started smaller than before, and rode
-   on health, humanitarian and NGO channels that never stopped. Three were later reversed.
+6. **After three coups, an election opened the way back for military aid.** In Thailand (2008,
+   2019) and Fiji (2014) the State Department certified an elected government between five weeks and four months after the vote. Other breaks ended in other ways: political
+   prisoners were freed in Cambodia (2007), Indonesia worked with the FBI on a murder case and
+   got a waiver (2005), and Pakistan's sanctions were lifted after 11 September 2001. Aid to
+   Myanmar's government, cut after the 2021 coup, has not come back. Health, relief or charity
+   programs kept running in Cambodia, Thailand, Pakistan and Myanmar. Aid that had been restored
+   was cut again in Cambodia (2018), Pakistan (2018) and Myanmar (2021).
 7. **Military doctrine assumes a civilian aid agency exists.** JP 3-29 names USAID as
    lead for foreign disaster relief, and DoD Directive 3000.05 makes it the lead
    implementer for stabilization. DoD's own humanitarian money (OHDACA) fell from
    $225.8M in FY2024 to a $78.2M request for FY2027, and its laws need a civilian partner
-   to assess and distribute. After the 2025 Myanmar earthquake no US disaster team
-   deployed.
-8. **What is hardest to rebuild:** experienced people (every civilian surge corps since
-   2004 went underfunded), local partners (closed first), unbroken data series (famine
+   to assess and distribute. After the 2025 Myanmar earthquake three USAID staff
+   went, and got notice that their jobs were ending days later; about ten days after the quake no
+   full US disaster team (DART) was there.
+8. **What is hardest to rebuild:** experienced people (the civilian surge corps set up after
+   2004 were never fully staffed), local partners (in a July 2025 online survey of 97 people, 55%
+   of the local peacebuilding groups had run out of money or expected to), unbroken data series (famine
    early warning and health surveys went dark in 2025; the gap months are lost), and
    commodities in the pipeline.
 
@@ -89,11 +99,12 @@ python -m hontology query channels terminated  # every channel with one status
 
 | Path | What it is |
 |---|---|
-| `data/claims.jsonl` | 278 sourced claims: text, label, place, period, source and its address, any disagreement |
+| `data/claims.jsonl` | 298 sourced claims: text, label, place, period, source and its address, any disagreement |
 | `data/channels.json`, `data/changes.json` | Aid channels and their dated changes, each tied to claims |
 | `data/cases.json` | 17 cut-and-return cases used as analogues |
 | `data/capabilities.json`, `data/lessons.json` | What is hard to rebuild, and lessons tied to it |
 | `data/rechecks.json` | Claims a second reader reopened at the source, with the result and any original text |
+| `claim_gaps.py` | Counts the claims with no web address, no saved words or no day read |
 | `fa_ledger/` | `build.py` turns ForeignAssistance.gov's USG sector file into `ledger.csv` (all countries, FY2019-FY2026). `extract_complete.py` streams the 3.7 GB activity file into `partners.csv` (agency and partner type, no names), `activities.csv` (how many activities received money each year, no names or ids) `crosswalk.csv` (US categories to DAC codes) and `large_items.csv` (single records of $100M or more). `measure.py` writes `obligations.csv` (every total comes from here) and `measured_channels.csv` (a status per channel; small ones are left out, so never add it up); `live.py` writes `live_channels.csv`; `summarize.py` writes `summary.md`. Both provenance files hold addresses and SHA-256s |
 | `research/cases.md` | Eight cut-and-restore cases checked at source: Cambodia, Myanmar, Thailand twice, Fiji, Indonesia, Nepal's MCC compact, Pakistan |
 | `research/china.md` | What China actually disbursed versus pledged, against US aid, by country |
@@ -106,6 +117,10 @@ python -m hontology query channels terminated  # every channel with one status
 
 ## Limits
 
+- ForeignAssistance.gov may still be missing some of FY2025. For USAID alone, worldwide,
+  USAspending.gov (which agencies fill in separately, from their budget accounts) shows $15.8B
+  promised in FY2025, against $13.7B here. For FY2023 and FY2024 the two are within 5%. If the
+  same share were missing in the Asia-Pacific, the fall would be about 37%, not 39%.
 - Country figures for 2025 cuts are estimates by CGD and the Lowy Institute from award
   lists; they measure different things (obligations, disbursements, program counts) and
   are not compared directly.

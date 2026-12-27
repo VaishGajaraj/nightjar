@@ -6,13 +6,14 @@
   "question": "Since NISAR, a radar satellite built by NASA and India's space agency, started sharing pictures in 2026, how much of the 36 crisis countries does it see?",
   "finding": {
     "text": "From July to September 2026, NISAR looked at every one of the 36 crisis countries almost everywhere. No country had more than 0.2% of its land below three looks.",
-    "short": "By July to September 2026, NISAR looked at almost all the land of all 36 crisis countries.",
+    "short": "By July to September 2026, NISAR, a new free radar satellite from NASA and India, looked at almost all the land of all 36 crisis countries.",
     "label": "confirmed",
     "scope": "in the ASF catalogue",
     "from": "gapwatch/ledger/nisar/README.md"
   },
-  "checked": "2026-12-23",
+  "checked": "2026-12-27T00:33Z",
   "caveats": [
+    "One archive only. NASA's is the only public copy of NISAR's catalogue, so there is nothing to check it against.",
     "January to March 2026 had only a test batch of data. The full public release, on 20 July, holds pictures taken from 17 June on. So the first two quarters look dark for reasons that have nothing to do with the crisis countries.",
     "A look is a listing in the satellite's catalogue. It does not say whether the picture is useful for a given job.",
     "Results are by country only."
@@ -82,6 +83,7 @@
       "default_period": "2026 Q3",
       "legend": "Share of land below three NISAR looks",
       "title": "Share of each crisis country with fewer than three NISAR passes",
+      "notice": "By July to September 2026, no country had more than 0.2% of its land below three looks.",
       "caption": "Move the slider to see how coverage grew through 2026."
     }
   ],

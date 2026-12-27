@@ -33,9 +33,15 @@ on:
         required: false
         default: "[1, 2, 3, 4, 5, 6]"
       cities:
-        description: "City-check job: Natural Earth place names, comma-separated"
+        description: "City-check job: place names, comma-separated (Natural Earth towns, or gapwatch/data/named_places.csv)"
         required: false
         default: ""
+      city_archive:
+        description: "City-check job: NASA's archive in the usual land mode (asf) or in every mode (asf-all, for places at sea)"
+        required: false
+        type: choice
+        options: ["asf", "asf-all"]
+        default: "asf"
       people_at:
         description: "People job: judge each city at its square's centre (square) or its own position with a 15 km swath-edge range (point)"
         required: false
@@ -43,7 +49,7 @@ on:
         options: ["square", "point"]
         default: "square"
       city_passes:
-        description: "City-check job: list each pass (date, satellite, track) for this one year instead of counts"
+        description: "City-check job: list each pass (date, satellite, track) for these years (comma-separated) instead of counts"
         required: false
         default: ""
       parts_from_run:
@@ -256,7 +262,7 @@ jobs:
         run: |
           mkdir -p gapwatch/local/cities
           curl -sSfL -o gapwatch/local/cities/ne_places.geojson \
-            https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places_simple.geojson
+            https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_populated_places_simple.geojson
           python gapwatch/scripts/city_quarters.py gapwatch/local/cities/ne_places.geojson \
             gapwatch/local/cities/part.csv 2021,2022,2023 "$PART" 6
       - name: Exposure (ASF)
@@ -402,9 +408,10 @@ jobs:
           done
 
   city-check:
-    # Passes over single named cities in NASA's archive (ASF), 2021 to 2023, for
-    # comparison with the Planetary Computer counts. Prints name, country code,
-    # population and pass counts only, never a position.
+    # Passes over single named places (towns, or the rounded reefs and islands in
+    # gapwatch/data/named_places.csv) in NASA's archive (ASF), 2021 to 2023 or the years
+    # asked for, for comparison with the Planetary Computer counts. Prints name, country
+    # code, population and pass counts only, never a position.
     if: github.event.inputs.job == 'city-check'
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -419,20 +426,19 @@ jobs:
         run: |
           mkdir -p gapwatch/local/cities
           curl -sSfL -o gapwatch/local/cities/ne_places.geojson \
-            https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places_simple.geojson
+            https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_populated_places_simple.geojson
       - name: Count
         env:
           CITIES: ${{ github.event.inputs.cities }}
-          PASS_YEAR: ${{ github.event.inputs.city_passes }}
+          PASS_YEARS: ${{ github.event.inputs.city_passes }}
+          ARCHIVE: ${{ github.event.inputs.city_archive || 'asf' }}
         run: |
           echo "=== city check ==="
-          if [ -n "$PASS_YEAR" ]; then
+          if [ -n "$PASS_YEARS" ]; then
             python gapwatch/scripts/city_check.py gapwatch/local/cities/ne_places.geojson \
-              --names "$CITIES" --archive asf --year "$PASS_YEAR" --passes | tail -n +2
+              --names "$CITIES" --archive "$ARCHIVE" --year "$PASS_YEARS" --passes | tail -n +2
           else
-            for year in 2021 2022 2023; do
-              python gapwatch/scripts/city_check.py gapwatch/local/cities/ne_places.geojson \
-                --names "$CITIES" --archive asf --year "$year" | tail -n +2
-            done
+            python gapwatch/scripts/city_check.py gapwatch/local/cities/ne_places.geojson \
+              --names "$CITIES" --archive "$ARCHIVE" --year 2021,2022,2023 | tail -n +2
           fi
           echo "=== end ==="

@@ -12,6 +12,8 @@ fixed rules pick out:
   money in 2026. These two agencies paid out more in 2025 than in 2024
   (research/ledger.md; case nepal-mcc-2025). The State Department also held, but partly
   by taking over USAID programs under new labels, so it counts only under Rule 1.
+  Under Rule 2 the brief also prints any hand-built record (id like `tls:mcc-compact`) that says
+  the agency's program in the place has ended, since closing payments still look like a live program.
 
 Every number comes from `aid_rebuild/`, with its claim id or table. Nothing is estimated here.
 """
@@ -33,6 +35,10 @@ AGENCY = {"STATE": "State Department", "USAID": "USAID", "MCC": "Millennium Chal
 RULE1_SECTORS = {"Health", "Humanitarian Assistance"}
 RULE1_PARTNERS = {"NGO", "Multilateral", "Church and Faith Based"}
 RULE2_AGENCIES = {"MCC", "PC"}
+# Hand-built channels name the agency at the start of their id suffix (fji:mcc-compact, vut:peace-corps).
+CHANNEL_AGENCY = {"mcc": "MCC", "peace-corps": "PC"}
+ENDED = {"terminated": "was ended", "paused": "has been paused", "not_restarted": "has not restarted",
+         "completed": "was finished as planned"}
 RULE1_LESSONS = ("lesson:narrow-first-channel", "lesson:ngo-channels-are-the-bridge")
 RULE2_CASE = "case:nepal-mcc-2025"
 RULE1_CITE = ", ".join("`" + l.removeprefix("lesson:") + "`" for l in RULE1_LESSONS)
@@ -59,11 +65,12 @@ def pct(new: float, base: float) -> str:
 # Plain words for the codes in the data.
 STATUS_WORDS = {"operating": "kept going", "reduced": "cut back", "terminated": "stopped", "paused": "paused",
                 "waived": "allowed to continue", "restarted": "restarted", "replaced": "replaced",
-                "not_restarted": "not restarted"}
+                "not_restarted": "not restarted", "completed": "finished as planned"}
 CHANGE_WORDS = {"removed": "removed", "paused": "paused", "terminated": "stopped", "waived": "allowed to continue",
                 "restarted": "restarted", "reopened": "reopened", "agreement": "agreement",
                 "gap_pledged": "another donor promised money", "gap_delivered": "another donor paid",
-                "reallocated": "another donor moved money", "not_deployed": "not sent", "law": "new law",
+                "reallocated": "money moved", "not_deployed": "not sent", "law": "new law",
+                "completed": "finished as planned", "reduced": "cut back",
                 "certified": "government certified aid could resume"}
 PARTNER_WORDS = {"NGO": "charities (NGOs)", "Multilateral": "the UN and similar international bodies",
                  "Church and Faith Based": "religious groups",
@@ -98,8 +105,8 @@ def brief(g: Graph, area: str, root: Path) -> str:
            "(`python -m hontology brief`). It does not give advice. It applies two simple rules, explained below.",
            "",
            "Years are US government budget years (2026 means October 2025 to September 2026). The 2026",
-           "numbers only go to about August. Dollar amounts from the US spending database are adjusted",
-           "to 2025 dollars. Amounts inside quoted sources are as the source gave them.", ""]
+           "numbers go to June at the latest, and less for some agencies. Dollar amounts from the US",
+           "spending database are adjusted to 2025 dollars. Amounts inside quoted sources are as the source gave them.", ""]
 
     out += ["## How much US aid there was", ""]
     tot = d["us_obligations"]
@@ -174,12 +181,25 @@ def brief(g: Graph, area: str, root: Path) -> str:
                "USAID programs under new labels, so State counts only under Rule 1 "
                f"(`research/ledger.md`, case `{RULE2_CASE.removeprefix('case:')}`).")
     if r2:
+        # The spending data can show money still flowing to a program the agency has ended (closing costs),
+        # so a hand-built record that says it ended is printed under that agency's line.
+        ended = {}
+        for c in d["channels"]:
+            suffix = c["id"].split(":", 1)[-1]
+            kind = next((a for pre, a in CHANNEL_AGENCY.items() if suffix.startswith(pre)), None)
+            if kind and c["status"] in ENDED:
+                note = f" {c['note']}" if c.get("note") else ""
+                ended.setdefault(kind, []).append(
+                    f"  - Not a starting point: the record `{c['id']}` says this program {ENDED[c['status']]} "
+                    f"(since {c['since']}).{note}")
         for r in r2:
             if r["managing_agency"] != "PC":
                 out.append(f"- {AGENCY[r['managing_agency']]}: {area_word(r['us_category'])} ({acts(r['activities_fy2026'])})")
+        out += ended.get("MCC", []) if any(r["managing_agency"] == "MCC" for r in r2) else []
         volunteers = [area_word(r["us_category"]) for r in r2 if r["managing_agency"] == "PC"]
         if volunteers:
             out.append(f"- {AGENCY['PC']}: one country program, booked under {'; '.join(w.lower() for w in volunteers)}")
+            out += ended.get("PC", [])
     else:
         out.append("- None found here.")
     out.append("")
@@ -260,7 +280,7 @@ def brief(g: Graph, area: str, root: Path) -> str:
 # which carry the war-legacy channels (demining, dioxin) and the deepest restart case history,
 # plus Samoa and Tonga, where the Peace Corps is the live US channel (research/ledger.md),
 # plus Fiji (Peace Corps back in 2022) and Solomon Islands, where a promised Peace Corps return stalled while ties with China grew.
-COMMITTED = ("PHL", "BGD", "NPL", "MMR", "LKA", "IDN", "VNM", "KHM", "WSM", "TON", "SLB", "FJI", "PNG", "KIR")
+COMMITTED = ("PHL", "BGD", "NPL", "MMR", "LKA", "IDN", "VNM", "KHM", "WSM", "TON", "SLB", "FJI", "PNG", "KIR", "THA", "LAO", "TLS", "VUT", "MNG", "MDV", "MYS")
 
 
 def write_briefs(g: Graph, root: Path, out: Path) -> list[str]:

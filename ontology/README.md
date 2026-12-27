@@ -38,7 +38,7 @@ left out and why.
 
 ```
 python -m hontology findings                     # findings with a passing rerun and a cited source
-python -m hontology coverage SDN 2024Q1          # "Yes. Free Sentinel-1 radar was dark over Sudan ..."
+python -m hontology coverage SDN 2024Q1          # "Not well. Free Sentinel-1 radar was dark over Sudan ..."
 python -m hontology countries                    # the countries the coverage ledger covers
 python -m hontology export out/ [--outlines ne_110m_admin_0_countries.geojson]
 ```

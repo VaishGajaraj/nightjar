@@ -7,15 +7,16 @@
   "question": "After an attack was recorded, how many days passed before a free satellite picture of that place existed?",
   "finding": {
     "text": "From 2022 to 2025, more than half of Sudan's recorded single-day events (53% of 1,411) had no free radar image of their place within 120 days; in 2024 it was 88%. In Ukraine the median wait was 2 days. Free optical images did not have the gap: Sudan's median wait for a cloud-free Sentinel-2 image was 2 days.",
-    "short": "53% of Sudan's recorded events from 2022 to 2025 had no free radar image within 120 days; Ukraine waited 2 days.",
+    "short": "53% of Sudan's recorded events from 2022 to 2025 had no free radar picture within 120 days; in Ukraine the typical wait was 2 days.",
     "label": "confirmed",
     "scope": "for this archive and these events",
     "from": "gapwatch/ledger/latency/README.md"
   },
-  "checked": "2026-12-23",
+  "checked": "2026-12-27T00:33Z",
   "caveats": [
+    "One test written down in advance failed. Even before the 2022 gap, Sudan waited 6 days for a radar picture and Ukraine 1.",
     "Only reported events are counted. Places nobody reported from have no events, so the real gap is probably bigger.",
-    "Pictures come from one archive. NASA's copy could not be reached from here. On land, the two copies agreed in 1,115 of 1,116 crisis country-quarters.",
+    "Pictures come from one archive. These events were not checked in NASA's copy. On land, the two copies agreed in 1,115 of 1,116 crisis country-quarters.",
     "A picture that covers an event's location is not always a useful picture of the event. Cloud is judged across the whole picture, and radar may not show the damage at all.",
     "An event with no picture within 120 days counts as 121 days. So a median (middle value) of 121 means more than half the events waited longer than 120 days.",
     "The Sudan and Ukraine comparison was chosen before looking at the results. Myanmar and the Philippines were added later and are only a first look. Results are by country only. No event locations are published."
@@ -105,6 +106,7 @@
       "y_label": "Events with no image within 120 days",
       "series_label": "Sensor",
       "title": "Share of recorded events with no free picture of their place within 120 days",
+      "notice": "Sudan's radar line is the outlier: in 2024, 88% of its events had no free radar picture within 120 days.",
       "caption": "One panel per country, one line per kind of satellite. Sudan's radar line rises from 2022 to 2024 and falls in 2025, when Sentinel-1C's data became public. Its optical line stays at zero."
     },
     {
@@ -119,6 +121,7 @@
       "y_label": "Median days to the first image",
       "series_label": "Sensor",
       "title": "Typical (median) days from a recorded event to the first free picture of its place",
+      "notice": "From 2022 to 2025, Ukraine's median wait for radar was 2 days, and Sudan's wait for a cloud-free optical picture was also 2 days.",
       "caption": "121 means more than half of that year's events got no picture within 120 days."
     }
   ],
@@ -146,7 +149,9 @@
       "link_text": "catalogue"
     },
     {
-      "name": "UCDP Georeferenced Event Dataset 26.1, Uppsala Conflict Data Program"
+      "name": "UCDP Georeferenced Event Dataset 26.1, Uppsala Conflict Data Program",
+      "url": "https://ucdp.uu.se/downloads/",
+      "link_text": "downloads"
     }
   ]
 }

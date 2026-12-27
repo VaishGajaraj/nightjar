@@ -2,16 +2,21 @@
 
 This folder measures, country by country, where free flight-tracking data is good enough
 to tell whether GPS was being jammed. It matters because public jamming maps are built
-from this data, and where nobody is listening the map is blank, which looks exactly like
-"no jamming".
+from this kind of data, and where nobody is listening the map is blank, which can look
+like "no jamming".
 
 How the maps work. Planes broadcast their own GPS position, along with a number called NIC
 (Navigation Integrity Category) that says how much to trust that position. This broadcast
 is called ADS-B (Automatic Dependent Surveillance-Broadcast). Volunteer receivers on the
 ground pick it up. Where the NIC drops, a jamming map turns red. Where no receiver hears
 the planes, the map shows nothing. This ledger counts, per country per quarter, how much
-of the land that aircraft actually fly over is heard well enough to be judged at all. It
-is the denominator (the bottom of the fraction) under the jamming maps.
+of the land that aircraft actually fly over is heard well enough to be judged at all.
+
+One limit to keep in mind. This ledger measures one network, adsb.lol. The best-known maps
+use other networks: [gpsjam.org](https://gpsjam.org/faq/) uses airplanes.live and ADS-B
+Exchange, and Flightradar24 uses its own receivers. Their gaps can be smaller than the ones here.
+Their full history is not open. (Both pages read 26 December 2026.) A second network, OpenSky, was
+compared for 2025 and shows the same gap ([`results/second_network.md`](results/second_network.md)).
 
 Status: the rules were pre-registered (written down and committed before looking at the
 results) on 16 December 2026 (commit ea1f4b0), before any sample day was counted. All 35
@@ -19,6 +24,11 @@ days were counted the same evening. That commit is kept on the `adsb-ledger` bra
 this repository, which is not to be deleted. The squash merge into main (pull request 89)
 carries the same rules but not the separate commit. Findings K to N are in
 [`results/FINDINGS.md`](results/FINDINGS.md): H1 supported, H2 not supported.
+
+Counted again from the start on 26 December 2026. All 35 days were downloaded again and
+counted by a separate program in another language. Every result file came out the same, byte
+for byte. [`results/days.csv`](results/days.csv) lists the archive files read each day, with
+a fingerprint of the counts, so anyone can check a day of their own.
 
 Revised 17 December 2026 after a review (see "Changes after review" below): the NIC
 counts were tightened and the 35 days recounted. The heard and unheard counts, and so
@@ -201,8 +211,10 @@ in ordinary flight.
 No aircraft tracks, ids, callsigns or receiver locations are written anywhere. Only
 country-quarter rows are published. The per-square day counts stay in the git-ignored
 `cache/cells/`, because heard counts in a sparse square can hint at where a receiver
-sits. (The first run's per-square files were committed in pull request 89 and removed
-from the tree on 17 December 2026; they remain in that commit's history.) It does not
+sits. But the first run's per-square files are still public. They were committed in pull
+request 89 and removed from the main branch on 17 December 2026. They remain in that
+commit's history and on the `adsb-ledger` branch. (They hold the first version of the
+NIC counts. Heard and unheard counts are the same as now.) It does not
 locate jammers or any other emitter. Low-NIC shares are reported only for squares that
 are measurable. A low NIC can also come from old equipment or a faulty unit, so it is a
 hint, not a finding.
@@ -218,12 +230,47 @@ hint, not a finding.
     python scripts/self_blinding_ring.py   # the same, each day judged from the neighbours
     scripts/run_gaps.sh            # cruise time and gaps per square-day (test H5)
     python scripts/jamming_gaps.py    # pre-registered: dropouts at cruise on jammed days
+    python scripts/day_record.py      # results/days.csv: files read and a fingerprint per day
+    python scripts/recount_tests.py --squares cache/squares.csv --cells cache/cells --gaps cache/gaps --name NAME
+                                      # the three tests again, with code that shares nothing with the first
     python -m pytest -q tests
 
 Install the shared parts first (`pip install -e ./common` from the repository root).
 Quarters, and the join of any two country-quarter ledgers on how dark each is, come from
 there (`hcommon.periods`, `hcommon.compare`). `scripts/coverage_ledger.py` adds the
 square-to-country table and the crisis watchlist reader.
+
+## The same question on a second network (26 December 2026)
+
+OpenSky is another volunteer network, with its own receivers and database. Its history needs a
+login, but a researcher published what it heard on every day of 2025 as open files
+([Zenodo record 19557474](https://zenodo.org/records/19557474), CC BY 4.0): how many seconds of
+flight were heard in each small square. No aircraft are named in it. We added those up into our own
+squares, for the same 12 days of 2025 this ledger uses.
+
+What would count as agreement was written at the top of `scripts/second_network.py` on 26 December
+2026, before anything was added up. OpenSky passed all four:
+
+| Check | Set beforehand | OpenSky | adsb.lol, same rule |
+|---|---|---|---|
+| Middle crisis country-quarter | below 50% | 9% | 3% |
+| Middle one in the EU, Norway and Iceland | 90% or more | 100% | 100% |
+| Crisis country-quarters below half | at least 75% of them | 92 of 117 (79%) | 97 of 117 |
+| Sudan, Chad, Libya and South Sudan dark in early 2025 | under 75% of land heard | 0% to 2% | all under 1% |
+
+The figures are the share of flown land where enough planes were heard. The ledger's own rule also
+needs half of all flights to be heard, which OpenSky's files can't show, so this compares only the
+first half of the rule.
+
+Where the two differ: single countries. OpenSky heard enough over 71% of Guatemala's flown land and
+adsb.lol over 20%. For Cuba it is 21% against 77%, for Honduras 51% against 2%, for Iraq 22%
+against 0%. So the overall gap does not depend on the network, but one country's figure can.
+Using both networks together lifts the middle crisis country-quarter only to 18%.
+
+Limits: some volunteers may feed both networks. 2025 only. We chose 300 seconds as the worth of one
+sighting; half and double that give 14% and 7%.
+
+    python scripts/second_network.py EXPOSURE_FOLDER   # the 12 exposure_grids_2025_MM.zip files, unpacked
 
 ## Changes after review (17 December 2026)
 

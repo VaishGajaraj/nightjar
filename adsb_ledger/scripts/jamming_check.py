@@ -38,7 +38,13 @@ def main() -> None:
         acc[0] += int(r["nic_n_measurable"])
         acc[1] += int(r["nic_low_measurable"])
     lines = ["# Low-NIC ranking against EASA's named regions (exploratory)", "",
-             "Not pre-registered. See scripts/jamming_check.py for the region-to-country reading.", ""]
+             "Not pre-registered. See scripts/jamming_check.py for the region-to-country reading.", "",
+             "This is not a ranking of who is jammed, and it names no source of jamming. A low NIC means a "
+             "plane reported that its GPS position was less exact. Old or faulty equipment does that too. "
+             "Neighbouring countries share map squares, so they are not separate evidence. Countries where "
+             "little is heard are missing, so a country that is not listed is not cleared. No single country's "
+             "figure has been checked against another source. The one thing taken from this table is the count "
+             "of top-15 countries inside the regions that EASA, Europe's air safety agency, names in public.", ""]
     for y in sorted({k[0] for k in year}):
         ranked = sorted(((v[1] / v[0], iso, v[0]) for (yy, iso), v in year.items()
                          if yy == y and v[0] >= MIN_POSITIONS), reverse=True)

@@ -8,6 +8,6 @@
  "sha256": "462c27b5bb53ba3cc16068a953ffa3daf889cad610b045207e4dcb0b74d2f684",
  "bytes": 20578281,
  "amounts": "constant_amount column as published (FY2025 constant equals current, so constant dollars are 2025 dollars)",
- "fy2026": "Partial year: the file was last modified 2 Sep 2026, so FY2026 runs to roughly August at most.",
+ "fy2026": "Partial year. The file was last modified on 2 Sep 2026, but the newest dated entry in the activity file for any country is June 2026 (checked 26 Dec 2026). Several agencies' newest entries are older.",
  "cross_check": "Country file from the same host: all-country disbursements total $73.46B (FY2024) and $47.75B (FY2025) in constant dollars; Pew, using ForeignAssistance.gov, reported $73.5B and $47.3B (claim a-pew-disb)."
 }

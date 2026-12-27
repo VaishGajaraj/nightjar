@@ -34,6 +34,8 @@ jobs:
         run: python posts/check_claims.py
       - name: Every bold finding in the READMEs carries a label
         run: python posts/check_claims.py --findings EDITORIAL.md $(git ls-files '*README.md' '*RESULT.md' '*FINDINGS.md' | grep -v -E '^posts/|/tests/')
+      - name: Every public claim has its chain of evidence, and every number still comes out of its file
+        run: python tools/evidence.py check
       - name: Claim checker tests
         run: python -m pytest -q posts/tests
       - name: Access ledger rows follow the rules and the README table is current

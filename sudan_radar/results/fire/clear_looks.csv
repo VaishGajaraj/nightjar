@@ -1,0 +1,9 @@
+area,kind,places,sensor,counted_as,with_a_fire_flag,clear_median,clear_fewest,clear_most,cloudy_median,cloudy_fewest,cloudy_most,counted
+Kutum,burned,14,VIIRS,overpasses,8,41.5,38,45,3.5,2,7,2026-12-26
+Kutum,shifted 5 km,56,VIIRS,overpasses,7,41,38,44,4,1,8,2026-12-26
+Kutum,same weeks a year later,14,VIIRS,overpasses,1,48,47,50,0,0,1,2026-12-26
+Kutum,burned,14,MODIS,satellite-days,1,21,20,22,,,,2026-12-23
+Kutum,shifted 5 km,56,MODIS,satellite-days,0,21,20,22,,,,2026-12-23
+North Darfur,burned,41,MODIS,satellite-days,4,151,24,208,,,,2026-12-23
+North Darfur,shifted 5 km,164,MODIS,satellite-days,1,151,24,210,,,,2026-12-23
+North Darfur,same weeks a year later,41,MODIS,satellite-days,1,146,23,209,,,,2026-12-23

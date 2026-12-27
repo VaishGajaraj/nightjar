@@ -2,17 +2,18 @@
   "id": "people-dark",
   "tool": "gapwatch exposure",
   "group": "Satellite coverage",
-  "title": "How many people lived where free radar went dark",
+  "title": "How many people lived where free radar took too few pictures",
   "question": "How many people lived where the free radar satellite took fewer than three pictures in three months?",
   "finding": {
     "text": "From 2022 to 2024, 4.5% to 4.9% of the world's people lived where free radar went dark: 352 million to 383 million people in an average quarter. In the first quarter of 2025 it was still 3.9%; by the second half of 2025 it was 0.5%, most of it in China. China had the largest number in every year.",
-    "short": "From 2022 to 2024, 352 to 383 million people a quarter, about one in twenty, lived where free radar went dark.",
+    "short": "In an average three months from 2022 to 2024, 352 to 383 million people, about one in twenty, lived where free radar took fewer than three pictures.",
     "label": "confirmed",
     "scope": "for this archive",
     "from": "gapwatch/ledger/people/README.md"
   },
-  "checked": "2026-12-23",
+  "checked": "2026-12-27T00:33Z",
   "caveats": [
+    "The EU's download server has been down since at least 23 December 2026, so this count can't be rebuilt from its source right now. A second free population map, Kontur's, gives close figures: 382, 346 and 359 million for 2022, 2023 and 2024.",
     "Population comes from GHSL, the EU's map of where people live, built from census data and UN estimates (World Population Prospects 2022). It does not track people who moved after that, including those who fled Sudan's war from April 2023. So Sudan's figure shows where its people lived before the war.",
     "GHSL publishes maps for 2020 and 2025. The years between are filled in with a straight line for each square. The 2025 map is a forecast.",
     "Each 0.25 degree map square is checked at the centre of where its people live. About 2% of people live in squares whose centre falls outside the rough country outlines (coasts, islands and some small countries), and they are not counted.",
@@ -119,6 +120,7 @@
       "value_label": "Share of people dark",
       "x_max": 0.1,
       "title": "Share of the world's people where free radar was dark",
+      "notice": "From 2022 to 2024, 4.5% to 4.9% of the world's people lived where free radar was dark.",
       "caption": "Each 0.25 degree square is checked at the centre of where its people live."
     },
     {
@@ -131,6 +133,7 @@
       "value_label": "Share of people dark",
       "x_max": 0.1,
       "title": "2025 by quarter: the gap closed after the first quarter",
+      "notice": "Still 3.9% in the first quarter of 2025; by the second half of 2025 it was 0.5%, most of it in China.",
       "caption": "Each quarter counted on its own. The yearly figure, 1.5%, is their average."
     }
   ],

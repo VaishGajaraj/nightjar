@@ -41,31 +41,20 @@ def download(key: tuple[int, int, int], cache_dir, region: str = "africa", retri
     """Save one pentad file in ``cache_dir`` with a single request and return its path.
 
     The server answers 429 (too many requests) to the many small range requests a remote
-    read makes, so a whole-file download, spaced out, is far more reliable."""
-    import urllib.error
-    import urllib.request
+    read makes, so a whole-file download, spaced out, is far more reliable. Retries and
+    the wait a 429 asks for come from ``hcommon.http.fetch``."""
     from pathlib import Path
+
+    from . import http
 
     y, m, p = key
     path = Path(cache_dir) / f"chirps-v3.0.{y}.{m:02d}.{p}.tif"
     if path.exists() and path.stat().st_size > 0:
         return str(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    last = None
-    for attempt in range(retries):
-        try:
-            with urllib.request.urlopen(url(key, region), timeout=180) as r:
-                data = r.read()
-            tmp = path.with_suffix(".part")
-            tmp.write_bytes(data)
-            tmp.replace(path)
-            time.sleep(pause_s)
-            return str(path)
-        except (urllib.error.URLError, OSError) as err:
-            last = err
-            wait = 60 if getattr(err, "code", None) == 429 else min(30, 5 * (attempt + 1))
-            time.sleep(wait)
-    raise RuntimeError(f"could not download {url(key, region)}: {last!r}")
+    http.fetch_cached(url(key, region), path, fetcher=http.fetch, retries=retries, backoff_base=3.0,
+                      timeout=180)
+    time.sleep(pause_s)
+    return str(path)
 
 
 def read_points(key: tuple[int, int, int], points: list[tuple[float, float]], region: str = "africa",

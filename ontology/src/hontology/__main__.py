@@ -21,7 +21,7 @@ Rebuilding US aid where it was cut (aid_rebuild/):
 
 The public toolkit (only findings that pass the gate; country and quarter level):
   findings                        checked findings with their sources and checks
-  coverage COUNTRY [PERIOD]       was free radar dark there? e.g. `coverage SDN 2024Q1`
+  coverage COUNTRY [PERIOD]       was free radar watching there? e.g. `coverage SDN 2024Q1`
   countries                       the crisis countries the coverage ledger covers
   export OUT [--outlines FILE]    write findings.json, coverage.csv/json, coverage/<ISO3>.json
                                   (and coverage.geojson from Natural Earth outlines if given)

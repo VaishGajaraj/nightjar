@@ -5,20 +5,24 @@
   "title": "Did the radar gap fall on the wars?",
   "question": "Of the war deaths recorded at a known place from 2021 to 2025, how many happened where the free radar satellite took fewer than three pictures in three months?",
   "finding": {
-    "text": "Mostly not. Worldwide, 1 to 6% a year of the conflict deaths recorded at a known place from 2022 to 2025 fell where free radar was dark. Sudan is the exception: 90% of its recorded conflict deaths in 2024 fell where free radar was dark, and Sudan alone holds 85% of all dark deaths from 2022 to 2024.",
-    "short": "Worldwide, 1 to 6% a year of the conflict deaths recorded at a known place fell where free radar was dark; in Sudan in 2024, 90%.",
+    "text": "Mostly not. Worldwide, 1 to 6% a year of the conflict deaths recorded at a known place from 2022 to 2025 fell where free radar was dark. Sudan is the main exception: 90% of its recorded conflict deaths in 2024 fell where free radar was dark, against 17% in 2023 and 8% in 2025. Sudan alone holds 85% of all dark deaths from 2022 to 2024.",
+    "short": "Worldwide, 1 to 6% a year of the conflict deaths recorded at a known place happened where free radar took fewer than three pictures in three months; in Sudan in 2024, 90%.",
     "label": "confirmed",
     "scope": "for this event list and this archive",
     "from": "gapwatch/ledger/conflict/README.md"
   },
-  "checked": "2026-12-23",
+  "checked": "2026-12-27T00:33Z",
   "caveats": [
+    "A second list, Insecurity Insight's record of attacks on aid, health care and schools, puts 87% of Sudan's 2024 incidents where radar was dark, 71% in 2023 and 36% in 2025. It tests where the violence was, not how many died.",
+    "The 90% is for 2024 only. Over the war's first two years, 47% of Sudan's recorded deaths at a known place were dark. West Darfur, where most of the 2023 deaths were recorded, kept its radar.",
+    "Smaller conflicts had large dark shares too from 2022 to 2024: 85% in Argentina (one gang in one city) and 26% in the Central African Republic.",
     "UCDP, a Swedish university's database of war deaths, only records what its sources reported. A place nobody reported from shows no events, so a dark place with no recorded deaths may still have had fighting.",
     "Each event is checked at the place where it was reported. Events placed only in a region or a whole country are left out. They are 15% of the events but hold 52% of the deaths, most of them in Ethiopia and Ukraine, where no placed death was dark.",
     "Event locations are not stored here. Only counts per country and year are published.",
     "The world chart uses the most detailed country outlines from Natural Earth, a free map dataset. Rougher outlines left out 8,029 events near coasts and borders. Counting them lowered the 2024 share from 6.8% to 5.7%."
   ],
   "notices": [
+    {"kind": "corrected", "date": "2026-12-26", "from": "gapwatch/ledger/conflict/README.md", "text": "This page gave Sudan's 90% without saying that it is 2024 only. The shares for 2023 (17%) and 2025 (8%) are now beside it."},
     {
       "kind": "corrected",
       "date": "2026-12-23",
@@ -101,6 +105,7 @@
       "x_max": 0.1,
       "format": "pct1",
       "title": "Worldwide, few recorded war deaths happened where radar was dark",
+      "notice": "From 2022 to 2025, only 1 to 6% a year of the deaths placed on the map fell where radar was dark.",
       "caption": "Share of the war deaths UCDP could place on the map that happened where the free Sentinel-1 radar satellites passed fewer than three times in the quarter."
     },
     {
@@ -112,6 +117,7 @@
       "x_label": "Quarter",
       "y_label": "Share of deaths where radar was dark",
       "title": "In Sudan, most recorded deaths happened where radar was dark until 2025",
+      "notice": "Sudan is the exception: in 2024, 90% of its recorded deaths fell where radar was dark.",
       "caption": "Sudan only, by quarter. Coverage came back when a new satellite, Sentinel-1C, started sharing data. From 2025 Q3 on, no recorded death happened where radar was dark."
     }
   ],

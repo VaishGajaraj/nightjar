@@ -1,0 +1,860 @@
+{
+ "claims": [
+  {
+   "id": "aid-asia-pacific-fall",
+   "claim": "New US aid promises to 26 Asia-Pacific countries fell 39% in the 2025 budget year, to $2,011M from an average of $3,299M in the two years before.",
+   "sensitive": false,
+   "pages": [
+    "aid-asia-pacific"
+   ],
+   "said_in": [
+    {
+     "file": "README.md",
+     "words": "**US aid to Asia and the Pacific fell by two fifths.** New US promises to 26 countries fell 39% in the 2025 budget year, against the average of the two years before."
+    },
+    {
+     "file": "aid_rebuild/README.md",
+     "words": "to 26 Asia-Pacific countries fell 39% in FY2025 from the FY2023-24 average"
+    }
+   ],
+   "figures": [
+    {
+     "says": "39%",
+     "path": "aid_rebuild/fa_ledger/obligations.csv",
+     "aggregate": {
+      "by": [],
+      "sum": [
+       "obl_base",
+       "obl_2025"
+      ]
+     },
+     "then_derive": [
+      {
+       "op": "change",
+       "out": "change",
+       "from": "obl_base",
+       "to": "obl_2025"
+      }
+     ],
+     "col": "change",
+     "format": "fall"
+    },
+    {
+     "says": "two fifths",
+     "path": "aid_rebuild/fa_ledger/obligations.csv",
+     "aggregate": {
+      "by": [],
+      "sum": [
+       "obl_base",
+       "obl_2025"
+      ]
+     },
+     "then_derive": [
+      {
+       "op": "change",
+       "out": "change",
+       "from": "obl_base",
+       "to": "obl_2025"
+      }
+     ],
+     "col": "change",
+     "format": "auto",
+     "between": [
+      -0.42,
+      -0.38
+     ]
+    },
+    {
+     "says": "$2,011M",
+     "path": "aid_rebuild/fa_ledger/obligations.csv",
+     "col": "obl_2025",
+     "agg": "sum",
+     "format": "usd_m"
+    },
+    {
+     "says": "$3,299M",
+     "path": "aid_rebuild/fa_ledger/obligations.csv",
+     "col": "obl_base",
+     "agg": "sum",
+     "format": "usd_m"
+    },
+    {
+     "says": "26 countries",
+     "path": "aid_rebuild/fa_ledger/obligations.csv",
+     "col": "country_code",
+     "agg": "count_distinct"
+    }
+   ],
+   "files": [
+    "aid_rebuild/fa_ledger/partners.csv"
+   ],
+   "sources": [
+    "fa-complete",
+    "fa-sector",
+    "usaspending-usaid",
+    "cgd-sf133",
+    "lowy-sea-cuts"
+   ],
+   "second_check": {
+    "independent": false,
+    "what": "None for this region. The size is roughly backed up worldwide: USAspending.gov is filled in by agencies from their own budget accounts, not from ForeignAssistance.gov. For USAID alone, worldwide, it shows new promises falling 50% (from $31.8B a year to $15.8B); ForeignAssistance.gov shows 56% for the same agency's money. CGD, using the budget office's own reports, also finds health fell least of the accounts it lists. Neither source could be read for the Asia-Pacific alone, so the exact 39% rests on ForeignAssistance.gov."
+   },
+   "doubts": [
+    "The size depends on the starting year: 26% from FY2023, 48% from FY2024.",
+    "ForeignAssistance.gov may still be missing some of FY2025. For USAID worldwide it shows $13.7B, against $15.8B on USAspending.gov. If the same share were missing in this region, the fall would be about 37%. The FY2025 world total for money paid out also grew 0.9% between the July and September 2026 versions of the file.",
+    "It counts promises (obligations), minus old promises taken back, not money paid out. Money paid out fell about 25% by the same measure, and lags behind.",
+    "It leaves out the Millennium Challenge Corporation, which promises five years of money on one day. With it the fall would be 48%.",
+    "The Lowy Institute estimates a deeper fall for Southeast Asia, 76% in 2025. Our figure for Southeast Asia is 52%. Lowy measures something else (its own project list, by calendar year) and does not say how it got 76%.",
+    "Amounts are in 2025 dollars. In plain dollars the fall is 37%."
+   ],
+   "verdict": "holds",
+   "how_checked": "Downloaded both ForeignAssistance.gov files again (same fingerprint as recorded), added up the raw rows with separate code, and got the same totals. Rebuilt every table with the committed scripts: identical. Read USAspending.gov and CGD for a separate view.",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "aid-without-compact-states",
+   "claim": "Without the three Compact states (Micronesia, the Marshall Islands and Palau), new US aid promises to the region fell 54%.",
+   "sensitive": false,
+   "pages": [
+    "aid-asia-pacific"
+   ],
+   "said_in": [
+    {
+     "file": "aid_rebuild/README.md",
+     "words": "and 54%\n   without the three Compact states (Micronesia, the Marshall Islands, Palau)"
+    }
+   ],
+   "figures": [
+    {
+     "says": "54%",
+     "path": "aid_rebuild/fa_ledger/obligations.csv",
+     "filter": [
+      {
+       "column": "country_code",
+       "not_in": [
+        "FSM",
+        "MHL",
+        "PLW"
+       ]
+      }
+     ],
+     "aggregate": {
+      "by": [],
+      "sum": [
+       "obl_base",
+       "obl_2025"
+      ]
+     },
+     "then_derive": [
+      {
+       "op": "change",
+       "out": "change",
+       "from": "obl_base",
+       "to": "obl_2025"
+      }
+     ],
+     "col": "change",
+     "format": "fall"
+    }
+   ],
+   "files": [
+    "aid_rebuild/fa_ledger/partners.csv"
+   ],
+   "sources": [
+    "fa-complete",
+    "fa-sector"
+   ],
+   "second_check": {
+    "independent": false,
+    "what": "No separate source gives the region without these states. Both files come from the same system."
+   },
+   "doubts": [
+    "The exact figure is 53.6%.",
+    "ForeignAssistance.gov may still be missing some of FY2025. For USAID worldwide it shows $13.7B, against $15.8B on USAspending.gov. If the same share were missing in this region, the fall would be about 37%. The FY2025 world total for money paid out also grew 0.9% between the July and September 2026 versions of the file."
+   ],
+   "verdict": "holds",
+   "how_checked": "Added up the raw rows again without the three states, with separate code: $2,644M to $1,226M.",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "aid-by-kind",
+   "claim": "Among the named kinds of aid to the region, health fell least (13%), while environment (88%), democracy and governance (81%) and education (77%) fell most.",
+   "sensitive": false,
+   "pages": [
+    "aid-asia-pacific"
+   ],
+   "said_in": [
+    {
+     "file": "aid_rebuild/README.md",
+     "words": "Health fell least (-13%); environment (-88%, a\n   small budget), governance (-81%) and education (-77%) fell most."
+    }
+   ],
+   "figures": [
+    {
+     "says": "13%",
+     "path": "aid_rebuild/fa_ledger/obligations.csv",
+     "aggregate": {
+      "by": [
+       "us_category"
+      ],
+      "sum": [
+       "obl_base",
+       "obl_2025"
+      ]
+     },
+     "then_derive": [
+      {
+       "op": "change",
+       "out": "change",
+       "from": "obl_base",
+       "to": "obl_2025"
+      }
+     ],
+     "col": "change",
+     "where": {
+      "us_category": "health"
+     },
+     "format": "fall"
+    },
+    {
+     "says": "88%",
+     "path": "aid_rebuild/fa_ledger/obligations.csv",
+     "aggregate": {
+      "by": [
+       "us_category"
+      ],
+      "sum": [
+       "obl_base",
+       "obl_2025"
+      ]
+     },
+     "then_derive": [
+      {
+       "op": "change",
+       "out": "change",
+       "from": "obl_base",
+       "to": "obl_2025"
+      }
+     ],
+     "col": "change",
+     "where": {
+      "us_category": "environment"
+     },
+     "format": "fall"
+    },
+    {
+     "says": "81%",
+     "path": "aid_rebuild/fa_ledger/obligations.csv",
+     "aggregate": {
+      "by": [
+       "us_category"
+      ],
+      "sum": [
+       "obl_base",
+       "obl_2025"
+      ]
+     },
+     "then_derive": [
+      {
+       "op": "change",
+       "out": "change",
+       "from": "obl_base",
+       "to": "obl_2025"
+      }
+     ],
+     "col": "change",
+     "where": {
+      "us_category": "democracy_governance"
+     },
+     "format": "fall"
+    },
+    {
+     "says": "77%",
+     "path": "aid_rebuild/fa_ledger/obligations.csv",
+     "aggregate": {
+      "by": [
+       "us_category"
+      ],
+      "sum": [
+       "obl_base",
+       "obl_2025"
+      ]
+     },
+     "then_derive": [
+      {
+       "op": "change",
+       "out": "change",
+       "from": "obl_base",
+       "to": "obl_2025"
+      }
+     ],
+     "col": "change",
+     "where": {
+      "us_category": "education_social"
+     },
+     "format": "fall"
+    }
+   ],
+   "files": [
+    "aid_rebuild/fa_ledger/partners.csv"
+   ],
+   "sources": [
+    "fa-complete",
+    "fa-sector",
+    "cgd-sf133"
+   ],
+   "second_check": {
+    "independent": false,
+    "what": "None for this region. Worldwide the order is backed up: CGD, using the budget office's reports, finds FY2025 promises down 34% for global health, 49% for refugees, 67.5% for disaster relief and 82% for development. That also puts health least."
+   },
+   "doubts": [
+    "\"Multi-sector\" rose 23%. It is almost all payments to the Compact states, so it is not counted as a named kind.",
+    "The environment budget was only $14M a year before.",
+    "The government sorts programs into kinds itself. One program can carry several kinds, split by its own rules."
+   ],
+   "verdict": "holds",
+   "how_checked": "Added up the raw rows by kind with separate code. All four match.",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "aid-fy2026-so-far",
+   "claim": "For the 2026 budget year, agencies had reported $71M of new promises to these countries, in entries that run to June 2026 at the latest.",
+   "sensitive": false,
+   "pages": [
+    "aid-asia-pacific"
+   ],
+   "said_in": [
+    {
+     "file": "aid_rebuild/README.md",
+     "words": "About $71M of new aid has been reported for FY2026. The newest entry in the file is from June\n   2026"
+    }
+   ],
+   "figures": [
+    {
+     "says": "$71M",
+     "path": "aid_rebuild/fa_ledger/obligations.csv",
+     "col": "obl_2026_to_date",
+     "agg": "sum",
+     "format": "usd_m"
+    }
+   ],
+   "files": [
+    "aid_rebuild/fa_ledger/partners.csv"
+   ],
+   "sources": [
+    "fa-complete",
+    "fa-sector",
+    "usaspending-usaid"
+   ],
+   "second_check": {
+    "independent": false,
+    "what": "None for the region. Worldwide, USAspending.gov shows USAID alone promising $10.8B in FY2026; ForeignAssistance.gov shows $4.6B for the same agency's money. So the $71M is far from complete."
+   },
+   "doubts": [
+    "We used to say \"to about August\". That was a guess from the day the file was changed. The newest dated entry for any country is June 2026 (USAID and State); the Peace Corps and Interior Department stop in December 2025 and MCC in January 2026.",
+    "Late reports will raise it. It can't be compared with a full year."
+   ],
+   "verdict": "corrected",
+   "how_checked": "Added up the raw rows again ($70.8M) and looked at the date on every FY2026 row in the full file.",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "aid-philippines-record",
+   "claim": "One $554M military record for the Philippines, booked in September 2024, makes the fall look bigger: without it the fall is 33%, or 48% without the Compact states.",
+   "sensitive": true,
+   "pages": [
+    "aid-asia-pacific"
+   ],
+   "said_in": [
+    {
+     "file": "aid_rebuild/README.md",
+     "words": "One $554M military record for the Philippines swells the \"before\"\n   figure; without it the falls are 33% and 48%."
+    }
+   ],
+   "figures": [
+    {
+     "says": "$554M",
+     "path": "aid_rebuild/fa_ledger/large_items.csv",
+     "where": {
+      "country_code": "PHL",
+      "fiscal_year": "2024"
+     },
+     "col": "obligations",
+     "format": "usd_m"
+    },
+    {
+     "says": "33%",
+     "not_recomputed": "needs two files at once; worked out by hand today: 2,011 against 3,299 minus half of 554"
+    },
+    {
+     "says": "48%",
+     "not_recomputed": "needs two files at once; worked out by hand today: 1,226 against 2,644 minus half of 554"
+    }
+   ],
+   "files": [
+    "aid_rebuild/fa_ledger/obligations.csv"
+   ],
+   "sources": [
+    "fa-complete",
+    "fa-sector",
+    "us-phl-statement"
+   ],
+   "second_check": {
+    "independent": true,
+    "what": "The US and the Philippines said in public on 30 July 2024 that $500M of military money would come from a special 2024 law."
+   },
+   "doubts": [
+    "The record is $554M in 2025 dollars and the public promise was $500M. We take them to be mostly the same money; the file does not say so."
+   ],
+   "verdict": "holds",
+   "how_checked": "Found the single record in the raw file, worked the falls out again without it, and read the joint statement.",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "aid-claims-file",
+   "claim": "The aid research rests on 298 sourced claims. All 298 have been opened a second time at their source; 85 had a detail wrong at some point and were rewritten.",
+   "sensitive": true,
+   "pages": [],
+   "said_in": [
+    {
+     "file": "aid_rebuild/README.md",
+     "words": "Built from 298 claims, each tied to the page it was read in"
+    },
+    {
+     "file": "aid_rebuild/README.md",
+     "words": "213 matched as first written, and\n85 had a detail wrong and were rewritten to say only what the page says."
+    }
+   ],
+   "figures": [
+    {
+     "says": "298",
+     "not_recomputed": "one line per claim in claims.jsonl, which this check can't open; python aid_rebuild/claim_gaps.py prints it"
+    },
+    {
+     "says": "298",
+     "path": "aid_rebuild/data/rechecks.json",
+     "col": "claim",
+     "agg": "count"
+    },
+    {
+     "says": "85",
+     "not_recomputed": "claims whose recheck record keeps an 'original' wording in aid_rebuild/data/rechecks.json"
+    }
+   ],
+   "files": [
+    "aid_rebuild/data/claims.jsonl"
+   ],
+   "sources": [
+    "aid-claim-pages"
+   ],
+   "second_check": {
+    "independent": false,
+    "what": "On 26 December a new reader opened 117 of the claims (109 matched, 8 did not). The same day the other 181 were opened, plus 5 with no saved words: 133 matched and 53 said more than the page. None was wholly unsupported. The readers and the first writer used the same kind of tool."
+   },
+   "doubts": [
+    "Six of the 20 newest claims were wrong in a detail although each had passed this project's own second reading days before, and 53 of the last 186 opened needed rewriting. So a \"passed\" mark here is weaker than it sounds.",
+    "No claim records the day it was first read; the recheck log holds the day of the latest reading.",
+    "Pages were read through a tool that summarises them, often from a stored copy, and that quotes at most about 125 characters at a time. Saved words are what the tool returned.",
+    "A few pages were read on copies hosted elsewhere, not the publisher's own site; each claim's note says so.",
+    "About 89 claims rest on news or other secondary sources."
+   ],
+   "verdict": "corrected",
+   "how_checked": "Opened the page behind every one of the 298 claims and compared each number, date, name and qualifier with it. Rewrote 61 claims in all that day, kept the old wording in the recheck log, and saved words from the page for every claim.",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "aid-cgd-country-cuts",
+   "claim": "CGD estimated in March 2025 that USAID award cancellations cut 95% to 100% of the programs in the Philippines, Indonesia, Cambodia, Nepal, Sri Lanka and Papua New Guinea, 72% in Laos, 65% in Vietnam, 56% in Bangladesh and 34% in Myanmar.",
+   "sensitive": false,
+   "pages": [],
+   "said_in": [
+    {
+     "file": "aid_rebuild/README.md",
+     "words": "CGD puts the cut at 95-100% in\n   the Philippines, Indonesia, Cambodia, Nepal, Sri Lanka and Papua New Guinea, but at 72% in\n   Laos, 65% in Vietnam, 56% in Bangladesh and 34% in Myanmar"
+    }
+   ],
+   "figures": [
+    {
+     "says": "95% to 100%, 72%, 65%, 56%, 34%",
+     "source": "cgd-country"
+    }
+   ],
+   "sources": [
+    "cgd-country",
+    "lowy-sea-cuts"
+   ],
+   "second_check": {
+    "independent": true,
+    "what": "Lowy, from its own project list, says almost all US projects in Myanmar and the Philippines were ended. That agrees with CGD on the Philippines and not on Myanmar."
+   },
+   "doubts": [
+    "We used to say USAID's programs were cancelled \"almost entirely, except where ally interests bought waivers\". CGD's own table does not show that for four of the ten countries.",
+    "CGD worked from lists of cancelled awards in March 2025, and leaves out regional programs. Some awards were later brought back or ended."
+   ],
+   "verdict": "corrected",
+   "how_checked": "Read the ten rows in CGD's Table 2 and compared each with our claim.",
+   "checked": "2026-12-26",
+   "files": []
+  },
+  {
+   "id": "aid-china-gap",
+   "claim": "We found no sign that China filled the gap left by the 2025 US cuts in the Asia-Pacific.",
+   "sensitive": true,
+   "pages": [],
+   "said_in": [
+    {
+     "file": "aid_rebuild/README.md",
+     "words": "**We found no sign that China filled the gap.** Lowy's 2026 Southeast Asia and Pacific\n   reports and CGD say it has not."
+    }
+   ],
+   "figures": [
+    {
+     "says": "China is not filling the gap",
+     "source": "lowy-sea-china"
+    }
+   ],
+   "files": [
+    "aid_rebuild/data/claims.jsonl"
+   ],
+   "sources": [
+    "lowy-sea-china",
+    "cgd-china",
+    "devex-china"
+   ],
+   "second_check": {
+    "independent": true,
+    "what": "Three separate writers agree: Lowy (its own database), CGD (March 2025) and Devex, whose 10 experts could not name a project in Asia where China directly replaced USAID money. Lowy's staff are also quoted by Devex."
+   },
+   "doubts": [
+    "We found no published total for what China paid out in 2025. Lowy's newest full year is 2024.",
+    "CGD wrote in March 2025, two months after the cuts began.",
+    "We used to say \"every quantitative source\" agrees and named AidData. Its figures stop in 2023, so it can't speak to 2025. We also used to say China delivered far less than it promised in 2025; we found no figures for that.",
+    "China did pay for some things: cash, food and houses after disasters, and small grants for refugees."
+   ],
+   "verdict": "corrected",
+   "how_checked": "Opened the Lowy, CGD, Devex and AidData pages and checked which years each covers.",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "aid-myanmar-quake",
+   "claim": "After the March 2025 Myanmar earthquake the US promised $9M and sent three USAID staff, who got notice that their jobs were ending; about ten days after the quake no full US disaster team was there.",
+   "sensitive": true,
+   "pages": [],
+   "said_in": [
+    {
+     "file": "aid_rebuild/README.md",
+     "words": "After the 2025 Myanmar earthquake three USAID staff\n   went, and got notice that their jobs were ending days later; about ten days after the quake no\n   full US disaster team (DART) was there."
+    }
+   ],
+   "figures": [
+    {
+     "says": "$9M",
+     "source": "csis-quake"
+    }
+   ],
+   "files": [
+    "aid_rebuild/data/claims.jsonl"
+   ],
+   "sources": [
+    "csis-quake",
+    "rfa-quake"
+   ],
+   "second_check": {
+    "independent": true,
+    "what": "Radio Free Asia also reports the $9M. Only CSIS reports the three staff and the missing team."
+   },
+   "doubts": [
+    "CSIS wrote on 7 April 2025, ten days after the quake. We did not find a source for what happened later.",
+    "We used to say \"no US disaster team deployed\", which was more than the source says."
+   ],
+   "verdict": "corrected",
+   "how_checked": "Read the CSIS and Radio Free Asia pages again.",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "aid-staff-and-awards",
+   "claim": "GAO counted about 13,600 USAID staff in January 2025 and 241 in April 2026, and about 6,780 of 7,510 awards ended, while Congress kept foreign aid money for 2026 near the old level ($35.0B, down 3.6%).",
+   "sensitive": false,
+   "pages": [],
+   "said_in": [
+    {
+     "file": "aid_rebuild/README.md",
+     "words": "USAID staff went\n   from about 13,600 to 241 and about 6,780 of 7,510 awards were terminated"
+    },
+    {
+     "file": "aid_rebuild/README.md",
+     "words": "(about $35.0B, down 3.6%)"
+    }
+   ],
+   "figures": [
+    {
+     "says": "13,600; 241; 6,780 of 7,510",
+     "source": "gao-26-108607"
+    },
+    {
+     "says": "$35.0B, down 3.6%",
+     "source": "crs-r48624"
+    }
+   ],
+   "files": [
+    "aid_rebuild/data/claims.jsonl"
+   ],
+   "sources": [
+    "gao-26-108607",
+    "crs-r48624"
+   ],
+   "second_check": {
+    "independent": false,
+    "what": "One official source for each number. Other counts of ended awards differ by date and by what is counted (from 5,200 to 6,780)."
+   },
+   "doubts": [
+    "$35.0B is the foreign operations line in a table. The whole act is $50.07B, down 3.5%."
+   ],
+   "verdict": "holds",
+   "how_checked": "Read the GAO product page and the table in the CRS report.",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "aid-past-restarts",
+   "claim": "After the coups in Thailand (2006 and 2014) and Fiji (2006), US military aid came back once the State Department certified an elected government.",
+   "sensitive": false,
+   "pages": [],
+   "said_in": [
+    {
+     "file": "aid_rebuild/README.md",
+     "words": "**After three coups, an election opened the way back for military aid.**"
+    }
+   ],
+   "figures": [
+    {
+     "says": "certified",
+     "source": "fedreg-fiji"
+    }
+   ],
+   "files": [
+    "aid_rebuild/data/claims.jsonl",
+    "aid_rebuild/data/cases.json"
+   ],
+   "sources": [
+    "fedreg-fiji",
+    "crs-rl32593",
+    "crs-if10253"
+   ],
+   "second_check": {
+    "independent": false,
+    "what": "One official record for each case. Nobody has checked whether other cases fit the pattern."
+   },
+   "doubts": [
+    "Three cases can't show a rule. We used to say all restarts after coups came this way; Cambodia, Indonesia and Pakistan did not, and aid to Myanmar's government has not come back.",
+    "We picked the cases ourselves."
+   ],
+   "verdict": "corrected",
+   "how_checked": "Read the Fiji notice and the CRS pages again, and compared each of the seven cases in our file with the old sentence.",
+   "checked": "2026-12-26"
+  }
+ ],
+ "files": {
+  "aid_rebuild/fa_ledger/obligations.csv": {
+   "command": "python aid_rebuild/fa_ledger/measure.py",
+   "script": "aid_rebuild/fa_ledger/measure.py",
+   "inputs": [
+    "aid_rebuild/fa_ledger/partners.csv",
+    "aid_rebuild/fa_ledger/countries.json"
+   ],
+   "made": "2026-12-23",
+   "sha256": "3beba261fa0e6cbba641131abfcfb26d650148b336ecfef883f539d65c4b9823",
+   "rerun": {
+    "date": "2026-12-26",
+    "result": "identical to the saved file"
+   }
+  },
+  "aid_rebuild/fa_ledger/partners.csv": {
+   "command": "curl -s https://s3.amazonaws.com/files.explorer.devtechlab.com/us_foreign_aid_complete.csv | python aid_rebuild/fa_ledger/extract_complete.py -",
+   "script": "aid_rebuild/fa_ledger/extract_complete.py",
+   "inputs": [
+    "fa-complete",
+    "aid_rebuild/fa_ledger/countries.json"
+   ],
+   "made": "2026-12-19",
+   "sha256": "85809d0b7d399b2b5608a399ebb570317c07f824174185d842bbbee8d86408ad",
+   "rerun": {
+    "date": "2026-12-26",
+    "result": "downloaded the 3.7 GB file again and ran the script: identical to the saved file"
+   },
+   "note": "Only money totals by partner type. Partner names are not kept."
+  },
+  "aid_rebuild/fa_ledger/large_items.csv": {
+   "command": "curl -s https://s3.amazonaws.com/files.explorer.devtechlab.com/us_foreign_aid_complete.csv | python aid_rebuild/fa_ledger/extract_complete.py -",
+   "script": "aid_rebuild/fa_ledger/extract_complete.py",
+   "inputs": [
+    "fa-complete",
+    "aid_rebuild/fa_ledger/countries.json"
+   ],
+   "made": "2026-12-23",
+   "sha256": "ee1804b30fe496377b556625aabf282c3f3cd8b2698dc9cf77e11260661dad57",
+   "rerun": {
+    "date": "2026-12-26",
+    "result": "identical to the saved file"
+   }
+  },
+  "aid_rebuild/data/claims.jsonl": {
+   "command": "written by hand: one line per claim, with its web address and the words it rests on",
+   "script": "aid_rebuild/claim_gaps.py",
+   "inputs": [
+    "aid-claim-pages"
+   ],
+   "made": "2026-12-26",
+   "sha256": "5dd5b4564391edc7b64e57917291f77ed9f94a076fd5dac44201fc5b75996671",
+   "rerun": {
+    "date": "2026-12-26",
+    "result": "opened the pages behind all 298 claims; 242 matched, 61 were rewritten (5 opened twice)"
+   },
+   "note": "The script counts what is missing; it does not make the file."
+  },
+  "aid_rebuild/data/rechecks.json": {
+   "command": "written by hand: one record per claim opened a second time",
+   "script": "aid_rebuild/claim_gaps.py",
+   "inputs": [
+    "aid_rebuild/data/claims.jsonl"
+   ],
+   "made": "2026-12-26",
+   "sha256": "1e7cc1bfb461b00672bcb46b1c14525858288285e7ad9b1c47d37627e2b14a3b",
+   "rerun": null,
+   "note": "Where a claim was changed, its first wording is kept here."
+  },
+  "aid_rebuild/data/cases.json": {
+   "command": "written by hand from the claims it names",
+   "script": "aid_rebuild/claim_gaps.py",
+   "inputs": [
+    "aid_rebuild/data/claims.jsonl"
+   ],
+   "made": "2026-12-26",
+   "sha256": "7a0551607b772c8bd6e155d4534c4e7e6209a3b0abc4b34a4dd6cef4f70cc45c",
+   "rerun": null
+  },
+  "aid_rebuild/fa_ledger/measured_channels.csv": {
+   "command": "python aid_rebuild/fa_ledger/measure.py",
+   "script": "aid_rebuild/fa_ledger/measure.py",
+   "inputs": [
+    "aid_rebuild/fa_ledger/partners.csv",
+    "aid_rebuild/fa_ledger/countries.json"
+   ],
+   "made": "2026-12-23",
+   "sha256": "9f93a3b6affaa01ff710cf8f2f544fa12b85931b7d0b0310900c380913b63c24",
+   "rerun": {
+    "date": "2026-12-26",
+    "result": "identical to the saved file"
+   }
+  }
+ },
+ "sources": {
+  "fa-complete": {
+   "name": "ForeignAssistance.gov, complete activity file (US Department of State), changed 2 September 2026",
+   "url": "https://s3.amazonaws.com/files.explorer.devtechlab.com/us_foreign_aid_complete.csv",
+   "read": "2026-12-26",
+   "how": "downloaded in full; SHA-256 db909dd0..., the same as on 19 December. The website itself could not be reached; this is the server behind its download page"
+  },
+  "fa-sector": {
+   "name": "ForeignAssistance.gov, summary by country and kind of aid (US Department of State), changed 2 September 2026",
+   "url": "https://s3.amazonaws.com/files.explorer.devtechlab.com/us_foreign_aid_usg_sector.csv",
+   "read": "2026-12-26",
+   "how": "downloaded in full; SHA-256 462c27b5..., the same as on 19 December. It agrees with the complete file to the dollar"
+  },
+  "usaspending-usaid": {
+   "name": "USAspending.gov, USAID's budget by year",
+   "url": "https://api.usaspending.gov/api/v2/agency/072/budgetary_resources/",
+   "read": "2026-12-26",
+   "how": "read through a page-reading tool"
+  },
+  "cgd-sf133": {
+   "name": "Center for Global Development, using the budget office's SF-133 reports (31 October 2025)",
+   "url": "https://www.cgdev.org/blog/reports-us-aids-death-have-been-somewhat-exaggerated",
+   "read": "2026-12-26",
+   "how": "read through a page-reading tool"
+  },
+  "cgd-country": {
+   "name": "Center for Global Development, USAID cuts by country (26 March 2025)",
+   "url": "https://www.cgdev.org/blog/usaid-cuts-new-estimates-country-level",
+   "read": "2026-12-26",
+   "how": "read through a page-reading tool"
+  },
+  "lowy-sea-cuts": {
+   "name": "Lowy Institute, US aid cuts in Southeast Asia (25 November 2026)",
+   "url": "https://www.lowyinstitute.org/the-interpreter/us-aid-cuts-are-hitting-southeast-asia-especially-hard",
+   "read": "2026-12-26",
+   "how": "read through a page-reading tool"
+  },
+  "lowy-sea-china": {
+   "name": "Lowy Institute, 2026 Southeast Asia Aid Map report, China chapter",
+   "url": "https://www.lowyinstitute.org/publications/2026-southeast-asia-aid-map-report/china-is-cutting-rather-than-stepping-into-the-gap",
+   "read": "2026-12-26",
+   "how": "read through a page-reading tool"
+  },
+  "cgd-china": {
+   "name": "Center for Global Development on China and USAID (31 March 2025)",
+   "url": "https://www.cgdev.org/blog/chinese-assistance-wont-replace-usaid-thats-problem",
+   "read": "2026-12-26",
+   "how": "read through a page-reading tool"
+  },
+  "devex-china": {
+   "name": "Devex, survey of 10 experts on China in Asia (4 December 2025)",
+   "url": "https://www.devex.com/news/after-usaid-exit-china-hasn-t-moved-to-fill-asia-s-funding-gap-111405",
+   "read": "2026-12-26",
+   "how": "read through a page-reading tool"
+  },
+  "us-phl-statement": {
+   "name": "Joint statement of the US and the Philippines (30 July 2024)",
+   "url": "https://www.pacom.mil/Media/News/News-Articles/Article/3856000/joint-statement-on-the-philippines-united-states-fourth-22-ministerial-dialogue/",
+   "read": "2026-12-26",
+   "how": "read through a page-reading tool"
+  },
+  "csis-quake": {
+   "name": "CSIS on the US response to the Myanmar earthquake (7 April 2025)",
+   "url": "https://www.csis.org/analysis/where-united-states-earthquake-myanmar-first-test-president-trumps-emergency-aid-cuts",
+   "read": "2026-12-26",
+   "how": "read through a page-reading tool"
+  },
+  "rfa-quake": {
+   "name": "Radio Free Asia on aid after the Myanmar earthquake (11 April 2025)",
+   "url": "https://rfa.org/english/myanmar/2025/04/11/china-aid-myanmar-earthquake/",
+   "read": "2026-12-26",
+   "how": "read through a page-reading tool"
+  },
+  "gao-26-108607": {
+   "name": "US Government Accountability Office, GAO-26-108607 (30 September 2026)",
+   "url": "https://www.gao.gov/products/gao-26-108607",
+   "read": "2026-12-26",
+   "how": "read through a page-reading tool"
+  },
+  "crs-r48624": {
+   "name": "Congressional Research Service, R48624 (15 July 2026 version)",
+   "url": "https://www.everycrsreport.com/files/2026-07-15_R48624_48cf729af75f7e8e8c710d63e39078520bd54f59.html",
+   "read": "2026-12-26",
+   "how": "read through a page-reading tool"
+  },
+  "fedreg-fiji": {
+   "name": "Federal Register notice on Fiji (25 November 2014)",
+   "url": "https://regulations.justia.com/regulations/fedreg/2014/11/25/2014-27933.html",
+   "read": "2026-12-26",
+   "how": "read through a page-reading tool"
+  },
+  "crs-rl32593": {
+   "name": "Congressional Research Service, Thailand report RL32593 (24 July 2008 version)",
+   "url": "https://www.everycrsreport.com/files/20080724_RL32593_5812770810e02c68935acb1c6f4dae07ccb431a5.html",
+   "read": "2026-12-26",
+   "how": "read through a page-reading tool"
+  },
+  "crs-if10253": {
+   "name": "Congressional Research Service, Thailand brief IF10253 (11 September 2019 version)",
+   "url": "https://www.everycrsreport.com/files/2019-09-11_IF10253_fc07f94fe192a5a384de8bb24d50916aab041821.html",
+   "read": "2026-12-26",
+   "how": "read through a page-reading tool"
+  },
+  "aid-claim-pages": {
+   "name": "The 208 pages listed in the claims file, each with its own web address",
+   "url": "https://github.com/VaishGajaraj/nightjar/blob/main/aid_rebuild/data/claims.jsonl",
+   "read": "2026-12-26",
+   "how": "all 298 claims opened on 26 December 2026 through a page-reading tool; the day of each reading is in data/rechecks.json"
+  }
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "claims": [],
+ "files": {
+  "gapwatch/ledger/second_archive/crisis.csv": {
+   "command": "GitHub workflow gapwatch.yml, job ledger (gapwatch ledger --archive asf --from-year 2019), then job ledger-print, then: python gapwatch/scripts/second_archive.py save job.log --table 50437463372/gapwatch-ledger-50437463372 --out gapwatch/ledger/second_archive/crisis.csv",
+   "script": [
+    "gapwatch/scripts/second_archive.py",
+    ".github/workflows/gapwatch.yml"
+   ],
+   "inputs": [
+    "asf-sentinel1",
+    "natural-earth"
+   ],
+   "made": "2026-12-19",
+   "sha256": "a7e1a4dc922317050d3f56419646243762384581d885cc0c0284e7352da90d10",
+   "rerun": null,
+   "note": "Counted on GitHub's machines on 19 Dec 2026 (run 50437463372) and read back from the log of job 155658225942 on 26 Dec 2026."
+  },
+  "gapwatch/ledger/second_archive/world.csv": {
+   "command": "GitHub workflow gapwatch.yml, job world (gapwatch ledger --archive asf --from-year 2019), then job ledger-print, then: python gapwatch/scripts/second_archive.py save job.log --table 50437461357/gapwatch-world-joined-50437461357 --out gapwatch/ledger/second_archive/world.csv",
+   "script": [
+    "gapwatch/scripts/second_archive.py",
+    ".github/workflows/gapwatch.yml"
+   ],
+   "inputs": [
+    "asf-sentinel1",
+    "natural-earth"
+   ],
+   "made": "2026-12-19",
+   "sha256": "185d9ed1eceed18a4417cfc182db9d1027d546ad705ba2b2e2e032e9be869b88",
+   "rerun": null,
+   "note": "Counted on GitHub's machines on 19 Dec 2026 (run 50437461357) and read back from the log of job 155678674261 on 26 Dec 2026."
+  },
+  "gapwatch/ledger/second_archive/compare.csv": {
+   "command": "python gapwatch/scripts/second_archive.py compare",
+   "script": "gapwatch/scripts/second_archive.py",
+   "inputs": [
+    "gapwatch/ledger/ledger.csv",
+    "gapwatch/ledger/world/ledger.csv",
+    "gapwatch/ledger/second_archive/crisis.csv",
+    "gapwatch/ledger/second_archive/world.csv"
+   ],
+   "made": "2026-12-26",
+   "sha256": "cf06b89b01bcf443cdd0d090c2e2008be9a94d996ff136511a6172231f0700f0",
+   "rerun": null
+  },
+  "gapwatch/data/watchlist.csv": {
+   "command": "typed by hand from the INFORM Severity Index, June 2026 release",
+   "script": "gapwatch/src/gapwatch/watchlist.py",
+   "inputs": [
+    "inform-severity"
+   ],
+   "made": "2026-12-15",
+   "sha256": "11d24fefc63686c9aad57ff11d65b7185b2501e348722b95da1b923b41306801",
+   "rerun": {
+    "date": "2026-12-26",
+    "result": "compared with the June 2026 list again: the same 36 countries rated High or Very High"
+   },
+   "note": "The script reads the list; it does not make it."
+  }
+ },
+ "sources": {
+  "pc-sentinel1": {
+   "name": "Sentinel-1 GRD catalogue, Microsoft Planetary Computer",
+   "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-1-grd",
+   "read": "2026-12-19",
+   "how": "every search from 2019 on, by script, through the catalogue's public search address"
+  },
+  "asf-sentinel1": {
+   "name": "Sentinel-1 catalogue, NASA's Alaska Satellite Facility",
+   "url": "https://search.asf.alaska.edu/",
+   "read": "2026-12-19",
+   "how": "every search from 2019 on, by script, on GitHub's machines"
+  },
+  "natural-earth": {
+   "name": "Natural Earth country outlines, release v5.1.2",
+   "url": "https://www.naturalearthdata.com/",
+   "read": "2026-12-26",
+   "how": "downloaded from the project's own GitHub copy. All four files are byte for byte the ones in release v5.1.2; the code now asks for that release and checks each file's fingerprint"
+  }
+ }
+}

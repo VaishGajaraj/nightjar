@@ -96,10 +96,10 @@
  {
   "id": "case:myanmar-quake-2025",
   "area": "MMR",
-  "title": "Myanmar earthquake 2025: no US disaster team; China and others filled the visible gap",
+  "title": "Myanmar earthquake 2025: no full US disaster team; China, Russia and others sent rescuers",
   "removed": "2025-03",
   "outcome": "not_returned",
-  "first_channel": "None: $9M pledged, no team deployed",
+  "first_channel": "None: $9M pledged; three USAID staff went and got termination notices days later",
   "conditions": [
    "Disaster team staff had been cut",
    "China sent rescuers and pledged within days"
@@ -265,6 +265,83 @@
   ],
   "channels": [
    "slb:peace-corps"
+  ]
+ },
+ {
+  "id": "case:thailand-border-camps-2025",
+  "area": "THA",
+  "title": "Thailand: US-funded care in Myanmar refugee camps paused in January 2025, partly reopened, ended in July",
+  "removed": "2025-01",
+  "outcome": "not_returned",
+  "first_channel": "Some health services in seven camps, allowed again by the State Department in February 2025",
+  "conditions": [
+   "The reopening left out hospital referrals, family planning and mental health care",
+   "Thailand's health ministry reportedly planned to let the refugees use provincial hospitals instead"
+  ],
+  "channels": [
+   "tha:border-camps"
+  ]
+ },
+ {
+  "id": "case:laos-uxo-2025",
+  "area": "LAO",
+  "title": "Laos: US-funded bomb clearance stopped in January 2025 and restarted about two months later",
+  "removed": "2025-01",
+  "returned": "2025",
+  "outcome": "returned",
+  "first_channel": "State Department grants to the same clearance groups",
+  "conditions": [
+   "Laos's clearance coordinators helped the stopped groups find short-term money from others",
+   "The US share of clearance money fell from 79% in 2024 to 71% in 2025"
+  ],
+  "channels": [
+   "lao:uxo-clearance"
+  ]
+ },
+ {
+  "id": "case:timor-leste-mcc-2025",
+  "area": "TLS",
+  "title": "Timor-Leste: MCC ended its $420M compact in 2025 before the Dili sewage plant was built",
+  "removed": "2025-08",
+  "outcome": "not_returned",
+  "first_channel": "None yet",
+  "conditions": [
+   "The president called the decision unprecedented between friends",
+   "The government had already spent its own money on land and put US$11M into the compact's account"
+  ],
+  "channels": [
+   "tls:mcc-compact"
+  ]
+ },
+ {
+  "id": "case:mongolia-mcc-2025",
+  "area": "MNG",
+  "title": "Mongolia: MCC's $350M water compact was told to wind down in April 2025, then finished on schedule in March 2026",
+  "removed": "2025-04",
+  "returned": "2026-03",
+  "outcome": "returned",
+  "first_channel": "The same compact, allowed to run to its planned end date",
+  "conditions": [
+   "Mongolian officials said they would seek other partners if the US did not finish",
+   "Mongolia had put up about $112M of its own"
+  ],
+  "channels": [
+   "mng:mcc-compact"
+  ]
+ },
+ {
+  "id": "case:maldives-2025",
+  "area": "MDV",
+  "title": "Maldives: US aid programs stopped in 2025, two years after the US opened an embassy there",
+  "removed": "2025-01",
+  "outcome": "not_returned",
+  "first_channel": "None yet; the Red Crescent kept some disaster work going with the national disaster agency",
+  "conditions": [
+   "By the Maldives' own figures, Chinese lenders held about two thirds of $912M of government debt in 2024",
+   "Congress had directed $9.5M of bilateral aid for FY2024"
+  ],
+  "channels": [
+   "mdv:usaid-programs"
   ]
  }
 ]

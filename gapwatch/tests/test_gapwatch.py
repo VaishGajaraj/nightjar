@@ -694,6 +694,66 @@ def test_city_check_picks_by_name_or_by_size_and_ignores_a_blank_list():
     assert module.passes_over(items, cell) == [("2022-01-02", "sentinel-1a", "5")]
 
 
+def _city_check():
+    import importlib.util
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location("city_check", Path(__file__).resolve().parents[1] / "scripts" / "city_check.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def _named(path, x="10.1", y="-20.2"):
+    path.write_text(f"# rounded places\nname,held_by,x_tenth,y_tenth,source\nTest Reef,AAA,{x},{y},a gazetteer\n")
+    return path
+
+
+def test_named_places_load_and_refuse_a_position_finer_than_a_tenth(tmp_path):
+    module = _city_check()
+    shipped = module.load_named(module.NAMED)
+    assert "Antelope Reef" in [p["properties"]["name"] for p in shipped]
+    place = module.load_named(_named(tmp_path / "ok.csv"))[0]
+    assert place["geometry"]["coordinates"] == (10.1, -20.2) and place["properties"]["tenth"]
+    with pytest.raises(ValueError, match="tenth of a degree"):
+        module.load_named(_named(tmp_path / "fine.csv", x="10.12"))
+
+
+def test_city_check_stops_on_a_name_it_does_not_know():
+    module = _city_check()
+    towns = [{"properties": {"name": "Alpha", "adm0_a3": "AAA", "pop_max": 1}}]
+    named = [{"properties": {"name": "Test Reef", "adm0_a3": "BBB", "tenth": True}}]
+    chosen = module.choose(towns, named, ["test reef", "ALPHA"], "", 5)
+    assert [p["properties"]["name"] for p in chosen] == ["Test Reef", "Alpha"]
+    assert [p["properties"]["name"] for p in module.choose(towns, named, [""], "AAA", 5)] == ["Alpha"]
+    with pytest.raises(SystemExit, match="nowhere"):
+        module.choose(towns, named, ["Alpha", "Nowhere"], "", 5)
+
+
+def test_named_place_counts_any_touch_in_every_mode_and_prints_a_zero(tmp_path, capsys):
+    from urllib.parse import parse_qs, urlparse
+    module = _city_check()
+    towns = tmp_path / "towns.geojson"
+    towns.write_text(json.dumps({"features": []}))
+    # Clips the west side of the square (10.05 to 10.15) without reaching its centre.
+    clips = {"type": "Polygon", "coordinates": [[[9, -21], [10.07, -21], [10.07, -19], [9, -19], [9, -21]]]}
+    asked = []
+
+    def transport(url):
+        query = parse_qs(urlparse(url).query)
+        asked.append(query)
+        hit = query["start"][0].startswith("2025-01")
+        return json.dumps({"features": [{"geometry": clips, "properties": {
+            "startTime": "2025-01-05T00:00:00Z", "platform": "Sentinel-1A", "pathNumber": 7}}] if hit else []}).encode()
+
+    module.main([str(towns), "--named", str(_named(tmp_path / "n.csv")), "--names", "Test Reef",
+                 "--archive", "asf-all", "--year", "2025,2026", "--passes"], transport=transport)
+    out = capsys.readouterr().out
+    assert "Test Reef,AAA,2025,asf-all,2025-01-05,sentinel-1a,7" in out
+    assert "Test Reef,AAA,2025,asf-all,total,1," in out and "Test Reef,AAA,2026,asf-all,total,0," in out
+    assert "10.1" not in out and "20.2" not in out  # never a position
+    assert "beamMode" not in asked[0] and "GRD_MD" in asked[0]["processingLevel"][0]
+
+
 def test_one_satellite_compare_needs_every_quarter_and_ranks_ties():
     import importlib.util
     from pathlib import Path
@@ -1072,3 +1132,27 @@ def test_a_country_with_two_codes_is_in_the_outlines_once(tmp_path):
     shape = {"type": "Polygon", "coordinates": [[[0, 0], [1, 0], [1, 1], [0, 0]]]}
     body = json.dumps({"features": [{"properties": {"ISO_A3": "AAA", "ADM0_A3": "AAB"}, "geometry": shape}]}).encode()
     assert list(boundaries.load_countries(tmp_path / "c.json", fetch=lambda url: body)) == ["AAA"]
+
+
+def test_default_transport_raises_the_network_error_itself_after_retries(monkeypatch):
+    """The CLI catches URLError to note a failed part; a wrapped error would escape it."""
+    import urllib.error
+    from gapwatch import catalogue
+
+    def always_502(*a, **k):
+        raise urllib.error.HTTPError("https://example.org", 502, "Bad Gateway", {}, None)
+
+    monkeypatch.setattr(catalogue.urllib.request, "urlopen", always_502)
+    monkeypatch.setattr(catalogue.time, "sleep", lambda s: None)
+    with pytest.raises(urllib.error.HTTPError):
+        catalogue.default_transport("https://example.org", b"{}", retries=2)
+
+
+def test_boundaries_refuse_an_unknown_scale_before_downloading(tmp_path):
+    import pytest
+    from gapwatch import boundaries
+
+    calls = []
+    with pytest.raises(ValueError):
+        boundaries.load_countries(tmp_path / "c.json", fetch=calls.append, resolution="5m")
+    assert calls == []

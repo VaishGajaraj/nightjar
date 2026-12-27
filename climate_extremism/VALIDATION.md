@@ -84,6 +84,15 @@ header that marks test-only data.
   chosen changes what a simple study finds), and the near-stop of open GHCN-Daily gauges
   in central Mali and along the Euphrates (counts refetched above).
 
+## 26 December 2026: the chain of evidence
+
+- Rain-gauge days in central and northern Mali counted again from NOAA's archive with
+  separate code: 165.1 a season before 2012 and 37.8 after. Same.
+- The five changes in D and their mean worked out again from `results/area_years.csv`: up in
+  3 of 5, mean +0.0003. Same. The rainfall files themselves were not read again.
+- **Wrong on the repository's front page:** "In Mali, most open rain gauges went silent in
+  2012". Five of the six in the centre and north did. In the whole country it was 5 of 18.
+
 ## 23 December 2026: fresh re-review
 
 Everything below was computed with new code that does not use this project's helpers,

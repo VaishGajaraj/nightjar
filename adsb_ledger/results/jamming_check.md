@@ -2,6 +2,8 @@
 
 Not pre-registered. See scripts/jamming_check.py for the region-to-country reading.
 
+This is not a ranking of who is jammed, and it names no source of jamming. A low NIC means a plane reported that its GPS position was less exact. Old or faulty equipment does that too. Neighbouring countries share map squares, so they are not separate evidence. Countries where little is heard are missing, so a country that is not listed is not cleared. No single country's figure has been checked against another source. The one thing taken from this table is the count of top-15 countries inside the regions that EASA, Europe's air safety agency, names in public.
+
 ## 2024
 
 Countries with enough positions: 95; 33% of them sit in a named region.

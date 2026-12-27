@@ -2,20 +2,23 @@
   "id": "geolocate",
   "tool": "geolocate",
   "group": "Verification tools",
-  "title": "How far landmarks narrow down where a video was filmed",
-  "question": "If someone lists every landmark seen in a verified video, how many places in the city match all of them on free maps?",
+  "title": "Best case: how far map landmarks narrow down where a video was filmed",
+  "question": "If an analyst named every mapped landmark within 100 m of where a verified video was filmed, how many places in the city would match all of them on free maps? This is a test of the method, not of reading real videos: the clues come from the map around each known spot.",
   "finding": {
-    "text": "A clue search over open map data rarely places footage on its own. Even with perfect clue-reading, of the verified events with any mapped clue it left one site for 3 to 9% and ten or fewer for a fifth to a half (8% to 22% and 28% to 71% with the current version of the tool). It turns a city into a short list to check on imagery, not into coordinates.",
+    "text": "A clue search over open map data rarely places footage on its own. Even with perfect clue-reading, of the verified events with any mapped clue it left one site for 8% to 22% and ten or fewer for 28% to 71%, depending on the city. It turns a city into a short list to check on imagery, not into coordinates.",
     "short": "A clue search turns a city into a short list to check; it rarely places footage on its own.",
     "label": "confirmed",
     "scope": "for these three cities",
     "from": "geolocate/results/README.md"
   },
-  "checked": "2026-12-23",
+  "checked": "2026-12-27T00:33Z",
+  "notices": [
+    {"kind": "corrected", "date": "2026-12-26", "from": "geolocate/results/README.md", "text": "This page led with figures from the first version of the tool. It now gives only the current version's, which can be run again."}
+  ],
   "caveats": [
     "Every figure is a best case. The clues are the map features within 100 m of the true spot, as if a perfect analyst had named all of them and nothing else.",
     "The test set is 527 public videos and photos that Bellingcat and the Centre for Information Resilience located in 2022, in three cities only.",
-    "The chart uses the newest version of the tool, with 33 kinds of clue. The finding's 3 to 9% comes from the first version. With the newest version, 8 to 22% of events narrowed to a single site.",
+    "These figures use the newest version of the tool, with 33 kinds of clue. The first version had 25 and did worse.",
     "Shares are of events with at least one clue on the map: 499 of the 527.",
     "One site means one group of touching map squares, which can be a whole road network. With the newest version, 5 of the 54 one-site results cover more than 1 square kilometre.",
     "The tool is for checking public footage of events. It is not for finding private people.",
@@ -32,6 +35,7 @@
     {"type": "bars", "dataset": "events", "category": "city", "group": "clues", "value": "share_le10", "x_max": 1,
      "category_label": "City", "group_label": "Clues", "value_label": "Events narrowed to 10 or fewer sites",
      "title": "Share of verified events with a mapped clue narrowed to ten or fewer candidate sites",
+     "notice": "Even with every clue named, signs included, 28% to 71% of events came down to ten or fewer candidate sites. The rest were left with more.",
      "caption": "Kharkiv, Kyiv and Mykolaiv, with every clue a perfect analyst could name."}
   ],
   "tables": [
@@ -60,6 +64,6 @@
   ],
   "sources": [
     {"name": "Overture Maps, release 2026-12-16.0", "url": "https://overturemaps.org/", "link_text": "site"},
-    {"name": "Geolocated footage, Bellingcat and the Centre for Information Resilience", "url": "https://www.bellingcat.com/", "link_text": "Bellingcat"}
+    {"name": "Geolocated footage, Bellingcat and the Centre for Information Resilience", "url": "https://github.com/mauforonda/ukraine", "link_text": "event list"}
   ]
 }

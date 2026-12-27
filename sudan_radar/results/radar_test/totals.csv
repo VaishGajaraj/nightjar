@@ -1,0 +1,11 @@
+test,echo,compared_with,burned,comparison,auc,burned_over_mark,comparison_over_mark,burned_darker,comparison_darker
+change,vv,2021,39,39,0.203,0,0,,
+change,vv,2020,39,39,0.272,0,0,,
+step,vv,2021,37,39,0.453,14,16,,
+shift,vv,2021,37,39,0.403,,,16,6
+step,vv,2020,37,39,0.379,14,23,,
+shift,vv,2020,37,39,0.417,,,16,7
+step,vh,2021,37,39,0.644,19,10,,
+shift,vh,2021,37,39,0.207,,,23,8
+step,vh,2020,37,39,0.647,19,11,,
+shift,vh,2020,37,39,0.169,,,23,5

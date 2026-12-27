@@ -119,7 +119,7 @@ node Channel {
   sector: String @check(in ["peace_security", "democracy_governance", "health", "education_social", "economic_development", "environment", "humanitarian", "program_support", "multi_sector", "multi"]),
   mechanism: String,
   partner_kind: String @check(in ["ngo", "un_multilateral", "host_government", "us_direct", "dod", "mixed"]),
-  status: String @check(in ["operating", "reduced", "paused", "terminated", "waived", "restarted", "replaced", "not_restarted"]),
+  status: String @check(in ["operating", "reduced", "paused", "terminated", "waived", "restarted", "replaced", "not_restarted", "completed"]),
   since: String,
   note: String?,
   obl_base: F64?,
@@ -134,7 +134,7 @@ node Channel {
 // A dated change to a channel: removed, paused, waived, restarted, or another donor's pledge in the gap.
 node AidChange {
   id: String @key,
-  kind: String @check(in ["removed", "paused", "terminated", "waived", "restarted", "reopened", "agreement", "gap_pledged", "gap_delivered", "reallocated", "not_deployed", "law", "certified"]),
+  kind: String @check(in ["removed", "paused", "terminated", "waived", "restarted", "reopened", "agreement", "gap_pledged", "gap_delivered", "reallocated", "not_deployed", "law", "certified", "completed", "reduced"]),
   when: String,
   actor: String,
   amount_usd: F64?,

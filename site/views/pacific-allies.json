@@ -6,17 +6,22 @@
   "title": "Five Pacific island states got almost no free radar pictures",
   "question": "Which Pacific islands, US territories and US allies did Europe's free radar satellite picture fewer than three times in three months?",
   "finding": {
-    "text": "Five Pacific states got no free radar pictures in almost any quarter since 2019: the Marshall Islands, Tuvalu, Nauru, Niue and the Cook Islands. When Sentinel-1B failed, US territories and Compact states went dark too: Guam went from 75% dark in 2019 to 2021 to 100% in 2022 to 2024, and Micronesia from 33% to 100%. US treaty allies on the mainland barely changed in 2022 to 2024: Japan 1%, South Korea 7%.",
-    "short": "Five Pacific states got almost no free radar pictures since 2019, and Guam and Micronesia were 100% dark from 2022 to 2024.",
+    "text": "Five Pacific states got no free radar pictures in almost any quarter since 2019: the Marshall Islands, Tuvalu, Nauru, Niue and the Cook Islands. When Sentinel-1B failed, Guam, the Northern Mariana Islands and Micronesia lost what they had: Guam went from 75% dark in 2019 to 2021 to 100% in 2022 to 2024, and Micronesia from 33% to 100%. The averages for two US treaty allies stayed low in 2022 to 2024: Japan 1%, South Korea 7%.",
+    "short": "Five Pacific states got almost no free radar pictures since 2019, and from 2022 to 2024 all of Guam and Micronesia got fewer than three pictures every three months.",
     "label": "confirmed",
     "scope": "for this archive",
     "from": "gapwatch/ledger/indopacific/README.md"
   },
-  "checked": "2026-12-23",
+  "checked": "2026-12-27T00:33Z",
+  "notices": [
+    {"kind": "corrected", "date": "2026-12-26", "from": "gapwatch/ledger/indopacific/README.md", "text": "This page said US territories and Compact states went dark when Sentinel-1B failed. Not all of them did: American Samoa did not change and Palau improved."}
+  ],
   "caveats": [
     "Shares on the chart and in the figures are weighted by how much land each map square holds. The table of dark spells counts each square equally, as the ledger does.",
     "Compact states are Micronesia, the Marshall Islands and Palau. Long-term treaties with the US (the Compacts of Free Association) cover their defence and fund their governments.",
-    "One archive only. NASA's copy could not be reached, and these places were not compared between the two copies.",
+    "Country shares come from one archive. The main towns of the Marshall Islands, Tuvalu, Niue and the Cook Islands were checked in NASA's copy too, and it shows no pass over them either. Guam and Nauru were not checked there.",
+    "A low average can hide a place that matters. South Korea was 31% dark at the end of 2023. In Japan, Naha, the main city of Okinawa, got 5 passes in the three years 2022 to 2024, against 27 in 2021 alone.",
+    "Not every US territory or Compact state lost free radar pictures. American Samoa did not change, and Palau improved.",
     "Not counted: NISAR, Japan's and other countries' radar satellites, and commercial radar.",
     "Tiny places sit on few map squares. Nauru and Niue are two squares each, Guam four, so their shares move in big steps.",
     "This shows where the satellite did not look, not why. Europe's plan serves places outside its priorities only when it has spare capacity.",
@@ -53,6 +58,7 @@
       "row_label": "Place",
       "legend": "Share of land with fewer than three passes",
       "title": "Share of each place's land with fewer than three free radar passes, by quarter",
+      "notice": "Guam went from 75% dark in 2019 to 2021 to 100% in 2022 to 2024, and Micronesia from 33% to 100%. Japan was 1% in 2022 to 2024.",
       "caption": "One row per place, one column per quarter from 2019 to 2026, darkest places first. A stronger blue means more of the place got fewer than three passes."
     }
   ],

@@ -2,7 +2,8 @@
 
 These are the results of the flight ledger. Planes broadcast their GPS position by radio
 (ADS-B), with a trust score (NIC, low when GPS is jammed). Volunteer receivers pick these
-up, and jamming maps are drawn from them. The findings below say where that open data can
+up, and jamming maps are drawn from signals like these. This is one network, adsb.lol; the
+best-known maps use others. The findings below say where that open data can
 and cannot tell whether GPS was being jammed. How the counting works is in
 [`../README.md`](../README.md).
 
@@ -50,15 +51,31 @@ separately. (Haiti shares squares with the Dominican Republic too, and still had
 
 What it means (likely): a GPS-interference map built from this open archive can say
 nothing about most of the countries where conflict is worst. Blank on such a map means
-"not judged": either no receiver, or interference strong enough to remove positions. It
-does not mean "no interference".
+"not judged": no receiver heard planes there, too few planes flew, or interference was
+strong enough to remove positions. It does not mean "no interference".
+
+How firm the 2% is (checked 26 December 2026): it is the middle of 323 country-quarters, and
+the middle moves. Quarter by quarter it runs from 0% to 15%. Drawing the 36 countries again at
+random 4,000 times puts it between 0% and about 12%. In 140 of the 323 it is exactly 0%. The count
+below half is steadier: 77% to 96% on the same redraws, 87% as counted. So "most of what
+planes flew over could not be judged" is safe, and "exactly 2%" is not. The list of crisis
+countries is the one for June 2026, used for all three years.
+
+A second network says the same (added 26 December 2026). OpenSky, on the same 12 days of 2025, heard
+enough planes over 9% of flown land in the middle crisis country-quarter and 100% in the middle
+Copernicus one. On adsb.lol, by the same simpler rule, it is 3% and 100%. In 16 crisis countries
+neither network heard enough planes over any land in any quarter of 2025, among them Sudan, South
+Sudan, Chad, Ethiopia, Mali and Somalia. Single countries can differ a lot: Guatemala is 71% on
+OpenSky and 20% on adsb.lol, Cuba 21% and 77%. So quote the overall gap, not one country's figure.
+Details: [`second_network.md`](second_network.md).
 
 ## L. Europe's thin spot is the Arctic, which EASA names as a jamming area (confirmed)
 
 Pre-registered test H2 (every Copernicus country-quarter at 0.90 or more) failed: 66 of
 345 country-quarters fell short. Finland and Sweden were short in all 12 quarters, Norway
 and Iceland in 9 (Norway's land here includes Svalbard), Greece and Latvia in 5, the
-rest in fewer. Malta was 0% in 2024 Q1 and fully measurable from 2024 Q2, probably because
+rest in fewer. On OpenSky in 2025, Finland, Sweden, Norway and Iceland were also short in all four
+quarters (by the simpler rule, `second_network.md`). Malta was 0% in 2024 Q1 and fully measurable from 2024 Q2, probably because
 adsb.lol's network grew.
 
 ## M. Where it can hear, the low-integrity signal points where EASA says (exploratory)
@@ -68,7 +85,8 @@ reporting low GPS integrity (NIC below 7), in measurable squares only. 12 of the
 2024, 10 of 15 in 2025 and 8 of 15 in 2026 sit in the regions EASA's bulletin of 3 July
 2026 names (south and eastern Mediterranean, Black Sea, Middle East, Baltic Sea, Arctic).
 About a third of all ranked countries sit there, so chance alone would give about 5 of 15:
-2024 is well above that, 2026 only a little. Neighbours that share squares (Lebanon,
+2024 is well above that, 2026 only a little. Counting only countries with 50,000 positions
+or more gives 8, 11 and 10 of 15, so the counts for single years depend on that cut-off. Neighbours that share squares (Lebanon,
 Syria, Israel, Jordan and the Palestinian territories in 2024) are not separate evidence.
 Recounted on 17 December 2026 with ground
 positions left out and Northern Cyprus added to the Mediterranean list; the first count
@@ -78,7 +96,10 @@ in some years. None is checked against any source here. Liechtenstein's figure i
 neighbours' (finding K's grid limit). A low NIC can also come from old or faulty
 equipment, which may explain the busy Western European airspaces.
 
-## N. Four crisis countries were dark to both free radar and open flight tracking (confirmed for these archives)
+## N. Five crisis countries were dark to both free radar and open flight tracking at once, four of them for five quarters (confirmed for these archives)
+
+Checked on a second flight network for one of the five quarters (January to March 2025): OpenSky heard
+enough planes over 0% of the land of Sudan, Chad and Libya, and 2% of South Sudan's.
 
 Descriptive, not pre-registered (`overlap_radar.md`). This joins the flight ledger with
 gapwatch's radar ledger (free satellite radar coverage) for 2024 Q1 to 2026 Q3, with the
@@ -113,8 +134,9 @@ described, not tested. It suggests that the low-integrity days outside those reg
 mostly old or faulty equipment rather than jamming.
 
 Three things narrow this. First, part of the drop sits on a few sample days with
-conflict-time airspace changes, when traffic itself fell (an independent check found
-flown slots down about 15% on the worst squares' jammed days); leaving out the four
+conflict-time airspace changes, when traffic itself fell. In the 73 squares with the
+biggest dips, all their flown slots together were down 32% on jammed days, and the middle
+square was down 15% (recounted 26 December 2026; this said only "about 15%" before); leaving out the four
 busiest such days moves the mean to -2.1 points. Second, gap paths can run thousands of
 kilometres, so a square's unheard slots can come from silence elsewhere. Third, the entry
 rule needs 200 judged positions, so 324 square-days with traffic but too few positions

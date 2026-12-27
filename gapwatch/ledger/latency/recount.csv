@@ -1,0 +1,16 @@
+country,sensor,period,events,median_days,share_none_in_120_days
+Sudan,radar,2022 to 2025,1422,121.0,0.53
+Sudan,radar,2022,79,121,0.544
+Sudan,radar,2023,294,121.0,0.687
+Sudan,radar,2024,525,121,0.876
+Sudan,radar,2025,524,9.0,0.092
+Sudan,"photo, 30% cloud or less",2022 to 2025,1422,2.0,0.0
+Sudan,"photo, 30% cloud or less",2022,79,2,0.0
+Sudan,"photo, 30% cloud or less",2023,294,3.0,0.0
+Sudan,"photo, 30% cloud or less",2024,525,3,0.0
+Sudan,"photo, 30% cloud or less",2025,524,2.0,0.0
+Ukraine,radar,2022 to 2025,21825,2,0.0
+Ukraine,radar,2022,4313,2,0.0
+Ukraine,radar,2023,5577,2,0.0
+Ukraine,radar,2024,7214,2.0,0.0
+Ukraine,radar,2025,4721,1,0.0

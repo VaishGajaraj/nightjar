@@ -164,7 +164,7 @@ OBJECTS: dict[str, ObjectType] = {o.name: o for o in [
         P("sector", "enum", values=AID_SECTORS),
         P("mechanism", "text"),
         P("partner_kind", "enum", values=("ngo", "un_multilateral", "host_government", "us_direct", "dod", "mixed")),
-        P("status", "enum", values=("operating", "reduced", "paused", "terminated", "waived", "restarted", "replaced", "not_restarted")),
+        P("status", "enum", values=("operating", "reduced", "paused", "terminated", "waived", "restarted", "replaced", "not_restarted", "completed")),
         P("since", "text", doc="When the current status began: YYYY, YYYY-MM or YYYY-MM-DD."),
         P("note", "text", required=False),
         P("obl_base", "float", required=False, doc="Measured channels: mean FY2023-FY2024 obligations, constant dollars."),
@@ -179,7 +179,8 @@ OBJECTS: dict[str, ObjectType] = {o.name: o for o in [
     ObjectType("AidChange", "A dated change to a channel: removed, paused, waived, restarted, or another donor's pledge in the gap.", (
         P("id", "str", key=True),
         P("kind", "enum", values=("removed", "paused", "terminated", "waived", "restarted", "reopened", "agreement",
-                                   "gap_pledged", "gap_delivered", "reallocated", "not_deployed", "law", "certified")),
+                                   "gap_pledged", "gap_delivered", "reallocated", "not_deployed", "law", "certified",
+                                   "completed", "reduced")),
         P("when", "text", doc="YYYY, YYYY-MM or YYYY-MM-DD."),
         P("actor", "text"),
         P("amount_usd", "float", required=False),

@@ -51,10 +51,11 @@ took hold.** Disagreement D averages about 0.68 in the five areas, and its mean 
 zero. The test could catch a big change but not a small one: it would have passed about 9
 times in 10 if D had risen by 0.15, and about 6 times in 10 for a rise of 0.10
 (`climex detectable`, [results/detectable.json](results/detectable.json)). Both records
-lean on rain gauges, so the test also cannot see them getting worse together.
+lean on rain gauges, so the test also cannot see them getting worse together. Run again on 26 December 2026 with a third record, CHIRPS v3, against each of the two, the test gave the same answer: no sign of drift.
 
 Open rain-gauge days in central and northern Mali fell from about 165 a season to about 38,
-starting in the onset year, 2012. The fall along the Euphrates and Tigris came in 2006,
+starting in the onset year, 2012. Five of the area's six stations went silent. The rest of
+Mali's stations did not. A second collection, the one behind CHIRPS v3, shows the same drop: from 7 gauges in 2011 to 2 in 2012. NOAA's other daily archive, GSOD, shows it too, but that is where nearly all of these GHCN-Daily readings come from, so it is not a separate check. The fall along the Euphrates and Tigris came in 2006,
 eight years before the Islamic State took hold, so it is not evidence about that group.
 
 See [results/tests.md](results/tests.md). Numbers for each area and season are in
@@ -133,6 +134,9 @@ publishers and checks the committed results against it (see RETRO.md, Dec 17).
 pip install -e ../common -e ".[test]"
 climex rain            # about 17 GB of daily files, summed by month into local/ (git-ignored)
 climex run             # gauges, measures, tests; writes results/
+python scripts/rain_file_list.py         # list every rainfall file with its size and fingerprint
+python scripts/third_record.py           # part 1's main test with CHIRPS in place of each record
+python scripts/gauges_other_archives.py  # Mali's gauges in GSOD and in the collection behind CHIRPS
 climex detectable      # how big a change the main test could have seen (no download needed)
 climex events          # part 2: UCDP events and CHIRPS; writes results/events/
                        #   (--question4-only reruns just Question 4, with no rainfall download)

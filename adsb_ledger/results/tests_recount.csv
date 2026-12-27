@@ -1,0 +1,6 @@
+name,test,days,squares,jammed_square_days,clean_square_days,median_difference,squares_lower,squares_higher,p,inside_easa_median,elsewhere_median,bar,supported
+"all 35 days, first run's public counts (16 Dec 2026)",O,35,280,2311,3033,-0.000,140,107,0.0028,-0.009,0.000,-0.02,no
+"all 35 days, first run's public counts (16 Dec 2026)",P,35,277,2003,2413,0.000,130,113,0.9478,-0.011,0.000,-0.02,no
+"all 35 days, counted again (26 Dec 2026)",O,35,284,2334,3108,-0.000,142,108,0.0018,-0.011,0.000,-0.02,no
+"all 35 days, counted again (26 Dec 2026)",P,35,293,2157,2578,0.000,138,121,0.9408,-0.011,0.000,-0.02,no
+"all 35 days, counted again (26 Dec 2026)",Q,35,269,2202,2965,0.068,130,139,0.0386,0.205,-0.272,1.0,no

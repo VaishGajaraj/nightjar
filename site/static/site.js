@@ -130,6 +130,88 @@
     }
     return v.toLocaleString();
   }
+  // Zoom and pan on each map: buttons, double-click to zoom in at a point, drag to move.
+  // The page itself still scrolls on a phone until the map is zoomed in.
+  Array.prototype.forEach.call(document.querySelectorAll(".map-wrap svg.map"), function (svg) {
+    var base = svg.getAttribute("viewBox").split(/[ ,]+/).map(Number);
+    var vb = base.slice();
+    var bar = document.createElement("div");
+    bar.className = "zoom-control";
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", "Map zoom");
+    function button(label, text) {
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = text; b.setAttribute("aria-label", label);
+      bar.appendChild(b); return b;
+    }
+    var zin = button("Zoom in", "+"), zout = button("Zoom out", "\u2212"), reset = button("Show the whole map", "Whole map");
+    var scroller = svg.closest(".scroll");
+    scroller.parentNode.insertBefore(bar, scroller);
+    function apply() {
+      vb[2] = Math.min(base[2], vb[2]); vb[3] = vb[2] * base[3] / base[2];
+      vb[0] = Math.min(Math.max(vb[0], base[0]), base[0] + base[2] - vb[2]);
+      vb[1] = Math.min(Math.max(vb[1], base[1]), base[1] + base[3] - vb[3]);
+      svg.setAttribute("viewBox", vb.map(function (n) { return n.toFixed(1); }).join(" "));
+      var zoomed = vb[2] < base[2] - 0.5;
+      zout.disabled = !zoomed; reset.disabled = !zoomed;
+      zin.disabled = vb[2] <= base[2] / 16 + 0.5;
+      svg.classList.toggle("zoomed", zoomed);
+    }
+    function zoom(factor, cx, cy) {
+      if (cx === undefined) { cx = vb[0] + vb[2] / 2; cy = vb[1] + vb[3] / 2; }
+      var w = Math.min(base[2], Math.max(base[2] / 16, vb[2] * factor));
+      var k = w / vb[2];
+      vb = [cx - (cx - vb[0]) * k, cy - (cy - vb[1]) * k, w, vb[3] * k];
+      apply();
+    }
+    function toMap(e) {
+      var r = svg.getBoundingClientRect();
+      return [vb[0] + (e.clientX - r.left) / r.width * vb[2], vb[1] + (e.clientY - r.top) / r.height * vb[3]];
+    }
+    zin.addEventListener("click", function () { zoom(0.5); });
+    zout.addEventListener("click", function () { zoom(2); });
+    reset.addEventListener("click", function () { vb = base.slice(); apply(); });
+    // a list of regions, from boxes the builder worked out from the country outlines
+    var regions = {};
+    try { regions = JSON.parse(svg.closest(".map-wrap").getAttribute("data-map")).regions || {}; } catch (err) {}
+    if (Object.keys(regions).length) {
+      var pick = document.createElement("select");
+      pick.setAttribute("aria-label", "Zoom to a region");
+      pick.innerHTML = '<option value="">Zoom to a region</option>';
+      Object.keys(regions).forEach(function (name) {
+        var o = document.createElement("option"); o.value = name; o.textContent = name; pick.appendChild(o);
+      });
+      bar.appendChild(pick);
+      pick.addEventListener("change", function () {
+        var r = regions[pick.value];
+        if (!r) { vb = base.slice(); apply(); return; }
+        var aspect = base[2] / base[3];
+        var w = Math.max(r[2], r[3] * aspect);
+        vb = [r[0] + r[2] / 2 - w / 2, r[1] + r[3] / 2 - w / aspect / 2, w, w / aspect];
+        apply();
+      });
+      reset.addEventListener("click", function () { pick.value = ""; });
+    }
+    svg.addEventListener("dblclick", function (e) { var p = toMap(e); zoom(0.5, p[0], p[1]); e.preventDefault(); });
+    var drag = null;
+    svg.addEventListener("pointerdown", function (e) {
+      if (!svg.classList.contains("zoomed")) return;
+      drag = { x: e.clientX, y: e.clientY, vb: vb.slice() };
+      svg.setPointerCapture(e.pointerId);
+    });
+    svg.addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      var r = svg.getBoundingClientRect();
+      vb[0] = drag.vb[0] - (e.clientX - drag.x) / r.width * vb[2];
+      vb[1] = drag.vb[1] - (e.clientY - drag.y) / r.height * vb[3];
+      apply();
+    });
+    function end() { drag = null; }
+    svg.addEventListener("pointerup", end);
+    svg.addEventListener("pointercancel", end);
+    apply();
+  });
+
   Array.prototype.forEach.call(document.querySelectorAll(".map-wrap[data-map]"), function (wrap, mapIndex) {
     var payload;
     try { payload = JSON.parse(wrap.getAttribute("data-map")); } catch (err) { return; }
