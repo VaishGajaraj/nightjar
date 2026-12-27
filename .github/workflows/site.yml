@@ -3,8 +3,9 @@ name: site
 # Builds the static site in site/ from committed results. The public edition (only
 # findings that pass the ontology's gate, leave-out list applied, lookup and exports)
 # goes to GitHub Pages on every push to main; the full edition is kept as an artifact.
-# Publishing needs Pages switched on with "GitHub Actions" as the source; until then the
-# deploy step tries to switch it on and, if it cannot, fails without failing the run.
+# Publishing needs Pages switched on by hand in the repository's settings, with "GitHub
+# Actions" as the source. This workflow never switches Pages on: until someone does, the
+# deploy step stops at "Pages is off" and publishes nothing, without failing the run.
 on:
   push:
     branches: [main]
@@ -95,9 +96,9 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # No "enablement": a push must never switch Pages on. If Pages is off, this step
+      # fails and the deploy below does not run.
       - uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - id: deployment
         uses: actions/deploy-pages@v4
       - name: Say so when the site was not published
