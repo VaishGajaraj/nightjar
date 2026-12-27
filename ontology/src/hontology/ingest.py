@@ -10,6 +10,7 @@ with no entry stops the build, so a person decides each mapping once.
 from __future__ import annotations
 
 import csv
+import hashlib
 import io
 import json
 import re
@@ -103,6 +104,21 @@ def finding_digest(props: dict) -> str:
     return digest({k: props.get(k) for k in ("text", "label", "scope")})
 
 
+def dataset_paths(ds: dict) -> list[str]:
+    return ds["path"] if isinstance(ds["path"], list) else [ds["path"]]
+
+
+def data_digest(root: Path, view: dict) -> str:
+    """Fingerprint of what a rerun depends on: the files a page reads, the rules that turn them
+    into figures, and the title and caveats published beside the finding."""
+    files = {}
+    for ds in view["datasets"]:
+        for rel in dataset_paths(ds):
+            path = root / rel
+            files[rel] = hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
+    return digest({**{k: view.get(k) for k in ("title", "caveats", "datasets", "stats", "checks")}, "files": files})
+
+
 def add_dataset(g: Graph, root: Path, rel: str, columns: list[str]) -> None:
     rows = None
     if rel.endswith(".csv") and (root / rel).exists():
@@ -160,10 +176,10 @@ def ingest(root: Path) -> Graph:
         props = {"id": view["id"], "tool": view["tool"], "title": view["title"], "text": f["text"],
                  "label": f["label"], "scope": f.get("scope"), "caveats": view.get("caveats", []), "doc": f["from"]}
         props["digest"] = finding_digest(props)
+        props["data_digest"] = data_digest(root, view)
         g.put("Finding", props)
         for ds in view["datasets"]:
-            paths = ds["path"] if isinstance(ds["path"], list) else [ds["path"]]
-            for path in paths:
+            for path in dataset_paths(ds):
                 add_dataset(g, root, path, ds.get("columns", []))
                 g.link("DRAWS_ON", view["id"], path)
                 for name in [n.strip() for n in ds.get("source", "").split(";") if n.strip()]:

@@ -18,6 +18,7 @@ applied to every row.
 
 from __future__ import annotations
 
+import copy
 import csv
 import json
 import re
@@ -71,11 +72,14 @@ class Toolkit:
         rules = json.loads((self.root / RULES).read_text(encoding="utf-8"))
         self.left_out = rules["exclude"]
         self._codes = {e["iso3"].upper() for e in self.left_out}
-        self._names = {e["name"].lower() for e in self.left_out}
+        self._names = {n.lower() for e in self.left_out for n in (e["name"], *e.get("also", []))}
+        self._named = re.compile(r"\b(?:" + "|".join(re.escape(n) for n in sorted(self._names)) + r")\b", re.I) if self._names else None
         # Countries off the crisis watchlist that the owner asked to add, read from the world
         # ledger (same method and archive); "name" is the short name shown and looked up.
         self.added = {e["iso3"].upper(): e for e in rules.get("also_from_world_ledger", [])}
         self._graph = None
+        self._rows: list[dict] | None = None
+        self._provenance: dict | None = None
 
     # ------------------------------------------------------------ the leave-out list
     def allowed(self, row: dict) -> bool:
@@ -90,20 +94,29 @@ class Toolkit:
             self._graph = Store(self.root).main()
         return self._graph
 
+    def names_a_left_out_place(self, finding: dict) -> bool:
+        """Whether anything a finding would publish names a place on the leave-out list."""
+        return bool(self._named and self._named.search(json.dumps(finding, ensure_ascii=False)))
+
     def public_ids(self) -> list[str]:
-        return [r["finding"] for r in readiness(self.graph) if r["tier"] == "full" and not r["why_not"]]
+        """Findings that pass the gate and name no place on the leave-out list."""
+        return [f["id"] for f in self.findings()]
 
     def findings(self) -> list[dict]:
         out = []
-        for fid in self.public_ids():
-            c = claim_context(self.graph, fid)
-            out.append({
+        for r in readiness(self.graph):
+            if r["tier"] != "full" or r["why_not"]:
+                continue
+            c = claim_context(self.graph, r["finding"])
+            f = {
                 **c["finding"],
                 "caveats": c["caveats"],
                 "sources": [{k: s.get(k) for k in ("name", "publisher", "url")} for s in c["sources"]],
                 "checks": [{k: v[k] for k in ("date", "result", "doc")} for v in c["validations"] if not v["stale"]],
                 "corrections": [{k: x.get(k) for k in ("date", "text") if k in x} for x in c["corrections"]],
-            })
+            }
+            if not self.names_a_left_out_place(f):
+                out.append(f)
         return out
 
     # ------------------------------------------------------------ coverage
@@ -116,6 +129,11 @@ class Toolkit:
 
         The ledgers' ``passes`` columns are left out: they count every pass over the search
         rectangle, neighbours included, so they are not the country's own passes."""
+        if self._rows is None:
+            self._rows = self._build_rows()
+        return [dict(r) for r in self._rows]
+
+    def _build_rows(self) -> list[dict]:
         nisar = {(r["iso3"], f"{r['year']} Q{r['quarter']}"): r for r in self._read(NISAR)}
         rows = []
         source = [(r, LEDGER) for r in self._read(LEDGER)]
@@ -185,10 +203,12 @@ class Toolkit:
         return text
 
     def provenance(self) -> dict:
-        files = [LEDGER, NISAR, METHOD] + ([WORLD] if self.added else [])
-        return {"source_files": [{"path": f, "commit": _git(self.root, "log", "-1", "--format=%H", "--", f)}
-                                 for f in files],
-                "method": METHOD}
+        if self._provenance is None:
+            files = [LEDGER, NISAR, METHOD] + ([WORLD] if self.added else [])
+            self._provenance = {"source_files": [{"path": f, "commit": _git(self.root, "log", "-1", "--format=%H", "--", f)}
+                                                 for f in files],
+                                "method": METHOD}
+        return copy.deepcopy(self._provenance)
 
     # ------------------------------------------------------------ files
     def write(self, out: Path, outlines: Path | None = None) -> list[str]:
