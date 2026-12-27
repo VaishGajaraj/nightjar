@@ -12,7 +12,7 @@
     "scope": "in ForeignAssistance.gov's data",
     "from": "aid_rebuild/fa_ledger/summary.md"
   },
-  "checked": "2026-12-27T00:33Z",
+  "checked": "2026-12-27T00:48Z",
   "notices": [
     {"kind": "corrected", "date": "2026-12-26", "from": "aid_rebuild/VALIDATION.md", "text": "This page said the FY2026 figures ran to about August. The newest entry for any country is from June 2026."}
   ],
