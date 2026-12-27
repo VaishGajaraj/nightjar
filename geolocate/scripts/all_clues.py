@@ -54,6 +54,7 @@ def main() -> int:
     ap.add_argument("--out", default=Path(__file__).resolve().parents[1] / "results", type=Path)
     ap.add_argument("--cache", default=Path(".cache/overture"), type=Path)
     a = ap.parse_args()
+    a.out.mkdir(parents=True, exist_ok=True)  # before the long part, not after it
     events = load_events(a.events)
     rows = []
     for city, b in CITIES.items():

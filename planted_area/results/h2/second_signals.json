@@ -1,0 +1,54 @@
+{
+ "changes": 10,
+ "green_fields_with_other_land": 9,
+ "radar_with_greenness": 6,
+ "radar_with_rain": {
+  "persiann": 5,
+  "cmorph": 7,
+  "chirps": 2
+ },
+ "greenness_with_harvest": 9,
+ "weather_reading": "in doubt",
+ "used": {
+  "North Darfur, fields": {
+   "squares": 31,
+   "spots": 146030
+  },
+  "North Darfur, other": {
+   "squares": 31,
+   "spots": 163963
+  },
+  "West Darfur, fields": {
+   "squares": 40,
+   "spots": 168097
+  },
+  "West Darfur, other": {
+   "squares": 40,
+   "spots": 230862
+  },
+  "South Darfur, fields": {
+   "squares": 40,
+   "spots": 149216
+  },
+  "South Darfur, other": {
+   "squares": 40,
+   "spots": 199957
+  },
+  "Central Darfur, fields": {
+   "squares": 40,
+   "spots": 181062
+  },
+  "Central Darfur, other": {
+   "squares": 40,
+   "spots": 187340
+  },
+  "East Darfur, fields": {
+   "squares": 40,
+   "spots": 167087
+  },
+  "East Darfur, other": {
+   "squares": 40,
+   "spots": 220279
+  }
+ }
+}

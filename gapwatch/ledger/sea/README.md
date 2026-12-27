@@ -97,3 +97,13 @@ python gapwatch/scripts/sea_ledger.py --zones gapwatch/data/sea_zones.csv --from
 ```
 
 About 30 minutes for the seventeen zones. Add a zone by adding a row to the CSV.
+
+## A second method: what the satellites were told to do (26 December 2026)
+
+The counts above come from pictures that were taken. ESA also publishes what it tells each satellite to take. For 28 January to
+15 February 2023, Sentinel-1A's plan left 55% of the South China Sea without a pass, 80% of the Spratly box, all of the Paracel box and none of
+the North Sea. The archive has no picture of 55%, 81%, 100% and 0%. So the hole was planned. [confirmed for these 19 days]
+
+The last plan of Sentinel-1B, for January 2022, left 94% of the South China Sea out too. So this hole did not come from its failure.
+Around the Solomon Islands 1B had been due to cover 43% of the sea, and 1A covered under 1%. That fits the jump from 54% to 99% above.
+Table and limits: `../plans/`.

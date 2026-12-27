@@ -11,7 +11,7 @@
     "scope": "in the ASF catalogue",
     "from": "gapwatch/ledger/nisar/README.md"
   },
-  "checked": "2026-12-26T22:45Z",
+  "checked": "2026-12-27T00:33Z",
   "caveats": [
     "One archive only. NASA's is the only public copy of NISAR's catalogue, so there is nothing to check it against.",
     "January to March 2026 had only a test batch of data. The full public release, on 20 July, holds pictures taken from 17 June on. So the first two quarters look dark for reasons that have nothing to do with the crisis countries.",

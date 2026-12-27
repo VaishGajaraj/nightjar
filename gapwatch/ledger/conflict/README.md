@@ -264,6 +264,13 @@ city), the Central African Republic (26%) and Chad (21%) also had one from 2022 
 the only large war with one: of the 28 countries with at least 1,000 placed deaths in those
 years, 26 had under 10% dark.
 
+**Tested with a second event list on 26 December 2026** (`second_list/`). Insecurity Insight
+records attacks on hospitals, schools, aid workers and camps. In 2024, 87% of its incidents in Sudan
+were where free radar was dark, against 91% of UCDP's events. It was 71% in 2023 and 36% in 2025,
+against 63% and 37%. [confirmed for both lists, one archive] It tests where the violence was, not
+how many died. One test failed: outside Sudan, 3.5% of its 2022 incidents were dark, and we had said
+at most 3%. The 85% and the world's 1 to 6% still rest on UCDP alone.
+
 Files: `exposure.csv` (country, year), `totals.csv` (per year), `meta.json` (settings and
 left-out counts), `unplaced.csv` (events and deaths with and without a usable place, per
 year; made with `scripts/unplaced_deaths.py`).

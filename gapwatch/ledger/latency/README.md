@@ -87,3 +87,7 @@ python gapwatch/scripts/latency.py --events local/ucdp/GEDEvent_v26_1.csv --area
 Download `ged261-csv.zip` from ucdp.uu.se into the local folder first. Scene lists are
 saved per country, sensor and year. The camera lists take about eight minutes a
 country-year the first time.
+
+Run again whole on 26 December 2026, for all four countries, with every picture searched
+fresh. `latency.csv` came out the same, byte for byte. In `tests.json` only the time of the run
+differs.

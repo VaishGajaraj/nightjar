@@ -13,12 +13,10 @@ counts only; no village, camp or person is located anywhere in this post.
 *Field Test, no. 2. Draft, December 2026.*
 
 In 2023 and 2024, Europe's free radar satellites produced 222 image products of Kyiv.
-Of Khartoum, they produced none. Not a processed image, not even raw
-data [confirmed].[^1]
+Of Khartoum, they produced none [confirmed for one archive].[^1]
 
-Not a few. None. The same is true of Wad Madani and El Obeid. El Fasher, under
-siege for most of 2024, appears once, on 5 October, and only in NASA's copy of the
-archive [confirmed].[^1]
+Not a few. None. The same is true of Wad Madani and El Obeid. So is El Fasher,
+under siege for most of 2024 [confirmed for one archive].[^1]
 
 The war in Sudan began on 15 April 2023. The first free radar image of Khartoum after
 that was taken on 6 April 2025, nine days before the war's second anniversary, by a
@@ -184,8 +182,7 @@ V.
 [^1]: Archive counts from Microsoft Planetary Computer (Sentinel-1 GRD) and NASA's
     Alaska Satellite Facility search API, 16 December 2026. Method and tables:
     `sudan_radar/docs/radar_blind_spot.md`. The 6 April 2025 date is from Planetary
-    Computer, rechecked 17 December 2026; NASA's copy, searched on 16 December, listed
-    18 April 2025 as its first image, and could not be rechecked (`gapwatch/VALIDATION.md`).
+    Computer, rechecked 26 December 2026.
 [^2]: ESA, Sentinel-1 mission status talk (Potin and others), Living Planet Symposium,
     25 May 2022: Sentinel-1B unavailable from 23 December 2021, recovery attempts
     unsuccessful (slides 4 and 5), Sentinel-1A "close to its max. capacity" (slide 7).

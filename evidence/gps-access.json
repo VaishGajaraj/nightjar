@@ -275,17 +275,19 @@
     "adsblol-archive",
     "natural-earth",
     "gps-inform-severity",
-    "gps-easa-sib"
+    "gps-easa-sib",
+    "opensky-get25"
    ],
    "second_check": {
-    "independent": false,
-    "what": "The counting was done twice with separate code, but both read the same archive (adsb.lol). No second flight-tracking network was compared, because the others keep their full history private.",
-    "file": "adsb_ledger/results/days.csv"
+    "independent": true,
+    "what": "OpenSky, a second network with its own receivers, was asked the same question for the same 12 days of 2025. It heard enough planes over 9% of flown land in the middle crisis country-quarter and 100% in the middle European one; adsb.lol, by the same simpler rule, gives 3% and 100%. 92 of 117 crisis country-quarters were below half on OpenSky, 97 on adsb.lol. What would count as agreement was written down first.",
+    "file": "adsb_ledger/results/second_network.csv"
    },
    "doubts": [
     "The 2% moves: it runs from 0% to 15% from quarter to quarter, and in 140 of the 323 it is exactly 0%. \"Most could not be judged\" is safe; \"2%\" is only the middle value.",
-    "It is one network, adsb.lol. The best-known public jamming maps draw on other networks with more receivers, so their gaps can be smaller.",
-    "Only the 15th of each month was counted, 35 days in all.",
+    "The figures are from one network, adsb.lol. OpenSky gives the same picture for 2025, but 2024 and 2026 have no second network, and OpenSky's files can't test the rule that half of all flights must be heard.",
+    "One country's figure can depend on the network: Guatemala is 71% on OpenSky and 20% on adsb.lol, Cuba 21% and 77%. Some volunteers may feed both networks.",
+    "Only the 15th of each month was counted, 35 days in all. On OpenSky, all 365 days of 2025 give the same middle value as the 12 sampled ones.",
     "\"Judged\" uses our own cut-off, set before counting: at least 8 plane sightings a day and half of the flights heard.",
     "The crisis list is the one for June 2026, used for all three years.",
     "Two very small places on the eastern Mediterranean coast only count as judged because they share map squares with their neighbours."
@@ -293,6 +295,190 @@
    "verdict": "holds",
    "checked": "2026-12-26",
    "how_checked": "All 35 days were downloaded again and counted by a separate program. The ledger rebuilt from those counts is the same, byte for byte, and a second rebuild with separate code matched all 2,904 rows. Every figure was then worked out from the ledger with separate code. The crisis list was checked against the June 2026 index: the same 36 countries and scores."
+  },
+  {
+   "id": "flight-second-network",
+   "claim": "A second network gives the same picture. On the same 12 days of 2025, OpenSky heard enough planes over 9% of flown land in the middle crisis country-quarter and 100% in the middle European one. 92 of 117 crisis country-quarters were below half.",
+   "sensitive": true,
+   "pages": [],
+   "said_in": [
+    {
+     "file": "adsb_ledger/results/FINDINGS.md",
+     "words": "OpenSky, on the same 12 days of 2025, heard enough planes over 9% of flown land in the middle crisis country-quarter and 100% in the middle Copernicus one."
+    }
+   ],
+   "figures": [
+    {
+     "says": "12",
+     "not_recomputed": "the 15th of each month of 2025; the script stops if a day is missing"
+    },
+    {
+     "says": "9%",
+     "path": "adsb_ledger/results/second_network.csv",
+     "filter": [
+      {
+       "column": "group",
+       "in": [
+        "crisis"
+       ]
+      },
+      {
+       "column": "flown_km2",
+       "gt": 0
+      }
+     ],
+     "derive": [
+      {
+       "op": "ratio",
+       "out": "share",
+       "num": "opensky_enough_km2",
+       "den": "flown_km2"
+      }
+     ],
+     "col": "share",
+     "agg": "median",
+     "format": "pct"
+    },
+    {
+     "says": "100%",
+     "path": "adsb_ledger/results/second_network.csv",
+     "filter": [
+      {
+       "column": "group",
+       "in": [
+        "copernicus"
+       ]
+      },
+      {
+       "column": "flown_km2",
+       "gt": 0
+      }
+     ],
+     "derive": [
+      {
+       "op": "ratio",
+       "out": "share",
+       "num": "opensky_enough_km2",
+       "den": "flown_km2"
+      }
+     ],
+     "col": "share",
+     "agg": "median",
+     "format": "pct"
+    },
+    {
+     "says": "92",
+     "path": "adsb_ledger/results/second_network.csv",
+     "filter": [
+      {
+       "column": "group",
+       "in": [
+        "crisis"
+       ]
+      },
+      {
+       "column": "flown_km2",
+       "gt": 0
+      }
+     ],
+     "derive": [
+      {
+       "op": "ratio",
+       "out": "share",
+       "num": "opensky_enough_km2",
+       "den": "flown_km2"
+      }
+     ],
+     "col": "share",
+     "agg": "count",
+     "format": "int",
+     "where": {
+      "share": {
+       "lt": 0.5
+      }
+     }
+    },
+    {
+     "says": "117",
+     "path": "adsb_ledger/results/second_network.csv",
+     "filter": [
+      {
+       "column": "group",
+       "in": [
+        "crisis"
+       ]
+      },
+      {
+       "column": "flown_km2",
+       "gt": 0
+      }
+     ],
+     "derive": [
+      {
+       "op": "ratio",
+       "out": "share",
+       "num": "opensky_enough_km2",
+       "den": "flown_km2"
+      }
+     ],
+     "col": "share",
+     "agg": "count",
+     "format": "int"
+    },
+    {
+     "says": "3%",
+     "path": "adsb_ledger/results/second_network.csv",
+     "filter": [
+      {
+       "column": "group",
+       "in": [
+        "crisis"
+       ]
+      },
+      {
+       "column": "flown_km2",
+       "gt": 0
+      }
+     ],
+     "derive": [
+      {
+       "op": "ratio",
+       "out": "share",
+       "num": "adsblol_enough_km2",
+       "den": "flown_km2"
+      }
+     ],
+     "col": "share",
+     "agg": "median",
+     "format": "pct",
+     "note": "adsb.lol by the same rule"
+    }
+   ],
+   "files": [
+    "adsb_ledger/results/second_network.csv",
+    "adsb_ledger/results/second_network.md"
+   ],
+   "sources": [
+    "opensky-get25",
+    "adsblol-archive",
+    "natural-earth",
+    "gps-inform-severity"
+   ],
+   "second_check": {
+    "independent": true,
+    "what": "This is the second check on the main flight finding, and the first network checks it in turn: 3% and 100% by the same rule."
+   },
+   "doubts": [
+    "Some volunteers may feed both networks, so they are not wholly separate.",
+    "2025 only.",
+    "OpenSky's files hold seconds, so we had to say what one sighting is worth: 300 seconds. Half that gives 14%, double gives 7%.",
+    "It checks only that enough planes were heard, not that half of all flights were. OpenSky's files do not say what it missed.",
+    "The flown land is the first network's. OpenSky also heard planes over land equal to 18% more of it, where adsb.lol saw none.",
+    "We read a researcher's totals, not OpenSky's raw history, which needs a login."
+   ],
+   "verdict": "holds",
+   "checked": "2026-12-26",
+   "how_checked": "Wrote down what would count as agreement, then added up the open files into our squares. Worked out the country totals again with separate code: the same in all 233 rows."
   },
   {
    "id": "flight-measurable-pooled",
@@ -631,11 +817,13 @@
    "sources": [
     "adsblol-archive",
     "natural-earth",
-    "gps-inform-severity"
+    "gps-inform-severity",
+    "opensky-get25"
    ],
    "second_check": {
-    "independent": false,
-    "what": "The counting was done twice with separate code, but both read the same archive (adsb.lol). No second flight-tracking network was compared, because the others keep their full history private."
+    "independent": true,
+    "what": "OpenSky, a second network with its own receivers, was asked the same question for the same 12 days of 2025. Added together, OpenSky heard enough planes over 18% to 21% of flown land in the crisis countries in each quarter, and 91% to 92% in Europe. Its rule is looser (it can't check that half of all flights were heard); by that looser rule adsb.lol gives 15% to 17% and 91%.",
+    "file": "adsb_ledger/results/second_network.csv"
    },
    "doubts": [
     "Each quarter adds up a different set of countries (15 to 35 of them), so the range is weaker evidence than the middle value."
@@ -740,9 +928,11 @@
    ],
    "second_check": {
     "independent": false,
-    "what": "The counting was done twice with separate code, but both read the same archive (adsb.lol). No second flight-tracking network was compared, because the others keep their full history private."
+    "what": "No second network could be read for 2026. In 2025 OpenSky heard enough planes over almost none of the land in 14 of these 17 countries, Sudan, Ethiopia and Afghanistan among them. The other three were Guatemala (71%), Haiti (61%) and Nigeria (16%).",
+    "file": "adsb_ledger/results/second_network.csv"
    },
    "doubts": [
+    "It is true of adsb.lol, not of every network. A year earlier OpenSky heard most of Guatemala and Haiti well enough.",
     "Three sample days only.",
     "In some of these the evidence is thin. In Chad one passing plane was inferred in the whole quarter.",
     "Planes that no receiver ever heard leave no trace, so real traffic is higher."
@@ -921,11 +1111,13 @@
     "adsb_ledger/results/days.csv"
    ],
    "sources": [
-    "adsblol-archive"
+    "adsblol-archive",
+    "opensky-get25"
    ],
    "second_check": {
-    "independent": false,
-    "what": "The counting was done twice with separate code, but both read the same archive (adsb.lol). No second flight-tracking network was compared, because the others keep their full history private."
+    "independent": true,
+    "what": "OpenSky, a second network with its own receivers, was asked the same question for the same 12 days of 2025. By the simpler rule, Finland, Sweden, Norway and Iceland were below 90% in all four quarters on both networks, and 19 of 116 European country-quarters fell short on each. The other two years were not tested.",
+    "file": "adsb_ledger/results/second_network.csv"
    },
    "doubts": [
     "The heading says Europe's thin spot is the Arctic. Greece and Latvia also fell short, in 5 quarters each.",
@@ -1097,7 +1289,8 @@
    ],
    "second_check": {
     "independent": false,
-    "what": "The join was worked out again with separate code. Radar and flights are separate systems, but each side rests on one count here."
+    "what": "Partly checked. On a second flight network, OpenSky, enough planes were heard over 0% of the land of Sudan, Chad and Libya and 2% of South Sudan's in January to March 2025, one of the five quarters. The other quarters and the radar side rest on one count each here.",
+    "file": "adsb_ledger/results/second_network.csv"
    },
    "doubts": [
     "\"Dark\" means a quarter or more of the country was below our minimum, not that nothing was seen.",
@@ -1263,7 +1456,7 @@
    ],
    "second_check": {
     "independent": false,
-    "what": "Each row was compared with its own source. Most rows rest on one source."
+    "what": "Each row was compared with its own source. 12 of the 39 rows still have one address. Most of those are the law or the agency page itself; rows 3a and 5 are news reports on Gaza, where no new work is done. Twelve single-source rows gained another source on 26 December 2026, and that changed rows 7 and 24."
    },
    "doubts": [
     "The web tool answers questions about a page and often reads a stored copy, not the live one. Quotes were checked through it, not by eye on the live page.",
@@ -1394,19 +1587,19 @@
   },
   {
    "id": "access-us-planet-hold-status",
-   "claim": "Sources disagree on whether the hold was still running in late 2026.",
+   "claim": "Planet lifted some of its limits on 1 July 2026, mainly over Iran. Most of the hold over the Gulf was still in place in late August.",
    "sensitive": true,
    "pages": [],
    "said_in": [
     {
      "file": "access_ledger/README.md",
-     "words": "unverified (end date in conflict)"
+     "words": "Planet lifted some of the limits on 1 July 2026, mainly over Iran, but most of the hold over the Gulf stayed"
     }
    ],
    "figures": [
     {
-     "says": "row 15b",
-     "source": "access-viasat-opinion"
+     "says": "1 July",
+     "source": "access-mee-planet"
     }
    ],
    "files": [
@@ -1415,19 +1608,22 @@
    "sources": [
     "access-viasat-opinion",
     "access-defensepost",
-    "access-house-intel"
+    "access-house-intel",
+    "access-mee-planet"
    ],
    "second_check": {
     "independent": false,
-    "what": "One source. No second one was found."
+    "what": "Middle East Eye is the only outlet found that says what changed. Two others fit it: a SatNews headline of 5 July and an opinion piece of October saying the policy still runs."
    },
    "doubts": [
-    "One source is an opinion piece. The page that says access came back could not be opened.",
+    "No statement by Planet about the July change was found.",
+    "What applies after October 2026 is not known.",
+    "The SatNews page could not be opened, only its headline.",
     "Whether the House committee's bill became law was not checked."
    ],
-   "verdict": "weak",
+   "verdict": "corrected",
    "checked": "2026-12-26",
-   "how_checked": "Opened the two reports and the House Intelligence Committee's own statement of 20 July 2026, and put the official statement in place of a second-hand one."
+   "how_checked": "Looked for a source on what changed in July 2026 and found one. We used to say that the sources disagreed on whether the hold still ran; they fit together."
   },
   {
    "id": "access-us-ukraine-suspension",
@@ -1485,14 +1681,17 @@
     "access_ledger/data/entries.csv"
    ],
    "sources": [
-    "access-treasury-jy1220"
+    "access-treasury-jy1220",
+    "access-gt-spacety",
+    "access-scmp-spacety"
    ],
    "second_check": {
-    "independent": false,
-    "what": "One official source, which is the act itself."
+    "independent": true,
+    "what": "The company itself answered in January 2023. It denied any dealings with the parties named and any military use. That confirms the sanctions, and disputes the reason for them."
    },
    "doubts": [
-    "This is the US government's account. The firms' side is not given."
+    "The two sides disagree on whether the images served Wagner. Nothing public settles it.",
+    "One of the two reports of the denial is Chinese state media."
    ],
    "verdict": "holds",
    "checked": "2026-12-26",
@@ -1500,37 +1699,41 @@
   },
   {
    "id": "access-ukraine-memorandum",
-   "claim": "In May 2024 Ukraine's defence ministry said it had signed a memorandum with imaging companies, not named, to limit images of Ukraine.",
+   "claim": "In May 2024 Ukraine's defence ministry said one large satellite company, not named, was willing to sign a memorandum to limit images of Ukraine.",
    "sensitive": true,
    "pages": [],
    "said_in": [
     {
      "file": "access_ledger/README.md",
-     "words": "Memorandum with unnamed imaging companies limiting distribution of imagery of Ukraine so Russia cannot use it."
+     "words": "The ministry said one of the largest satellite imaging companies, not named, was willing to sign a memorandum limiting the use of images of Ukraine"
     }
    ],
    "figures": [
     {
      "says": "row 7",
-     "source": "access-kyivindependent-memo"
+     "source": "access-lb-memo"
     }
    ],
    "files": [
     "access_ledger/data/entries.csv"
    ],
    "sources": [
-    "access-kyivindependent-memo"
+    "access-kyivindependent-memo",
+    "access-lb-memo",
+    "access-censor-memo",
+    "access-forbes-memo"
    ],
    "second_check": {
-    "independent": false,
-    "what": "One source. No second one was found."
+    "independent": true,
+    "what": "Five other outlets carry the deputy minister's words, and they contradict what we said. They give one company, \"willing to sign\". Only the Kyiv Independent says signed, with several."
    },
    "doubts": [
-    "The text is not public and the companies are not named, so what it changed is unknown."
+    "The outlets conflict on whether anything had been signed by 1 May 2024. The ministry's own post was not opened, only reports that quote it.",
+    "The text is not public and the company is not named, so what it changed is unknown."
    ],
-   "verdict": "holds",
+   "verdict": "corrected",
    "checked": "2026-12-26",
-   "how_checked": "Opened the source again and compared date, actor and quote."
+   "how_checked": "Looked for a second source, and found that our one source was the odd one out. The row and this claim used to say that a memorandum had been signed with several companies."
   },
   {
    "id": "access-ukraine-iceye",
@@ -1553,11 +1756,13 @@
     "access_ledger/data/entries.csv"
    ],
    "sources": [
-    "access-iceye"
+    "access-iceye",
+    "access-kyivpost-iceye",
+    "access-viasat-iceye"
    ],
    "second_check": {
-    "independent": false,
-    "what": "One source. No second one was found."
+    "independent": true,
+    "what": "Ukraine's defence ministry announced the same memorandum, and its deputy minister thanked the company for limiting images of Ukraine. The promise itself has one source, the company."
    },
    "doubts": [
     "It is the company's promise. Nobody outside has checked it here."
@@ -1588,15 +1793,17 @@
    ],
    "sources": [
     "access-thenational",
-    "access-mem-denial"
+    "access-mem-denial",
+    "access-scmp-cgst"
    ],
    "second_check": {
     "independent": true,
-    "what": "Two outlets, one for the accusation and one for the denial. That confirms both were said, not who is right."
+    "what": "A third outlet quotes the spokesperson saying it on the record at a briefing. The denial comes from another. That confirms both were said, not who is right."
    },
    "doubts": [
     "An accusation is not proof. No evidence was published with it.",
-    "Before 26 December 2026 the row left out the denial."
+    "Before 26 December 2026 the row left out the denial.",
+    "The charge first came out in the Financial Times from unnamed US officials."
    ],
    "verdict": "corrected",
    "checked": "2026-12-26",
@@ -1623,14 +1830,16 @@
     "access_ledger/data/entries.csv"
    ],
    "sources": [
-    "access-cgtn"
+    "access-cgtn",
+    "access-cctv-hainan"
    ],
    "second_check": {
     "independent": false,
-    "what": "One source. No second one was found."
+    "what": "CCTV News reported it a day earlier. But CGTN and CCTV are one state broadcaster, and both cite the same Hainan office."
    },
    "doubts": [
-    "State media is the only source. \"First\" is its word."
+    "State media is the only source. \"First\" is its word.",
+    "Neither report names the company or the rule."
    ],
    "verdict": "holds",
    "checked": "2026-12-26",
@@ -1658,14 +1867,17 @@
    ],
    "sources": [
     "access-state-factsheet",
-    "access-ofac-20260508"
+    "access-ofac-20260508",
+    "access-star-mizar",
+    "access-bloomberg-sanctions"
    ],
    "second_check": {
-    "independent": false,
-    "what": "Two US agencies, the same decision."
+    "independent": true,
+    "what": "One of the three firms, MizarVision, showed the US sanctions notice in its own job advert on 17 May 2026. Bloomberg names the same three firms."
    },
    "doubts": [
-    "These are the US government's reasons. The State Department text was read in a copy kept by Iran Watch."
+    "These are the US government's reasons. The State Department text was read in a copy kept by Iran Watch.",
+    "The company did not answer the charge itself."
    ],
    "verdict": "holds",
    "checked": "2026-12-26",
@@ -1679,7 +1891,7 @@
    "said_in": [
     {
      "file": "access_ledger/README.md",
-     "words": "Foreign organisations and individuals may survey and map in China, including its claimed sea areas, only with approval"
+     "words": "Article 8: foreign organisations and individuals may survey and map in China, including its claimed sea areas, only with approval"
     }
    ],
    "figures": [
@@ -1692,28 +1904,30 @@
     "access_ledger/data/entries.csv"
    ],
    "sources": [
-    "access-china-law"
+    "access-china-law",
+    "access-faolex",
+    "access-lexis-law"
    ],
    "second_check": {
-    "independent": false,
-    "what": "One source. No second one was found."
+    "independent": true,
+    "what": "Article 8 was read in two separate English translations. They say the same."
    },
    "doubts": [
-    "Read in a legal site's summary, not the law itself."
+    "The Chinese text was not read, and neither translation is marked as official."
    ],
    "verdict": "holds",
    "checked": "2026-12-26",
-   "how_checked": "Opened the source again and compared date, actor and quote."
+   "how_checked": "Read Article 8 in two English translations in place of a legal site's summary."
   },
   {
    "id": "access-taiwan-masking",
-   "claim": "In May 2026 Taiwan's digital ministry said it had agreed with the defence ministry to mask images of sensitive military sites, and invited Apple, Google and Microsoft to talks.",
+   "claim": "In May 2026 Taiwan's digital ministry said it had settled with the defence ministry to mask images of sensitive military sites, and met Apple, Google and Microsoft about it.",
    "sensitive": true,
    "pages": [],
    "said_in": [
     {
      "file": "access_ledger/README.md",
-     "words": "Agreed with the defence ministry to mask imagery of sensitive military facilities"
+     "words": "Said it had settled with the defence ministry to mask imagery of sensitive military facilities"
     }
    ],
    "figures": [
@@ -1726,15 +1940,18 @@
     "access_ledger/data/entries.csv"
    ],
    "sources": [
-    "access-udn"
+    "access-udn",
+    "access-ithome",
+    "access-pts"
    ],
    "second_check": {
-    "independent": false,
-    "what": "One source. No second one was found."
+    "independent": true,
+    "what": "Two other Taiwanese outlets reported it the same day. One quotes the ministry saying it had settled with the defence ministry and would mask in stages."
    },
    "doubts": [
-    "One newspaper, read in translation.",
-    "What came of the talks is not known.",
+    "All read in translation.",
+    "Public television quotes the defence ministry separately and does not say that it agreed.",
+    "What has been masked since is not known.",
     "The row names no site and must stay that way."
    ],
    "verdict": "holds",
@@ -1743,42 +1960,32 @@
   },
   {
    "id": "access-withdrawn-leak",
-   "claim": "Withdrawn: a row about military guidance to imaging companies that rested on a leaked document.",
+   "claim": "Withdrawn: one row of the access ledger, because it rested on a leaked document.",
    "sensitive": true,
    "pages": [],
-   "said_in": [
-    {
-     "file": "access_ledger/README.md",
-     "words": "Written guidance to commercial operators on wording to avoid"
-    },
-    {
-     "file": "access_ledger/data/entries.csv",
-     "words": "Written guidance to commercial operators on wording to avoid"
-    }
-   ],
+   "said_in": [],
    "figures": [
     {
-     "says": "no public official statement found",
-     "source": "access-reuters-planet"
+     "says": "the reason",
+     "source": "nightjar-access-ledger"
     }
    ],
    "files": [
     "access_ledger/data/entries.csv"
    ],
    "sources": [
-    "access-reuters-planet",
-    "access-defenseone-spacecom"
+    "nightjar-access-ledger"
    ],
    "second_check": {
     "independent": false,
-    "what": "Looked for a public official statement saying the same. Found none."
+    "what": "None needed. The row is gone."
    },
    "doubts": [
-    "Whether the document was real is not known, and we did not look at it."
+    "Nothing replaces it: no public official statement was found that says the same."
    ],
    "verdict": "withdrawn",
    "checked": "2026-12-26",
-   "how_checked": "The owner's rule is public data only, nothing leaked. The only source was a news report on a leak, so the row was removed and the reason written in the folder's README. The old row is still in the repository's history."
+   "how_checked": "The rule here is public data only, nothing leaked, even when a news outlet has reported it. A test stops the row from coming back."
   },
   {
    "id": "access-withdrawn-shutter-2026",
@@ -1816,7 +2023,7 @@
    ],
    "verdict": "withdrawn",
    "checked": "2026-12-26",
-   "how_checked": "Opened the copy again. It gives no document for the claim, and CJR (11 May 2026) says the power was never formally used. The row was removed and the reason written in the README."
+   "how_checked": "Opened the copy again. It gives no document for the claim, and CJR (11 May 2026) says the power was never formally used. The row was removed and the reason written in the README. A test stops it from coming back."
   }
  ],
  "files": {
@@ -1994,10 +2201,10 @@
     "access-15cfr960"
    ],
    "made": "2026-12-26",
-   "sha256": "cd33c8cc4bc88f2fffb063f169d12fffc34b3a015fabe077f0a78f916520c486",
+   "sha256": "d0adf6d113c5ab810773edda08472813a0c113ce887826aba1b49bd58c52ff03",
    "rerun": {
     "date": "2026-12-26",
-    "result": "check and render --check pass on 39 rows"
+    "result": "check and render --check pass on 39 rows, after second sources were added"
    },
    "note": "Every row carries its own web addresses."
   },
@@ -2032,6 +2239,38 @@
     "result": "all 18 counts asked again with separate code: the same images and days"
    },
    "note": ""
+  },
+  "adsb_ledger/results/second_network.csv": {
+   "command": "cd adsb_ledger; python scripts/country_squares.py cache/squares.csv; scripts/run_sample.sh; python scripts/second_network.py EXPOSURE_FOLDER",
+   "script": [
+    "adsb_ledger/scripts/second_network.py",
+    "adsb_ledger/scripts/day_cells.py"
+   ],
+   "inputs": [
+    "opensky-get25",
+    "adsblol-archive",
+    "natural-earth"
+   ],
+   "made": "2026-12-26",
+   "sha256": "447b296c33334d84bb9b60496802202d952a741fea01a492c1693e3968ed8948",
+   "rerun": null,
+   "note": "EXPOSURE_FOLDER holds the unpacked exposure_grids_2025_MM.zip files. The country totals were worked out again the same day with separate code: the same in all 233 rows with flown land."
+  },
+  "adsb_ledger/results/second_network.md": {
+   "command": "cd adsb_ledger; python scripts/country_squares.py cache/squares.csv; scripts/run_sample.sh; python scripts/second_network.py EXPOSURE_FOLDER",
+   "script": [
+    "adsb_ledger/scripts/second_network.py",
+    "adsb_ledger/scripts/day_cells.py"
+   ],
+   "inputs": [
+    "opensky-get25",
+    "adsblol-archive",
+    "natural-earth"
+   ],
+   "made": "2026-12-26",
+   "sha256": "77e7130436f64a0dc71109cfc14ad3b65a30109b63278164191b599a8c15de50",
+   "rerun": null,
+   "note": "Written from the same run as second_network.csv."
   }
  },
  "sources": {
@@ -2080,12 +2319,6 @@
   "access-defenseone": {
    "name": "Defense One, 8 November 2023",
    "url": "https://defenseone.com/technology/2023/11/us-says-it-wont-tell-space-imagery-companies-stop-showing-gaza-photos/391851",
-   "read": "2026-12-26",
-   "how": "read through a web fetch tool, which may give a stored copy"
-  },
-  "access-defenseone-spacecom": {
-   "name": "Defense One, April 2026, on US Space Command",
-   "url": "https://defenseone.com/threats/2026/04/us-must-adjust-irans-use-commercial-satellite-photos-space-command-says/412851",
    "read": "2026-12-26",
    "how": "read through a web fetch tool, which may give a stored copy"
   },
@@ -2196,6 +2429,114 @@
    "url": "https://udn.com/news/story/10930/9519254",
    "read": "2026-12-26",
    "how": "read through a web fetch tool, which may give a stored copy, in translation"
+  },
+  "opensky-get25": {
+   "name": "OpenSky Network, seconds of flight heard per small square on every day of 2025 (GET-25 dataset by Eugene Pik, CC BY 4.0)",
+   "url": "https://zenodo.org/records/19557474",
+   "read": "2026-12-26",
+   "how": "the 12 exposure_grids_2025_MM.zip files downloaded by script; their checksums match the ones Zenodo lists"
+  },
+  "access-gt-spacety": {
+   "name": "Global Times (Chinese state media), 29 January 2023",
+   "url": "https://globaltimes.cn/page/202301/1284442.shtml",
+   "read": "2026-12-26",
+   "how": "read through a web fetch tool, which may give a stored copy"
+  },
+  "access-scmp-spacety": {
+   "name": "South China Morning Post on Spacety's denial, January 2023",
+   "url": "https://scmp.com/news/china/diplomacy/article/3208451/chinese-satellite-start-named-us-sanctions-aimed-wagner-group-denies-aiding-russia-ukraine-war",
+   "read": "2026-12-26",
+   "how": "read through a web fetch tool, which may give a stored copy"
+  },
+  "access-lb-memo": {
+   "name": "LB.ua, 1 May 2024",
+   "url": "https://en.lb.ua/news/2024/05/01/28834_ministry_defence_agrees.html",
+   "read": "2026-12-26",
+   "how": "read through a web fetch tool, which may give a stored copy"
+  },
+  "access-censor-memo": {
+   "name": "Censor.net, 1 May 2024",
+   "url": "https://censor.net/en/news/3487289/the_ministry_of_defense_wants_to_limit_space_filming_over_ukraine",
+   "read": "2026-12-26",
+   "how": "read through a web fetch tool, which may give a stored copy"
+  },
+  "access-forbes-memo": {
+   "name": "Forbes Ukraine, 1 May 2024, in Russian",
+   "url": "https://forbes.ua/ru/news/minoboroni-domovlyaetsya-z-odnieyu-z-suputnikovikh-kompaniy-pro-obmezhennya-zyomki-teritorii-ukraini-01052024-20929",
+   "read": "2026-12-26",
+   "how": "read through a web fetch tool, which may give a stored copy"
+  },
+  "access-kyivpost-iceye": {
+   "name": "Kyiv Post on the ministry's announcement, 9 July 2024, in Ukrainian",
+   "url": "https://www.kyivpost.com/uk/post/35529",
+   "read": "2026-12-26",
+   "how": "read through a web fetch tool, which may give a stored copy"
+  },
+  "access-viasat-iceye": {
+   "name": "Via Satellite, 8 July 2024",
+   "url": "https://www.satellitetoday.com/government-military/2024/07/08/iceye-limits-satellite-imaging-over-ukraine-in-deal-with-ukrainian-mod",
+   "read": "2026-12-26",
+   "how": "read through a web fetch tool, which may give a stored copy"
+  },
+  "access-scmp-cgst": {
+   "name": "South China Morning Post, 18 April 2025",
+   "url": "https://www.scmp.com/news/world/middle-east/article/3306997/us-says-chinese-satellite-firm-supporting-houthi-attacks-us-interests",
+   "read": "2026-12-26",
+   "how": "read through a web fetch tool, which may give a stored copy"
+  },
+  "access-mee-planet": {
+   "name": "Middle East Eye, 28 August 2026",
+   "url": "https://www.middleeasteye.net/news/us-satellite-imagery-restrictions-leave-journalists-dark-iran-and-gaza",
+   "read": "2026-12-26",
+   "how": "read through a web fetch tool, which may give a stored copy"
+  },
+  "access-cctv-hainan": {
+   "name": "CCTV News, 18 May 2026, copy at Huanqiu, in Chinese",
+   "url": "https://china.huanqiu.com/article/4RcKNhDEbY5",
+   "read": "2026-12-26",
+   "how": "read through a web fetch tool, which may give a stored copy"
+  },
+  "access-star-mizar": {
+   "name": "The Star, from the South China Morning Post, 18 May 2026",
+   "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/05/18/chinese-company-that-tracked-us-bombers-over-iran-wears-sanctions-with-pride",
+   "read": "2026-12-26",
+   "how": "read through a web fetch tool, which may give a stored copy"
+  },
+  "access-bloomberg-sanctions": {
+   "name": "Bloomberg, 9 May 2026",
+   "url": "https://bloomberg.com/news/articles/2026-05-09/us-sanctions-chinese-satellite-imagery-companies-over-iran-war",
+   "read": "2026-12-26",
+   "how": "read through a web fetch tool, which may give a stored copy"
+  },
+  "access-faolex": {
+   "name": "China's Surveying and Mapping Law, English translation held by the UN food agency (FAOLEX)",
+   "url": "https://faolex.fao.org/docs/pdf/chn173733.pdf",
+   "read": "2026-12-26",
+   "how": "read through a web fetch tool, which may give a stored copy"
+  },
+  "access-lexis-law": {
+   "name": "China's Surveying and Mapping Law, English translation at LexisNexis China",
+   "url": "https://www.lexiscn.com/law/law-english-1-3063696-T.html?eng=0",
+   "read": "2026-12-26",
+   "how": "read through a web fetch tool, which may give a stored copy"
+  },
+  "access-ithome": {
+   "name": "iThome (Taiwan), 22 May 2026, in Chinese",
+   "url": "https://www.ithome.com.tw/news/176064",
+   "read": "2026-12-26",
+   "how": "read through a web fetch tool, which may give a stored copy"
+  },
+  "access-pts": {
+   "name": "Public Television Service (Taiwan), 22 May 2026, in Chinese",
+   "url": "https://news.pts.org.tw/article/809536",
+   "read": "2026-12-26",
+   "how": "read through a web fetch tool, which may give a stored copy"
+  },
+  "nightjar-access-ledger": {
+   "name": "This project's access ledger, on the rows it withdrew",
+   "url": "https://github.com/VaishGajaraj/nightjar/blob/main/access_ledger/README.md",
+   "read": "2026-12-26",
+   "how": "written here"
   }
  }
 }

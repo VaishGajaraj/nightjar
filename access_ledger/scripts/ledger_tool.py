@@ -13,7 +13,8 @@ generated from it between the two `ledger:` markers, so the prose and the data c
 A row is refused when a field is empty, the label does not start with confirmed, likely or
 unverified, the quote runs past 25 words, the source has no web address, an id repeats, or
 the region or kind is not in the lists below. New rows on Israel and Gaza are refused
-(the owner's rule of 17 December 2026); rows added before that stay.
+(the owner's rule of 17 December 2026); rows added before that stay. A withdrawn row's
+number can't be used again, and a row that says it rests on leaked material is refused.
 """
 
 from __future__ import annotations
@@ -37,6 +38,8 @@ KINDS = {"law", "regulation", "policy", "priority", "capacity loss", "capacity r
 LABEL = re.compile(r"^(confirmed|likely|unverified)\b")
 URL = re.compile(r"https?://\S+")
 START, END = "<!-- ledger:start -->", "<!-- ledger:end -->"
+WITHDRAWN = {"14": "it rested on a leaked document", "15a": "a copied claim that better sources contradict"}
+LEAKED = re.compile(r"\b(?:leaked|leaks?|hacked)\b", re.I)
 FROZEN_REGION = ("Israel and Gaza", "2026-12-17")
 HEADER = ["| # | Date | Actor | What was restricted, delayed or deprioritised | Short quote | Source | Label |",
           "|---|------|-------|-----------------------------------------------|-------------|--------|-------|"]
@@ -69,6 +72,10 @@ def problems(rows: list[dict]) -> list[str]:
         quoted = re.findall(r'"([^"]+)"', row["quote"])
         if any(len(q.split()) > 25 for q in quoted):
             out.append(f"{where}: a quote runs past 25 words")
+        if row["id"] in WITHDRAWN:
+            out.append(f"{where}: this row was withdrawn ({WITHDRAWN[row['id']]}); don't bring it back or reuse the number")
+        if LEAKED.search(" ".join(row[f] for f in FIELDS)):
+            out.append(f"{where}: rests on leaked material, which this project does not use")
         if row["region"] == FROZEN_REGION[0] and row["added"] >= FROZEN_REGION[1]:
             out.append(f"{where}: no new rows on Israel and Gaza (owner's rule, 17 Dec 2026)")
         if "|" in "".join(row[f] for f in FIELDS):

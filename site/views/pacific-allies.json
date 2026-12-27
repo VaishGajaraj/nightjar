@@ -12,7 +12,7 @@
     "scope": "for this archive",
     "from": "gapwatch/ledger/indopacific/README.md"
   },
-  "checked": "2026-12-26T22:45Z",
+  "checked": "2026-12-27T00:33Z",
   "notices": [
     {"kind": "corrected", "date": "2026-12-26", "from": "gapwatch/ledger/indopacific/README.md", "text": "This page said US territories and Compact states went dark when Sentinel-1B failed. Not all of them did: American Samoa did not change and Palau improved."}
   ],
