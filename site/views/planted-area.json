@@ -7,7 +7,7 @@
   "question": "Can free radar from satellites show whether farmers in Darfur planted their fields, as an early warning of famine?",
   "finding": {
     "text": "Not with this signal. From 2019 to 2021, the radar signal moved the same way as each Darfur state's harvest in 7 of 10 state-years, just reaching the pass mark set in advance. But nearby land mapped as grass, shrub or bare ground moved the same way as the fields in all 10. So the signal mostly follows the season's weather and cannot show planting.",
-    "short": "The radar signal matched the harvest's direction in 7 of 10 state-years, but nearby grass, shrub and bare ground moved with the fields in all 10: it mostly follows the weather.",
+    "short": "The radar signal rose and fell with the harvest in 7 of 10 cases (five states, two years), but nearby grass, shrub and bare ground moved with the fields in all 10, so it mostly follows the weather.",
     "label": "confirmed",
     "scope": "for the five Darfur states, 2019 to 2021",
     "from": "planted_area/results/h2/RESULT.md"

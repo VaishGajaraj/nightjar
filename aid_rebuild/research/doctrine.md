@@ -35,7 +35,7 @@
 The SAMM OHDACA chapter now requires OHASIS nomination, Country Team and chief-of-mission coordination, and Secretary of State concurrence. It uses the term "SECWAR". I found no USAID mention in the roughly 100K of 120K characters I read. That is an absence, not proof.
 
 ## 3. Indo-Pacific practice
-- **Tomodachi 2011**: about 24,000 personnel, 189 aircraft, 24 ships, $88.5M. CRS credits "years of joint training". **Damayan 2013**: 13,400 personnel, about 2,495 tons of relief, 21,000+ evacuated. USAID/OFDA led. The Philippine-led MNCC coordinated, and the JTF stood down within about 3 weeks. DoD logistics cost about $31.7M of the $87M+ US total. China gave about $1.6-1.8M, sent late, and drew criticism.
+- **Tomodachi 2011**: about 24,000 personnel, 189 aircraft, 24 ships, $88.5M. CRS credits "years of joint training". **Damayan 2013**: more than 13,400 personnel, over 2,495 tons of relief, 21,000+ evacuated. USAID/OFDA led. The Philippine-led MNCC coordinated, and the JTF stood down within about 3 weeks. DoD logistics cost about $31.7M of the $87M+ US total. China gave about $1.6-1.8M, sent late, and drew criticism.
 - **Pacific Partnership 2025**: 5 months, 5 port stops plus 3 fly-ins, 19,810 patients, school additions built to double as shelters, 9 partner nations. **Pacific Angel 25-1** (Sri Lanka): search and rescue, aeromedical work and exchanges with experts. Neither release names USAID.
 - **CFE-DM country handbooks** are ready-made baselines for the region.
 - **The test after cuts:** after the Myanmar earthquake (Mar 2025) there was no DART for about 10 days. China put in 135+ rescuers and pledged $13.8M. CSIS wrote that DoD "would not be able to replace the expertise of USAID personnel". With **Hurricane Melissa** (Jamaica, Oct 2025), the old pattern worked under a State-run DART plus JTF-Bravo helicopters. CFR credits luck (a functioning government and an open airport).
@@ -57,7 +57,7 @@ Lesson: exercises build the trust behind fast responses. But the visible militar
 6. **Political consent.** Most authorities require Secretary of State approval or chief-of-mission concurrence.
 
 ## 6. Where sources disagree
-- **How much was lost.** CSIS says BHA went from 1,000+ staff to about 50. War on the Rocks says USG humanitarian staff fell from about 1,600 to 100. They use different baselines.
+- **How much was lost.** CSIS, citing Devex, says BHA went from 1,000+ staff to roughly 50. War on the Rocks says USG humanitarian staff fell from about 1,600 to 100. They use different baselines.
 - **Whether capacity is coming back.** The Myanmar record (CSIS) and the Melissa record (CFR) point different ways. The difference may come down to host-state functionality.
 - **Which model to build.** SIGIR proposed a standalone integrated office. The SAR chose State-lead/USAID-implement, and the USAID half is now gone. CORDS-style unified management versus civilian lead remains unresolved.
 - **CORDS and the Marshall Plan.** Their effectiveness is contested, as noted above.

@@ -7,12 +7,12 @@
   "question": "How much did new US aid promises to Asia-Pacific countries fall in 2025, and which kinds of aid fell most?",
   "finding": {
     "text": "New US aid promises (obligations) to 26 Asia-Pacific countries fell 39% in FY2025, to $2,011M from an average of $3,299M a year in FY2023 and FY2024. Without the three Compact states they fell 54%. Among the named kinds of aid, health fell least (-13%). The small environment budget (-88%), democracy and governance (-81%) and education (-77%) fell most. Agencies have reported $71M so far for FY2026, in entries that run to June 2026 at the latest.",
-    "short": "New US aid promises to 26 Asia-Pacific countries fell 39% in FY2025, 54% without the Compact states; health fell least.",
+    "short": "New US aid promises to 26 Asia-Pacific countries fell 39% in the 2025 budget year, or 54% leaving out three Pacific states tied to the US by treaty; health fell least.",
     "label": "confirmed",
     "scope": "in ForeignAssistance.gov's data",
     "from": "aid_rebuild/fa_ledger/summary.md"
   },
-  "checked": "2026-12-26T22:45Z",
+  "checked": "2026-12-26T23:15Z",
   "notices": [
     {"kind": "corrected", "date": "2026-12-26", "from": "aid_rebuild/VALIDATION.md", "text": "This page said the FY2026 figures ran to about August. The newest entry for any country is from June 2026."}
   ],

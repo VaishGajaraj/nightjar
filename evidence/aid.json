@@ -412,7 +412,7 @@
   },
   {
    "id": "aid-claims-file",
-   "claim": "The aid research rests on 298 sourced claims; 265 have been opened a second time at their source, and 38 of those had a detail wrong and were rewritten.",
+   "claim": "The aid research rests on 298 sourced claims. All 298 have been opened a second time at their source; 85 had a detail wrong at some point and were rewritten.",
    "sensitive": true,
    "pages": [],
    "said_in": [
@@ -422,7 +422,7 @@
     },
     {
      "file": "aid_rebuild/README.md",
-     "words": "227 matched, and 38 had one detail wrong and were rewritten to what the page\nsays."
+     "words": "213 matched as first written, and\n85 had a detail wrong and were rewritten to say only what the page says."
     }
    ],
    "figures": [
@@ -431,19 +431,14 @@
      "not_recomputed": "one line per claim in claims.jsonl, which this check can't open; python aid_rebuild/claim_gaps.py prints it"
     },
     {
-     "says": "265",
+     "says": "298",
      "path": "aid_rebuild/data/rechecks.json",
      "col": "claim",
      "agg": "count"
     },
     {
-     "says": "38",
-     "path": "aid_rebuild/data/rechecks.json",
-     "col": "claim",
-     "agg": "count",
-     "where": {
-      "result": "corrected"
-     }
+     "says": "85",
+     "not_recomputed": "claims whose recheck record keeps an 'original' wording in aid_rebuild/data/rechecks.json"
     }
    ],
    "files": [
@@ -454,16 +449,17 @@
    ],
    "second_check": {
     "independent": false,
-    "what": "On 26 December a new reader opened 117 of the claims: all 20 newest, 40 older ones drawn at random, and 57 behind the main statements. 109 matched and 8 did not: 6 of the 20 newest, 1 of the 40 and 1 of the 57. The reader and the first writer used the same kind of tool."
+    "what": "On 26 December a new reader opened 117 of the claims (109 matched, 8 did not). The same day the other 181 were opened, plus 5 with no saved words: 133 matched and 53 said more than the page. None was wholly unsupported. The readers and the first writer used the same kind of tool."
    },
    "doubts": [
-    "Six of the 20 newest claims were wrong in a detail although each had passed this project's own second reading days before. So a \"passed\" mark here is weaker than it sounds.",
-    "33 claims have never been opened a second time, and 60 have no saved words from their page; 35 of those 60 are marked confirmed. No claim records the day it was first read.",
-    "Pages were read through a tool that summarises them, sometimes from a stored copy.",
+    "Six of the 20 newest claims were wrong in a detail although each had passed this project's own second reading days before, and 53 of the last 186 opened needed rewriting. So a \"passed\" mark here is weaker than it sounds.",
+    "No claim records the day it was first read; the recheck log holds the day of the latest reading.",
+    "Pages were read through a tool that summarises them, often from a stored copy, and that quotes at most about 125 characters at a time. Saved words are what the tool returned.",
+    "A few pages were read on copies hosted elsewhere, not the publisher's own site; each claim's note says so.",
     "About 89 claims rest on news or other secondary sources."
    ],
    "verdict": "corrected",
-   "how_checked": "Opened the page behind 117 claims and compared each sentence with it. Fixed 8 claims and saved words from the page for 44 that had none.",
+   "how_checked": "Opened the page behind every one of the 298 claims and compared each number, date, name and qualifier with it. Rewrote 61 claims in all that day, kept the old wording in the recheck log, and saved words from the page for every claim.",
    "checked": "2026-12-26"
   },
   {
@@ -708,10 +704,10 @@
     "aid-claim-pages"
    ],
    "made": "2026-12-26",
-   "sha256": "9045b90b4d0bd43aba26146ce628714679b05dd36be64f21a84c47e8a12d2565",
+   "sha256": "5dd5b4564391edc7b64e57917291f77ed9f94a076fd5dac44201fc5b75996671",
    "rerun": {
     "date": "2026-12-26",
-    "result": "opened the pages behind 117 of 298 claims; 109 matched, 8 were rewritten"
+    "result": "opened the pages behind all 298 claims; 242 matched, 61 were rewritten (5 opened twice)"
    },
    "note": "The script counts what is missing; it does not make the file."
   },
@@ -722,7 +718,7 @@
     "aid_rebuild/data/claims.jsonl"
    ],
    "made": "2026-12-26",
-   "sha256": "195e5585347f6a1f3da6a4e0c9c687c54a7bd2e5358d178b50c95eeb1f8c398b",
+   "sha256": "1e7cc1bfb461b00672bcb46b1c14525858288285e7ad9b1c47d37627e2b14a3b",
    "rerun": null,
    "note": "Where a claim was changed, its first wording is kept here."
   },
@@ -858,7 +854,7 @@
    "name": "The 208 pages listed in the claims file, each with its own web address",
    "url": "https://github.com/VaishGajaraj/nightjar/blob/main/aid_rebuild/data/claims.jsonl",
    "read": "2026-12-26",
-   "how": "117 of 298 claims opened today through a page-reading tool; the others on the days in data/rechecks.json, or only when first written"
+   "how": "all 298 claims opened on 26 December 2026 through a page-reading tool; the day of each reading is in data/rechecks.json"
   }
  }
 }

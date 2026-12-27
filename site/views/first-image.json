@@ -7,7 +7,7 @@
   "question": "After an attack was recorded, how many days passed before a free satellite picture of that place existed?",
   "finding": {
     "text": "From 2022 to 2025, more than half of Sudan's recorded single-day events (53% of 1,411) had no free radar image of their place within 120 days; in 2024 it was 88%. In Ukraine the median wait was 2 days. Free optical images did not have the gap: Sudan's median wait for a cloud-free Sentinel-2 image was 2 days.",
-    "short": "53% of Sudan's recorded events from 2022 to 2025 had no free radar image within 120 days; Ukraine waited 2 days.",
+    "short": "53% of Sudan's recorded events from 2022 to 2025 had no free radar picture within 120 days; in Ukraine the typical wait was 2 days.",
     "label": "confirmed",
     "scope": "for this archive and these events",
     "from": "gapwatch/ledger/latency/README.md"

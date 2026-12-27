@@ -247,3 +247,20 @@ maritime ledger (item 4) as they land, and the automatic stale-citation notice (
     Not taken: Our World in Data's chart-picture download (our charts use the page's
     colours and would draw wrong on their own) and its chart, map and table tabs (every
     page already has the table under each chart).
+32. Done 26 December, after the evidence audit (PR 234):
+    - Each finding page's evidence chain now opens with the claims on that page, each
+      linked to its record in `evidence/README.md` at the page's commit, with how it stands
+      (holds, corrected, weak, a failed test) and whether a second method checked it.
+    - Wording that said more than the data: "a quarter" meant both a fraction and three
+      months, so the time is now "every three months" in the short answers; titles and
+      card lines no longer say a country "went dark" or radar "stopped seeing" it, since
+      the measure is fewer than three pictures in three months, not none; the front page
+      says most pages are about one kind of satellite, free radar, and no longer says
+      every file has its source recorded.
+33. Done 26 December: a page whose finding is waiting for a recheck now says so beside its
+    label ("Recheck pending", with the plain reason), and its front-page card says
+    "recheck pending". Before, 14 of 15 cards said "confirmed" while only 3 pages passed
+    the check for the public site. The label itself is unchanged: it says how the claim
+    was found; the note says it has not been checked again since its wording changed.
+    Card lines with jargon ("median crisis country-quarter", "FY2025", "state-years",
+    an unexplained "NISAR") are rewritten in plain words.

@@ -7,7 +7,7 @@
   "question": "Which Pacific islands, US territories and US allies did Europe's free radar satellite picture fewer than three times in three months?",
   "finding": {
     "text": "Five Pacific states got no free radar pictures in almost any quarter since 2019: the Marshall Islands, Tuvalu, Nauru, Niue and the Cook Islands. When Sentinel-1B failed, Guam, the Northern Mariana Islands and Micronesia lost what they had: Guam went from 75% dark in 2019 to 2021 to 100% in 2022 to 2024, and Micronesia from 33% to 100%. The averages for two US treaty allies stayed low in 2022 to 2024: Japan 1%, South Korea 7%.",
-    "short": "Five Pacific states got almost no free radar pictures since 2019, and Guam and Micronesia were 100% dark from 2022 to 2024.",
+    "short": "Five Pacific states got almost no free radar pictures since 2019, and from 2022 to 2024 all of Guam and Micronesia got fewer than three pictures every three months.",
     "label": "confirmed",
     "scope": "for this archive",
     "from": "gapwatch/ledger/indopacific/README.md"
@@ -21,7 +21,7 @@
     "Compact states are Micronesia, the Marshall Islands and Palau. Long-term treaties with the US (the Compacts of Free Association) cover their defence and fund their governments.",
     "Country shares come from one archive. The main towns of the Marshall Islands, Tuvalu, Niue and the Cook Islands were checked in NASA's copy too, and it shows no pass over them either. Guam and Nauru were not checked there.",
     "A low average can hide a place that matters. South Korea was 31% dark at the end of 2023. In Japan, Naha, the main city of Okinawa, got 5 passes in the three years 2022 to 2024, against 27 in 2021 alone.",
-    "Not every US territory or Compact state went dark. American Samoa did not change, and Palau improved.",
+    "Not every US territory or Compact state lost free radar pictures. American Samoa did not change, and Palau improved.",
     "Not counted: NISAR, Japan's and other countries' radar satellites, and commercial radar.",
     "Tiny places sit on few map squares. Nauru and Niue are two squares each, Guam four, so their shares move in big steps.",
     "This shows where the satellite did not look, not why. Europe's plan serves places outside its priorities only when it has spare capacity.",

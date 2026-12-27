@@ -18,7 +18,7 @@ There are 81 claims here. 51 of them rest on one method only, and each says so.
 | Claim | State | Second check |
 |---|---|---|
 | [One $554M military record for the Philippines, booked in September 2024, makes the fall look bigger: without it the fall is 33%, or 48% without the Compact states.](#one-554m-military-record-for-the-philippines-booked-in-september-2024-makes-the-fall-look-bigger-without-it-the-fall-is-33-or-48-without-the-compact-states) | Holds | yes |
-| [The aid research rests on 298 sourced claims; 265 have been opened a second time at their source, and 38 of those had a detail wrong and were rewritten.](#the-aid-research-rests-on-298-sourced-claims-265-have-been-opened-a-second-time-at-their-source-and-38-of-those-had-a-detail-wrong-and-were-rewritten) | Corrected | no |
+| [The aid research rests on 298 sourced claims. All 298 have been opened a second time at their source; 85 had a detail wrong at some point and were rewritten.](#the-aid-research-rests-on-298-sourced-claims-all-298-have-been-opened-a-second-time-at-their-source-85-had-a-detail-wrong-at-some-point-and-were-rewritten) | Corrected | no |
 | [We found no sign that China filled the gap left by the 2025 US cuts in the Asia-Pacific.](#we-found-no-sign-that-china-filled-the-gap-left-by-the-2025-us-cuts-in-the-asia-pacific) | Corrected | yes |
 | [After the March 2025 Myanmar earthquake the US promised $9M and sent three USAID staff, who got notice that their jobs were ending; about ten days after the quake no full US disaster team was there.](#after-the-march-2025-myanmar-earthquake-the-us-promised-9m-and-sent-three-usaid-staff-who-got-notice-that-their-jobs-were-ending-about-ten-days-after-the-quake-no-full-us-disaster-team-was-there) | Corrected | yes |
 | [The broken satellite opened North Korea's radar gap: 23% of the country went dark in early 2022. From July 2022 it was 66%, and about two thirds of that dark land had been covered in 2021 by the satellite that kept working. In China that share was at most 41%.](#the-broken-satellite-opened-north-koreas-radar-gap-23-of-the-country-went-dark-in-early-2022-from-july-2022-it-was-66-and-about-two-thirds-of-that-dark-land-had-been-covered-in-2021-by-the-satellite-that-kept-working-in-china-that-share-was-at-most-41) | Holds | no |
@@ -117,21 +117,22 @@ There are 81 claims here. 51 of them rest on one method only, and each says so.
 - **Second, separate check:** yes. The US and the Philippines said in public on 30 July 2024 that $500M of military money would come from a special 2024 law.
 - **Still uncertain:** The record is $554M in 2025 dollars and the public promise was $500M. We take them to be mostly the same money; the file does not say so.
 
-### The aid research rests on 298 sourced claims; 265 have been opened a second time at their source, and 38 of those had a detail wrong and were rewritten.
+### The aid research rests on 298 sourced claims. All 298 have been opened a second time at their source; 85 had a detail wrong at some point and were rewritten.
 
-**Corrected.** Checked 2026-12-26: Opened the page behind 117 claims and compared each sentence with it. Fixed 8 claims and saved words from the page for 44 that had none.
+**Corrected.** Checked 2026-12-26: Opened the page behind every one of the 298 claims and compared each number, date, name and qualifier with it. Rewrote 61 claims in all that day, kept the old wording in the recheck log, and saved words from the page for every claim.
 
 - **Where we say it:** [aid_rebuild/README.md](../aid_rebuild/README.md)
 - **298:** not worked out again: one line per claim in claims.jsonl, which this check can't open; python aid_rebuild/claim_gaps.py prints it
-- **265:** [`aid_rebuild/data/rechecks.json`](../aid_rebuild/data/rechecks.json), number of rows with `claim`
-- **38:** [`aid_rebuild/data/rechecks.json`](../aid_rebuild/data/rechecks.json), number of rows with `claim` where result corrected
-- **File** [`aid_rebuild/data/claims.jsonl`](../aid_rebuild/data/claims.jsonl): made 2026-12-26 with `written by hand: one line per claim, with its web address and the words it rests on`; rerun 2026-12-26: opened the pages behind 117 of 298 claims; 109 matched, 8 were rewritten
+- **298:** [`aid_rebuild/data/rechecks.json`](../aid_rebuild/data/rechecks.json), number of rows with `claim`
+- **85:** not worked out again: claims whose recheck record keeps an 'original' wording in aid_rebuild/data/rechecks.json
+- **File** [`aid_rebuild/data/claims.jsonl`](../aid_rebuild/data/claims.jsonl): made 2026-12-26 with `written by hand: one line per claim, with its web address and the words it rests on`; rerun 2026-12-26: opened the pages behind all 298 claims; 242 matched, 61 were rewritten (5 opened twice)
 - **File** [`aid_rebuild/data/rechecks.json`](../aid_rebuild/data/rechecks.json): made 2026-12-26 with `written by hand: one record per claim opened a second time`; never rerun since
-- **Source:** [The 208 pages listed in the claims file, each with its own web address](https://github.com/VaishGajaraj/nightjar/blob/main/aid_rebuild/data/claims.jsonl), read 2026-12-26 (117 of 298 claims opened today through a page-reading tool; the others on the days in data/rechecks.json, or only when first written)
-- **Second, separate check:** none; one method only. On 26 December a new reader opened 117 of the claims: all 20 newest, 40 older ones drawn at random, and 57 behind the main statements. 109 matched and 8 did not: 6 of the 20 newest, 1 of the 40 and 1 of the 57. The reader and the first writer used the same kind of tool.
-- **Still uncertain:** Six of the 20 newest claims were wrong in a detail although each had passed this project's own second reading days before. So a "passed" mark here is weaker than it sounds.
-- **Still uncertain:** 33 claims have never been opened a second time, and 60 have no saved words from their page; 35 of those 60 are marked confirmed. No claim records the day it was first read.
-- **Still uncertain:** Pages were read through a tool that summarises them, sometimes from a stored copy.
+- **Source:** [The 208 pages listed in the claims file, each with its own web address](https://github.com/VaishGajaraj/nightjar/blob/main/aid_rebuild/data/claims.jsonl), read 2026-12-26 (all 298 claims opened on 26 December 2026 through a page-reading tool; the day of each reading is in data/rechecks.json)
+- **Second, separate check:** none; one method only. On 26 December a new reader opened 117 of the claims (109 matched, 8 did not). The same day the other 181 were opened, plus 5 with no saved words: 133 matched and 53 said more than the page. None was wholly unsupported. The readers and the first writer used the same kind of tool.
+- **Still uncertain:** Six of the 20 newest claims were wrong in a detail although each had passed this project's own second reading days before, and 53 of the last 186 opened needed rewriting. So a "passed" mark here is weaker than it sounds.
+- **Still uncertain:** No claim records the day it was first read; the recheck log holds the day of the latest reading.
+- **Still uncertain:** Pages were read through a tool that summarises them, often from a stored copy, and that quotes at most about 125 characters at a time. Saved words are what the tool returned.
+- **Still uncertain:** A few pages were read on copies hosted elsewhere, not the publisher's own site; each claim's note says so.
 - **Still uncertain:** About 89 claims rest on news or other secondary sources.
 
 ### We found no sign that China filled the gap left by the 2025 US cuts in the Asia-Pacific.
@@ -140,7 +141,7 @@ There are 81 claims here. 51 of them rest on one method only, and each says so.
 
 - **Where we say it:** [aid_rebuild/README.md](../aid_rebuild/README.md)
 - **China is not filling the gap:** from [Lowy Institute, 2026 Southeast Asia Aid Map report, China chapter](https://www.lowyinstitute.org/publications/2026-southeast-asia-aid-map-report/china-is-cutting-rather-than-stepping-into-the-gap)
-- **File** [`aid_rebuild/data/claims.jsonl`](../aid_rebuild/data/claims.jsonl): made 2026-12-26 with `written by hand: one line per claim, with its web address and the words it rests on`; rerun 2026-12-26: opened the pages behind 117 of 298 claims; 109 matched, 8 were rewritten
+- **File** [`aid_rebuild/data/claims.jsonl`](../aid_rebuild/data/claims.jsonl): made 2026-12-26 with `written by hand: one line per claim, with its web address and the words it rests on`; rerun 2026-12-26: opened the pages behind all 298 claims; 242 matched, 61 were rewritten (5 opened twice)
 - **Source:** [Lowy Institute, 2026 Southeast Asia Aid Map report, China chapter](https://www.lowyinstitute.org/publications/2026-southeast-asia-aid-map-report/china-is-cutting-rather-than-stepping-into-the-gap), read 2026-12-26 (read through a page-reading tool)
 - **Source:** [Center for Global Development on China and USAID (31 March 2025)](https://www.cgdev.org/blog/chinese-assistance-wont-replace-usaid-thats-problem), read 2026-12-26 (read through a page-reading tool)
 - **Source:** [Devex, survey of 10 experts on China in Asia (4 December 2025)](https://www.devex.com/news/after-usaid-exit-china-hasn-t-moved-to-fill-asia-s-funding-gap-111405), read 2026-12-26 (read through a page-reading tool)
@@ -156,7 +157,7 @@ There are 81 claims here. 51 of them rest on one method only, and each says so.
 
 - **Where we say it:** [aid_rebuild/README.md](../aid_rebuild/README.md)
 - **$9M:** from [CSIS on the US response to the Myanmar earthquake (7 April 2025)](https://www.csis.org/analysis/where-united-states-earthquake-myanmar-first-test-president-trumps-emergency-aid-cuts)
-- **File** [`aid_rebuild/data/claims.jsonl`](../aid_rebuild/data/claims.jsonl): made 2026-12-26 with `written by hand: one line per claim, with its web address and the words it rests on`; rerun 2026-12-26: opened the pages behind 117 of 298 claims; 109 matched, 8 were rewritten
+- **File** [`aid_rebuild/data/claims.jsonl`](../aid_rebuild/data/claims.jsonl): made 2026-12-26 with `written by hand: one line per claim, with its web address and the words it rests on`; rerun 2026-12-26: opened the pages behind all 298 claims; 242 matched, 61 were rewritten (5 opened twice)
 - **Source:** [CSIS on the US response to the Myanmar earthquake (7 April 2025)](https://www.csis.org/analysis/where-united-states-earthquake-myanmar-first-test-president-trumps-emergency-aid-cuts), read 2026-12-26 (read through a page-reading tool)
 - **Source:** [Radio Free Asia on aid after the Myanmar earthquake (11 April 2025)](https://rfa.org/english/myanmar/2025/04/11/china-aid-myanmar-earthquake/), read 2026-12-26 (read through a page-reading tool)
 - **Second, separate check:** yes. Radio Free Asia also reports the $9M. Only CSIS reports the three staff and the missing team.
@@ -1003,7 +1004,7 @@ There are 81 claims here. 51 of them rest on one method only, and each says so.
 - **Where we say it:** [aid_rebuild/README.md](../aid_rebuild/README.md)
 - **13,600; 241; 6,780 of 7,510:** from [US Government Accountability Office, GAO-26-108607 (30 September 2026)](https://www.gao.gov/products/gao-26-108607)
 - **$35.0B, down 3.6%:** from [Congressional Research Service, R48624 (15 July 2026 version)](https://www.everycrsreport.com/files/2026-07-15_R48624_48cf729af75f7e8e8c710d63e39078520bd54f59.html)
-- **File** [`aid_rebuild/data/claims.jsonl`](../aid_rebuild/data/claims.jsonl): made 2026-12-26 with `written by hand: one line per claim, with its web address and the words it rests on`; rerun 2026-12-26: opened the pages behind 117 of 298 claims; 109 matched, 8 were rewritten
+- **File** [`aid_rebuild/data/claims.jsonl`](../aid_rebuild/data/claims.jsonl): made 2026-12-26 with `written by hand: one line per claim, with its web address and the words it rests on`; rerun 2026-12-26: opened the pages behind all 298 claims; 242 matched, 61 were rewritten (5 opened twice)
 - **Source:** [US Government Accountability Office, GAO-26-108607 (30 September 2026)](https://www.gao.gov/products/gao-26-108607), read 2026-12-26 (read through a page-reading tool)
 - **Source:** [Congressional Research Service, R48624 (15 July 2026 version)](https://www.everycrsreport.com/files/2026-07-15_R48624_48cf729af75f7e8e8c710d63e39078520bd54f59.html), read 2026-12-26 (read through a page-reading tool)
 - **Second, separate check:** none; one method only. One official source for each number. Other counts of ended awards differ by date and by what is counted (from 5,200 to 6,780).
@@ -1016,7 +1017,7 @@ There are 81 claims here. 51 of them rest on one method only, and each says so.
 - **Where we say it:** [aid_rebuild/README.md](../aid_rebuild/README.md)
 - **certified:** from [Federal Register notice on Fiji (25 November 2014)](https://regulations.justia.com/regulations/fedreg/2014/11/25/2014-27933.html)
 - **File** [`aid_rebuild/data/cases.json`](../aid_rebuild/data/cases.json): made 2026-12-26 with `written by hand from the claims it names`; never rerun since
-- **File** [`aid_rebuild/data/claims.jsonl`](../aid_rebuild/data/claims.jsonl): made 2026-12-26 with `written by hand: one line per claim, with its web address and the words it rests on`; rerun 2026-12-26: opened the pages behind 117 of 298 claims; 109 matched, 8 were rewritten
+- **File** [`aid_rebuild/data/claims.jsonl`](../aid_rebuild/data/claims.jsonl): made 2026-12-26 with `written by hand: one line per claim, with its web address and the words it rests on`; rerun 2026-12-26: opened the pages behind all 298 claims; 242 matched, 61 were rewritten (5 opened twice)
 - **Source:** [Federal Register notice on Fiji (25 November 2014)](https://regulations.justia.com/regulations/fedreg/2014/11/25/2014-27933.html), read 2026-12-26 (read through a page-reading tool)
 - **Source:** [Congressional Research Service, Thailand report RL32593 (24 July 2008 version)](https://www.everycrsreport.com/files/20080724_RL32593_5812770810e02c68935acb1c6f4dae07ccb431a5.html), read 2026-12-26 (read through a page-reading tool)
 - **Source:** [Congressional Research Service, Thailand brief IF10253 (11 September 2019 version)](https://www.everycrsreport.com/files/2019-09-11_IF10253_fc07f94fe192a5a384de8bb24d50916aab041821.html), read 2026-12-26 (read through a page-reading tool)

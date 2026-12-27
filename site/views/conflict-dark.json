@@ -6,7 +6,7 @@
   "question": "Of the war deaths recorded at a known place from 2021 to 2025, how many happened where the free radar satellite took fewer than three pictures in three months?",
   "finding": {
     "text": "Mostly not. Worldwide, 1 to 6% a year of the conflict deaths recorded at a known place from 2022 to 2025 fell where free radar was dark. Sudan is the main exception: 90% of its recorded conflict deaths in 2024 fell where free radar was dark, against 17% in 2023 and 8% in 2025. Sudan alone holds 85% of all dark deaths from 2022 to 2024.",
-    "short": "Worldwide, 1 to 6% a year of the conflict deaths recorded at a known place fell where free radar was dark; in Sudan in 2024, 90%.",
+    "short": "Worldwide, 1 to 6% a year of the conflict deaths recorded at a known place happened where free radar took fewer than three pictures in three months; in Sudan in 2024, 90%.",
     "label": "confirmed",
     "scope": "for this event list and this archive",
     "from": "gapwatch/ledger/conflict/README.md"

@@ -2,8 +2,8 @@
   "repo": "VaishGajaraj/nightjar",
   "title": "Nightjar",
   "tagline": "Where free satellites and flight trackers could see, and where they could not",
-  "headline": "Where could the free satellites see?",
-  "intro": "Reporters and aid workers use free satellite pictures and public flight tracking to check what happens in wars and disasters. These pages show where those free tools were watching and where they were not, country by country, every three months. Some pages also test the tools against attacks that other groups have already confirmed. Every number comes from a file in this project, with its source and the date it last changed.",
+  "headline": "Where could free satellite radar see, and where could it not?",
+  "intro": "Reporters and aid workers use free satellite pictures and public flight tracking to check what happens in wars and disasters. Most pages here are about one kind: free radar pictures from Europe's Sentinel-1 satellites, which see through cloud and at night. The pages show where these free tools were watching and where they were not, country by country, every three months. Some pages also test the tools against attacks that other groups have already confirmed. Every number comes from a file saved in this project, and each page names that file and the date it last changed. Where the code or the original source behind a file is not yet recorded, the page says so.",
   "lead": "radar-world",
   "uses": [
     "See which countries free satellites could and could not see, three months at a time.",

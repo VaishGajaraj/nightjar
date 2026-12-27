@@ -59,9 +59,9 @@ Here:
 Across the region:
 - Australia, paid out: Australia disbursed US$1.5 billion to the Pacific in 2024, 37% of all regional ODF; total Pacific ODF was US$4.1B in 2024 and is estimated at US$3.8B in 2025. [d-004, strong]
 - China, signed up to: Chinese grant commitments in the Pacific hit a record in 2024 (about twice the pre-pandemic average), while new Chinese loan commitments fell from ~US$360M/yr in the 2010s to ~US$90M/yr since 2020. [d-002, strong]
-- China, paid out: Chinese aid spending in the Pacific totalled US$255 million in 2024, above the post-pandemic average of $225M but below the 2010s average of $330M. [d-001, strong]
-- China, paid out: Lowy's 2026 Pacific report does not find China filling 2025 US gaps; it assumes Chinese aid stays stable near term and calls new Chinese lending subdued. [d-005, strong]
-- China, paid out: China's Pacific aid spending was US$256M in 2022; grants were nearly two-thirds of China's Pacific aid; 2020 was the first year on record with no new Chinese loan deals in the Pacific. [d-009, strong]
+- China, paid out: The Lowy Institute says Chinese aid spending in the Pacific totalled $255 million in 2024, a modest rise on its post-pandemic yearly average of $225 million but well below its 2010s yearly average of $330 million. [d-001, strong]
+- China, paid out: Lowy's 2026 Pacific Aid Map report does not say that China filled gaps left by 2025 US aid cuts. In a method note it assumes Chinese aid stays stable in the near term, and it says new Chinese lending to the Pacific remains subdued. [d-005, strong]
+- China, paid out: The Lowy Institute says China's total aid spending in the Pacific rose to $256 million in 2022, that grants now make up nearly two-thirds of China's aid to the region, and that in 2020, for the first time on record, China signed no new loan-financed deals in the Pacific. [d-009, strong]
 
 ## Lessons from past cases
 
@@ -93,7 +93,7 @@ Strong means at least two sources and one claim checked twice. Weaker means less
 - Australia's March 2025 budget shifted A$119M toward the Pacific and Southeast Asia, explicitly to fill US gaps, including A$5M to sustain HIV programs in PNG, Fiji and the Philippines; the money was reallocated from multilateral funds, not new. [a-aus-119m, one source, not yet confirmed]
 - CGD estimated 100% cuts to small USAID programs in Palau ($2M), Vanuatu ($2M), Solomon Islands ($1M) and Fiji ($1M). [a-cgd-pacific, disputed by a-lowy-pacific]
 - Lowy reports China had 'so far' not rushed to fill the Pacific gap; China, New Zealand and Japan each contribute roughly $250M a year (no trend given). [a-lowy-nofill, one source, not yet confirmed]
-- Lowy notes about 80% of US aid to the Pacific flows to FSM, Palau and Marshall Islands under Compacts managed by Interior, largely insulated from USAID cuts; excluding them the US was ninth donor (~1.4%, ~$42M/yr). [a-lowy-pacific, disputed by a-cgd-pacific]
+- The Lowy Institute says roughly 80% of US aid to the Pacific Islands goes to the Federated States of Micronesia, Palau and the Marshall Islands through Compacts of Free Association, run mostly by the Department of the Interior rather than USAID, so they are largely insulated from Washington's broader funding cuts. Leaving those three out, the US ranks only ninth among aid donors to the Pacific, giving about 1.4% of the region's aid, roughly $42 million a year. [a-lowy-pacific, disputed by a-cgd-pacific]
 - US aid to the Pacific excluding COFA states is about US$42 million a year (1.4% of regional assistance); the authors say China has not filled the gap so far, though Chinese aid is expanding into humanitarian relief and education. [d-006, one source, not yet confirmed]
 
 ## Sources

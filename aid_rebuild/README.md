@@ -8,10 +8,9 @@ Built from 298 claims, each tied to the page it was read in (208 pages): officia
 (GAO, CRS, inspectors general, statute, appropriations), public joint and DoD doctrine,
 budget documents, aid-tracking datasets, think-tank analysis from across the spectrum, and
 news. 209 claims were read in the primary page; 89 rest on reputable secondary sources. A
-second reader reopened the source of 265 claims, including every one a channel, change, case
-or lesson rests on: 227 matched, and 38 had one detail wrong and were rewritten to what the page
-says. The other 33 have not been opened a second time, and 60 claims have no saved words from
-their page (`claim_gaps.py` lists both). Alongside the claims is a ledger of US obligations
+second reader has now reopened the source of all 298 claims. 213 matched as first written, and
+85 had a detail wrong and were rewritten to say only what the page says. Every claim now keeps
+words saved from its page (`claim_gaps.py` checks both). Alongside the claims is a ledger of US obligations
 (money promised) and disbursements (money paid out) from ForeignAssistance.gov's own data
 (`fa_ledger/`), down to agency and partner type.
 

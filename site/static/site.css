@@ -289,3 +289,7 @@ svg.map.zoomed { cursor: grab; touch-action: none; }
 .uses { margin: 0 0 1rem; }
 .uses ul { margin: 0.2rem 0 0.4rem; padding-left: 1.2rem; }
 .uses li { margin: 0.15rem 0; }
+.claims { padding-left: 1.2rem; font-size: 0.95rem; }
+.claims li { margin: 0.35rem 0; }
+.claim-state { color: var(--ink-3); font-size: 0.9rem; }
+.recheck { margin: 0.4rem 0 0; padding: 0.4rem 0.6rem; border-left: 3px solid var(--empty-edge); background: var(--empty-bg); font-size: 0.92rem; }

@@ -2,11 +2,11 @@
   "id": "radar-world",
   "tool": "gapwatch ledger",
   "group": "Satellite coverage",
-  "title": "A quarter of the world's land lost free radar for three years",
+  "title": "Nearly a quarter of the world's land got too few free radar pictures for three years",
   "question": "How much of the world's land, not counting Antarctica, got fewer than three free radar pictures in three months, and when?",
   "finding": {
-    "text": "From 2022 to early 2025, nearly a quarter of the world's land outside Antarctica (21% to 25%, depending on the quarter) got fewer than three free radar passes a quarter. In 2019 to 2021 it was between 0.7% and 2.9%. Most of that land got no image at all.",
-    "short": "From 2022 to early 2025, nearly a quarter of the world's land got fewer than three free radar passes a quarter.",
+    "text": "From 2022 to early 2025, nearly a quarter of the world's land outside Antarctica (21% to 25%, depending on the period) got fewer than three free radar passes every three months. In 2019 to 2021 it was between 0.7% and 2.9%. Most of that land got no image at all.",
+    "short": "From 2022 to early 2025, nearly a quarter of the world's land got fewer than three free radar pictures every three months.",
     "label": "confirmed",
     "scope": "in two archives",
     "from": "gapwatch/ledger/world/README.md"

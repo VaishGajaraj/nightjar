@@ -8,7 +8,7 @@ Research date 2026-12-19. Claims and labels are in `../data/claims.jsonl`; ids i
 |---|---|---|
 | 2025-01-20 | EO 14169 pauses new development-aid obligations and disbursements for a 90-day review | [a-eo14169] confirmed |
 | 2025-01-24 | State freezes nearly all foreign aid (date cited by RFA) | [a-khm-freeze] likely |
-| 2025-02-26 | Government court filing: ~5,800 USAID and 4,100 State awards terminated | [a-court-feb26] likely |
+| 2025-02-26 | Government court filing, per Devex: ~5,800 USAID and 4,100 State awards slated for termination | [a-court-feb26] likely |
 | 2025-03-10 | Secretary of State says 83% of USAID programs (5,200 contracts) cancelled and ~1,000 kept | [a-rubio-83] likely |
 | 2025-03-28 | Reduction-in-force notices: most USAID staff out by Jul 1, the rest by Sep 2 | [a-crs-rif] confirmed |
 | 2025-07-01 | USAID stops implementing aid; State takes over the remaining programs. USAID is still in statute (22 USC 6563) | [a-jul1] confirmed |
@@ -100,7 +100,7 @@ Ontology implication: country x DAC sector x mechanism x time, with versioned cr
 ## Where sources disagree
 
 - **Terminated-award counts** differ by date and definition:
-  - 5,800 USAID awards (Feb 26 court filing)
+  - 5,800 USAID awards slated for termination (Feb 26 court filing, per Devex)
   - 5,200 contracts, 83% (Mar 10, Secretary of State)
   - 5,341 awards worth $75.9B (Mar 24, SIGAR)
   - >5,300 of 6,232, ~86% (KFF reading of the USAID list)

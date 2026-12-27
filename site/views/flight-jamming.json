@@ -6,7 +6,7 @@
   "question": "In each crisis country, over how much of the land that planes fly over can free flight-tracking data tell whether GPS was being jammed?",
   "finding": {
     "text": "Crisis countries are rarely measurable. In the median crisis country-quarter, 2% of flown land was measurable, against 100% in the median country-quarter in the Copernicus countries, and 282 of 323 crisis country-quarters were below half.",
-    "short": "Open flight tracking can judge GPS interference over 2% of flown land in the median crisis country-quarter, against 100% in the median European one.",
+    "short": "In a typical crisis country, open flight tracking could check for GPS jamming over only 2% of the land planes flew over in three months, against all of it in a typical European country.",
     "label": "confirmed",
     "scope": "computed from the archive",
     "from": "adsb_ledger/results/FINDINGS.md"

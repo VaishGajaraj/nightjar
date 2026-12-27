@@ -120,7 +120,7 @@ Strong means at least two sources and one claim checked twice. Weaker means less
 - Australia's March 2025 budget shifted A$119M toward the Pacific and Southeast Asia, explicitly to fill US gaps, including A$5M to sustain HIV programs in PNG, Fiji and the Philippines; the money was reallocated from multilateral funds, not new. [a-aus-119m, one source, not yet confirmed]
 - CGD estimated USAID award cancellations cut about 95% of the Philippines country program, about $104M of FY24-25 obligations. [a-cgd-phl, one source, not yet confirmed]
 - Lowy Institute estimates US assistance to Southeast Asia fell 76% in 2025, with terminated projects worth almost $978M; Myanmar ($232M) and the Philippines ($176M) face the largest grant gaps. [a-lowy-sea, one source, not yet confirmed]
-- EDCOR (est. 15 Dec 1950) resettled small numbers of ex-Huks in Mindanao (one source: fewer than 1,000 families, 246 ex-Huks); later critics tie it to land conflict with Moro and indigenous communities. [c-037, one source, not yet confirmed]
+- EDCOR was formally set up on 15 December 1950 to resettle surrendered Huks in Mindanao. A source quoted in the paper (Shalom) says fewer than 1,000 families were resettled and only 246 of them were ex-Huks; other sources give different numbers. The author says land became the main point of conflict between EDCOR and the Moros, with disputes between settlers and natives. [c-037, one source, not yet confirmed]
 - Chinese ODF to Southeast Asia rose by US$1.6B to US$4.9B in 2023 after its lowest recorded level in 2022. [d-010, disputed by d-011]
 
 ## Sources

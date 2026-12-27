@@ -97,7 +97,7 @@ Strong means at least two sources and one claim checked twice. Weaker means less
 3 claims about this place or its region rest on one source or are disputed. The first few:
 - CGD estimated USAID award cancellations cut about 100% of the Sri Lanka country program, about $53M of FY24-25 obligations. [a-cgd-lka, one source, not yet confirmed]
 - After Cyclone Ditwah the Government of China handed Sri Lanka US$1M in cash plus relief supplies worth RMB 10M (reported 4 Dec 2025); the Red Cross Society of China gave US$100,000. [d-036, one source, not yet confirmed]
-- US aid for the Cyclone Ditwah response totalled US$4M by 13 Jan 2026 (US$2M announced Dec 2025 plus US$2M), implemented via WFP and World Vision, alongside early US airlift and logistics support. [d-037, one source, not yet confirmed]
+- News 1st reported on 13 Jan 2026 that the US added $2 million for Cyclone Ditwah, on top of $2 million announced in December 2025, bringing US aid for the response to $4 million. Partners such as WFP and World Vision carry out the work, and the US ambassador also pointed to early US airlift and logistics help. [d-037, one source, not yet confirmed]
 
 ## Sources
 

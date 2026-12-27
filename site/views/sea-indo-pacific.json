@@ -7,7 +7,7 @@
   "question": "Which Indo-Pacific seas did Europe's free radar satellite, the main free source for spotting ships, picture fewer than three times in three months?",
   "finding": {
     "text": "About half of the South China Sea's sea squares had fewer than three passes a quarter in every period: 53% on average in 2019 to 2021 and 52% in 2022 to 2024. Around the Spratly Islands it was 79%, and around the Paracels 98% to 100%. The North Sea, the control, was never dark. When Sentinel-1B failed, the waters around the Solomon Islands lost the most, from 54% to 99%; around Guam, already 73%, it reached 90%.",
-    "short": "About half of the South China Sea, and 79% of the Spratly area, got fewer than three free radar passes a quarter, before and after the 2022 satellite loss.",
+    "short": "About half of the South China Sea, and 79% of the Spratly area, got fewer than three free radar pictures every three months, before and after the 2022 satellite loss.",
     "label": "confirmed",
     "scope": "for this archive",
     "from": "gapwatch/ledger/sea/README.md"

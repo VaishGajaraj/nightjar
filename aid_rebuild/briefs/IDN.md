@@ -77,7 +77,7 @@ Rule 2: programs of MCC and the Peace Corps (US volunteers). Across the Asia-Pac
 ## Other countries' aid
 
 Here:
-- China, paid out: Chinese ODF to Indonesia fell by US$820.9M to US$567.5M in 2024, a new low; about US$448M of that was additional lending for the Jakarta-Bandung High Speed Rail cost overrun. [d-022, strong]
+- China, paid out: The Lowy Institute says China's official development finance to Indonesia fell by $820.9 million to $567.5 million in 2024, a new low for Chinese aid there. It says $448 million of that 2024 spending was additional lending to meet the cost overrun of the Jakarta-Bandung High Speed Rail project. [d-022, strong]
 
 Across the region:
 - China, signed up to: AidData's GCDF 3.0 captures 20,985 Chinese-financed projects in 165 low- and middle-income countries worth US$1.34 trillion, organised by commitment year 2000-2021, with implementation detail to 2023. [d-026, strong]

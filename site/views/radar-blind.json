@@ -3,7 +3,7 @@
   "tool": "gapwatch blind",
   "group": "Satellite coverage",
   "title": "Where free satellites barely looked",
-  "question": "In the countries that lost free radar from 2022 to 2024, how much land also had fewer than three clear free photos from space in three months?",
+  "question": "In the countries where free radar took too few pictures from 2022 to 2024, how much land also had fewer than three clear free photos from space in three months?",
   "finding": {
     "text": "Deserts were seen; the wet tropics often were not. Sudan, Chad and Libya lost radar over about half or more of their land but kept clear photos from space. At their worst quarter, 56% of Guyana, 42% of Venezuela, 33% of Angola and 28% of Colombia got fewer than three radar passes and also fewer than three days with a clear photo.",
     "short": "Deserts kept clear photos from space; Guyana, Venezuela, Angola and Colombia had land with too few looks of either kind.",

@@ -1308,6 +1308,34 @@ def evidence_for(rel: str) -> dict:
     return entry
 
 
+EVIDENCE_STATES = {"holds": "Holds", "corrected": "Corrected", "weak": "Weak: read the doubts",
+                   "failed-test": "A test that failed, reported as failed", "withdrawn": "Withdrawn"}
+
+
+def evidence_claims(vid: str) -> list[dict]:
+    """The records in evidence/*.json that name this page: each claim, how it stands, and
+    whether a second method checked it. The page links each one to evidence/README.md."""
+
+    out = []
+    for path in sorted((ROOT / "evidence").glob("*.json")):
+        for c in json.loads(path.read_text(encoding="utf-8")).get("claims", []):
+            if vid in (c.get("pages") or []) and c.get("verdict") != "withdrawn":
+                out.append(c)
+    return out
+
+
+def render_claims(vid: str, repo: str, commit: str) -> str:
+    items = []
+    for c in evidence_claims(vid):
+        slug = re.sub(r"[^\w\- ]", "", c["claim"].lower()).replace(" ", "-")  # as tools/evidence.py writes it
+        second = "checked a second way" if c["second_check"]["independent"] else "one method only"
+        items.append(f'<li><a href="{repo}/blob/{commit}/evidence/README.md#{esc(slug)}">{esc(c["claim"])}</a> '
+                     f'<span class="claim-state">{esc(EVIDENCE_STATES.get(c["verdict"], c["verdict"]))}; {second}.</span></li>')
+    if not items:
+        return '<p class="note">No claim on this page has a record in the evidence folder yet.</p>'
+    return f'<ul class="claims">{"".join(items)}</ul>'
+
+
 def pinned(repo: str, rel: str, line: int | None = None) -> str:
     """A link to a file as it stands at the commit that last changed it."""
     st = stamp(rel)
@@ -1489,6 +1517,9 @@ def build_view(view: dict, names: Names, world: WorldMap, config: dict) -> Built
                       for s in view.get("sources", []))
     downloads = render_downloads(vid, list(datasets.values()), repo)
     evidence, gap_count = render_evidence(list(datasets.values()), repo)
+    why = config.get("recheck", {}).get(vid)
+    recheck_html = (f'<p class="recheck"><strong>Recheck pending:</strong> {esc(why)}. Until its numbers and '
+                    'source are checked again, this page stays off the public site.</p>' if why else "")
     gap_note = (f"Gaps found in this record: {gap_count}. Each is listed under its file." if gap_count
                 else "No gap is known in this record.")
     changelog = "".join(f'<li><time datetime="{esc(c["date"])}">{esc(human_date(c["date"]))}</time> '
@@ -1512,7 +1543,7 @@ def build_view(view: dict, names: Names, world: WorldMap, config: dict) -> Built
 <div class="view-grid">
 <section class="finding" aria-labelledby="finding-h">
 <h2 id="finding-h" class="kicker">What we found</h2>
-<p>{badge(finding["label"], finding.get("scope", ""))}</p>
+<p>{badge(finding["label"], finding.get("scope", ""))}</p>{recheck_html}
 <p class="finding-text">{link_terms(esc(finding["text"]), config.get("terms", []), "../how-to-read.html")}</p>
 <p class="finding-from">Stated in <a href="{repo}/blob/{config["commit"]}/{esc(finding["from"])}"><code>{esc(finding["from"])}</code></a>.
 Data as of {esc(human_date(as_of))}.{checked_html}</p>
@@ -1542,6 +1573,10 @@ Code and data at that commit: <a href="{repo}/tree/{esc(config["commit"])}">{rep
 </section>
 <section class="evidence" aria-labelledby="evidence-h">
 <h2 id="evidence-h">Evidence chain</h2>
+<h3>The claims on this page, and their records</h3>
+<p class="note">Each record runs from the sentence to the original source, with its web address and the day it was read.</p>
+{render_claims(vid, repo, config["commit"])}
+<h3>The files this page reads</h3>
 <p class="note">For each file this page reads: the code that wrote it, the record of where its inputs came from,
 and where the steps to rebuild it are written. Links open each file as it was at the commit shown. {gap_note}</p>
 <ul class="chain">{evidence}</ul>
@@ -1592,6 +1627,8 @@ def index_page(built: list[BuiltView], config: dict) -> str:
         for b in sorted(groups.get(group, []), key=lambda b: (b.view.get("order", 99), b.view["id"])):
             v = b.view
             state = ('<span class="state waiting">waiting for data</span>' if b.status == "waiting" else "")
+            if v["id"] in config.get("recheck", {}):
+                state += '<span class="state waiting">recheck pending</span>'
             note = latest_notice(v)
             if note:
                 state += (f'<span class="state {esc(note["kind"])}">{esc(NOTICE_KINDS[note["kind"]].lower())} '
@@ -1723,6 +1760,34 @@ def public_toolkit():
     return Toolkit(ROOT)
 
 
+RECHECK_WORDS = {
+    "its text changed after the last passing check": "its wording changed after it was last checked",
+    "corrected after the last passing check": "it was corrected after it was last checked",
+    "no check of this finding by name": "it has not been checked a second time yet",
+    "labelled unverified": "it is labelled unverified",
+}
+
+
+def recheck_pending(config: dict) -> dict[str, str]:
+    """Findings that are not (or no longer) cleared for the public site, with the plain reason,
+    so their pages and cards say a recheck is pending beside the label. Empty when the
+    ontology cannot be read, which only hides the note; the public gate itself still holds."""
+
+    try:
+        kit = public_toolkit()  # puts the ontology on the import path
+        from hontology.queries import readiness  # noqa: PLC0415
+        rows = readiness(kit.graph)
+    except Exception:  # noqa: BLE001
+        return {}
+    out = {}
+    for r in rows:
+        if r["tier"] == "full" and not r["why_not"]:
+            continue
+        reason = next((RECHECK_WORDS[w] for w in r["why_not"] if w in RECHECK_WORDS), "its latest check did not pass")
+        out[r["finding"]] = reason
+    return out
+
+
 def build(out: Path | None, *, use_map: bool = True, cache: Path | None = None, only=None,
           public: bool = False) -> list[BuiltView]:
     global LEAVE_OUT, GIT_ANSWERS
@@ -1754,6 +1819,7 @@ def _build(out: Path | None, *, use_map: bool, cache: Path | None, only, public:
     config["commit"] = git("rev-parse", "HEAD") or "uncommitted"
     config["built"] = git("log", "-1", "--format=%cs") or date.today().isoformat()
     config["og"] = out is not None and og_maker() is not None
+    config["recheck"] = {} if public else recheck_pending(config)
     names = Names()
     world = WorldMap(cache or SITE / ".cache", enabled=use_map and out is not None)
     if public and not only:

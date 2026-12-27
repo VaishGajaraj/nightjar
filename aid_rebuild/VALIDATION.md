@@ -188,8 +188,8 @@ A new reader treated everything above as unproven.
 | The 20 claims added on 24 December | All reopened. 14 matched, **6 had a detail wrong**, though each had passed this folder's own recheck on 24 or 25 December: g-001, h-004, i-002, i-003, j-001, j-002 |
 | 40 older claims, drawn at random (seed 20261226), weighted to harm, China and money | All reopened. 39 matched, 1 corrected (c-036) |
 | 57 more behind the README and the Myanmar, Philippines and Nepal briefs | 56 matched, 1 corrected (a-mmr-quake-us) |
-| Claims with no saved words from the page | 104 of 298, 59 of them marked confirmed. Words added for 44; 60 are left |
-| Claims with a day they were first read | None. Only the recheck log holds a day, for 265 of 298 |
+| Claims with no saved words from the page | 104 of 298, 59 of them marked confirmed. Words added for 44; 60 are left (all 60 filled later the same day) |
+| Claims with a day they were first read | None. Only the recheck log holds a day, for 265 of 298 (all 298 later the same day) |
 
 Statements in the README, cases and lessons that said more than their claims do, now rewritten:
 
@@ -207,6 +207,44 @@ Statements in the README, cases and lessons that said more than their claims do,
 
 Pages were read through a tool that summarises them, sometimes from a stored copy, so the saved words are what
 the tool returned. This machine can't open most of these sites directly.
+
+## 26 December 2026: the rest of the claims reopened
+
+The audit above left 181 claims unopened. All 181 were opened at their source, the 54 used in the
+briefs, site or README first, and every number, date, name and word like "about" or "only" was
+compared with the page. Five claims the audit had opened but saved no words for were opened again too.
+
+| Result | Claims |
+|---|---|
+| Opened | 186 |
+| Matched as written | 133 |
+| Said more than the page, now rewritten | 53 |
+| Not supported at all, withdrawn | 0 |
+| Could not be opened | 0 |
+
+The rewrites were mostly small, but each one mattered to a reader:
+
+- **Numbers made vaguer or sharper than the page.** "About $9.7M" where the page says $9.7 million;
+  "$5.6M" where it says more than $5.6 million; "about 13,400" troops where it says more than 13,400.
+- **Someone else's words passed off as fact.** The $57 billion left in USAID and State awards is the
+  administration's figure, which Devex could not verify. A US Embassy release was called a Samoan
+  government announcement. CSIS took its BHA staff numbers from Devex.
+- **Dates we worked out ourselves.** The Solomon Islands Peace Corps letter has no signing date, only
+  "recently" in an August 2026 report. Fiji's volunteers' arrival month came from the article's date.
+- **Things the page does not say.** Lowy does not say China failed to fill the gap; it does not discuss it.
+  Awards "slated for termination" were written as terminated. The $7.9 billion rescission total is our own
+  sum of the law's 19 lines; the law gives no total.
+- **Lowy's dollars.** Lowy writes "$", not "US$", so the claims now say "$".
+
+Each change keeps the old wording in `data/rechecks.json`. All 298 claims have now been opened a
+second time: 213 matched as first written and 85 were rewritten at some point. Every claim now has
+saved words from its page.
+
+Limits: pages were read through a tool that summarises them, often from a stored copy, and would
+not quote more than about 125 characters at a time. Some long pages were read only in part, though
+the facts needed were in the part read. A few pages were read on copies hosted elsewhere (West
+Point's copy of SIGAR's final report, GlobalSecurity.org for a State statement, a backup of
+ForeignAssistance.gov's data dictionary); each claim's note says so.
 
 ## What the code checks
 
