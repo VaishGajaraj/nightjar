@@ -218,10 +218,9 @@ Darfur.
   the satellites pass, not only the ones the script picks: the same 23, 18 and 4.
 - **The 14 Kutum villages: only after typing in 14 positions by hand** from Table 1 of
   Yale's October 2024 report into a file in `local/` (`event_id,lat,lon,thermal`). The order
-  does not matter, because all 14 share one window. Yale's list of reports shows this one,
-  but the site that holds the file could not be reached on 26 December, so the 14 positions
-  were not compared with the report again. With them, the counts came out the same: 8, 7
-  and 1.
+  does not matter, because all 14 share one window. Yale's report was opened again later on
+  26 December: all 14 positions and all 14 yes-or-no answers in our file are the same as in
+  its Table 1. With them, the counts came out the same: 8, 7 and 1.
 - **The clear looks: Kutum only.** Counted again on 26 December, the same as in the table
   above. The North Darfur look counts come from the 17 December run, whose files were not
   kept, and were not made again. A second sensor, MODIS, saw every one of the 41 villages
@@ -229,3 +228,45 @@ Darfur.
 - **One product, one distance.** The headline is NOAA's product within 1 km. In the same
   villages, Yale's own check of NASA's data found a fire at 30 of the 41 (within 2 km) and 9
   of the 14. That is 39 of 55, or 71%, not about half.
+
+## The same count at 2 km (written 26 December 2026, before it was run)
+
+Yale's report counts NASA detections within 2 km of each of the 41 villages. This page counts
+NOAA's flags within 1 km. So the two were never compared at the same distance. NASA and NOAA
+read the same sensors with different software, so this checks the software and the archive,
+not the satellites.
+
+What would count as agreement: at 2 km, NOAA flags within 4 villages of Yale's 30 of 41 in
+North Darfur. The places 5 km away are counted at 2 km too, since a wider circle also
+catches more fires by chance. One thing was known before: on 23 December NOAA at 2 km was
+seen to flag about half of the 8 villages that Yale's check found and NOAA at 1 km did not.
+
+**Result: they agree.** Within 2 km, NOAA flags 27 of the 41 North Darfur villages (66%).
+Yale's check of NASA's data has 30 of 41 (73%). In Kutum it is 10 of 14, against 9 of 14 in
+Yale's table, which gives no distance.
+
+The wider circle also catches many more fires by chance:
+
+| North Darfur | Within 1 km | Within 2 km |
+|---|---|---|
+| Burned villages | 23 of 41 (56%) | 27 of 41 (66%) |
+| Places 5 km away | 18 of 164 (11%) | 42 of 164 (26%) |
+| Same villages a year later | 4 of 41 (10%) | 11 of 41 (27%) |
+
+So a flag within 1 km is about five times as common at a burned village as nearby, and
+a flag within 2 km only about two and a half times. The wider circle finds a few more
+burnings and is a much weaker sign that something burned there. At 2 km NOAA also flags a few
+villages where Yale's check found nothing. At 1 km it never did.
+
+Saved in `../results/fire/at_2km/totals.csv`. Command: `fire_check.py totals --radius-km 2
+--write sudan_radar/results/fire/at_2km`.
+
+NASA's own fire list (FIRMS) could not be reached from here, so NASA's side is Yale's count.
+
+## The files behind the counts (26 December 2026)
+
+`../results/fire/files_read.csv` has one line per satellite and day: how many of NOAA's files
+covered the area, and a checksum of their names. It covers 490 satellite-days and 2,561
+files. It was saved on a full new run that day, which gave the same counts as before. The
+names are public. `fire_check.py fires` and then `fire_check.py files --write FOLDER` makes
+the same list again.

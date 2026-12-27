@@ -14,9 +14,9 @@ of the land that aircraft actually fly over is heard well enough to be judged at
 
 One limit to keep in mind. This ledger measures one network, adsb.lol. The best-known maps
 use other networks: [gpsjam.org](https://gpsjam.org/faq/) uses airplanes.live and ADS-B
-Exchange, and Flightradar24 uses its own receivers. Their gaps can be smaller than the ones
-here, and we could not count them because their full history is not open. (Both pages read
-26 December 2026. gpsjam.org itself says a missing area means no aircraft or no receivers.)
+Exchange, and Flightradar24 uses its own receivers. Their gaps can be smaller than the ones here.
+Their full history is not open. (Both pages read 26 December 2026.) A second network, OpenSky, was
+compared for 2025 and shows the same gap ([`results/second_network.md`](results/second_network.md)).
 
 Status: the rules were pre-registered (written down and committed before looking at the
 results) on 16 December 2026 (commit ea1f4b0), before any sample day was counted. All 35
@@ -239,6 +239,38 @@ Install the shared parts first (`pip install -e ./common` from the repository ro
 Quarters, and the join of any two country-quarter ledgers on how dark each is, come from
 there (`hcommon.periods`, `hcommon.compare`). `scripts/coverage_ledger.py` adds the
 square-to-country table and the crisis watchlist reader.
+
+## The same question on a second network (26 December 2026)
+
+OpenSky is another volunteer network, with its own receivers and database. Its history needs a
+login, but a researcher published what it heard on every day of 2025 as open files
+([Zenodo record 19557474](https://zenodo.org/records/19557474), CC BY 4.0): how many seconds of
+flight were heard in each small square. No aircraft are named in it. We added those up into our own
+squares, for the same 12 days of 2025 this ledger uses.
+
+What would count as agreement was written at the top of `scripts/second_network.py` on 26 December
+2026, before anything was added up. OpenSky passed all four:
+
+| Check | Set beforehand | OpenSky | adsb.lol, same rule |
+|---|---|---|---|
+| Middle crisis country-quarter | below 50% | 9% | 3% |
+| Middle one in the EU, Norway and Iceland | 90% or more | 100% | 100% |
+| Crisis country-quarters below half | at least 75% of them | 92 of 117 (79%) | 97 of 117 |
+| Sudan, Chad, Libya and South Sudan dark in early 2025 | under 75% of land heard | 0% to 2% | all under 1% |
+
+The figures are the share of flown land where enough planes were heard. The ledger's own rule also
+needs half of all flights to be heard, which OpenSky's files can't show, so this compares only the
+first half of the rule.
+
+Where the two differ: single countries. OpenSky heard enough over 71% of Guatemala's flown land and
+adsb.lol over 20%. For Cuba it is 21% against 77%, for Honduras 51% against 2%, for Iraq 22%
+against 0%. So the overall gap does not depend on the network, but one country's figure can.
+Using both networks together lifts the middle crisis country-quarter only to 18%.
+
+Limits: some volunteers may feed both networks. 2025 only. We chose 300 seconds as the worth of one
+sighting; half and double that give 14% and 7%.
+
+    python scripts/second_network.py EXPOSURE_FOLDER   # the 12 exposure_grids_2025_MM.zip files, unpacked
 
 ## Changes after review (17 December 2026)
 

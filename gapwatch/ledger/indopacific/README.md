@@ -15,7 +15,7 @@ territories, and the rest of East, Southeast and South Asia
 The method is the same as the other ledgers. For each place and quarter (three-month
 period) from 2019 Q1 to 2026 Q3, it takes the share of the place's 0.25 degree squares
 (about 28 km across) with fewer than three Sentinel-1 passes over their centre. Scenes come
-from Microsoft Planetary Computer, read 19 December 2026. The shares below are weighted by
+from Microsoft Planetary Computer, read 26 December 2026. The shares below are weighted by
 the land in each square (`area_share_below_minimum`), averaged over the quarters named.
 
 ## What it shows
@@ -101,5 +101,12 @@ gapwatch ledger --watchlist gapwatch/data/indo_pacific_watchlist.csv --from-year
     --local gapwatch/local --out gapwatch/local/ip
 ```
 
-About 40 minutes in three shards (`--shard 1/3` and so on). China, Australia and Indonesia
-take longest.
+About 25 minutes in six parts run at once. China and Australia take longest. To split it, add `--shard 1/6`, `2/6` and so
+on, each with its own `--out` folder. To join the parts, copy every part's `areas/` files into one `areas/` folder inside the final `--out`
+folder and run the command above once more. It finds every place saved, searches nothing, and writes the tables in a second.
+
+**Run again in full on 26 December 2026.** The first version (19 December) didn't record how its parts were joined, so all 44 places were
+searched again and joined as above. All 1,364 rows have the same squares, shares and typical number of passes as before, and `spells.csv` is
+identical. One column was wrong: `passes`, the number of separate passes over a place, was too high in 314 rows for 13 places, because it also counted
+passes that only touched the neighbours. In 21 rows the list of satellites was wrong for the same reason. The code was fixed on 23 December, and
+the new table is the one saved here. No share or finding used that column.

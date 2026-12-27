@@ -5,6 +5,37 @@ show, and when) was checked against its sources. Two earlier passes, on 17 Decem
 are in [`../adsb_ledger/VALIDATION.md`](../adsb_ledger/VALIDATION.md) and
 [`../RETRO.md`](../RETRO.md).
 
+## 26 December 2026: a second source for each row that had one
+
+I looked for a separate public source for every row that rested on one, apart from the rows on
+Israel and Gaza, where no new work is done. A law or an official notice is its own best source,
+so those rows needed none. All pages were read through the same web fetch tool.
+
+**Two rows changed because the sources disagree:**
+
+| Row | What was found | What changed |
+|---|---|---|
+| 7 (Ukraine's memorandum) | We said the ministry had signed a memorandum with several companies. That came from one outlet. Five others carry the deputy minister's words: one company was "willing to sign" | Corrected. The row now gives her words and says the outlets conflict |
+| 24 (Russia's old limit) | A Russian news agency also says 0.5 m. A trade paper in 2014 says 1 m | The row gives both |
+
+**One open question was answered.** Row 15b said the reports on Planet's hold clashed. Middle East
+Eye (28 August 2026) says Planet lifted some limits on 1 July, mainly over Iran, and kept most of
+the hold over the Gulf. That fits both older reports. It is still one outlet, and no statement by
+Planet was found.
+
+**A second source agrees:** rows 6 (with the company's denial, now in the row), 8, 10, 21, 23, 25,
+26, 28, 30, 32, 33 and 34. Row 30's second source is one of the listed companies, which showed the
+US notice in its own job advert. Row 33 now rests on two English translations of the law.
+
+**Still one source in effect:** row 27. CGTN and CCTV News both report the Hainan review, but they
+are one state broadcaster and cite one office.
+
+No source found here says it rests on a leak. Planet's hold (rows 11 to 15) is known from emails
+the company sent to its customers, and from its spokesperson.
+
+A test now stops rows 14 and 15a from coming back, and stops any row that says it rests on leaked
+material.
+
 ## 26 December 2026: chain of evidence
 
 The sources of all 39 remaining rows were opened again, through the same web fetch tool and with

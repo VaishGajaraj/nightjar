@@ -13,8 +13,10 @@ Status: the first real test has run. On Sentinel-1 radar (Europe's free radar
 satellite) over the five Darfur states, 2019 to 2021, the season-variation signal got
 the direction of FAO's harvest change right in 7 of 10 state-years, the registered pass
 mark. But land mapped as grass, shrub or bare ground in the same squares moved
-the same way in all 10. So in Darfur this signal mostly follows the season's weather, and
-it cannot show whether fields were sown. Full result:
+the same way in all 10. So in Darfur this signal cannot show whether fields were sown. A
+camera says the same: greenness on fields and other land moved together in 9 of 10. We used
+to say the signal follows the weather. Checked against three rain records on 26 December
+2026, that is in doubt. Full result:
 [`results/h2/RESULT.md`](results/h2/RESULT.md). The test was pre-registered (fixed in
 writing before any data was scored) in [`docs/preregistration.md`](docs/preregistration.md).
 
@@ -53,9 +55,13 @@ recorded at the time):
 - `result.json`: the scored run of `python planted_area/scripts/run_h2.py`, 16 December 2026.
 - `control_exploratory.json`: the same command run again that day, after the comparison
   land was added to the script. The script always writes `result.json`, so this copy was
-  renamed by hand. A new run would overwrite `result.json`: move it aside first.
+  renamed by hand. Give a new run its own folder with `--out`, or it overwrites `result.json`.
 - the ranges in `RESULT.md`: `python planted_area/scripts/did_noise.py`, which needs the
   private squares left in `local/` by the run before it.
+- `rerun_26dec/`: the whole radar test run again on 26 December 2026 (`run_h2.py --out ...`),
+  the same digit for digit, with the names of the radar images it read.
+- `second_signals.*`: greenness and rain for the same squares and states
+  (`python planted_area/scripts/second_signals.py`), 26 December 2026.
 
 Anyone can repeat this: the radar, the land map and FAO's reports are all public, and the
 squares are drawn with a fixed random seed.

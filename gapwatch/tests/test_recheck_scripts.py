@@ -72,3 +72,47 @@ def test_nisar_rows_are_read_from_a_job_log_and_joined():
     assert len(rows) == 1
     ledger = [{"iso3": "SDN", "name": "Sudan", "year": "2026", "quarter": "3", "share_below_minimum": "0.1", "passes": "7"}]
     assert nisar.join(rows, ledger)[0]["sentinel1_share_dark"] == "0.1"
+
+
+def test_people_tables_are_laid_out_and_a_wrong_total_is_caught(tmp_path):
+    ghsl = script("ghsl_tables")
+
+    def merged(name, rows):
+        (tmp_path / name).mkdir()
+        ghsl.write(tmp_path / name / "exposure.csv", [dict(zip(("iso3", "year", "events", "weight", "weight_dark"), r)) for r in rows])
+        return str(tmp_path / name)
+    out = tmp_path / "out"
+    out.mkdir()
+    year = merged("year", [("AAA", 2025, 8, 4000, 1000), ("BBB", 2025, 4, 400, 0)])
+    quarters = [merged(f"q{q}", [("AAA", 2025, 2, 1000, dark), ("BBB", 2025, 1, 100, 0)]) for q, dark in enumerate((1000, 0, 0, 0), 1)]
+    ghsl.main(["years", year, "--out", str(out)])
+    ghsl.main(["quarters", *quarters, "--out", str(out)])
+    assert ghsl.read(out / "ghsl_global.csv") == [{"year": "2025", "countries": "2", "people_per_quarter": "1100",
+                                                   "people_dark_per_quarter": "250", "share_people_dark": "0.2273"}]
+    assert ghsl.read(out / "ghsl_2025_quarters.csv")[0]["share_people_dark"] == "0.9091"
+    assert ghsl.main(["check", "--out", str(out)]) == 0
+    rows = ghsl.read(out / "ghsl_global.csv")
+    ghsl.write(out / "ghsl_global.csv", [{**rows[0], "people_dark_per_quarter": "300"}])
+    assert ghsl.main(["check", "--out", str(out)]) > 0
+
+
+def test_plan_and_archive_are_compared_square_by_square():
+    plan = script("plan_check")
+    planned, taken = np.array([1, 1, 0, 0, 1], bool), np.array([1, 0, 0, 0, 1], bool)
+    lost, mine = np.array([0, 1, 1, 0, 1], bool), np.array([1, 1, 1, 1, 0], bool)
+    got = plan.compare(planned, taken, lost, mine, np.ones(5))
+    assert (got["no_planned_pass"], got["no_picture"], got["same_answer"]) == (0.5, 0.75, 0.75)
+    assert got["no_picture_and_not_planned"] == got["no_picture_but_on_lost_plan"] == 0.667
+    assert got["planned_but_no_picture"] == 0.5
+
+
+def test_a_plan_that_skips_a_turn_is_seen_per_square():
+    from datetime import date
+
+    import shapely
+    from shapely.geometry import box, mapping
+    tree = shapely.STRtree(shapely.points([0.5, 1.5], [0.5, 0.5]))
+    both, one = mapping(box(0, 0, 2, 1)), mapping(box(0, 0, 1, 1))
+    items = [{"day": date(2025, 1, day), "pass": ("", "S1X", "7"), "geometry": shape} for day, shape in ((2, both), (14, one))]
+    due, again = script("plan_check").turns(items, tree, 2, date(2025, 1, 1), date(2025, 1, 19))
+    assert due.tolist() == [True, True] and again.tolist() == [True, False]

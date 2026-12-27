@@ -200,10 +200,37 @@
     {
      "says": "2 km",
      "source": "yale-razing"
+    },
+    {
+     "says": "27",
+     "path": "sudan_radar/results/fire/at_2km/totals.csv",
+     "where": {
+      "area": "North Darfur",
+      "kind": "burned"
+     },
+     "col": "flagged",
+     "note": "within 2 km"
+    },
+    {
+     "says": "26%",
+     "path": "sudan_radar/results/fire/at_2km/totals.csv",
+     "where": {
+      "area": "North Darfur",
+      "kind": "shifted 5 km"
+     },
+     "note": "within 2 km",
+     "ratio": {
+      "num": "flagged",
+      "den": "places",
+      "by": "area"
+     },
+     "agg": "max",
+     "format": "pct"
     }
    ],
    "files": [
-    "sudan_radar/results/fire/against_source_check.csv"
+    "sudan_radar/results/fire/against_source_check.csv",
+    "sudan_radar/results/fire/files_read.csv"
    ],
    "sources": [
     "yale-razing",
@@ -212,18 +239,18 @@
    ],
    "second_check": {
     "independent": false,
-    "what": "One product, one distance. Yale's own check of NASA's data from the same kind of sensor, out to 2 km in North Darfur, found a fire at 39 of the 55 villages (71%), including every village flagged here. An older NASA sensor, MODIS, flagged only 5 of 55.",
-    "file": "sudan_radar/results/fire/against_source_check.csv"
+    "what": "Partly separate: Yale counted NASA's fire list, which other software makes from the same satellites. At the same distance, 2 km, NOAA flags 27 of the 41 North Darfur villages and Yale found a fire at 30. That was within the margin of 4 set first. But at 2 km, 26% of places 5 km away have a flag too. An older NASA sensor, MODIS, flagged only 5 of 55 within 1 km.",
+    "file": "sudan_radar/results/fire/at_2km/totals.csv"
    },
    "doubts": [
     "Yale used fire detections to help find and date these villages, so the true share of burnings that get a flag is likely lower.",
-    "The share depends on the product and the distance. In Yale's check of NASA's data it was about seven in ten, not half.",
+    "The share depends on the product and the distance. Within 2 km NOAA flags 66%, but flags by chance rise from 11% to 26%. In Yale's check of NASA's data it was about seven in ten.",
     "A flag near a village does not prove that the attack made the fire.",
-    "The positions of the 14 Kutum villages were typed in by hand and could not be compared with Yale's report again today.",
-    "2025 was also a war year in North Darfur, so it is not a quiet year to compare with."
+    "2025 was also a war year in North Darfur, so it is not a quiet year to compare with.",
+    "NASA's own fire list could not be reached from here, so its side is Yale's count."
    ],
    "verdict": "holds",
-   "how_checked": "I downloaded Yale's March 2026 report, rebuilt the 41 positions from it (identical), and counted the flags again with my own code from NOAA's files. Every count was the same.",
+   "how_checked": "I downloaded Yale's March 2026 report, rebuilt the 41 positions from it (identical), and counted the flags again with my own code from NOAA's files. Every count was the same. On a second full read the same day the names of the 2,561 files were saved, the counts were the same, and Yale's Kutum report was opened: all 14 positions match.",
    "checked": "2026-12-26"
   },
   {
@@ -509,7 +536,7 @@
   },
   {
    "id": "radar-and-photo-gaps",
-   "claim": "At their worst quarter from 2022 to 2024, 56% of Guyana, 42% of Venezuela, 33% of Angola and 28% of Colombia got fewer than three free radar passes and fewer than three days with a clear free photo. Sudan, Chad and Libya lost radar over about half or more of their land but kept clear photos.",
+   "claim": "At their worst quarter from 2022 to 2024, 56% of Guyana, 42% of Venezuela, 33% of Angola and 28% of Colombia got fewer than three free radar passes and fewer than three days with a clear Sentinel-2 photo. Counting free Landsat photos too, the worst quarters are 53%, 21%, 11% and 16%. Sudan, Chad and Libya lost radar over about half or more of their land but kept clear photos.",
    "sensitive": false,
    "pages": [
     "radar-blind"
@@ -648,25 +675,77 @@
       0.05
      ],
      "note": "Libya, land short of both kinds in its worst quarter"
+    },
+    {
+     "says": "53%",
+     "path": "gapwatch/ledger/blind/second_camera.csv",
+     "where": {
+      "iso3": "GUY"
+     },
+     "col": "blind_landsat_added",
+     "agg": "max",
+     "format": "pct",
+     "note": "Landsat 8 and 9 counted as well"
+    },
+    {
+     "says": "21%",
+     "path": "gapwatch/ledger/blind/second_camera.csv",
+     "where": {
+      "iso3": "VEN"
+     },
+     "col": "blind_landsat_added",
+     "agg": "max",
+     "format": "pct",
+     "note": "Landsat 8 and 9 counted as well"
+    },
+    {
+     "says": "11%",
+     "path": "gapwatch/ledger/blind/second_camera.csv",
+     "where": {
+      "iso3": "AGO"
+     },
+     "col": "blind_landsat_added",
+     "agg": "max",
+     "format": "pct",
+     "note": "Landsat 8 and 9 counted as well"
+    },
+    {
+     "says": "16%",
+     "path": "gapwatch/ledger/blind/second_camera.csv",
+     "where": {
+      "iso3": "COL"
+     },
+     "col": "blind_landsat_added",
+     "agg": "max",
+     "format": "pct",
+     "note": "Landsat 8 and 9 counted as well"
     }
    ],
-   "files": [],
+   "files": [
+    "gapwatch/ledger/blind/blind.csv",
+    "gapwatch/ledger/blind/cloud_figure.csv"
+   ],
    "sources": [
     "pc-sentinel1",
     "pc-sentinel2",
+    "pc-landsat",
+    "google-sentinel2",
     "natural-earth"
    ],
    "second_check": {
-    "independent": false,
-    "what": "The radar half agrees with NASA's copy of the archive. The photo half has been counted in one archive only. My own code on the same archive gave 63%, 45%, 34% and 29%; it leaves out squares on the border, which matters most in small Guyana."
+    "independent": true,
+    "what": "Two checks, with the rule for agreement written first. Both disagree with the photo half. Counting free photos from another camera, Landsat, takes Venezuela's worst quarter from 42% to 18%, Angola's from 33% to 11% and Colombia's from 28% to 16%; Guyana's only from 56% to 50%. Google's list of the same Sentinel-2 photos holds every photo that Microsoft lists, but with ESA's other cloud figure, and gives 37%, 24%, 4% and 18%. The radar half agrees with NASA's copy of the archive.",
+    "file": "gapwatch/ledger/blind/second_camera.csv"
    },
    "doubts": [
+    "The photo half depends on which of ESA's two cloud figures is used. With the other one, Angola's 33% is about 4%. We don't know which is closer to the truth.",
+    "Only Guyana's figure is firm: 53% to 56% in the second quarter of 2022, whichever way it is counted.",
     "Fewer than three looks is not the same as none. Land with no look of either kind was about 48% of Guyana, 4% of Venezuela, 4% of Angola and 8% of Colombia.",
     "Cloud is one figure for a whole photo, so a photo counted as clear can be cloudy over one place.",
-    "Only 24 countries were counted, so others may have had such gaps too."
+    "Only 24 countries were counted, and only these four were checked with Landsat."
    ],
-   "verdict": "holds",
-   "how_checked": "I ran the count again for Guyana in 2023 (four rows, all the same) and counted the four worst quarters with separate code from the live catalogue.",
+   "verdict": "corrected",
+   "how_checked": "The whole command was run again, in parts: 268 of the 288 rows are done and all 268 are the same, digit for digit. That is 22 countries in full and Australia for 2024. Australia for 2022 and 2023 stopped partway when the catalogue answered with an error, and Russia had not finished after 90 minutes.",
    "checked": "2026-12-26"
   },
   {
@@ -723,7 +802,7 @@
    ],
    "second_check": {
     "independent": false,
-    "what": "None. NASA's catalogue is the only one checked, and it can't be reached from this machine."
+    "what": "None. NASA's radar archive is the only publisher checked. NASA's general catalogue (cmr.earthdata.nasa.gov) was tried on 26 December 2026 and can't be reached from this machine either."
    },
    "doubts": [
     "A look is a line in a catalogue. No NISAR picture has been opened here.",
@@ -868,7 +947,7 @@
     "One site can be a whole road network: 5 of the 54 one-site results cover more than 1 square kilometre."
    ],
    "verdict": "holds",
-   "how_checked": "I downloaded the event table and the maps again and ran the tool for the three cities: all 12 rows the same. I counted the 527 events with my own filter: 374, 108 and 45.",
+   "how_checked": "I downloaded the event table and the maps again and ran the tool for every city: the same table, byte for byte. I counted the 527 events with my own filter: 374, 108 and 45.",
    "checked": "2026-12-26"
   },
   {
@@ -923,27 +1002,36 @@
     }
    ],
    "files": [
-    "planted_area/data/cfsam_harvested_area.csv"
+    "planted_area/data/cfsam_harvested_area.csv",
+    "planted_area/results/h2/rerun_26dec/result.json",
+    "planted_area/results/h2/rerun_26dec/scenes.csv",
+    "planted_area/results/h2/second_signals.csv",
+    "planted_area/results/h2/second_signals_images.csv"
    ],
    "sources": [
     "pc-sentinel1-rtc",
+    "pc-sentinel2",
     "fao-2020",
     "fao-2022",
-    "esa-worldcover"
+    "esa-worldcover",
+    "persiann",
+    "cmorph",
+    "chirps-v3"
    ],
    "second_check": {
-    "independent": false,
-    "what": "One satellite and one signal. On 23 December the project measured 100 fresh squares of all kinds of land, and 8 of 10 changes went the same way as the fields."
+    "independent": true,
+    "what": "A camera, Sentinel-2, on the same squares: greenness on fields and on the land around them moved the same way in 9 of 10. That backs the main point, with the rule written first. It does not back the reading that the signal follows the weather: total rain matched the radar's direction in 5, 7 and 2 of 10 in three rain records, where 8 was needed. That reading is now in doubt.",
+    "file": "planted_area/results/h2/second_signals.json"
    },
    "doubts": [
     "Seven of ten is weak: coin flips do that well 17% of the time, and a rule that knows only the year gets 9 of 10.",
     "The check on nearby land was added after the first results were seen.",
     "The land map misses many small fields, so some of the comparison land may have been sown.",
-    "That the season's weather drives the signal is the likely reading. No rain data was used.",
+    "What drives the signal is not known. We used to say the season's weather. Total rain does not bear that out, and the three rain records disagree with each other.",
     "FAO reports harvested land, not planted land, and two of its reports differ for 2019."
    ],
-   "verdict": "holds",
-   "how_checked": "I worked out all ten harvest changes and radar changes again from the saved shares and FAO's figures (7 of 10; the year-only rule 9 of 10), and the ten comparison-land changes (10 of 10). The radar itself was not read again.",
+   "verdict": "corrected",
+   "how_checked": "The whole radar test was run again from the public archives: every figure in the result came out the same. The names of the radar images were saved this time. Then greenness and rain were worked out for the same places and years.",
    "checked": "2026-12-26"
   },
   {
@@ -1000,22 +1088,28 @@
     }
    ],
    "files": [
-    "climate_extremism/results/area_years.csv"
+    "climate_extremism/results/area_years.csv",
+    "climate_extremism/results/rain_files.csv",
+    "climate_extremism/results/rain_files_list.csv.gz",
+    "climate_extremism/results/third_record.csv",
+    "climate_extremism/results/third_record.json"
    ],
    "sources": [
     "persiann",
-    "cmorph"
+    "cmorph",
+    "chirps-v3"
    ],
    "second_check": {
-    "independent": false,
-    "what": "One pair of records and one test. Both records lean on rain gauges, so the test can't see them getting worse together."
+    "independent": true,
+    "what": "A third record, CHIRPS v3 from UC Santa Barbara, was set against each of the two with the same test, with the rule for agreement written first. Neither pair passed: mean change +0.008 against PERSIANN (up in 4 of 5) and +0.018 against CMORPH (up in 3 of 5), and both 95% ranges hold zero. All three lean on rain gauges, some of them shared, so none can see them all getting worse together.",
+    "file": "climate_extremism/results/third_record.json"
    },
    "doubts": [
     "Five pairs are few, and three share one comparison area. A rise of about a seventh would have been missed four times in ten.",
-    "The disagreement figures were worked out from 17 GB of daily files in December and only partly rebuilt since."
+    "All three records are corrected with rain gauges. If the same gauges vanish from all of them, this test can't see it."
    ],
    "verdict": "failed-test",
-   "how_checked": "I worked out the five changes, their mean and the count again from the saved table with my own code.",
+   "how_checked": "All 20,454 daily files (17 GB) were read again and the tests run again: the table and the results came out the same, byte for byte. Then CHIRPS v3 was put in place of each record in turn.",
    "checked": "2026-12-26"
   },
   {
@@ -1078,23 +1172,47 @@
     {
      "says": "five",
      "source": "ghcn-daily"
+    },
+    {
+     "says": "7",
+     "path": "climate_extremism/results/gauges_other_archives.csv",
+     "where": {
+      "area": "Central and northern Mali",
+      "archive": "CHIRPS v3, used",
+      "season_year": 2011
+     },
+     "col": "stations"
+    },
+    {
+     "says": "2",
+     "path": "climate_extremism/results/gauges_other_archives.csv",
+     "where": {
+      "area": "Central and northern Mali",
+      "archive": "CHIRPS v3, used",
+      "season_year": 2012
+     },
+     "col": "stations"
     }
    ],
    "files": [],
    "sources": [
-    "ghcn-daily"
+    "ghcn-daily",
+    "noaa-gsod",
+    "chirps-v3-stations"
    ],
    "second_check": {
-    "independent": false,
-    "what": "One archive. Mali's own weather service may hold more."
+    "independent": true,
+    "what": "The gauge collection behind CHIRPS v3, which UC Santa Barbara builds from many sources, shows the same drop: 7 gauges used in the area in 2011, 2 in 2012 and 1 from 2020. The rule for agreement was written first. NOAA's other daily archive (GSOD) shows it too, but nearly all of these GHCN-Daily readings (2,640 of 2,854) were taken from GSOD, so that is not a separate check. All of these depend on what Mali's weather service sends out.",
+    "file": "climate_extremism/results/gauges_other_archives.csv"
    },
    "doubts": [
     "It rests on six stations.",
-    "Nobody has confirmed why they stopped. The timing fits the armed takeover, but a change in what Mali sends to the archive could look the same.",
+    "Nobody has confirmed why they stopped. The timing fits the armed takeover, but nothing here shows the cause.",
+    "Mali's weather service may hold readings it never sent out. No open archive would show them.",
     "It is not all of Mali: 13 of the country's 18 stations kept reporting rain after 2012."
    ],
    "verdict": "corrected",
-   "how_checked": "I read every Mali station from NOAA's archive again and counted the days with my own code: 165.1 and 37.8. The front page said most of Mali's open gauges went silent. That is wrong: it is five of six in the centre and north, and 5 of 18 in the country.",
+   "how_checked": "I read every Mali station from NOAA's archive again and counted the days with my own code: 165.1 and 37.8. The front page said most of Mali's open gauges went silent. That is wrong: it is five of six in the centre and north, and 5 of 18 in the country. Then the same area was counted in GSOD and in the CHIRPS v3 station lists. The stations stopped sending every kind of weather report, not only rain.",
    "checked": "2026-12-26"
   },
   {
@@ -1195,7 +1313,7 @@
    "made": "2026-12-23",
    "rerun": {
     "date": "2026-12-26",
-    "result": "All 18 counts came out the same. Made with separate code that checked every NOAA fire file from the hours the satellites pass (over 100,000 files), read the 2,561 that cover the area, and measured distances another way."
+    "result": "All 18 counts came out the same. Made with separate code that checked every NOAA fire file from the hours the satellites pass (over 100,000 files), read the 2,561 that cover the area, and measured distances another way. Run once more with the project's own code, from a full new read: the same, byte for byte."
    },
    "private_inputs": "The village positions, in sudan_radar/local/, which is never committed. A stranger can rebuild the 41 North Darfur positions from Yale's public report with sudan_radar/scripts/build_aois.py. The 14 Kutum positions have to be typed in by hand from Table 1 of Yale's October 2024 report.",
    "note": "",
@@ -1214,7 +1332,7 @@
    "made": "2026-12-23",
    "rerun": {
     "date": "2026-12-26",
-    "result": "Yale's side was read again from the report for the 41 North Darfur villages: 30 with a detection. The 9 of 14 for Kutum come from the hand-typed file and were not read again. The four cells were not worked out again."
+    "result": "Run again from a full new read of NOAA's files: the same, byte for byte. Yale's side was checked against both reports: 30 of 41 and 9 of 14."
    },
    "private_inputs": "The village positions, in sudan_radar/local/, which is never committed. A stranger can rebuild the 41 North Darfur positions from Yale's public report with sudan_radar/scripts/build_aois.py. The 14 Kutum positions have to be typed in by hand from Table 1 of Yale's October 2024 report.",
    "note": "",
@@ -1278,8 +1396,11 @@
     "planted_area/data/cfsam_harvested_area.csv"
    ],
    "made": "2026-12-16",
-   "rerun": null,
-   "note": "The command was not written down when the file was made; it was worked out from the script on 26 December 2026. The radar was not read again, because the land map's host is not reachable from here. The comparison with FAO's figures was worked out again with separate code: 7 of 10.",
+   "rerun": {
+    "date": "2026-12-26",
+    "result": "The whole test run again, radar and land map included (ESA's bucket can be reached now): every state's figures the same, digit for digit."
+   },
+   "note": "The command was not written down when the file was made; it was worked out from the script on 26 December 2026. The new run is in rerun_26dec/, with the names of the radar images.",
    "sha256": "0e3720ffff8b04e221aeddc27917b59f879d8b947c382792725a55a58b99a57b"
   },
   "planted_area/results/h2/control_exploratory.json": {
@@ -1292,7 +1413,10 @@
     "planted_area/data/cfsam_harvested_area.csv"
    ],
    "made": "2026-12-16",
-   "rerun": null,
+   "rerun": {
+    "date": "2026-12-26",
+    "result": "Run again: four states the same, digit for digit. North Darfur differs a little (into 2020, fields -0.005 and other land -0.030, not -0.020 and -0.036), because the square that failed then loaded this time. Fields and other land still move the same way in all 10."
+   },
    "note": "How it was made was not written down at the time; worked out on 26 December 2026 from the script and RESULT.md. One of 191 squares failed to load in this run.",
    "sha256": "5341c9898215255079a22f99b76c4e2ad8f4ab177302e40606e51e7424ab1814"
   },
@@ -1318,7 +1442,7 @@
    "made": "2026-12-23",
    "rerun": {
     "date": "2026-12-26",
-    "result": "Event table and maps downloaded again; the 12 rows for Kharkiv, Kyiv and Mykolaiv came out the same. The rows for the comparison cities were not finished."
+    "result": "Event table and maps downloaded again and the whole table made again: all 20 rows the same, byte for byte, with the comparison cities. The event table that day had the sha256 06533b65d4090fd88f9e2732107da74b2c3c7cdc7d8df33c5fc5e8d92de848c9."
    },
    "note": "",
    "sha256": "4423882948706980aca7823c9a25676653e704abad86284e32568e6cfcde93b8"
@@ -1346,7 +1470,7 @@
    "made": "2026-12-16",
    "rerun": {
     "date": "2026-12-26",
-    "result": "Run again for Guyana in 2023: all four rows the same, digit for digit. The other countries were not run again with this command."
+    "result": "The whole command was run again, in parts: 268 of the 288 rows are done and all 268 are the same, digit for digit. That is 22 countries in full and Australia for 2024. Australia for 2022 and 2023 stopped partway when the catalogue answered with an error, and Russia had not finished after 90 minutes."
    },
    "note": "The exact lists were not written down when the table was made; they were worked out from the countries in it.",
    "sha256": "91a7490192f2a2ce7d76f044c4ebcc5c6aa7f68eb2737573c6d1e4896ceb0c73"
@@ -1382,7 +1506,7 @@
    "made": "2026-12-16",
    "rerun": {
     "date": "2026-12-26",
-    "result": "Only the rain-gauge days for central and northern Mali were counted again, from NOAA's files with separate code: 165.1 a season before 2012 and 37.8 after, the same. The rainfall records (17 GB) were not read again."
+    "result": "All of it run again from freshly downloaded files (20,454 daily rainfall files, 17 GB, and 27 gauge files): the same, byte for byte."
    },
    "note": "",
    "sha256": "65dee1545d1c8939db2bf6a13e620e8805d27e4c9074d0a9ddcc8fff40d96a4d"
@@ -1396,7 +1520,7 @@
    "made": "2026-12-16",
    "rerun": {
     "date": "2026-12-26",
-    "result": "The five changes and their mean were worked out again from area_years.csv with separate code: up in 3 of 5, mean +0.0003."
+    "result": "Run again from the freshly made table: the same, byte for byte."
    },
    "note": "",
    "sha256": "5829b8a5b34f6cf62d88e337e35125d0528b49aa0814266e6f8ef566a6bb8a84"
@@ -1408,7 +1532,7 @@
     "planted_area/results/h2/result.json"
    ],
    "made": "2026-12-23",
-   "sha256": "0c7eea3846aa8cdda61f8fd1183d10ec78442a1cf97c1b57a52e3b233bdbd6a0",
+   "sha256": "e3ed77131eb73b27cea40c26cc892d1f4016952222adafa15570d863f590ce96",
    "rerun": null
   },
   "sudan_radar/data/sources.csv": {
@@ -1420,8 +1544,214 @@
    ],
    "made": "2026-12-15",
    "sha256": "2b3c99ed36fd8a9694465c1b1ef1f119b4644c32a8010622b975f457c2c203cb",
-   "rerun": null,
+   "rerun": {
+    "date": "2026-12-26",
+    "result": "All four reports were opened and compared with their rows. Titles, dates, states, periods and sensors match. Two small things: the April 2024 page says Sentinel and VIIRS and gives nine communities 'at minimum'; the October 2024 report names its sensors (VIIRS, Sentinel-2 and sharper pictures), which our row calls 'not recorded here'."
+   },
    "note": "A list of outside reports. The script reads it; it does not make it."
+  },
+  "climate_extremism/results/gauges_other_archives.csv": {
+   "note": "A station-month is a place, to a tenth of a degree, that is in the list for that month.",
+   "command": "python climate_extremism/scripts/gauges_other_archives.py",
+   "script": "climate_extremism/scripts/gauges_other_archives.py",
+   "inputs": [
+    "ghcn-daily",
+    "noaa-gsod",
+    "chirps-v3-stations",
+    "natural-earth"
+   ],
+   "made": "2026-12-26",
+   "rerun": null,
+   "sha256": "9d43c18023b853fd130366b1d578a1eebdfe426d422e235de3c37f18e116b45c"
+  },
+  "climate_extremism/results/third_record.csv": {
+   "note": "The PERSIANN and CMORPH rows repeat column D of area_years.csv; all 222 are the same.",
+   "command": "climex rain; python climate_extremism/scripts/third_record.py",
+   "script": "climate_extremism/scripts/third_record.py",
+   "inputs": [
+    "persiann",
+    "cmorph",
+    "chirps-v3",
+    "natural-earth"
+   ],
+   "made": "2026-12-26",
+   "rerun": null,
+   "sha256": "e957fa5145e39eae59065b8fabef765973f12344372c18e52a60bc579ef51d8d"
+  },
+  "climate_extremism/results/third_record.json": {
+   "command": "climex rain; python climate_extremism/scripts/third_record.py",
+   "script": "climate_extremism/scripts/third_record.py",
+   "inputs": [
+    "climate_extremism/results/third_record.csv"
+   ],
+   "made": "2026-12-26",
+   "rerun": null,
+   "sha256": "237ee189a53be32fa52bad35efc266f5d81fa284740d76fcca8388a4926a0462"
+  },
+  "climate_extremism/results/rain_files.csv": {
+   "note": "The fingerprints are the ETags NOAA's bucket gives, which for these files are MD5 sums. The count and the total size for each record equal the ones written down by the first run on 17 December 2026; its files' own fingerprints were not saved.",
+   "command": "python climate_extremism/scripts/rain_file_list.py",
+   "script": "climate_extremism/scripts/rain_file_list.py",
+   "inputs": [
+    "persiann",
+    "cmorph"
+   ],
+   "made": "2026-12-26",
+   "rerun": null,
+   "sha256": "1a23316f311deb6fc7aa121a4f174d2a5b8ee094436511ffb2c2cc8ed4ccdbc2"
+  },
+  "climate_extremism/results/rain_files_list.csv.gz": {
+   "note": "The fingerprints are the ETags NOAA's bucket gives, which for these files are MD5 sums. The count and the total size for each record equal the ones written down by the first run on 17 December 2026; its files' own fingerprints were not saved.",
+   "command": "python climate_extremism/scripts/rain_file_list.py",
+   "script": "climate_extremism/scripts/rain_file_list.py",
+   "inputs": [
+    "persiann",
+    "cmorph"
+   ],
+   "made": "2026-12-26",
+   "rerun": null,
+   "sha256": "192fb39f6ab39a6e6e4415a77b8826da67df7bb8418f07e945bfb1008f634644"
+  },
+  "gapwatch/ledger/blind/second_camera.csv": {
+   "note": "g.csv is the part of Google's list for these countries in 2022 to 2024. The last two quarters of 2024 have no Google figure, because the list ends in August 2024.",
+   "command": "python gapwatch/scripts/blind_second_camera.py --local gapwatch/local --google-index g.csv --out gapwatch/ledger/blind/second_camera.csv",
+   "script": "gapwatch/scripts/blind_second_camera.py",
+   "inputs": [
+    "pc-sentinel1",
+    "pc-sentinel2",
+    "pc-landsat",
+    "google-sentinel2",
+    "natural-earth"
+   ],
+   "made": "2026-12-26",
+   "rerun": {
+    "date": "2026-12-26",
+    "result": "The columns that don't use Google's list were made twice that day, and all 48 rows were the same. The Sentinel column equals the ledger's in all 48."
+   },
+   "sha256": "8030d0461966def4c7bcb6321212759793ceeb747222b962c4cb5ac3f44f6d80"
+  },
+  "gapwatch/ledger/blind/cloud_figure.csv": {
+   "note": "Not planned: made to find out why the two lists disagree.",
+   "command": "python gapwatch/scripts/blind_cloud_figure.py --local gapwatch/local --google-index g.csv --out gapwatch/ledger/blind/cloud_figure.csv",
+   "script": "gapwatch/scripts/blind_cloud_figure.py",
+   "inputs": [
+    "pc-sentinel1",
+    "pc-sentinel2",
+    "google-sentinel2",
+    "natural-earth"
+   ],
+   "made": "2026-12-26",
+   "rerun": {
+    "date": "2026-12-26",
+    "result": "Made twice that day, the first time with a draft of the script: the same figures."
+   },
+   "sha256": "d43ef91e094bf26de3210396a3a819e29185530695534321c414ebbd24177252"
+  },
+  "sudan_radar/results/fire/at_2km/totals.csv": {
+   "command": "python sudan_radar/scripts/fire_check.py fires; python sudan_radar/scripts/fire_check.py totals --radius-km 2 --write sudan_radar/results/fire/at_2km",
+   "script": "sudan_radar/scripts/fire_check.py",
+   "inputs": [
+    "noaa-viirs-fire",
+    "yale-razing",
+    "yale-kutum",
+    "sudan_radar/data/events_yale_hrl_2024.csv",
+    "sudan_radar/data/events_yale_hrl_kutum_oct2024.csv"
+   ],
+   "made": "2026-12-26",
+   "rerun": null,
+   "private_inputs": "The village positions, in sudan_radar/local/, which is never committed. A stranger can rebuild the 41 North Darfur positions from Yale's public report with sudan_radar/scripts/build_aois.py. The 14 Kutum positions have to be typed in by hand from Table 1 of Yale's October 2024 report.",
+   "sha256": "3d4f21f0a08cba14776e18463ad6c90cd4e15d54d41cabe4cf473327d2dc5bac"
+  },
+  "sudan_radar/results/fire/files_read.csv": {
+   "note": "One line per satellite and day: how many files covered the area and a checksum of their names. The total, 2,561, is the number a separate program found the same day.",
+   "command": "python sudan_radar/scripts/fire_check.py fires; python sudan_radar/scripts/fire_check.py files --write sudan_radar/results/fire",
+   "script": "sudan_radar/scripts/fire_check.py",
+   "inputs": [
+    "noaa-viirs-fire"
+   ],
+   "made": "2026-12-26",
+   "rerun": null,
+   "private_inputs": "Only the outer edge of the area comes from the private positions.",
+   "sha256": "1e2893077143c0a2c446613a3a2642cfb2f967b9b5d8438b503d0f2f28f83bf6"
+  },
+  "planted_area/results/h2/rerun_26dec/result.json": {
+   "note": "A full second run of the test of 16 December 2026.",
+   "command": "python planted_area/scripts/run_h2.py --out planted_area/results/h2/rerun_26dec",
+   "script": "planted_area/scripts/run_h2.py",
+   "inputs": [
+    "pc-sentinel1-rtc",
+    "esa-worldcover",
+    "natural-earth",
+    "planted_area/data/cfsam_harvested_area.csv"
+   ],
+   "made": "2026-12-26",
+   "rerun": null,
+   "private_inputs": "None. The squares are drawn by the script with a fixed seed and stay in local/.",
+   "sha256": "18b74b5ca5889aff800d41bda59d0247ddf0f764211ed199b5a9281646430044"
+  },
+  "planted_area/results/h2/rerun_26dec/scenes.csv": {
+   "note": "A full second run of the test of 16 December 2026.",
+   "command": "python planted_area/scripts/run_h2.py --out planted_area/results/h2/rerun_26dec",
+   "script": "planted_area/scripts/run_h2.py",
+   "inputs": [
+    "pc-sentinel1-rtc",
+    "esa-worldcover",
+    "natural-earth",
+    "planted_area/data/cfsam_harvested_area.csv"
+   ],
+   "made": "2026-12-26",
+   "rerun": null,
+   "private_inputs": "None. The squares are drawn by the script with a fixed seed and stay in local/.",
+   "sha256": "9b8c597ce691c491bc15887aabdd6de63f1455e8c35a704d9b1e30fd3d7a73d0"
+  },
+  "planted_area/results/h2/second_signals.csv": {
+   "command": "python planted_area/scripts/second_signals.py --out planted_area/results/h2/second_signals.csv",
+   "script": "planted_area/scripts/second_signals.py",
+   "inputs": [
+    "planted_area/results/h2/rerun_26dec/result.json",
+    "pc-sentinel2",
+    "esa-worldcover",
+    "persiann",
+    "cmorph",
+    "chirps-v3",
+    "planted_area/data/cfsam_harvested_area.csv"
+   ],
+   "made": "2026-12-26",
+   "rerun": {
+    "date": "2026-12-26",
+    "result": "Made twice that day: the same table."
+   },
+   "sha256": "b5b9d7beb06a1dbf644a13fda980753f5a0120aeacd4ac233d4284b3838bc902"
+  },
+  "planted_area/results/h2/second_signals.json": {
+   "command": "python planted_area/scripts/second_signals.py --out planted_area/results/h2/second_signals.csv",
+   "script": "planted_area/scripts/second_signals.py",
+   "inputs": [
+    "planted_area/results/h2/rerun_26dec/result.json",
+    "pc-sentinel2",
+    "esa-worldcover",
+    "persiann",
+    "cmorph",
+    "chirps-v3",
+    "planted_area/data/cfsam_harvested_area.csv"
+   ],
+   "made": "2026-12-26",
+   "rerun": {
+    "date": "2026-12-26",
+    "result": "Made twice that day: the same table."
+   },
+   "sha256": "a9a86c0905d17a50363e27e46e8b8a3763ec8d9ecef9e7cb139a506c3a0100fb"
+  },
+  "planted_area/results/h2/second_signals_images.csv": {
+   "note": "Names of whole pictures, each about 100 km wide.",
+   "command": "python planted_area/scripts/second_signals.py --out planted_area/results/h2/second_signals.csv",
+   "script": "planted_area/scripts/second_signals.py",
+   "inputs": [
+    "pc-sentinel2"
+   ],
+   "made": "2026-12-26",
+   "rerun": null,
+   "sha256": "c217ca7434faec58d2364bf2352aadcf048357fc1a07a199cdf445d0043102d4"
   }
  },
  "sources": {
@@ -1433,9 +1763,9 @@
   },
   "yale-kutum": {
    "name": "Yale Humanitarian Research Lab, Special Report: Fourteen Arson Attacks on Villages in North Darfur, 2-12 October 2024, 16 October 2024",
-   "url": "https://ysph.yale.edu/hrl/publications/reports/",
+   "url": "https://files-profile.medicine.yale.edu/documents/a1b264c5-985d-4987-a32b-74a8dab0c95b",
    "read": "2026-12-26",
-   "how": "the title, date and count were read in Yale's own list of reports. The report itself sits on another Yale site that could not be reached that day, so its table was not opened again; the project last read it on 23 December 2026"
+   "how": "the report was opened on Yale's site through a page reader. Title, date, 14 villages, 2 to 12 October 2024, and 9 of 14 with a VIIRS detection. All 14 positions and all 14 yes-or-no answers in Table 1 match our private file"
   },
   "noaa-viirs-fire": {
    "name": "NOAA's active fire product from the VIIRS sensor (Enterprise Active Fire v1r2), files on Amazon's cloud",
@@ -1487,9 +1817,9 @@
   },
   "esa-worldcover": {
    "name": "ESA WorldCover 2020 land cover map",
-   "url": "https://esa-worldcover.org/",
-   "read": "2026-12-16",
-   "how": "read by script; not reachable since"
+   "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/",
+   "read": "2026-12-26",
+   "how": "read by script from ESA's own open bucket on Amazon's cloud"
   },
   "persiann": {
    "name": "PERSIANN-CDR daily rainfall, NOAA",
@@ -1508,6 +1838,30 @@
    "url": "https://noaa-ghcn-pds.s3.amazonaws.com",
    "read": "2026-12-26",
    "how": "all 18 Mali stations with rain reports since 1998 read by script"
+  },
+  "chirps-v3": {
+   "name": "CHIRPS v3.0 monthly rainfall, Climate Hazards Center, UC Santa Barbara",
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/monthly/global/netcdf/by_year/",
+   "read": "2026-12-26",
+   "how": "28 yearly files, 1998 to 2025, read by script"
+  },
+  "chirps-v3-stations": {
+   "name": "CHIRPS v3.0 lists of the rain gauges used and of the public gauge readings, Climate Hazards Center, UC Santa Barbara",
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/diagnostics/",
+   "read": "2026-12-26",
+   "how": "224 monthly files, June to September of 1998 to 2025, read by script"
+  },
+  "noaa-gsod": {
+   "name": "Global Summary of the Day, NOAA",
+   "url": "https://noaa-gsod-pds.s3.amazonaws.com/",
+   "read": "2026-12-26",
+   "how": "every station file in Mali's number block, 1998 to 2025, read by script"
+  },
+  "google-sentinel2": {
+   "name": "Google's public list of ESA's original Sentinel-2 files",
+   "url": "https://storage.googleapis.com/gcp-public-data-sentinel-2/index.csv.gz",
+   "read": "2026-12-26",
+   "how": "the whole list (3.9 GB, sha256 d4706d3985ea5e9077ed524c131d6884953fd06efff2da7ba5b0012a2eba4148) read by script; it ends in August 2024"
   }
  }
 }

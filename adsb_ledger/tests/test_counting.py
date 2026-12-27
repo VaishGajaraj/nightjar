@@ -183,3 +183,22 @@ def test_day_record_fingerprints_each_day(tmp_path):
     assert (row["heard_slots"], row["unheard_slots"], row["squares"], row["archive_files"]) == (9, 3, 2, 2)
     assert row["cells_sha256"] == hashlib.sha256(text.encode()).hexdigest()
     assert row["gap_counts_sha256"] == "" and row["satellite_relayed_positions"] == 0
+
+
+def test_second_network_adds_cells_into_squares_and_shares_land():
+    import second_network as sn
+
+    lat, lon = sn.square_of([10.0, 9.9, -0.1, 90.0, 5.0], [20.0, 19.9, -0.1, 3.0, 180.0])
+    assert list(zip(lat.tolist(), lon.tolist())) == [(10, 20), (9, 19), (-1, -1), (89, 3), (5, -180)]
+
+    # Made-up squares and counts. AAA holds four squares of 100 km2; three sample days, so a
+    # square needs 24 sightings or 7,200 seconds.
+    squares = {(0, i): [("AAA", 100.0, 1.0)] for i in range(4)}
+    adsb = {"2025Q1": {(0, 0): (30, 0), (0, 1): (5, 40), (0, 2): (0, 3)}}
+    osky = {"2025Q1": {(0, 0): 7200.0, (0, 1): 7100.0, (0, 2): 90000.0, (0, 3): 60.0}}
+    row, = sn.compare(squares, {"AAA": 400.0}, adsb, osky, {"2025Q1": {(0, 0): 1.0}}, {"2025Q1": 3}, {"2025Q1": 90},
+                      {"AAA": "crisis"})
+    assert (row["flown_km2"], row["adsblol_enough_km2"], row["opensky_enough_km2"], row["either_enough_km2"]) == (300, 100, 200, 200)
+    assert (row["opensky_enough_1200_km2"], row["opensky_enough_4800_km2"]) == (300, 100)
+    assert row["opensky_enough_all_days_km2"] == 0
+    assert row["opensky_only_km2"] == 100  # OpenSky heard a plane where the first network saw none

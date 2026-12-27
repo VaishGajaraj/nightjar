@@ -110,6 +110,50 @@
      "agg": "sum",
      "divide_by": 1157048,
      "format": "pct"
+    },
+    {
+     "says": "3.5% of the second list outside Sudan, 2022",
+     "path": "gapwatch/ledger/conflict/second_list/world.csv",
+     "where": {
+      "method": "as planned",
+      "area": "World without Sudan",
+      "period": "2022"
+     },
+     "col": "middle",
+     "format": "pct1"
+    },
+    {
+     "says": "3.0% outside Sudan, 2023",
+     "path": "gapwatch/ledger/conflict/second_list/world.csv",
+     "where": {
+      "method": "as planned",
+      "area": "World without Sudan",
+      "period": "2023"
+     },
+     "col": "middle",
+     "format": "pct1"
+    },
+    {
+     "says": "2.5% outside Sudan, 2024",
+     "path": "gapwatch/ledger/conflict/second_list/world.csv",
+     "where": {
+      "method": "as planned",
+      "area": "World without Sudan",
+      "period": "2024"
+     },
+     "col": "middle",
+     "format": "pct1"
+    },
+    {
+     "says": "0.7% outside Sudan, 2025",
+     "path": "gapwatch/ledger/conflict/second_list/world.csv",
+     "where": {
+      "method": "as planned",
+      "area": "World without Sudan",
+      "period": "2025"
+     },
+     "col": "middle",
+     "format": "pct1"
     }
    ],
    "files": [
@@ -120,11 +164,14 @@
     "ucdp-ged-26-1",
     "ucdp-codebook-26-1",
     "pc-sentinel1",
-    "natural-earth"
+    "natural-earth",
+    "insecurity-insight",
+    "cod-ab-sdn"
    ],
    "second_check": {
     "independent": false,
-    "what": "No separate method. All 103,143 placed events, in every country, were counted again with new code and gave 1.2%, 2.3%, 5.7% and 3.9%. Both counts use Microsoft's copy of the archive and UCDP's list, so a mistake in either would be in both."
+    "file": "gapwatch/ledger/conflict/second_list/world.csv",
+    "what": "Not confirmed by a separate method. All 103,143 placed events were counted again with new code and gave 1.2%, 2.3%, 5.7% and 3.9%, but from the same list and the same archive. A second list, of incidents and not deaths, gives 3.5%, 3.0%, 2.5% and 0.7% outside Sudan for 2022 to 2025. We had said at most 3% would count as agreement, so 2022 failed. The rough step was using whole-country shares: with seven more countries split by state, which we did not plan, 2022 falls to 2.7%. With Sudan included, 4% to 11% of that list's incidents were dark each year, because it records more of Sudan."
    },
    "doubts": [
     "52% of the deaths UCDP recorded from 2021 to 2025 can't be checked, because it ties them only to a region, a country or a vague area. 79% of those are in Ethiopia and Ukraine. The share for all deaths is not known.",
@@ -242,6 +289,83 @@
      ],
      "col": "share",
      "format": "pct"
+    },
+    {
+     "says": "87% of the second list's incidents, 2024",
+     "path": "gapwatch/ledger/conflict/second_list/sudan.csv",
+     "where": {
+      "list": "Insecurity Insight",
+      "measure": "incidents",
+      "period": "2024"
+     },
+     "col": "middle",
+     "format": "pct"
+    },
+    {
+     "says": "71% in 2023",
+     "path": "gapwatch/ledger/conflict/second_list/sudan.csv",
+     "where": {
+      "list": "Insecurity Insight",
+      "measure": "incidents",
+      "period": "2023"
+     },
+     "col": "middle",
+     "format": "pct"
+    },
+    {
+     "says": "36% in 2025",
+     "path": "gapwatch/ledger/conflict/second_list/sudan.csv",
+     "where": {
+      "list": "Insecurity Insight",
+      "measure": "incidents",
+      "period": "2025"
+     },
+     "col": "middle",
+     "format": "pct"
+    },
+    {
+     "says": "42%, the lowest it could be in 2024",
+     "path": "gapwatch/ledger/conflict/second_list/sudan.csv",
+     "where": {
+      "list": "Insecurity Insight",
+      "measure": "incidents",
+      "period": "2024"
+     },
+     "col": "low",
+     "format": "pct"
+    },
+    {
+     "says": "97%, the highest it could be in 2024",
+     "path": "gapwatch/ledger/conflict/second_list/sudan.csv",
+     "where": {
+      "list": "Insecurity Insight",
+      "measure": "incidents",
+      "period": "2024"
+     },
+     "col": "high",
+     "format": "pct"
+    },
+    {
+     "says": "89% of the people the second list names as killed, 2024",
+     "path": "gapwatch/ledger/conflict/second_list/sudan.csv",
+     "where": {
+      "list": "Insecurity Insight",
+      "measure": "named groups killed",
+      "period": "2024"
+     },
+     "col": "middle",
+     "format": "pct"
+    },
+    {
+     "says": "91% of UCDP's events by the same method, 2024",
+     "path": "gapwatch/ledger/conflict/second_list/sudan.csv",
+     "where": {
+      "list": "UCDP, same method",
+      "measure": "events",
+      "period": "2024"
+     },
+     "col": "middle",
+     "format": "pct"
     }
    ],
    "files": [
@@ -252,23 +376,28 @@
     "ucdp-ged-26-1",
     "pc-sentinel1",
     "natural-earth",
-    "asf-sentinel1"
+    "asf-sentinel1",
+    "insecurity-insight",
+    "cod-ab-sdn",
+    "ohchr-sudan-2025"
    ],
    "second_check": {
-    "independent": false,
-    "what": "NASA's copy of the archive agrees that 82% of Sudan's land was dark in every quarter of 2024, but the deaths were not matched to NASA's copy. The match was done twice, with separate code, on Microsoft's copy.",
-    "file": "gapwatch/ledger/second_archive/crisis.csv"
+    "independent": true,
+    "file": "gapwatch/ledger/conflict/second_list/sudan.csv",
+    "what": "A second event list, from another publisher (Insecurity Insight: attacks on hospitals, schools, aid workers and camps). 87% of its 2024 incidents in Sudan were in the dark, against 91% of UCDP's events. It was 71% in 2023 and 36% in 2025, against 63% and 37%. We wrote the pass marks down before counting, and all four for Sudan were met. It tests where the violence was, not the number of deaths: it names only 441 people killed in 2024, 89% of them in the dark. It gives the state, not the exact place, so the true share for 2024 lies between 42% and 97%. The UN's own count of civilian deaths names Gezira, North Darfur and Khartoum as the worst-hit states, and at least 93% of each was dark. The radar side of both counts is Microsoft's copy. NASA's copy agrees that 82% of Sudan's land was dark in every quarter of 2024."
    },
    "doubts": [
     "The 90% is one year. Over the war's first two years it was 47%, because radar still covered West Darfur, where the deadliest months of 2023 were recorded. It must not be used for the whole war.",
     "One UCDP entry of 6,407 deaths in West Darfur makes most of the low 2023 figure. It runs from April to November 2023 and is counted at its start.",
     "It is 89%, not 90%, if three events near the border are counted as Sudan's, as UCDP does.",
     "12% of Sudan's recorded 2024 deaths have no usable place and are left out.",
-    "UCDP lists only what its sources reported, so killings nobody reported are missing."
+    "UCDP lists only what its sources reported, so killings nobody reported are missing.",
+    "No second list of all war deaths has been used. ACLED keeps one, but its user agreement says software may read its data only through its own sign-in service, so we did not count it.",
+    "Both lists read news reports, so some incidents will be on both. They are separate publishers, not separate witnesses."
    ],
    "verdict": "holds",
    "checked": "2026-12-26",
-   "how_checked": "Matched every placed Sudan event of 2021 to 2025 to every live radar image with new code, and ran the repository's own command again for Sudan; both gave the saved counts."
+   "how_checked": "Matched every placed Sudan event of 2021 to 2025 to every live radar image with new code, and ran the repository's own command again for Sudan; both gave the saved counts. Then tested with a second event list (gapwatch/scripts/second_list.py)."
   },
   {
    "id": "sudan-share-of-dark-deaths",
@@ -358,16 +487,31 @@
       0,
       0.01
      ]
+    },
+    {
+     "says": "72% of the second list's dark incidents, 2022 to 2024",
+     "path": "gapwatch/ledger/conflict/second_list/world.csv",
+     "where": {
+      "method": "as planned",
+      "area": "SDN",
+      "period": "2022 to 2024"
+     },
+     "col": "dark_incidents",
+     "divide_by": 1099.3,
+     "format": "pct"
     }
    ],
    "sources": [
     "ucdp-ged-26-1",
     "pc-sentinel1",
-    "natural-earth"
+    "natural-earth",
+    "insecurity-insight",
+    "cod-ab-sdn"
    ],
    "second_check": {
     "independent": false,
-    "what": "No separate method. The new count of every placed event also gives 85%. Both counts use Microsoft's copy of the archive and UCDP's list, so a mistake in either would be in both."
+    "file": "gapwatch/ledger/conflict/second_list/world.csv",
+    "what": "The 85% has no separate check. A second list, from another publisher, agrees with the weaker point that it was mostly Sudan: Sudan holds 72% of its dark incidents from 2022 to 2024. We had said at least half would count as agreement. That list counts incidents, not deaths."
    },
    "doubts": [
     "Sudan is the only large war with a big dark share, but not the only country with one: Argentina 85% (one gang in one city), the Central African Republic 26% and Chad 21% of their own placed deaths.",
@@ -475,7 +619,7 @@
    ],
    "verdict": "holds",
    "checked": "2026-12-26",
-   "how_checked": "Picked the events from UCDP's file and measured every wait again with new code against the live archive."
+   "how_checked": "Picked the events from UCDP's file and measured every wait again with new code against the live archive. The whole command was also run again for all four countries, and gave the same table."
   },
   {
    "id": "first-image-ukraine-and-photos",
@@ -563,11 +707,11 @@
    },
    "doubts": [
     "Cloud-free means 30% cloud or less over the whole picture. The place itself may still be under cloud.",
-    "Ukraine's wait for photos (6 days) was not measured again today."
+    "Ukraine's wait for photos (6 days) was run again with the first code only, not with the new code."
    ],
    "verdict": "holds",
    "checked": "2026-12-26",
-   "how_checked": "Measured the waits again with new code: 21,825 Ukraine events for radar and 1,422 Sudan events for photos."
+   "how_checked": "Measured the waits again with new code: 21,825 Ukraine events for radar and 1,422 Sudan events for photos. The whole command was also run again for all four countries, and gave the same table."
   },
   {
    "id": "seven-dark-spells",
@@ -833,6 +977,17 @@
      },
      "col": "share_with_none",
      "format": "pct"
+    },
+    {
+     "says": "9,788,663 of Sudan's city-dwellers in the dark in NASA's copy, average quarter of 2023",
+     "path": "gapwatch/ledger/people/second_archive.csv",
+     "where": {
+      "iso3": "SDN",
+      "year": 2023
+     },
+     "col": "asf_dark",
+     "agg": "sum",
+     "format": "int"
     }
    ],
    "sources": [
@@ -843,14 +998,14 @@
    ],
    "second_check": {
     "independent": true,
-    "what": "NASA's own copy also held nothing for Khartoum in 2023 and 2024, raw data included, when it was searched on 16 December 2026. That search was read by hand and not saved. What is saved from NASA's copy is the country share: 82% of Sudan had no image in every quarter of 2023.",
-    "file": "gapwatch/ledger/second_archive/crisis.csv"
+    "file": "gapwatch/ledger/people/second_archive.csv",
+    "what": "NASA keeps its own copy, and two saved tables from it fit. 82% of Sudan's land had no image in every quarter of 2023. And 9,788,663 of the 11,226,029 people in Sudan's listed cities were in the dark in an average quarter of 2023. Khartoum has 4,754,000 of them, so it must have been dark in at least three of the four quarters. That shows fewer than three passes, not zero. The zero in NASA's copy was read by hand on 16 December 2026 and not saved. We looked for it in the run logs and the file history and it is not there."
    },
    "doubts": [
-    "NASA's city counts have no saved file, and its archive can't be reached from here to repeat them.",
     "Images are counted, not passes. The 222 for Kyiv is one image a pass in those years.",
     "Khartoum was not unseen: free photos and paid satellites covered it.",
-    "West Darfur and the Red Sea coast kept their radar, so the whole war was not in the dark."
+    "West Darfur and the Red Sea coast kept their radar, so the whole war was not in the dark.",
+    "NASA's count for Khartoum alone has no saved file, and its archive can't be reached from here to repeat it. The saved tables cover 2023 by city-dwellers and 2024 by land only."
    ],
    "verdict": "corrected",
    "checked": "2026-12-26",
@@ -890,11 +1045,11 @@
    ],
    "second_check": {
     "independent": false,
-    "what": "NASA's copy gives a different day: 18 April 2025, read by hand on 16 December 2026 and not saved. It likely took in Sentinel-1C's first images later."
+    "what": "None. NASA's copy gave a different day, 18 April 2025, but that search was read by hand on 16 December 2026 and never saved. We looked in every run log, committed file and earlier version, and nothing holds it. So the 18 April date should not be used. The 6 April date rests on a saved count from Microsoft's copy."
    },
    "doubts": [
-    "The two copies disagree by 12 days. Both days are before or just after the war's second anniversary, 15 April 2025, so before the second anniversary is true in Microsoft's copy only.",
-    "ESA's own catalogue was not checked."
+    "One copy of the archive only. NASA's copy can't be reached from here, and ESA's own catalogue was not checked.",
+    "A date read by hand from NASA's copy was 12 days later, 18 April 2025. Before the war's second anniversary is true in Microsoft's copy only."
    ],
    "verdict": "holds",
    "checked": "2026-12-26",
@@ -929,6 +1084,28 @@
     {
      "says": "the siege was still going on in August 2025",
      "source": "siege-el-fasher"
+    },
+    {
+     "says": "82% of Sudan with no image in 2024 Q4 in Microsoft's copy",
+     "path": "gapwatch/ledger/ledger.csv",
+     "where": {
+      "iso3": "SDN",
+      "year": 2024,
+      "quarter": 4
+     },
+     "col": "share_with_none",
+     "format": "pct"
+    },
+    {
+     "says": "78% in NASA's copy",
+     "path": "gapwatch/ledger/second_archive/crisis.csv",
+     "where": {
+      "iso3": "SDN",
+      "year": 2024,
+      "quarter": 4
+     },
+     "col": "share_with_none",
+     "format": "pct"
     }
    ],
    "sources": [
@@ -938,10 +1115,11 @@
    ],
    "second_check": {
     "independent": false,
-    "what": "The two copies disagree. Microsoft's has no image of the city in 2024. The one image is known only from a search of NASA's copy on 16 December 2026 that was read by hand and not saved."
+    "file": "gapwatch/ledger/second_archive/crisis.csv",
+    "what": "The date has no saved record. It was read by hand from NASA's copy on 16 December 2026. We looked in every run log, committed file and earlier version, and nothing holds it. One saved table fits it: from October to December 2024, 78% of Sudan had no image in NASA's copy against 82% in Microsoft's. So NASA held at least one pass over part of Sudan that Microsoft lacks. The table does not say where or on which day."
    },
    "doubts": [
-    "This is the weakest link in the area: the image's date has no saved file and could not be checked again, because NASA's archive can't be reached from here.",
+    "We propose to take this claim out of public text until the search can be run again and saved. The image's date has no saved file, and NASA's archive can't be reached from here.",
     "The city sits near the edge of a strip of images, so the picture may not show all of it.",
     "An earlier version said the siege was seen once. It was seen again from 2 July 2025 on, before the city fell in October 2025."
    ],
@@ -1411,9 +1589,12 @@
    ],
    "made": "2026-12-19",
    "sha256": "71dc97b00eb81f87f08857c1c2a07b0deb1ead2ddc1f852336b86f41b9885051",
-   "rerun": null,
+   "rerun": {
+    "date": "2026-12-26",
+    "result": "Run again whole, with the pictures searched fresh. latency.csv came out the same, byte for byte."
+   },
    "private_inputs": "The event list, with places, stays on the machine that ran it. It is UCDP's public file.",
-   "note": "Not run again whole. The Sudan and Ukraine rows used on the site were counted again with other code: recount.csv."
+   "note": "The Sudan and Ukraine rows used on the site were also counted again with other code: recount.csv."
   },
   "gapwatch/ledger/latency/tests.json": {
    "command": "written by the same latency.py command",
@@ -1426,7 +1607,10 @@
    ],
    "made": "2026-12-19",
    "sha256": "2848a791d8567329084b285441caf95ef9bf2e92c896b0ea129a2f13351104e1",
-   "rerun": null,
+   "rerun": {
+    "date": "2026-12-26",
+    "result": "Run again whole, with the pictures searched fresh. Every number came out the same. Only the time of the run differs."
+   },
    "private_inputs": "The event list, with places, stays on the machine that ran it. It is UCDP's public file.",
    "note": "Holds the tests written down in advance, with the one that failed."
   },
@@ -1492,6 +1676,60 @@
    "sha256": "1248bc6f191bd1407f6b7adb9bb2d403bd4712557ad80150b3c65febc5373fb0",
    "rerun": null,
    "note": "The 2016 table it reads was never saved, so only the averages are here. Sudan's 2016 quarters were counted again with other code."
+  },
+  "gapwatch/ledger/conflict/second_list/sudan.csv": {
+   "command": "python gapwatch/scripts/second_list.py count --cache local/second_list --states sdn_admin1.geojson --ucdp GEDEvent_v26_1.csv --out gapwatch/ledger/conflict/second_list (after its fetch, radar and more steps)",
+   "script": [
+    "gapwatch/scripts/second_list.py",
+    "tools/recount.py"
+   ],
+   "inputs": [
+    "insecurity-insight",
+    "cod-ab-sdn",
+    "ucdp-ged-26-1",
+    "pc-sentinel1"
+   ],
+   "made": "2026-12-26",
+   "sha256": "de2f8610d17903ea00e8a68b9f66b8cc2cb5f0109a815308958fc3ef59dc177b",
+   "rerun": null,
+   "private_inputs": "The incident files and the counts by state stay out of git. Both are public files.",
+   "note": "Shares the archive reader and geometry of tools/recount.py, and no code with gapwatch. The publisher updates its files each week, so a later run can differ a little. Licence CC BY-SA."
+  },
+  "gapwatch/ledger/conflict/second_list/world.csv": {
+   "command": "written by the same second_list.py count command",
+   "script": [
+    "gapwatch/scripts/second_list.py",
+    "tools/recount.py"
+   ],
+   "inputs": [
+    "insecurity-insight",
+    "cod-ab-sdn",
+    "natural-earth",
+    "pc-sentinel1",
+    "gapwatch/ledger/world/ledger.csv",
+    "gapwatch/ledger/ledger.csv"
+   ],
+   "made": "2026-12-26",
+   "sha256": "659651cf15e4ceb0452ccb14918246bd65dc075dec86ac1303a61eafdd919d5d",
+   "rerun": null,
+   "private_inputs": "The incident files and the counts by state stay out of git. Both are public files.",
+   "note": "The rows marked 'seven more countries by state' were added after seeing the planned result. Licence CC BY-SA."
+  },
+  "gapwatch/ledger/people/second_archive.csv": {
+   "command": "GitHub workflow gapwatch.yml, job people (gapwatch exposure --archive asf over Natural Earth's towns), joined with gapwatch/ledger/people/countries.csv (no script was kept for the join)",
+   "script": "gapwatch/scripts/city_quarters.py",
+   "inputs": [
+    "asf-sentinel1",
+    "natural-earth",
+    "gapwatch/ledger/people/countries.csv"
+   ],
+   "made": "2026-12-16",
+   "sha256": "d9a8c6db645033a72ccfc0689ea5813a22b3df005f1200e40bbcad4f1426f41d",
+   "rerun": {
+    "date": "2026-12-26",
+    "result": "Only Sudan's rows were checked. The logs of runs 49869443987 and 49919878997 on GitHub still show them for 2021 to 2023: 39,154,652 of 44,904,116 city-dweller-quarters dark in 2023, which is the 9,788,663 a quarter saved here."
+   },
+   "note": "NASA's archive can't be reached from here to run it again."
   }
  },
  "sources": {
@@ -1578,6 +1816,24 @@
    "url": "https://forum.dataspace.copernicus.eu/t/missing-sentinel-1-iw-monthly-mosaic-coverage-2022-2025/4688",
    "read": "2026-12-26",
    "how": "thread opened; it does not name Sudan or count anything"
+  },
+  "insecurity-insight": {
+   "name": "Insecurity Insight incident data: health care, education, aid workers, camps, explosive weapons",
+   "url": "https://data.humdata.org/organization/insecurity-insight",
+   "read": "2026-12-26",
+   "how": "the five worldwide incident files, downloaded from HDX; licence CC BY-SA; exact places are hidden by the publisher, the state is given"
+  },
+  "cod-ab-sdn": {
+   "name": "Sudan's state outlines, UN OCHA",
+   "url": "https://data.humdata.org/dataset/cod-ab-sdn",
+   "read": "2026-12-26",
+   "how": "file sdn_admin1.geojson, downloaded from HDX; licence CC BY-IGO"
+  },
+  "ohchr-sudan-2025": {
+   "name": "UN Human Rights Office, Situation of human rights in the Sudan, A/HRC/58/29",
+   "url": "https://documents.un.org/doc/undoc/gen/g25/001/95/pdf/g2500195.pdf",
+   "read": "2026-12-26",
+   "how": "paragraph 7: 3,933 civilians killed from 16 December 2023 to 15 November 2024, and the states most affected"
   }
  }
 }
