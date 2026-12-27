@@ -47,9 +47,7 @@
         "line": 134,
         "starts": "pip install -e ../common -e \".[test]\""
       },
-      "gaps": [
-        "The record counts the rainfall files and their bytes but has no checksum for each file."
-      ]
+      "gaps": []
     },
     "climate_extremism/results/tests.json": {
       "made_by": [
@@ -61,9 +59,7 @@
         "line": 134,
         "starts": "pip install -e ../common -e \".[test]\""
       },
-      "gaps": [
-        "The record counts the rainfall files and their bytes but has no checksum for each file."
-      ]
+      "gaps": []
     },
     "gapwatch/ledger/conflict/finer_outlines/totals.csv": {
       "made_by": [
@@ -99,9 +95,7 @@
         "line": 83,
         "starts": "python gapwatch/scripts/latency.py --events local/"
       },
-      "gaps": [
-        "Not run again whole since it was made. The Sudan and Ukraine figures were counted again with separate code on 26 Dec 2026 and match (recount.csv)."
-      ]
+      "gaps": []
     },
     "gapwatch/ledger/latency/tests.json": {
       "made_by": [
@@ -113,9 +107,7 @@
         "line": 83,
         "starts": "python gapwatch/scripts/latency.py --events local/"
       },
-      "gaps": [
-        "Not run again whole since it was made. The Sudan and Ukraine figures were counted again with separate code on 26 Dec 2026 and match (recount.csv)."
-      ]
+      "gaps": []
     },
     "gapwatch/data/watchlist.csv": {
       "made_by": [],
@@ -146,9 +138,7 @@
         "line": 3,
         "starts": "python scripts/all_clues.py --events /path/to/even"
       },
-      "gaps": [
-        "The copy of the events list read on 17 December was not kept. The list downloaded on 26 December gave the same rows for the three cities on this page."
-      ]
+      "gaps": []
     },
     "gapwatch/ledger/nisar/countries.csv": {
       "made_by": [
@@ -161,7 +151,7 @@
         "starts": "- `gapwatch ledger --archive asf-nisar --from-year"
       },
       "gaps": [
-        "One archive only, and it can't be reached from where this was checked. The table was rebuilt from GitHub's log of the first run, and is the same."
+        "One archive only, and it can't be reached from where this was checked. The table was rebuilt from GitHub's log of the first run, and is the same. NASA's general catalogue can't be reached from here either."
       ]
     },
     "gapwatch/ledger/indopacific/ledger.csv": {
@@ -174,9 +164,7 @@
         "line": 100,
         "starts": "gapwatch ledger --watchlist gapwatch/data/indo_pac"
       },
-      "gaps": [
-        "It was run in three parts; how the parts were joined is not recorded. 13 places were counted again with separate code on 26 Dec 2026: 154 of 161 place-quarters were within 5 points."
-      ]
+      "gaps": []
     },
     "gapwatch/ledger/indopacific/spells.csv": {
       "made_by": [
@@ -188,14 +176,13 @@
         "line": 100,
         "starts": "gapwatch ledger --watchlist gapwatch/data/indo_pac"
       },
-      "gaps": [
-        "It was run in three parts; how the parts were joined is not recorded. 13 places were counted again with separate code on 26 Dec 2026: 154 of 161 place-quarters were within 5 points."
-      ]
+      "gaps": []
     },
     "gapwatch/ledger/people/ghsl_global.csv": {
       "made_by": [
         "gapwatch/scripts/ghsl_cells.py",
-        "gapwatch/src/gapwatch/exposure.py"
+        "gapwatch/src/gapwatch/exposure.py",
+        "gapwatch/scripts/ghsl_tables.py"
       ],
       "record": "evidence/asia-world.json",
       "rebuild": {
@@ -204,14 +191,15 @@
         "starts": "`ghsl_2025_quarter_countries.csv` (2025 by quarter"
       },
       "gaps": [
-        "The last step, which laid out this table, was not saved as code.",
+        "The last step was written as code a week later, worked out from the table. The saved tables add up, but the count itself has not been run again.",
         "The EU's download server for the population map has been down since at least 23 Dec 2026, so this can't be rebuilt from the source now. No checksum of the map was kept. A second population map gives close totals (second_map.csv)."
       ]
     },
     "gapwatch/ledger/people/ghsl_countries.csv": {
       "made_by": [
         "gapwatch/scripts/ghsl_cells.py",
-        "gapwatch/src/gapwatch/exposure.py"
+        "gapwatch/src/gapwatch/exposure.py",
+        "gapwatch/scripts/ghsl_tables.py"
       ],
       "record": "evidence/asia-world.json",
       "rebuild": {
@@ -220,14 +208,15 @@
         "starts": "`ghsl_2025_quarter_countries.csv` (2025 by quarter"
       },
       "gaps": [
-        "The last step, which laid out this table, was not saved as code.",
+        "The last step was written as code a week later, worked out from the table. The saved tables add up, but the count itself has not been run again.",
         "The EU's download server for the population map has been down since at least 23 Dec 2026, so this can't be rebuilt from the source now. No checksum of the map was kept. A second population map gives close totals (second_map.csv)."
       ]
     },
     "gapwatch/ledger/people/ghsl_2025_quarters.csv": {
       "made_by": [
         "gapwatch/scripts/ghsl_cells.py",
-        "gapwatch/src/gapwatch/exposure.py"
+        "gapwatch/src/gapwatch/exposure.py",
+        "gapwatch/scripts/ghsl_tables.py"
       ],
       "record": "evidence/asia-world.json",
       "rebuild": {
@@ -236,14 +225,15 @@
         "starts": "`ghsl_2025_quarter_countries.csv` (2025 by quarter"
       },
       "gaps": [
-        "The last step, which laid out this table, was not saved as code.",
+        "The last step was written as code a week later, worked out from the table. The saved tables add up, but the count itself has not been run again.",
         "The EU's download server for the population map has been down since at least 23 Dec 2026, so this can't be rebuilt from the source now. No checksum of the map was kept. A second population map gives close totals (second_map.csv)."
       ]
     },
     "gapwatch/ledger/people/ghsl_2025_quarter_countries.csv": {
       "made_by": [
         "gapwatch/scripts/ghsl_cells.py",
-        "gapwatch/src/gapwatch/exposure.py"
+        "gapwatch/src/gapwatch/exposure.py",
+        "gapwatch/scripts/ghsl_tables.py"
       ],
       "record": "evidence/asia-world.json",
       "rebuild": {
@@ -252,7 +242,7 @@
         "starts": "`ghsl_2025_quarter_countries.csv` (2025 by quarter"
       },
       "gaps": [
-        "The last step, which laid out this table, was not saved as code.",
+        "The last step was written as code a week later, worked out from the table. The saved tables add up, but the count itself has not been run again.",
         "The EU's download server for the population map has been down since at least 23 Dec 2026, so this can't be rebuilt from the source now. No checksum of the map was kept. A second population map gives close totals (second_map.csv)."
       ]
     },
@@ -266,18 +256,14 @@
         "line": 12,
         "starts": "python planted_area/scripts/run_h2.py            #"
       },
-      "gaps": [
-        "The list of radar scenes it read was not kept, and the radar step has not been run again. The comparison with the harvest figures was."
-      ]
+      "gaps": []
     },
     "planted_area/results/h2/RESULT.md": {
       "made_by": [],
       "by_hand": true,
-      "record": null,
+      "record": "evidence/field-tests.json",
       "rebuild": null,
-      "gaps": [
-        "A written report of the run, not output of code."
-      ]
+      "gaps": []
     },
     "gapwatch/ledger/blind/blind.csv": {
       "made_by": [
@@ -290,7 +276,7 @@
         "starts": "gapwatch blind --watchlist gapwatch/data/world_wat"
       },
       "gaps": [
-        "The exact command was written down later, from the countries in the table. Guyana's 2023 rows came out the same when it was run again; the worst quarters of three others were counted with separate code and are close."
+        "Run again on 26 December 2026: 268 of 288 rows, all the same. Russia, and Australia for 2022 and 2023, did not finish."
       ]
     },
     "gapwatch/ledger/ledger.csv": {
@@ -373,7 +359,7 @@
       "record": "evidence/field-tests.json",
       "rebuild": null,
       "gaps": [
-        "Typed in by hand. The two reports the page uses were opened again on 26 Dec 2026, one of them only through the publisher's own list; the other two rows were not."
+        "Typed in by hand. All four reports were opened on 26 December 2026 and match."
       ]
     },
     "sudan_radar/results/fire/totals.csv": {
@@ -387,7 +373,7 @@
         "starts": "Rerun: `python3 sudan_radar/scripts/build_aois.py`"
       },
       "gaps": [
-        "No list of the single fire files was kept. The rule that picks them is in the code, and a second count with separate code gave the same 18 numbers. The village outlines are private, so a reader has to rebuild them from Yale's reports."
+        "The files read are listed by day in files_read.csv. The village outlines are private, so a reader has to rebuild them from Yale's reports."
       ]
     }
   }

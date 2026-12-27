@@ -15,6 +15,9 @@ write them where a site page or a check can read them:
                          geolocation file needed, so no count of clear or cloudy looks)
   fire_check.py totals   count flagged places from those pixels and write counts per area
                          and kind of place to --write (no ids, no names, no positions)
+  fire_check.py files    write one line per satellite and day to --write: how many of NOAA's
+                         files covered the area, and a checksum of their sorted names, so a
+                         rerun can be compared with this one
 
 Any monitor can run it on its own confirmed burnings: pass --events (one or more CSVs in
 the events schema, each a reported group) and --aois (footprints keyed by event_id,
@@ -28,6 +31,7 @@ from __future__ import annotations
 
 import csv
 import functools
+import hashlib
 import io
 import json
 import math
@@ -469,6 +473,7 @@ def fires(event_files=None, aois_path=None, threads: int = 24):
                     saved[(sat, d.isoformat())] = {
                         "sat": sat, "day": d.isoformat(), "read": len(got),
                         "minutes": [m for _, m, f, _ in got if f is not None],
+                        "files": sorted(n for n, _, f, _ in got if f is not None),
                         "fires": [[n, *p] for n, _, f, _ in got for p in (f or [])],
                         "failed": [f"{n}: {e}" for n, _, _, e in got if e]}
                     path.write_text("".join(json.dumps(r) + "\n" for r in saved.values()))
@@ -489,6 +494,28 @@ def flagged_places(ds: list[dict], days: list[dict], radius_km: float, min_class
             for r in days if d["start"].isoformat() <= r["day"] <= d["end"].isoformat()
             for _, lat, lon, cls in r["fires"])
     return out
+
+
+def file_rows(days: list[dict]) -> list[dict]:
+    """One row per satellite and day: files over the area and the SHA-256 of
+    their sorted names, one name to a line."""
+    return [{"satellite": r["sat"], "day": r["day"], "files_over_area": len(r["files"]),
+             "names_sha256": hashlib.sha256("".join(f"{n}\n" for n in sorted(r["files"])).encode()).hexdigest()}
+            for r in sorted(days, key=lambda r: (r["sat"], r["day"]))]
+
+
+def files(write=None):
+    days = [json.loads(line) for line in (LOCAL / "fires.jsonl").read_text().splitlines()]
+    if any("files" not in r for r in days):
+        raise SystemExit("fires.jsonl was made before file names were kept; run 'fires' into a new folder")
+    rows = file_rows(days)
+    print(f"{len(rows)} satellite-days, {sum(r['files_over_area'] for r in rows)} files over the area")
+    if write:
+        Path(write).mkdir(parents=True, exist_ok=True)
+        with open(Path(write) / "files_read.csv", "w", newline="", encoding="utf-8") as handle:
+            out = csv.DictWriter(handle, fieldnames=list(rows[0]), lineterminator="\n")
+            out.writeheader()
+            out.writerows(rows)
 
 
 KINDS = {"site": "burned", "shift": "shifted 5 km", "placebo": "same weeks a year later"}
@@ -590,7 +617,7 @@ def main(argv=None):
     import argparse
     global LOCAL, RADIUS_KM, SHIFT_KM
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("step", choices=["scan", "summary", "fires", "totals"])
+    ap.add_argument("step", choices=["scan", "summary", "fires", "totals", "files"])
     ap.add_argument("--events", nargs="+", help="events CSVs (default: the two Yale HRL sets)")
     ap.add_argument("--aois", help="footprints GeoJSON under a local/ folder (default: local/aois.geojson)")
     ap.add_argument("--out", help="output folder under a local/ folder (default: local/fire)")
@@ -599,7 +626,7 @@ def main(argv=None):
     ap.add_argument("--processes", type=int, default=12)
     ap.add_argument("--source-thermal", help="CSV (event_id, thermal) of the source's own fire check per site, "
                                              "under a local/ folder; adds the independence table to the summary")
-    ap.add_argument("--write", help="folder for the totals CSVs of step 'totals', e.g. sudan_radar/results/fire")
+    ap.add_argument("--write", help="folder for the CSVs of steps 'totals' and 'files', e.g. sudan_radar/results/fire")
     a = ap.parse_args(argv)
     if a.out:
         out = Path(a.out)
@@ -611,6 +638,8 @@ def main(argv=None):
         scan(a.events, a.aois, a.processes)
     elif a.step == "fires":
         fires(a.events, a.aois)
+    elif a.step == "files":
+        files(a.write)
     elif a.step == "totals":
         totals(a.events, a.aois, a.source_thermal, a.write)
     else:

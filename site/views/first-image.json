@@ -12,7 +12,7 @@
     "scope": "for this archive and these events",
     "from": "gapwatch/ledger/latency/README.md"
   },
-  "checked": "2026-12-26T22:45Z",
+  "checked": "2026-12-27T00:33Z",
   "caveats": [
     "One test written down in advance failed. Even before the 2022 gap, Sudan waited 6 days for a radar picture and Ukraine 1.",
     "Only reported events are counted. Places nobody reported from have no events, so the real gap is probably bigger.",

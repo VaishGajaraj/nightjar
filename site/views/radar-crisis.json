@@ -11,7 +11,7 @@
     "scope": "in two archives",
     "from": "gapwatch/ledger/README.md"
   },
-  "checked": "2026-12-26T22:45Z",
+  "checked": "2026-12-27T00:33Z",
   "caveats": [
     "Dark means fewer than three passes in a quarter over a 0.25 degree map square. It does not mean nothing happened there, and it says nothing about paid commercial satellites.",
     "Results are by country only. No locations are stored.",

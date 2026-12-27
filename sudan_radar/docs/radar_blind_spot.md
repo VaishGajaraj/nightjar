@@ -84,6 +84,20 @@ ASF also lists some non-standard products over El Fasher in 2022 to 2024 (one SL
 or pieces of other images)); none adds a separate pass. Counts were taken on 16 December
 2026.
 
+**None of the counts in this table were saved.** On 26 December 2026 we looked in every run log,
+committed file and earlier version and found no record of them. NASA's archive can't be reached from
+here to repeat them. So don't use these two dates: 18 April 2025 for Khartoum and 5 October 2024 for
+El Fasher. Two saved tables from NASA's copy do help:
+
+- **Khartoum was dark in NASA's copy in at least three of the four quarters of 2023.** [confirmed]
+  In that copy 9.8 million of the 11.2 million people in Sudan's listed cities were in the dark in an
+  average quarter (`../../gapwatch/ledger/people/second_archive.csv`). Khartoum holds 4.75 million
+  of them, too many to have been seen more than once. Dark means fewer than three passes, not zero.
+- **NASA's copy holds at least one pass over Sudan in late 2024 that Microsoft's lacks.** [confirmed]
+  From October to December, 78% of Sudan had no image in NASA's copy and 82% in Microsoft's
+  (`../../gapwatch/ledger/second_archive/crisis.csv`, `../../gapwatch/ledger/ledger.csv`). That fits
+  the El Fasher image, but the tables don't say where the pass was.
+
 ## Was Sudan singled out? Other conflict areas, same years
 
 The same count (Planetary Computer, 0.25 degree cells, distinct passes) over a box
