@@ -6,7 +6,7 @@
   "title": "Five Pacific island states got almost no free radar pictures",
   "question": "Which Pacific islands, US territories and US allies did Europe's free radar satellite picture fewer than three times in three months?",
   "finding": {
-    "text": "Five Pacific states got no free radar pictures in almost any quarter since 2019: the Marshall Islands, Tuvalu, Nauru, Niue and the Cook Islands. When Sentinel-1B failed, Guam, the Northern Mariana Islands and Micronesia lost what they had: Guam went from 75% dark in 2019 to 2021 to 100% in 2022 to 2024, and Micronesia from 33% to 100%. The averages for two US treaty allies stayed low in 2022 to 2024: Japan 1%, South Korea 7%.",
+    "text": "Five Pacific states got no free radar pictures in almost any quarter since 2019: the Marshall Islands, Tuvalu, Nauru, Niue and the Cook Islands. When Sentinel-1B failed, Guam, the Northern Mariana Islands and Micronesia lost what they had: Guam went from 75% dark in 2019 to 2021 to 100% in 2022 to 2024, and Micronesia from 33% to 100%. The averages for two US treaty allies stayed low in 2022 to 2024 (Japan 1%, South Korea 7%), but they hide gaps: Naha, the main city of Okinawa, got 5 passes in those three years against 27 in 2021, and South Korea was 31% dark at the end of 2023.",
     "short": "Five Pacific states got almost no free radar pictures since 2019, and from 2022 to 2024 all of Guam and Micronesia got fewer than three pictures every three months.",
     "label": "confirmed",
     "scope": "for this archive",
@@ -14,7 +14,7 @@
   },
   "checked": "2026-12-27T00:33Z",
   "notices": [
-    {"kind": "corrected", "date": "2026-12-26", "from": "gapwatch/ledger/indopacific/README.md", "text": "This page said US territories and Compact states went dark when Sentinel-1B failed. Not all of them did: American Samoa did not change and Palau improved."}
+    {"kind": "corrected", "date": "2026-12-26", "from": "gapwatch/ledger/indopacific/README.md", "text": "This page said US territories and Compact states went dark when Sentinel-1B failed. Not all of them did: American Samoa did not change and Palau improved."}, {"kind": "corrected", "date": "2026-12-27", "from": "gapwatch/ledger/indopacific/README.md", "text": "The finding gave low averages for Japan and South Korea without saying what they hide. It now names Okinawa and the quarter when South Korea was 31% dark."}
   ],
   "caveats": [
     "Shares on the chart and in the figures are weighted by how much land each map square holds. The table of dark spells counts each square equally, as the ledger does.",

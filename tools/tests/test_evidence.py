@@ -113,6 +113,13 @@ def test_a_missing_link_is_refused(repo, field, value, words):
     broken(repo, words)
 
 
+def test_a_confirmed_page_may_not_rest_on_a_weak_record(repo):
+    path, data, claim = area(repo, "allies-low-average")
+    claim["verdict"] = "weak"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    broken(repo, "page:pacific-allies: says confirmed, but allies-low-average is marked weak")
+
+
 def test_a_withdrawn_claim_may_not_still_be_made(repo):
     path, data, claim = area(repo, "world-land-dark")
     claim["verdict"] = "withdrawn"

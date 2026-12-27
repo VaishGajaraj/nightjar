@@ -78,7 +78,7 @@ There are 82 claims here. 34 of them rest on one method only, and each says so.
 | [Rio de Janeiro got no free radar picture from 14 April 2022 to 10 October 2024, two and a half years.](#rio-de-janeiro-got-no-free-radar-picture-from-14-april-2022-to-10-october-2024-two-and-a-half-years) | Corrected | yes |
 | [Five Pacific states, the Marshall Islands, Tuvalu, Nauru, Niue and the Cook Islands, got no free radar pictures in almost any quarter since 2019.](#five-pacific-states-the-marshall-islands-tuvalu-nauru-niue-and-the-cook-islands-got-no-free-radar-pictures-in-almost-any-quarter-since-2019) | Holds | yes |
 | [Guam went from 75% dark in 2019 to 2021 to 100% in 2022 to 2024, Micronesia from 33% to 100%, and the Northern Mariana Islands from 9% to 69%.](#guam-went-from-75-dark-in-2019-to-2021-to-100-in-2022-to-2024-micronesia-from-33-to-100-and-the-northern-mariana-islands-from-9-to-69) | Corrected | yes |
-| [In 2022 to 2024 an average of 1% of Japan and 7% of South Korea got fewer than three free radar passes a quarter.](#in-2022-to-2024-an-average-of-1-of-japan-and-7-of-south-korea-got-fewer-than-three-free-radar-passes-a-quarter) | Weak: read the doubts | yes |
+| [In 2022 to 2024 an average of 1% of Japan and 7% of South Korea got fewer than three free radar passes a quarter. The averages hide Okinawa, where the main city got 5 passes in those three years, and one quarter when South Korea was 31% dark.](#in-2022-to-2024-an-average-of-1-of-japan-and-7-of-south-korea-got-fewer-than-three-free-radar-passes-a-quarter-the-averages-hide-okinawa-where-the-main-city-got-5-passes-in-those-three-years-and-one-quarter-when-south-korea-was-31-dark) | Corrected | yes |
 | [When Sentinel-1B failed, the waters around the Solomon Islands lost the most, from 54% dark to 99%. Around Guam it went from 73% to 90%.](#when-sentinel-1b-failed-the-waters-around-the-solomon-islands-lost-the-most-from-54-dark-to-99-around-guam-it-went-from-73-to-90) | Holds | yes |
 | [At their worst quarter from 2022 to 2024, 56% of Guyana, 42% of Venezuela, 33% of Angola and 28% of Colombia got fewer than three free radar passes and fewer than three days with a clear Sentinel-2 photo. Counting free Landsat photos too, the worst quarters are 53%, 21%, 11% and 16%. Sudan, Chad and Libya lost radar over about half or more of their land but kept clear photos.](#at-their-worst-quarter-from-2022-to-2024-56-of-guyana-42-of-venezuela-33-of-angola-and-28-of-colombia-got-fewer-than-three-free-radar-passes-and-fewer-than-three-days-with-a-clear-sentinel-2-photo-counting-free-landsat-photos-too-the-worst-quarters-are-53-21-11-and-16-sudan-chad-and-libya-lost-radar-over-about-half-or-more-of-their-land-but-kept-clear-photos) | Corrected | yes |
 | [From July to September 2026, NISAR looked at almost all the land of all 36 crisis countries. No country had more than 0.2% of its land below three looks.](#from-july-to-september-2026-nisar-looked-at-almost-all-the-land-of-all-36-crisis-countries-no-country-had-more-than-02-of-its-land-below-three-looks) | Holds | no |
@@ -1359,9 +1359,9 @@ There are 82 claims here. 34 of them rest on one method only, and each says so.
 - **Still uncertain:** It is not true of every US territory or Compact state. American Samoa did not change. Palau got better.
 - **Still uncertain:** Counted with fine outlines and random points, Micronesia was 40% dark before, not 33%.
 
-### In 2022 to 2024 an average of 1% of Japan and 7% of South Korea got fewer than three free radar passes a quarter.
+### In 2022 to 2024 an average of 1% of Japan and 7% of South Korea got fewer than three free radar passes a quarter. The averages hide Okinawa, where the main city got 5 passes in those three years, and one quarter when South Korea was 31% dark.
 
-**Weak: read the doubts.** Checked 2026-12-26: Counted Japan and South Korea again live in seven quarters: within 2 points. Counted Naha, Tokyo and Seoul pass by pass.
+**Corrected.** Checked 2026-12-27: Counted Japan and South Korea again live in seven quarters: within 2 points. Counted Naha, Tokyo and Seoul pass by pass.
 
 - **Where we say it:** [pacific-allies](../site/views/pacific-allies.json) page, [gapwatch/ledger/indopacific/README.md](../gapwatch/ledger/indopacific/README.md)
 - **1%:** [`gapwatch/ledger/indopacific/ledger.csv`](../gapwatch/ledger/indopacific/ledger.csv), mean of `area_share_below_minimum` where iso3 JPN, year 2022 or 2023 or 2024
@@ -1378,9 +1378,8 @@ There are 82 claims here. 34 of them rest on one method only, and each says so.
 - **Source:** [Natural Earth country outlines, release v5.1.2](https://www.naturalearthdata.com/), read 2026-12-26 (downloaded from the project's own GitHub copy. All four files are byte for byte the ones in release v5.1.2; the code now asks for that release and checks each file's fingerprint)
 - **Source:** [Natural Earth populated places](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/), read 2026-12-23 (downloaded from the project's own GitHub copy)
 - **Second, separate check:** yes. In NASA's copy, with coarser outlines, the averages are 0.1% for Japan and 3.4% for South Korea, against 0.1% and 5.0% in Microsoft's copy with the same outlines.
-- **Still uncertain:** The average hides Okinawa. Naha, its main city, got 5 passes in three years, against 27 in 2021. Both archives agree.
-- **Still uncertain:** South Korea was 31% dark in the last quarter of 2023, so "barely changed" is generous.
-- **Still uncertain:** Japan is an island country, so "on the mainland" is the wrong word for it.
+- **Still uncertain:** Until 27 December 2026 this said the gap "barely touched" the allies. The numbers were right and the words were not, so the hidden gaps are now in the finding itself.
+- **Still uncertain:** The Tokyo, Seoul and South Korea counts come from one archive.
 
 ### When Sentinel-1B failed, the waters around the Solomon Islands lost the most, from 54% dark to 99%. Around Guam it went from 73% to 90%.
 
