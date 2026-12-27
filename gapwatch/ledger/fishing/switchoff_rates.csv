@@ -1,0 +1,28 @@
+gear,flag,tracked_hours,switch_offs,boats_with_one,per_1000_hours
+longline,CHN,3655037,2331,273,0.64
+longline,COK,99609,28,8,0.28
+longline,FJI,418632,220,30,0.53
+longline,FSM,196649,161,9,0.82
+longline,JPN,972794,176,37,0.18
+longline,KOR,1422420,372,64,0.26
+longline,MHL,35945,7,2,0.19
+longline,NCL,55643,3,2,0.05
+longline,TWN,4095732,1807,333,0.44
+longline,UNKNOWN,125921,97,25,0.77
+longline,UNKNOWN-PLW,56908,0,0,0.0
+longline,USA,657844,413,94,0.63
+longline,VUT,372945,222,35,0.6
+longline,all,12308182,5893,922,0.48
+purse seine,CHN,187555,479,15,2.55
+purse seine,FSM,270930,252,18,0.93
+purse seine,JPN,383225,36,17,0.09
+purse seine,KIR,103641,105,11,1.01
+purse seine,KOR,132385,748,28,5.65
+purse seine,MHL,111586,207,11,1.86
+purse seine,NRU,34051,13,6,0.38
+purse seine,PHL,91905,420,23,4.57
+purse seine,PNG,261467,264,24,1.01
+purse seine,SLB,22949,158,5,6.88
+purse seine,TWN,350286,631,23,1.8
+purse seine,USA,269727,271,28,1.0
+purse seine,all,2265500,3686,222,1.63

@@ -79,11 +79,13 @@ def search(source: Source, bbox, start: date, end: date, *, transport=default_tr
         pages += 1
         for feature in page.get("features", []):
             props = feature.get("properties", {})
-            day = (props.get("datetime") or props.get("start_datetime") or "")[:10]
+            taken = props.get("datetime") or props.get("start_datetime") or ""
+            day = taken[:10]
             platform = str(props.get("platform", "")).lower()
             track = props.get("sat:relative_orbit")
             items.append({
                 "day": day,
+                "time": taken,
                 "pass": (day, platform, track) if source.kind == "radar" else (day, platform),
                 "platform": platform,
                 "geometry": feature["geometry"],

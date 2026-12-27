@@ -1,0 +1,478 @@
+{
+ "claims": [
+  {
+   "id": "tuna-net-boats-quiet",
+   "claim": "In 2018 the public could follow 69 days at sea for every hundred fishing days that the Pacific tuna belt's net boats reported. By 2024 it was 18.",
+   "sensitive": true,
+   "said_in": [
+    {
+     "file": "gapwatch/ledger/fishing/README.md",
+     "words": "In 2018 the public could follow 69 days at sea for every hundred fishing days that the fleets reported. By 2024 it was 18."
+    }
+   ],
+   "figures": [
+    {
+     "says": "69",
+     "path": "gapwatch/ledger/fishing/trackers.csv",
+     "where": {
+      "year": "2018",
+      "longitudes": "all"
+     },
+     "col": "tracked_per_100_reported",
+     "agg": "first",
+     "format": "int"
+    },
+    {
+     "says": "18",
+     "path": "gapwatch/ledger/fishing/trackers.csv",
+     "where": {
+      "year": "2024",
+      "longitudes": "all"
+     },
+     "col": "tracked_per_100_reported",
+     "agg": "first",
+     "format": "int"
+    },
+    {
+     "says": "-60.0%",
+     "path": "gapwatch/ledger/fishing/same_boats.csv",
+     "where": {
+      "gear": "purse seine",
+      "flag": "all"
+     },
+     "col": "change",
+     "agg": "first",
+     "format": "pct",
+     "note": "The middle one of the net boats heard in both 2018 and 2024: its change in tracked hours"
+    },
+    {
+     "says": "-5.9%",
+     "path": "gapwatch/ledger/fishing/same_boats.csv",
+     "where": {
+      "gear": "longline",
+      "flag": "all"
+     },
+     "col": "change",
+     "agg": "first",
+     "format": "pct",
+     "note": "The same for the long-line boats"
+    }
+   ],
+   "sources": [
+    "gfw-effort",
+    "ird-effort",
+    "natural-earth"
+   ],
+   "second_check": {
+    "independent": false,
+    "what": "Same boats: the 110 net boats heard in both years, against 795 longliners in the same water. Near land against far from it. Net boats in other oceans. Every other boat label, in case net boats were filed under another name: those gained 10,613 tracked days while net boats lost 26,368, so that explains at most 40%. All of these use the same tracking source, so a fault in that source could still explain part of the fall. The fishing days come from a separate source, the fleets' own reports.",
+    "file": "gapwatch/ledger/fishing/same_boats.csv"
+   },
+   "doubts": [
+    "Every tracker number comes from one source, Global Fishing Watch, which calls 2024 provisional.",
+    "Its count of net boats' days in the Indian Ocean was eight times as high in 2024 as in 2018, so its sorting or hearing of boats can change a lot.",
+    "Net boats in the Atlantic also fell, by 39%, so the change is not only in the Pacific belt.",
+    "A tracked day is 24 tracked hours at sea, which may be travel. A reported fishing day is counted by the fleet. The ratio is a trend, not an exact share.",
+    "Many Indonesian and Philippine boats never had trackers. That lowers the ratio in every year.",
+    "We do not know why the trackers went quiet. It does not show that any boat broke a rule, and governments follow licensed boats with a separate system.",
+    "Fleets that reported their work in another unit are not in the reported days.",
+    "A 2026 paper in npj Ocean Sustainability covers close ground and its site was down when we tried to read it, so we can't say this is new."
+   ],
+   "verdict": "holds",
+   "checked": "2026-12-27",
+   "how_checked": "Pass marks for the same boats, the longliners and the reported days were written down before the boat-by-boat file was opened. A first version in separate code gave the same three results. The checks near land, in other oceans and under other labels were added afterwards.",
+   "files": [
+    "gapwatch/ledger/fishing/labels.csv"
+   ]
+  },
+  {
+   "id": "tuna-fishing-radar-dark",
+   "claim": "In 2024, 93% of the tuna fishing hours that could be tracked in the Pacific tuna belt happened in places where Europe's free radar took no picture all year.",
+   "sensitive": true,
+   "said_in": [
+    {
+     "file": "gapwatch/ledger/fishing/README.md",
+     "words": "In 2024, 93% of the tuna fishing hours that could be tracked happened in places where Sentinel-1 took no picture all year."
+    }
+   ],
+   "figures": [
+    {
+     "says": "93%",
+     "path": "gapwatch/ledger/fishing/effort.csv",
+     "where": {
+      "year": "2024",
+      "gear": "all",
+      "flag": "all",
+      "waters": "all"
+     },
+     "col": "share_no_picture",
+     "agg": "first",
+     "format": "pct"
+    },
+    {
+     "says": "93%, NASA's copy",
+     "path": "gapwatch/ledger/fishing/nasa/effort.csv",
+     "where": {
+      "year": "2024",
+      "gear": "all",
+      "flag": "all",
+      "waters": "all"
+     },
+     "col": "share_no_picture",
+     "agg": "first",
+     "format": "pct"
+    },
+    {
+     "says": "92% in 2022, NASA's copy",
+     "path": "gapwatch/ledger/fishing/nasa/effort.csv",
+     "where": {
+      "year": "2022",
+      "gear": "all",
+      "flag": "all",
+      "waters": "all"
+     },
+     "col": "share_no_picture",
+     "agg": "first",
+     "format": "pct"
+    },
+    {
+     "says": "66% of reported catch came from squares with no picture at all",
+     "path": "gapwatch/ledger/fishing/catch.csv",
+     "where": {
+      "year": "2024",
+      "gear": "all"
+     },
+     "col": "none_seen",
+     "agg": "first",
+     "format": "pct"
+    },
+    {
+     "says": "84% of reported catch if spread evenly",
+     "path": "gapwatch/ledger/fishing/catch.csv",
+     "where": {
+      "year": "2024",
+      "gear": "all"
+     },
+     "col": "even",
+     "agg": "first",
+     "format": "pct"
+    }
+   ],
+   "sources": [
+    "gfw-effort",
+    "firms-catch",
+    "pc-sentinel1-dec27",
+    "asf-sentinel1",
+    "natural-earth"
+   ],
+   "second_check": {
+    "independent": true,
+    "what": "NASA's copy of the radar archive, searched on GitHub's machines in every mode, gives 92.9% for 2024 and 91.8% for 2022. Catch reported by the fleets, which doesn't depend on trackers, gives 66% to 84% for 2024.",
+    "file": "gapwatch/ledger/fishing/nasa/effort.csv"
+   },
+   "doubts": [
+    "It covers fishing that could be tracked. Boats with no tracker are missing from the hours, but not from the catch.",
+    "It counts tracked hours, and long-line boats make up most of them. For net boats alone the 2024 share is 79%.",
+    "A square counts as pictured if one picture covered its middle once in the year, which is far too seldom to watch fishing.",
+    "Radar satellites are known to skip most open ocean. We found no published count for this fishery, but we could have missed one.",
+    "Private radar, NISAR and the radar satellites of Canada and Japan are not counted. Pacific governments get some of those pictures.",
+    "A missing picture does not show that anything happened there."
+   ],
+   "verdict": "holds",
+   "checked": "2026-12-27",
+   "how_checked": "Counted with two scripts, on 0.25 and 0.1 degree squares, and with picture edges moved out by 15 km: 92% to 93% each time for 2024."
+  },
+  {
+   "id": "tuna-switch-offs-unseen",
+   "claim": "Of 9,746 times in 2017 to 2019 when a fishing boat in the Pacific tuna belt had probably switched its tracker off, a radar picture covered its likely path 2.2% of the time.",
+   "sensitive": true,
+   "said_in": [
+    {
+     "file": "gapwatch/ledger/fishing/README.md",
+     "words": "picture taken during the gap covered the boat's likely path 2.2% of the time, against 18% off West Africa."
+    }
+   ],
+   "figures": [
+    {
+     "says": "9,746",
+     "path": "gapwatch/ledger/fishing/switchoffs.csv",
+     "where": {
+      "region": "Pacific tuna belt"
+     },
+     "col": "switch_offs",
+     "agg": "first",
+     "format": "int"
+    },
+    {
+     "says": "2.2%",
+     "path": "gapwatch/ledger/fishing/switchoffs.csv",
+     "where": {
+      "region": "Pacific tuna belt"
+     },
+     "col": "on_path",
+     "agg": "first",
+     "format": "pct1"
+    },
+    {
+     "says": "18% off West Africa",
+     "path": "gapwatch/ledger/fishing/switchoffs.csv",
+     "where": {
+      "region": "Off West Africa"
+     },
+     "col": "on_path",
+     "agg": "first",
+     "format": "pct"
+    }
+   ],
+   "sources": [
+    "welch-2022",
+    "pc-sentinel1-dec27"
+   ],
+   "second_check": {
+    "independent": false,
+    "what": "One archive and one list of switch-offs. A looser test, any picture within 54 nautical miles of the likely path, gives 7.9%."
+   },
+   "doubts": [
+    "A switch-off is the judgement of a published method with a stated precision of 86%, not proof.",
+    "The path is a straight line at a steady speed. The boat may have gone elsewhere.",
+    "It covers 2017 to 2019 only, and only places more than 50 nautical miles from land.",
+    "The Northwest Pacific was seen even less: 0.1%."
+   ],
+   "verdict": "holds",
+   "checked": "2026-12-27",
+   "how_checked": "Two versions of the code gave the same share for the belt. The second fixed how pictures east of Greenwich were matched, which only changed the West Africa row."
+  }
+ ],
+ "files": {
+  "gapwatch/ledger/fishing/effort.csv": {
+   "command": "python gapwatch/scripts/fishing_dark.py --box 130,-20,210,20 --years 2018,2019,2020,2021,2022,2023,2024 --commission WCPFC --local gapwatch/local --out gapwatch/ledger/fishing",
+   "script": [
+    "gapwatch/scripts/fishing_dark.py",
+    "common/src/hcommon/fishing.py"
+   ],
+   "inputs": [
+    "gfw-effort",
+    "pc-sentinel1-dec27",
+    "natural-earth"
+   ],
+   "made": "2026-12-27",
+   "sha256": "b6d3d4543125a7190006fbbd09d12e32caf4a9a808c7621037bc85db96b80588",
+   "rerun": null
+  },
+  "gapwatch/ledger/fishing/catch.csv": {
+   "command": "python gapwatch/scripts/fishing_dark.py --box 130,-20,210,20 --years 2018,2019,2020,2021,2022,2023,2024 --commission WCPFC --local gapwatch/local --out gapwatch/ledger/fishing",
+   "script": [
+    "gapwatch/scripts/fishing_dark.py",
+    "common/src/hcommon/fishing.py"
+   ],
+   "inputs": [
+    "firms-catch",
+    "pc-sentinel1-dec27",
+    "natural-earth"
+   ],
+   "made": "2026-12-27",
+   "sha256": "18f7307f36831a126197656265a12da3b1d19e2dc277bc59c50be7a60213e82f",
+   "rerun": null
+  },
+  "gapwatch/ledger/fishing/nasa/effort.csv": {
+   "command": "GitHub workflow gapwatch.yml, job fishing (run 52081988262), read back from its log",
+   "script": [
+    "gapwatch/scripts/fishing_dark.py",
+    "common/src/hcommon/fishing.py"
+   ],
+   "inputs": [
+    "gfw-effort",
+    "asf-sentinel1",
+    "natural-earth"
+   ],
+   "made": "2026-12-27",
+   "sha256": "a7353f3db09075ea9474cc448d529da596b3918cdd1f3e7d5f93d07b530cf7f2",
+   "rerun": null
+  },
+  "gapwatch/ledger/fishing/nasa/catch.csv": {
+   "command": "GitHub workflow gapwatch.yml, job fishing (run 52081988262), read back from its log",
+   "script": [
+    "gapwatch/scripts/fishing_dark.py",
+    "common/src/hcommon/fishing.py"
+   ],
+   "inputs": [
+    "firms-catch",
+    "asf-sentinel1",
+    "natural-earth"
+   ],
+   "made": "2026-12-27",
+   "sha256": "5eed07fc3a096b7e213ba12ecb9e4d21832aac3ec0332e0da4f64c03a0eec3ac",
+   "rerun": null
+  },
+  "gapwatch/ledger/fishing/trackers.csv": {
+   "command": "python gapwatch/scripts/quiet_trackers.py --box 130,-20,210,20 --years 2017,2018,2019,2020,2021,2022,2023,2024 --same-boats 2018,2024 --commission WCPFC --local gapwatch/local --out gapwatch/ledger/fishing",
+   "script": [
+    "gapwatch/scripts/quiet_trackers.py",
+    "common/src/hcommon/fishing.py"
+   ],
+   "inputs": [
+    "gfw-effort",
+    "ird-effort",
+    "natural-earth"
+   ],
+   "made": "2026-12-27",
+   "sha256": "7a20cbea2947c5a33b845b9df0954861c818d2beb5bbefa756ab64bd5bda1444",
+   "rerun": {
+    "date": "2026-12-27",
+    "result": "same file again after the script also began counting every other boat label"
+   }
+  },
+  "gapwatch/ledger/fishing/same_boats.csv": {
+   "command": "python gapwatch/scripts/quiet_trackers.py --box 130,-20,210,20 --years 2017,2018,2019,2020,2021,2022,2023,2024 --same-boats 2018,2024 --commission WCPFC --local gapwatch/local --out gapwatch/ledger/fishing",
+   "script": [
+    "gapwatch/scripts/quiet_trackers.py",
+    "common/src/hcommon/fishing.py"
+   ],
+   "inputs": [
+    "gfw-effort"
+   ],
+   "made": "2026-12-27",
+   "sha256": "fd991f27366b1909e5e4822802c494f38a80fe445940a3c55112c4947c7236f1",
+   "rerun": {
+    "date": "2026-12-27",
+    "result": "same file again after the script also began counting every other boat label"
+   }
+  },
+  "gapwatch/ledger/fishing/oceans.csv": {
+   "command": "python gapwatch/scripts/quiet_trackers.py --box 130,-20,210,20 --years 2017,2018,2019,2020,2021,2022,2023,2024 --same-boats 2018,2024 --commission WCPFC --local gapwatch/local --out gapwatch/ledger/fishing",
+   "script": [
+    "gapwatch/scripts/quiet_trackers.py",
+    "common/src/hcommon/fishing.py"
+   ],
+   "inputs": [
+    "gfw-effort"
+   ],
+   "made": "2026-12-27",
+   "sha256": "d89ed60c409efde11fe491ccf5c5a5e48366dddddb2dd56672ab7abd4671e3fa",
+   "rerun": {
+    "date": "2026-12-27",
+    "result": "same file again after the script also began counting every other boat label"
+   }
+  },
+  "gapwatch/ledger/fishing/switchoffs.csv": {
+   "command": "python gapwatch/scripts/switchoff_looks.py --regions gapwatch/data/fishing_regions.csv --belt \"Pacific tuna belt\" --local gapwatch/local --out gapwatch/ledger/fishing",
+   "script": [
+    "gapwatch/scripts/switchoff_looks.py",
+    "common/src/hcommon/fishing.py"
+   ],
+   "inputs": [
+    "welch-2022",
+    "pc-sentinel1-dec27",
+    "gapwatch/data/fishing_regions.csv"
+   ],
+   "made": "2026-12-27",
+   "sha256": "1e1fc4e6089323f31cde4173ba47792fc63a6a7007a65a8c37bf9aa574093ebc",
+   "rerun": null
+  },
+  "gapwatch/ledger/fishing/switchoff_rates.csv": {
+   "command": "python gapwatch/scripts/switchoff_looks.py --regions gapwatch/data/fishing_regions.csv --belt \"Pacific tuna belt\" --local gapwatch/local --out gapwatch/ledger/fishing",
+   "script": [
+    "gapwatch/scripts/switchoff_looks.py",
+    "common/src/hcommon/fishing.py"
+   ],
+   "inputs": [
+    "welch-2022",
+    "gfw-effort",
+    "natural-earth"
+   ],
+   "made": "2026-12-27",
+   "sha256": "e6a729abc9ee34f1e7ed49898d6b928b605c5ebb4e2912879c618170b22891c5",
+   "rerun": null
+  },
+  "gapwatch/ledger/fishing/atlantic/effort.csv": {
+   "command": "python gapwatch/scripts/fishing_dark.py --box 290,-45,380,30 --years 2022,2024 --local gapwatch/local --out gapwatch/ledger/fishing/atlantic",
+   "script": [
+    "gapwatch/scripts/fishing_dark.py",
+    "common/src/hcommon/fishing.py"
+   ],
+   "inputs": [
+    "gfw-effort",
+    "pc-sentinel1-dec27",
+    "natural-earth"
+   ],
+   "made": "2026-12-27",
+   "sha256": "c66074ec5c0ed048b305b8eab5c157775d44903a4a3d92e5c0237f3f9df3a9ab",
+   "rerun": null
+  },
+  "gapwatch/ledger/fishing/indian/effort.csv": {
+   "command": "python gapwatch/scripts/fishing_dark.py --box 30,-45,115,30 --years 2022,2024 --local gapwatch/local --out gapwatch/ledger/fishing/indian",
+   "script": [
+    "gapwatch/scripts/fishing_dark.py",
+    "common/src/hcommon/fishing.py"
+   ],
+   "inputs": [
+    "gfw-effort",
+    "pc-sentinel1-dec27",
+    "natural-earth"
+   ],
+   "made": "2026-12-27",
+   "sha256": "c6c73c90a3e95774bbc18454606f1781934f19958d016d6205eb950fb2e29abd",
+   "rerun": null
+  },
+  "gapwatch/ledger/fishing/eastern_pacific/effort.csv": {
+   "command": "python gapwatch/scripts/fishing_dark.py --box 210,-45,285,30 --years 2022,2024 --local gapwatch/local --out gapwatch/ledger/fishing/eastern_pacific",
+   "script": [
+    "gapwatch/scripts/fishing_dark.py",
+    "common/src/hcommon/fishing.py"
+   ],
+   "inputs": [
+    "gfw-effort",
+    "pc-sentinel1-dec27",
+    "natural-earth"
+   ],
+   "made": "2026-12-27",
+   "sha256": "ac3e91a4df1f1d2e728837b269c3c55f110c77956982857d06d719b40b316030",
+   "rerun": null
+  },
+  "gapwatch/ledger/fishing/labels.csv": {
+   "command": "python gapwatch/scripts/quiet_trackers.py --box 130,-20,210,20 --years 2017,2018,2019,2020,2021,2022,2023,2024 --same-boats 2018,2024 --commission WCPFC --local gapwatch/local --out gapwatch/ledger/fishing",
+   "script": [
+    "gapwatch/scripts/quiet_trackers.py",
+    "common/src/hcommon/fishing.py"
+   ],
+   "inputs": [
+    "gfw-effort"
+   ],
+   "made": "2026-12-27",
+   "sha256": "02467c8b96dc01bd078ffa0ef862712f707cc4b6076a8395c2f9ad745ecf7049",
+   "rerun": null
+  }
+ },
+ "sources": {
+  "gfw-effort": {
+   "name": "Global AIS-based Apparent Fishing Effort Dataset, version 3.0, Global Fishing Watch",
+   "url": "https://doi.org/10.5281/zenodo.14982712",
+   "read": "2026-12-27",
+   "how": "monthly files by fleet for 2017 to 2024, daily files by boat for 2018 and 2024, and the boat list, read by script; notes on known problems read in full"
+  },
+  "ird-effort": {
+   "name": "Global tuna fishing effort reported to the commissions (level 0), IRD and FIRMS",
+   "url": "https://doi.org/10.5281/zenodo.20834708",
+   "read": "2026-12-27",
+   "how": "global_effort_ird_1950_2024_public_harmonized.csv, read by script"
+  },
+  "firms-catch": {
+   "name": "Global monthly catches from tuna fisheries by 1 and 5 degree squares (level 0), FIRMS",
+   "url": "https://doi.org/10.5281/zenodo.21115261",
+   "read": "2026-12-27",
+   "how": "public file, read by script"
+  },
+  "welch-2022": {
+   "name": "AIS disabling events, Welch and others 2022, Hot spots of unseen fishing vessels",
+   "url": "https://doi.org/10.5281/zenodo.6984506",
+   "read": "2026-12-27",
+   "how": "the study's event list, read by script; the paper read at pmc.ncbi.nlm.nih.gov/articles/PMC9629714"
+  },
+  "pc-sentinel1-dec27": {
+   "name": "Sentinel-1 GRD catalogue, Microsoft Planetary Computer",
+   "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-1-grd",
+   "read": "2026-12-27",
+   "how": "every search for this folder, by script, through the catalogue's public search address"
+  }
+ }
+}

@@ -29,7 +29,7 @@ Every finding has a label. **Confirmed** means we read it in the original source
 
 The work, folder by folder:
 
-- [`gapwatch/`](gapwatch/): counts what the free satellites saw. Its [`ledger/`](gapwatch/ledger/) folder holds a record per country and quarter since 2019 for 36 crisis countries, [the rest of the world](gapwatch/ledger/world/), [Pacific islands and US allies](gapwatch/ledger/indopacific/) and [Asian seas](gapwatch/ledger/sea/). Others count [people](gapwatch/ledger/people/), [war deaths](gapwatch/ledger/conflict/), [days until the first picture](gapwatch/ledger/latency/) and [places that ordinary satellite photos missed too](gapwatch/ledger/blind/).
+- [`gapwatch/`](gapwatch/): counts what the free satellites saw. Its [`ledger/`](gapwatch/ledger/) folder holds a record per country and quarter since 2019 for 36 crisis countries, [the rest of the world](gapwatch/ledger/world/), [Pacific islands and US allies](gapwatch/ledger/indopacific/) and [Asian seas](gapwatch/ledger/sea/). [Pacific tuna](gapwatch/ledger/fishing/) sets fishing against what trackers and radar saw. Others count [people](gapwatch/ledger/people/), [war deaths](gapwatch/ledger/conflict/), [days until the first picture](gapwatch/ledger/latency/) and [places that ordinary satellite photos missed too](gapwatch/ledger/blind/).
 - [`access_ledger/`](access_ledger/): who limited what Earth-watching satellites could show, and when. 39 dated rows, each with its source.
 - [`rescue_ledger/`](rescue_ledger/): how often rescue searches miss someone. 36 published tests of lookouts, cameras and software, and which conditions none of them covers.
 - [`adsb_ledger/`](adsb_ledger/): where open flight tracking hears enough planes to tell whether GPS was being jammed.

@@ -1,0 +1,51 @@
+{
+  "code_commit": "038e6955aaeeca03d880dbc6a16b130c55c42103",
+  "notes": [],
+  "python": "3.13.18",
+  "run_at": "2026-12-27T08:31:01+00:00",
+  "settings": {
+    "archive": "planetary",
+    "box_west_south_east_north": "130,-20,210,20",
+    "cell_degrees": 0.25,
+    "commission": "WCPFC",
+    "years": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ]
+  },
+  "sources": [
+    {
+      "licence": "CC BY-NC 4.0",
+      "name": "Global Fishing Watch apparent fishing effort, version 3.0",
+      "url": "https://doi.org/10.5281/zenodo.14982712"
+    },
+    {
+      "name": "Sentinel-1 picture outlines",
+      "pictures": {
+        "2018": 8079,
+        "2019": 8329,
+        "2020": 8107,
+        "2021": 8104,
+        "2022": 7083,
+        "2023": 6634,
+        "2024": 6070
+      },
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search"
+    },
+    {
+      "licence": "public domain",
+      "name": "Natural Earth 10m countries",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_countries.geojson"
+    },
+    {
+      "name": "FIRMS global monthly tuna catches (level 0)",
+      "url": "https://doi.org/10.5281/zenodo.21115261"
+    }
+  ],
+  "tool": "gapwatch/scripts/fishing_dark.py"
+}
