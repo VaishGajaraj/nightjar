@@ -24,25 +24,30 @@ The key structural point is that Congress kept appropriations close to prior lev
 
 ## 2. Country and sector magnitude
 
-CGD estimates of cancelled USAID awards, FY24-25 obligations [a-cgd-*]:
+USAID's new obligations (money newly promised) by country, from ForeignAssistance.gov's own
+data: the FY2023-24 average against FY2025 [fa-usaid-*]. This counts new promises, not ended
+awards, and FY2025 may still be incomplete in the file.
 
-| Country | % of program cut | $M |
-|---|---|---|
-| Bangladesh | 56 | 229 |
-| Nepal | 100 | 128 |
-| Indonesia | 98 | 108 |
-| Philippines | 95 | 104 |
-| Vietnam | 65 | 64 |
-| Cambodia | 98 | 59 |
-| Sri Lanka | 100 | 53 |
-| Myanmar | 34 | 52 |
-| PNG | 100 | 23 |
-| Laos | 72 | 21 |
-| Palau / Vanuatu / Solomons / Fiji | 100 | 2 / 2 / 1 / 1 |
+| Country | FY2023-24 average, $M | FY2025, $M | Fall |
+|---|---|---|---|
+| Bangladesh | 401.8 | 184.6 | 54% |
+| Burma (Myanmar) | 244.4 | 20.5 | 92% |
+| Nepal | 175.6 | 3.9 | 98% |
+| Philippines | 174.4 | 21.0 | 88% |
+| Indonesia | 158.0 | 57.0 | 64% |
+| Vietnam | 146.4 | 109.9 | 25% |
+| Cambodia | 102.5 | 34.6 | 66% |
+| Sri Lanka | 66.7 | 15.3 | 77% |
+| Laos | 47.9 | 8.9 | 81% |
+| PNG | 47.4 | 8.8 | 81% |
+| Palau, Vanuatu, Solomons and Fiji together | 11.7 | 2.5 | 79% |
 
-Largest absolute cuts globally: Ukraine $1.43B, DRC $387M, Ethiopia $387M, Colombia $309M, Uganda $307M. Largest as a share of GNI: Liberia, 2.59% [a-cgd-country].
+Worldwide, GAO counts about 6,780 of 7,510 USAID awards ended between January 2025 and March
+2026 [a-gao-6780].
 
-**Southeast Asia (Lowy):** US aid fell 76% in 2025, and ~$978M of projects were terminated. Myanmar faces a $232M grant gap and the Philippines $176M. Governance, basic health and emergency relief account for about half the cuts, and civil society lost $333M [a-lowy-sea].
+Earlier versions of this table used CGD's and Lowy's estimates of cancelled awards. Both were
+built from a list of ended awards that reached the public only through news reports, so they
+were withdrawn on 27 December 2026 (`../data/withdrawn.jsonl`).
 
 **Pacific:** About 80% of US aid goes to the Compact states through Interior and was largely spared. Elsewhere the US was a minor donor (~$42M/yr), but HIV and journalism programs in PNG and Fiji vanished [a-lowy-pacific].
 
@@ -103,9 +108,8 @@ Ontology implication: country x DAC sector x mechanism x time, with versioned cr
   - 5,800 USAID awards slated for termination (Feb 26 court filing, per Devex)
   - 5,200 contracts, 83% (Mar 10, Secretary of State)
   - 5,341 awards worth $75.9B (Mar 24, SIGAR)
-  - >5,300 of 6,232, ~86% (KFF reading of the USAID list)
   - ~6,780 of 7,510 (GAO, to Mar 2026)
-- **Retained portfolio:** ~500 (court filing), ~900 (KFF), ~1,000 (Secretary of State), and 1,504 programs worth $51.5B (State OIG, Sep 2025). GAO puts the active value at $52.1B.
+- **Retained portfolio:** ~500 (court filing), ~1,000 (Secretary of State), and 1,504 programs worth $51.5B (State OIG, Sep 2025). GAO puts the active value at $52.1B.
 - **OECD figures:** OECD reports a 23.1% real-terms fall. Al Jazeera's nominal totals imply ~19% overall and ~54% for the US, against its stated "nearly 57%".
 - **Health MOUs:** NPR counted 35 countries and ~$14B (Oct). KFF counted 36 countries and $15.9B (Dec). This is a timing difference.
 - **China's Myanmar quake aid:** $13.8M (CSIS) vs $13.9M first batch plus a ~$137M pledge (RFA).

@@ -246,6 +246,22 @@ the facts needed were in the part read. A few pages were read on copies hosted e
 Point's copy of SIGAR's final report, GlobalSecurity.org for a State statement, a backup of
 ForeignAssistance.gov's data dictionary); each claim's note says so.
 
+## 27 December 2026: claims built on a leaked list withdrawn
+
+A check for leaked material found that CGD's country estimates of cancelled USAID awards used a
+list of ended and kept awards that CGD says was "shared with Congress", after earlier estimates
+"based on two leaked documents". KFF's count and Lowy's Southeast Asia estimates of ended
+projects link to news copies of the same list (Politico). We found no official public release of
+it. This project uses nothing leaked, so 15 claims were withdrawn and moved, with the reason, to
+`data/withdrawn.jsonl`: a-cgd-country, the ten country claims a-cgd-phl to a-cgd-png,
+a-cgd-pacific, a-kff-list, a-lowy-sea and d-020. d-013 was narrowed to the one fact from Lowy's
+own map (the US gave 23% of grants to Southeast Asia in 2024).
+
+In their place, 11 new claims give USAID's new obligations by country from ForeignAssistance.gov,
+FY2023-24 average against FY2025. This measures new promises, not ended awards, so the channels
+built on it now say "cut back" with the fall, not "stopped". Worldwide, GAO's count (about 6,780
+of 7,510 awards ended) stays.
+
 ## What the code checks
 
 - Every claim has exactly one source with an https address; every channel, change and
