@@ -30,6 +30,7 @@ pip install -e "./common[vision]"  # torch, transformers, pillow, for text in ph
 | `hcommon.buildings` | Number of buildings and the ground they cover near points, from Google's Open Buildings v3. |
 | `hcommon.mdtable` | Read a table out of a Markdown page, so its numbers are not copied by hand. |
 | `hcommon.events` | Read any CSV of dated, located items (date, latitude, longitude, weight) and place them in areas. |
+| `hcommon.fishing` | Open fishing records in a box anywhere: tracked fishing hours and boats (Global Fishing Watch), probable tracker switch-offs (Welch and others 2022), and tuna catch and fishing days reported to the commissions (FIRMS, IRD). |
 | `hcommon.ledger_io` | Write tables and provenance (sources, settings, code version) atomically, refusing shapes and coordinates. |
 | `hcommon.safety` | Refuse records that carry a shape or coordinate, and text that holds a coordinate pair. |
 | `hcommon.compare` | Join two country-by-quarter ledgers and mark where both were dark (free radar and flight tracking, coverage and events). |

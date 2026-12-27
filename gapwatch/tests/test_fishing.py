@@ -123,3 +123,43 @@ def test_switch_offs_are_read_from_the_study_zip(tmp_path):
     (event,) = fishing.switch_offs(path, (130, -20, 210, 20))
     assert event["from"] == (181.0, 1.0) and event["to"] == (179.0, 1.0) and event["flag"] == "UNKNOWN"
     assert event["end"] - event["start"] == 12 * 3600
+
+
+quiet = load("quiet_trackers")
+
+
+def test_the_same_boats_are_followed_and_small_fleets_are_not_named():
+    gears = {f"n{i}": ("purse seine", "JPN" if i < 10 else "TUV") for i in range(12)} | {"l1": ("longline", "CHN")}
+    first = {b: (100.0, 5) for b in gears} | {"n11": (3.0, 1)}  # n11 was heard for under a day, so it is not followed
+    last = {b: (40.0 if gears[b][0] == "purse seine" else 90.0, 5) for b in gears}
+    rows = {(r["gear"], r["flag"]): r for r in quiet.same_boat_rows(first, last, gears, (2018, 2024))}
+    assert set(rows) == {("purse seine", "all"), ("purse seine", "JPN"), ("longline", "all")}
+    assert (rows[("purse seine", "all")]["same_boats"], rows[("purse seine", "all")]["change"]) == (11, -0.6)
+    assert rows[("longline", "all")]["change"] == -0.1
+
+
+def test_tracked_days_are_set_against_reported_days_band_by_band():
+    box = (130, -20, 210, 20)
+    assert [b[0] for b in quiet.bands(box)] == ["all", "130 to 140", "140 to 160", "160 to 180", "180 to 200", "200 to 210"]
+    tracked = {(2024, n, s): 0.0 for n, _, _ in quiet.bands(box) for s in (True, False)} | {(2024, "all", True): 480.0}
+    rows = quiet.tracker_rows([2024], box, tracked, {(2024, n): 0.0 for n, _, _ in quiet.bands(box)} | {(2024, "all"): 100.0})
+    assert rows[0]["tracked_per_100_reported"] == 20.0 and rows[1]["tracked_per_100_reported"] == ""
+
+
+def test_every_label_is_counted_so_a_relabelled_boat_would_show():
+    rows = quiet.label_rows([2018], {(2018, "tuna_purse_seines"): 48.0, (2018, "fishing"): 24.0, (2018, "trawlers"): 24.0})
+    assert [(r["label"], r["tracked_days"]) for r in rows] == [("tuna net boats", 2), ("longliners", 0), ("every other label", 2)]
+
+
+def test_boat_files_and_reported_effort(tmp_path):
+    listing = tmp_path / "boats.csv"
+    listing.write_text("mmsi,year,flag_gfw,vessel_class_gfw\n7,2018,JPN,trawlers\n7,2020,JPN,tuna_purse_seines\n8,2020,,trawlers\n")
+    boats = fishing.boat_gears(listing)
+    assert boats == {"7": ("purse seine", "JPN")}
+    daily = zipped(tmp_path / "d.zip", {"1.csv": "date,cell_ll_lat,cell_ll_lon,mmsi,hours,fishing_hours\n2024-01-01,0,-179,7,2,0\n2024-01-01,1,150,7,3,0\n",
+                                        "2.csv": "date,cell_ll_lat,cell_ll_lon,mmsi,hours,fishing_hours\n2024-01-02,0,150,7,4,0\n2024-01-02,0,100,7,9,0\n2024-01-02,0,150,8,9,0\n"})
+    assert fishing.boat_hours(daily, (130, -20, 210, 20), boats) == {"7": (9.0, 2)}
+    effort = tmp_path / "effort.csv"
+    effort.write_text("source_authority,gear_type,geographic_identifier,measurement_unit,measurement_value,year\n"
+                      "WCPFC,01.1,6105160,FDAYS,5,2024\nWCPFC,1.10,6105160,SETS,9,2024\nIOTC,01.1,6105160,FDAYS,7,2024\nWCPFC,09.1,6105160,FDAYS,3,2024\n")
+    assert [r["amount"] for r in fishing.reported_effort(effort, [2024], "WCPFC", "1.1", "FDAYS")] == [5.0]

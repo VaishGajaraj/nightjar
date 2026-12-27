@@ -322,7 +322,7 @@
       "record": "gapwatch/ledger/world/provenance.json",
       "rebuild": {
         "doc": ".github/workflows/gapwatch.yml",
-        "line": 164,
+        "line": 172,
         "starts": "gapwatch ledger --archive \"$archive\" --watchlist g"
       },
       "gaps": []

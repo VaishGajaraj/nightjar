@@ -13,7 +13,7 @@ Every public claim in this repository has a record here, so that someone who has
 
 This page is written by a script from the `.json` files in this folder. Change those, not this page.
 
-There are 82 claims here. 35 of them rest on one method only, and each says so.
+There are 85 claims here. 37 of them rest on one method only, and each says so.
 
 | Claim | State | Second check |
 |---|---|---|
@@ -54,6 +54,9 @@ There are 82 claims here. 35 of them rest on one method only, and each says so.
 | [In May 2026 the US sanctioned three Chinese firms over satellite images and Iran. One was listed for publishing open-source images of US military activity.](#in-may-2026-the-us-sanctioned-three-chinese-firms-over-satellite-images-and-iran-one-was-listed-for-publishing-open-source-images-of-us-military-activity) | Holds | yes |
 | [China's 2017 mapping law lets foreigners survey there only with approval from the civil and military mapping offices.](#chinas-2017-mapping-law-lets-foreigners-survey-there-only-with-approval-from-the-civil-and-military-mapping-offices) | Holds | yes |
 | [In May 2026 Taiwan's digital ministry said it had settled with the defence ministry to mask images of sensitive military sites, and met Apple, Google and Microsoft about it.](#in-may-2026-taiwans-digital-ministry-said-it-had-settled-with-the-defence-ministry-to-mask-images-of-sensitive-military-sites-and-met-apple-google-and-microsoft-about-it) | Holds | yes |
+| [In 2018 the public could follow 69 days at sea for every hundred fishing days that the Pacific tuna belt's net boats reported. By 2024 it was 18.](#in-2018-the-public-could-follow-69-days-at-sea-for-every-hundred-fishing-days-that-the-pacific-tuna-belts-net-boats-reported-by-2024-it-was-18) | Holds | no |
+| [In 2024, 93% of the tuna fishing hours that could be tracked in the Pacific tuna belt happened in places where Europe's free radar took no picture all year.](#in-2024-93-of-the-tuna-fishing-hours-that-could-be-tracked-in-the-pacific-tuna-belt-happened-in-places-where-europes-free-radar-took-no-picture-all-year) | Holds | yes |
+| [Of 9,746 times in 2017 to 2019 when a fishing boat in the Pacific tuna belt had probably switched its tracker off, a radar picture covered its likely path 2.2% of the time.](#of-9746-times-in-2017-to-2019-when-a-fishing-boat-in-the-pacific-tuna-belt-had-probably-switched-its-tracker-off-a-radar-picture-covered-its-likely-path-22-of-the-time) | Holds | no |
 | [Of the war deaths UCDP could tie to a known place, 1% to 6% a year from 2022 to 2025 happened where free radar was dark.](#of-the-war-deaths-ucdp-could-tie-to-a-known-place-1-to-6-a-year-from-2022-to-2025-happened-where-free-radar-was-dark) | Holds | no |
 | [In 2024, 90% of the war deaths recorded at a known place in Sudan happened where free radar was dark. It was 17% in 2023 and 8% in 2025.](#in-2024-90-of-the-war-deaths-recorded-at-a-known-place-in-sudan-happened-where-free-radar-was-dark-it-was-17-in-2023-and-8-in-2025) | Holds | yes |
 | [Sudan holds 85% of all the recorded war deaths from 2022 to 2024 that fell where free radar was dark.](#sudan-holds-85-of-all-the-recorded-war-deaths-from-2022-to-2024-that-fell-where-free-radar-was-dark) | Holds | no |
@@ -818,6 +821,74 @@ There are 82 claims here. 35 of them rest on one method only, and each says so.
 - **Still uncertain:** Public television quotes the defence ministry separately and does not say that it agreed.
 - **Still uncertain:** What has been masked since is not known.
 - **Still uncertain:** The row names no site and must stay that way.
+
+### In 2018 the public could follow 69 days at sea for every hundred fishing days that the Pacific tuna belt's net boats reported. By 2024 it was 18.
+
+**Holds.** Checked 2026-12-27: Pass marks for the same boats, the longliners and the reported days were written down before the boat-by-boat file was opened. A first version in separate code gave the same three results. The checks near land, in other oceans and under other labels were added afterwards.
+
+- **Where we say it:** [gapwatch/ledger/fishing/README.md](../gapwatch/ledger/fishing/README.md)
+- **69:** [`gapwatch/ledger/fishing/trackers.csv`](../gapwatch/ledger/fishing/trackers.csv), `tracked_per_100_reported` where year 2018, longitudes all
+- **18:** [`gapwatch/ledger/fishing/trackers.csv`](../gapwatch/ledger/fishing/trackers.csv), `tracked_per_100_reported` where year 2024, longitudes all
+- **-60.0%:** [`gapwatch/ledger/fishing/same_boats.csv`](../gapwatch/ledger/fishing/same_boats.csv), `change` where gear purse seine, flag all. The middle one of the net boats heard in both 2018 and 2024: its change in tracked hours
+- **-5.9%:** [`gapwatch/ledger/fishing/same_boats.csv`](../gapwatch/ledger/fishing/same_boats.csv), `change` where gear longline, flag all. The same for the long-line boats
+- **File** [`gapwatch/ledger/fishing/labels.csv`](../gapwatch/ledger/fishing/labels.csv): made 2026-12-27 with `python gapwatch/scripts/quiet_trackers.py --box 130,-20,210,20 --years 2017,2018,2019,2020,2021,2022,2023,2024 --same-boats 2018,2024 --commission WCPFC --local gapwatch/local --out gapwatch/ledger/fishing`; never rerun since
+- **File** [`gapwatch/ledger/fishing/same_boats.csv`](../gapwatch/ledger/fishing/same_boats.csv): made 2026-12-27 with `python gapwatch/scripts/quiet_trackers.py --box 130,-20,210,20 --years 2017,2018,2019,2020,2021,2022,2023,2024 --same-boats 2018,2024 --commission WCPFC --local gapwatch/local --out gapwatch/ledger/fishing`; rerun 2026-12-27: same file again after the script also began counting every other boat label
+- **File** [`gapwatch/ledger/fishing/trackers.csv`](../gapwatch/ledger/fishing/trackers.csv): made 2026-12-27 with `python gapwatch/scripts/quiet_trackers.py --box 130,-20,210,20 --years 2017,2018,2019,2020,2021,2022,2023,2024 --same-boats 2018,2024 --commission WCPFC --local gapwatch/local --out gapwatch/ledger/fishing`; rerun 2026-12-27: same file again after the script also began counting every other boat label
+- **Source:** [Global AIS-based Apparent Fishing Effort Dataset, version 3.0, Global Fishing Watch](https://doi.org/10.5281/zenodo.14982712), read 2026-12-27 (monthly files by fleet for 2017 to 2024, daily files by boat for 2018 and 2024, and the boat list, read by script; notes on known problems read in full)
+- **Source:** [Global tuna fishing effort reported to the commissions (level 0), IRD and FIRMS](https://doi.org/10.5281/zenodo.20834708), read 2026-12-27 (global_effort_ird_1950_2024_public_harmonized.csv, read by script)
+- **Source:** [Natural Earth country outlines, release v5.1.2](https://www.naturalearthdata.com/), read 2026-12-26 (downloaded from the project's own GitHub copy. All four files are byte for byte the ones in release v5.1.2; the code now asks for that release and checks each file's fingerprint)
+- **Second, separate check:** none; one method only. Same boats: the 110 net boats heard in both years, against 795 longliners in the same water. Near land against far from it. Net boats in other oceans. Every other boat label, in case net boats were filed under another name: those gained 10,613 tracked days while net boats lost 26,368, so that explains at most 40%. All of these use the same tracking source, so a fault in that source could still explain part of the fall. The fishing days come from a separate source, the fleets' own reports.
+- **Still uncertain:** Every tracker number comes from one source, Global Fishing Watch, which calls 2024 provisional.
+- **Still uncertain:** Its count of net boats in the Indian Ocean jumped sevenfold from 2018 to 2024, so its sorting or hearing of boats can change a lot.
+- **Still uncertain:** Net boats in the Atlantic also fell, by 39%, so the change is not only in the Pacific belt.
+- **Still uncertain:** A tracked day is 24 tracked hours at sea, which may be travel. A reported fishing day is counted by the fleet. The ratio is a trend, not an exact share.
+- **Still uncertain:** Many Indonesian and Philippine boats never had trackers. That lowers the ratio in every year.
+- **Still uncertain:** We do not know why the trackers went quiet. It does not show that any boat broke a rule, and governments follow licensed boats with a separate system.
+- **Still uncertain:** Fleets that reported their work in another unit are not in the reported days.
+- **Still uncertain:** A 2026 paper in npj Ocean Sustainability covers close ground and its site was down when we tried to read it, so we can't say this is new.
+
+### In 2024, 93% of the tuna fishing hours that could be tracked in the Pacific tuna belt happened in places where Europe's free radar took no picture all year.
+
+**Holds.** Checked 2026-12-27: Counted with two scripts, on 0.25 and 0.1 degree squares, and with picture edges moved out by 15 km: 92% to 93% each time for 2024.
+
+- **Where we say it:** [gapwatch/ledger/fishing/README.md](../gapwatch/ledger/fishing/README.md)
+- **93%:** [`gapwatch/ledger/fishing/effort.csv`](../gapwatch/ledger/fishing/effort.csv), `share_no_picture` where year 2024, gear all, flag all, waters all
+- **93%, NASA's copy:** [`gapwatch/ledger/fishing/nasa/effort.csv`](../gapwatch/ledger/fishing/nasa/effort.csv), `share_no_picture` where year 2024, gear all, flag all, waters all
+- **92% in 2022, NASA's copy:** [`gapwatch/ledger/fishing/nasa/effort.csv`](../gapwatch/ledger/fishing/nasa/effort.csv), `share_no_picture` where year 2022, gear all, flag all, waters all
+- **66% of reported catch came from squares with no picture at all:** [`gapwatch/ledger/fishing/catch.csv`](../gapwatch/ledger/fishing/catch.csv), `none_seen` where year 2024, gear all
+- **84% of reported catch if spread evenly:** [`gapwatch/ledger/fishing/catch.csv`](../gapwatch/ledger/fishing/catch.csv), `even` where year 2024, gear all
+- **File** [`gapwatch/ledger/fishing/catch.csv`](../gapwatch/ledger/fishing/catch.csv): made 2026-12-27 with `python gapwatch/scripts/fishing_dark.py --box 130,-20,210,20 --years 2018,2019,2020,2021,2022,2023,2024 --commission WCPFC --local gapwatch/local --out gapwatch/ledger/fishing`; never rerun since
+- **File** [`gapwatch/ledger/fishing/effort.csv`](../gapwatch/ledger/fishing/effort.csv): made 2026-12-27 with `python gapwatch/scripts/fishing_dark.py --box 130,-20,210,20 --years 2018,2019,2020,2021,2022,2023,2024 --commission WCPFC --local gapwatch/local --out gapwatch/ledger/fishing`; never rerun since
+- **File** [`gapwatch/ledger/fishing/nasa/effort.csv`](../gapwatch/ledger/fishing/nasa/effort.csv): made 2026-12-27 with `GitHub workflow gapwatch.yml, job fishing (run 52081988262), read back from its log`; never rerun since
+- **Source:** [Global AIS-based Apparent Fishing Effort Dataset, version 3.0, Global Fishing Watch](https://doi.org/10.5281/zenodo.14982712), read 2026-12-27 (monthly files by fleet for 2017 to 2024, daily files by boat for 2018 and 2024, and the boat list, read by script; notes on known problems read in full)
+- **Source:** [Global monthly catches from tuna fisheries by 1 and 5 degree squares (level 0), FIRMS](https://doi.org/10.5281/zenodo.21115261), read 2026-12-27 (public file, read by script)
+- **Source:** [Sentinel-1 GRD catalogue, Microsoft Planetary Computer](https://planetarycomputer.microsoft.com/dataset/sentinel-1-grd), read 2026-12-27 (every search for this folder, by script, through the catalogue's public search address)
+- **Source:** [Sentinel-1 catalogue, NASA's Alaska Satellite Facility](https://search.asf.alaska.edu/), read 2026-12-19 (every search from 2019 on, by script, on GitHub's machines)
+- **Source:** [Natural Earth country outlines, release v5.1.2](https://www.naturalearthdata.com/), read 2026-12-26 (downloaded from the project's own GitHub copy. All four files are byte for byte the ones in release v5.1.2; the code now asks for that release and checks each file's fingerprint)
+- **Second, separate check:** yes. NASA's copy of the radar archive, searched on GitHub's machines in every mode, gives 92.9% for 2024 and 91.8% for 2022. Catch reported by the fleets, which doesn't depend on trackers, gives 66% to 84% for 2024.
+- **Still uncertain:** It covers fishing that could be tracked. Boats with no tracker are missing from the hours, but not from the catch.
+- **Still uncertain:** It counts tracked hours, and long-line boats make up most of them. For net boats alone the 2024 share is 79%.
+- **Still uncertain:** A square counts as pictured if one picture covered its middle once in the year, which is far too seldom to watch fishing.
+- **Still uncertain:** Radar satellites are known to skip most open ocean. We found no published count for this fishery, but we could have missed one.
+- **Still uncertain:** Private radar, NISAR and the radar satellites of Canada and Japan are not counted. Pacific governments get some of those pictures.
+- **Still uncertain:** A missing picture does not show that anything happened there.
+
+### Of 9,746 times in 2017 to 2019 when a fishing boat in the Pacific tuna belt had probably switched its tracker off, a radar picture covered its likely path 2.2% of the time.
+
+**Holds.** Checked 2026-12-27: Two versions of the code gave the same share for the belt. The second fixed how pictures east of Greenwich were matched, which only changed the West Africa row.
+
+- **Where we say it:** [gapwatch/ledger/fishing/README.md](../gapwatch/ledger/fishing/README.md)
+- **9,746:** [`gapwatch/ledger/fishing/switchoffs.csv`](../gapwatch/ledger/fishing/switchoffs.csv), `switch_offs` where region Pacific tuna belt
+- **2.2%:** [`gapwatch/ledger/fishing/switchoffs.csv`](../gapwatch/ledger/fishing/switchoffs.csv), `on_path` where region Pacific tuna belt
+- **18% off West Africa:** [`gapwatch/ledger/fishing/switchoffs.csv`](../gapwatch/ledger/fishing/switchoffs.csv), `on_path` where region Off West Africa
+- **File** [`gapwatch/ledger/fishing/switchoffs.csv`](../gapwatch/ledger/fishing/switchoffs.csv): made 2026-12-27 with `python gapwatch/scripts/switchoff_looks.py --regions gapwatch/data/fishing_regions.csv --belt "Pacific tuna belt" --local gapwatch/local --out gapwatch/ledger/fishing`; never rerun since
+- **Source:** [AIS disabling events, Welch and others 2022, Hot spots of unseen fishing vessels](https://doi.org/10.5281/zenodo.6984506), read 2026-12-27 (the study's event list, read by script; the paper read at pmc.ncbi.nlm.nih.gov/articles/PMC9629714)
+- **Source:** [Sentinel-1 GRD catalogue, Microsoft Planetary Computer](https://planetarycomputer.microsoft.com/dataset/sentinel-1-grd), read 2026-12-27 (every search for this folder, by script, through the catalogue's public search address)
+- **Second, separate check:** none; one method only. One archive and one list of switch-offs. A looser test, any picture within 54 nautical miles of the likely path, gives 7.9%.
+- **Still uncertain:** A switch-off is the judgement of a published method with a stated precision of 86%, not proof.
+- **Still uncertain:** The path is a straight line at a steady speed. The boat may have gone elsewhere.
+- **Still uncertain:** It covers 2017 to 2019 only, and only places more than 50 nautical miles from land.
+- **Still uncertain:** The Northwest Pacific was seen even less: 0.1%.
 
 ### Of the war deaths UCDP could tie to a known place, 1% to 6% a year from 2022 to 2025 happened where free radar was dark.
 

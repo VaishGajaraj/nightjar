@@ -1,0 +1,42 @@
+{
+  "code_commit": "025b67bcc638493eec0bea0c16af364a9b1bcaf2",
+  "notes": [],
+  "python": "3.13.18",
+  "run_at": "2026-12-27T11:43:05+00:00",
+  "settings": {
+    "box_west_south_east_north": "130,-20,210,20",
+    "commission": "WCPFC",
+    "near_land_nm": 24,
+    "same_boats": [
+      2018,
+      2024
+    ],
+    "years": [
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ]
+  },
+  "sources": [
+    {
+      "licence": "CC BY-NC 4.0",
+      "name": "Global Fishing Watch apparent fishing effort, version 3.0 (by fleet, by boat, and the boat list)",
+      "url": "https://doi.org/10.5281/zenodo.14982712"
+    },
+    {
+      "name": "IRD global tuna fishing effort, reported to the commissions (level 0)",
+      "url": "https://doi.org/10.5281/zenodo.20834708"
+    },
+    {
+      "licence": "public domain",
+      "name": "Natural Earth 10m countries",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_countries.geojson"
+    }
+  ],
+  "tool": "gapwatch/scripts/quiet_trackers.py"
+}

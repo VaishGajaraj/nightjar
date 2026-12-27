@@ -1,0 +1,16 @@
+gear,flag,first_year,last_year,boats_first,boats_last,same_boats,middle_hours_first,middle_hours_last,change,share_of_boats_down
+purse seine,all,2018,2024,220,175,110,4902,1960,-0.6,0.764
+purse seine,USA,2018,2024,,,10,2806,1742,-0.379,0.7
+purse seine,KOR,2018,2024,,,15,3006,1451,-0.517,0.8
+purse seine,TWN,2018,2024,,,16,8139,2479,-0.695,0.875
+purse seine,FSM,2018,2024,,,12,7119,2084,-0.707,0.917
+purse seine,CHN,2018,2024,,,10,4596,3783,-0.177,0.6
+purse seine,JPN,2018,2024,,,13,4903,854,-0.826,1.0
+longline,all,2018,2024,1412,1234,795,3052,2872,-0.059,0.521
+longline,CHN,2018,2024,,,163,5533,6815,0.232,0.35
+longline,TWN,2018,2024,,,280,3804,2761,-0.274,0.614
+longline,FJI,2018,2024,,,18,6738,3565,-0.471,0.722
+longline,USA,2018,2024,,,83,1319,1881,0.426,0.41
+longline,VUT,2018,2024,,,19,2188,2228,0.019,0.474
+longline,JPN,2018,2024,,,117,982,866,-0.119,0.504
+longline,KOR,2018,2024,,,83,5798,4604,-0.206,0.627

@@ -1,0 +1,33 @@
+{
+  "code_commit": "025b67bcc638493eec0bea0c16af364a9b1bcaf2",
+  "notes": [],
+  "python": "3.13.18",
+  "run_at": "2026-12-27T08:33:39+00:00",
+  "settings": {
+    "belt": "Pacific tuna belt",
+    "near_degrees": 0.9,
+    "offshore_nm": 50,
+    "regions": "gapwatch/data/fishing_regions.csv",
+    "years": [
+      2017,
+      2018,
+      2019
+    ]
+  },
+  "sources": [
+    {
+      "name": "AIS disabling events, Welch and others 2022 (Global Fishing Watch)",
+      "url": "https://doi.org/10.5281/zenodo.6984506"
+    },
+    {
+      "licence": "CC BY-NC 4.0",
+      "name": "Global Fishing Watch apparent fishing effort, version 3.0",
+      "url": "https://doi.org/10.5281/zenodo.14982712"
+    },
+    {
+      "name": "Sentinel-1 picture outlines",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search"
+    }
+  ],
+  "tool": "gapwatch/scripts/switchoff_looks.py"
+}

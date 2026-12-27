@@ -1,0 +1,37 @@
+{
+  "code_commit": "025b67bcc638493eec0bea0c16af364a9b1bcaf2",
+  "notes": [],
+  "python": "3.13.18",
+  "run_at": "2026-12-27T08:35:49+00:00",
+  "settings": {
+    "archive": "planetary",
+    "box_west_south_east_north": "210,-45,285,30",
+    "cell_degrees": 0.25,
+    "commission": "",
+    "years": [
+      2022,
+      2024
+    ]
+  },
+  "sources": [
+    {
+      "licence": "CC BY-NC 4.0",
+      "name": "Global Fishing Watch apparent fishing effort, version 3.0",
+      "url": "https://doi.org/10.5281/zenodo.14982712"
+    },
+    {
+      "name": "Sentinel-1 picture outlines",
+      "pictures": {
+        "2022": 11387,
+        "2024": 10785
+      },
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search"
+    },
+    {
+      "licence": "public domain",
+      "name": "Natural Earth 10m countries",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_countries.geojson"
+    }
+  ],
+  "tool": "gapwatch/scripts/fishing_dark.py"
+}
