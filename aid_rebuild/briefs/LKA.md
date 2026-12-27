@@ -58,9 +58,9 @@ Rule 2: programs of MCC and the Peace Corps (US volunteers). Across the Asia-Pac
 
 ## Timeline
 
-- 2025-03: USAID country program, Sri Lanka: stopped (United States). [a-cgd-lka]
 - 2025-12: US response to Cyclone Ditwah, Sri Lanka: another donor paid (China). US$1M cash plus relief goods worth RMB 10M, reported 4 December 2025. [d-036]
 - 2025-12: US response to Cyclone Ditwah, Sri Lanka: restarted (United States). US$4M announced by 13 January 2026 through WFP and an NGO. [d-037]
+- 2025 (month not known): USAID country program, Sri Lanka: cut back (United States). ForeignAssistance.gov: USAID's new obligations fell 77%, from an average $66.7M a year in FY2023-24 to $15.3M in FY2025. New promises, not ended awards. [fa-usaid-lka]
 
 ## Other countries' aid
 
@@ -75,7 +75,7 @@ Strong means at least two sources and one claim checked twice. Weaker means less
 - **dod-cannot-substitute** (strong, 10 sources; disputed by c-049): DoD's own aid authorities are narrow, small and shrinking, and need a civilian partner to assess needs and distribute; military lift helps only beside a civilian team.
 - **exercises-build-trust** (strong, 3 sources): Fast disaster response in allied Asia-Pacific countries came from trust built in earlier joint exercises, with a civilian disaster team leading.
 - **gains-need-presence** (strong, 3 sources): Stabilization gains rarely outlasted the physical presence of US personnel; build with local authorities that will stay.
-- **local-partners-lost-first** (strong, 4 sources): Local partners are hard to rebuild: they were a small, disputed share of funding before 2025, and in a small 2025 survey over half of local peacebuilding groups had run out of money or expected to.
+- **local-partners-lost-first** (strong, 3 sources): Local partners are hard to rebuild: they were a small, disputed share of funding before 2025, and in a small 2025 survey over half of local peacebuilding groups had run out of money or expected to.
 - **narrow-first-channel** (strong, 5 sources): The long absences studied (Burma, Vietnam, Ecuador) each ended with one narrow, politically safe program first (health, prosthetics or migrant relief), tied to a diplomatic step, before a full mission came back.
 - **ngo-channels-are-the-bridge** (strong, 6 sources): In Cambodia, Thailand, Pakistan and Myanmar, humanitarian, health or NGO programs kept running while aid to the government stopped. In 2025 many local groups ran out of money, so that bridge is weaker now.
 - **restorations-reverse** (strong, 4 sources): Restored aid is often cut again (Cambodia 2018, Burma 2021, Pakistan 2018). A rebuild plan needs a fallback channel that survives the next break.
@@ -94,14 +94,12 @@ Strong means at least two sources and one claim checked twice. Weaker means less
 
 ## Not settled
 
-3 claims about this place or its region rest on one source or are disputed. The first few:
-- CGD estimated USAID award cancellations cut about 100% of the Sri Lanka country program, about $53M of FY24-25 obligations. [a-cgd-lka, one source, not yet confirmed]
+2 claims about this place or its region rest on one source or are disputed. The first few:
 - After Cyclone Ditwah the Government of China handed Sri Lanka US$1M in cash plus relief supplies worth RMB 10M (reported 4 Dec 2025); the Red Cross Society of China gave US$100,000. [d-036, one source, not yet confirmed]
 - News 1st reported on 13 Jan 2026 that the US added $2 million for Cyclone Ditwah, on top of $2 million announced in December 2025, bringing US aid for the response to $4 million. Partners such as WFP and World Vision carry out the work, and the US ambassador also pointed to early US airlift and logistics help. [d-037, one source, not yet confirmed]
 
 ## Sources
 
-- a-cgd-lka: USAID Cuts: New Estimates at the Country Level (Center for Global Development (Sandefur, Kenny)). https://www.cgdev.org/blog/usaid-cuts-new-estimates-country-level
 - c-049: Trump's Disaster Aid Rebound (Council on Foreign Relations). https://www.cfr.org/expert-brief/trumps-disaster-aid-rebound
 - d-017: Lowy Institute Southeast Asia Aid Map 2025 Key Findings Report (Lowy Institute). https://seamap.lowyinstitute.org/assets/downloads/Lowy%20Institute%20Southeast%20Asia%20Aid%20Map%20-%202025%20Key%20Findings%20Report.pdf
 - d-036: Sri Lanka receives USD 1 million donation and emergency relief aid from China (Ada Derana). https://www.adaderana.lk/news/115576/sri-lanka-receives-usd-1-million-donation-and-emergency-relief-aid-from-china
