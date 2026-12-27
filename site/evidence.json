@@ -161,7 +161,7 @@
       "record": "gapwatch/ledger/indopacific/provenance.json",
       "rebuild": {
         "doc": "gapwatch/ledger/indopacific/README.md",
-        "line": 100,
+        "line": 102,
         "starts": "gapwatch ledger --watchlist gapwatch/data/indo_pac"
       },
       "gaps": []
@@ -173,7 +173,7 @@
       "record": "gapwatch/ledger/indopacific/provenance.json",
       "rebuild": {
         "doc": "gapwatch/ledger/indopacific/README.md",
-        "line": 100,
+        "line": 102,
         "starts": "gapwatch ledger --watchlist gapwatch/data/indo_pac"
       },
       "gaps": []
