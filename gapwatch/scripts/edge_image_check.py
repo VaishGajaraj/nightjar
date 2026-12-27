@@ -38,7 +38,6 @@ import math
 import random
 import sys
 import time
-import urllib.request
 from datetime import date
 from pathlib import Path
 
@@ -47,6 +46,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "common" / "src"))
 
 from gapwatch import assess, catalogue, coverage, ledger  # noqa: E402
 from hcommon.grid import grown_bounds  # noqa: E402
+from hcommon.http import fetch  # noqa: E402
 
 SEED = 20261217
 DRAWS = 150
@@ -102,17 +102,10 @@ def bootstrap(diffs: list[float], reps: int = 2000, seed: int = SEED) -> tuple[f
 
 
 def _post(url: str, body: dict) -> dict:
-    for attempt in range(5):
-        try:
-            req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
-                                         headers={"Content-Type": "application/json"})
-            with urllib.request.urlopen(req, timeout=120) as r:  # noqa: S310 (fixed https host)
-                return json.loads(r.read())
-        except Exception:  # noqa: BLE001
-            if attempt == 4:
-                raise
-            time.sleep(5 * (attempt + 1))
-    raise RuntimeError
+    """POST a search through the shared retry code (common/src/hcommon/http.py). A refused
+    request (4xx) is not retried, since asking again will not change the answer."""
+    return json.loads(fetch(url, body=json.dumps(body).encode(), headers={"Content-Type": "application/json"},
+                            retries=4, backoff_base=3.0, timeout=120))
 
 
 class Images:
@@ -121,8 +114,7 @@ class Images:
 
     def sas(self) -> str:
         if not self.token or time.time() - self.token_at > 1800:
-            with urllib.request.urlopen(SAS, timeout=60) as r:  # noqa: S310
-                self.token = json.loads(r.read())["token"]
+            self.token = json.loads(fetch(SAS, retries=4, backoff_base=3.0, timeout=60))["token"]
             self.token_at = time.time()
         return self.token
 
