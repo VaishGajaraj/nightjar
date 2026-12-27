@@ -120,13 +120,26 @@
     var low = Math.floor(p);
     return p - low === 0.5 ? low + (low % 2) : Math.round(p);
   }
+  // One decimal as Python writes it: toFixed rounds an exact tie (2.25) up, Python to even.
+  // A tie in hundredths is exact in binary only at .25 and .75, so only those need care.
+  function oneDecimal(p) {
+    if (Number.isInteger(p * 4) && !Number.isInteger(p * 2)) {
+      var low = Math.floor(p * 10);
+      return ((low % 2 === 0 ? low : low + 1) / 10).toFixed(1);
+    }
+    return p.toFixed(1);
+  }
   function fmt(v, kind) {
     if (typeof v !== "number") return "no data";
-    if (kind === "pct" || kind === "pct1") {
+    if (kind === "pct" || kind === "pct1" || kind === "share") {
       var p = v * 100;
-      if (kind === "pct1") return p.toFixed(1) + "%";
+      if (kind === "pct1") return oneDecimal(p) + "%";
       if (p === 0) return "0%";
-      return (p < 1 ? p.toFixed(1) : whole(p)) + "%";
+      if (kind === "pct") return (p < 1 ? oneDecimal(p) : whole(p)) + "%";
+      if (p >= 10) return whole(p) + "%";
+      var one = oneDecimal(p);
+      if (one === "0.0") return "under 0.1%";
+      return (one.slice(-2) === ".0" ? one.slice(0, -2) : one) + "%";
     }
     return v.toLocaleString();
   }

@@ -479,11 +479,24 @@ def fmt(value, kind: str = "auto") -> str:
     if kind == "text" or isinstance(value, str):
         return str(value)
     if kind == "pct":
+        # the rounding claims are checked with (tools/evidence.py, verify_stats): keep it
         pct = value * 100
         if pct == 0:
             return "0%"
         if pct < 1:
             return f"{pct:.1f}%"
+        return f"{pct:.0f}%"
+    if kind == "share":
+        # a share in a table, chart or map: one decimal under 10%, so a table never says 3%
+        # beside text that says 2.9%; a share above zero never prints as 0, and 3.0 prints as 3
+        pct = value * 100
+        if pct == 0:
+            return "0%"
+        if pct < 10:
+            one = f"{pct:.1f}"
+            if one == "0.0":
+                return "under 0.1%"
+            return (one[:-2] if one.endswith(".0") else one) + "%"
         return f"{pct:.0f}%"
     if kind == "pct1":
         return f"{value * 100:.1f}%"
@@ -516,6 +529,11 @@ def fmt(value, kind: str = "auto") -> str:
     if isinstance(value, float):
         return f"{value:,.3g}"
     return f"{value:,}"
+
+
+def as_shown(value, kind: str = "auto") -> str:
+    """A value as a table, chart or map shows it: a "pct" share keeps one decimal under 10%."""
+    return fmt(value, "share" if kind == "pct" else kind)
 
 
 def share_bin(value) -> int | None:
@@ -602,7 +620,7 @@ def chart_heatmap(chart: dict, data: Dataset) -> tuple[str, list[str], list[list
             value = cells.get((entity, p))
             b = share_bin(value)
             cls = "na" if b is None else f"b{b}"
-            tip = f"{entity}, {p}: {fmt(value, kind)}"
+            tip = f"{entity}, {p}: {as_shown(value, kind)}"
             parts.append(f'<rect class="cell {cls}" x="{label_w + j * (cell + gap)}" y="{y}" width="{cell}"'
                          f' height="{cell}" rx="2" tabindex="-1" data-tip="{esc(tip)}"><title>{esc(tip)}</title></rect>')
     parts.append("</svg>")
@@ -613,7 +631,7 @@ def chart_heatmap(chart: dict, data: Dataset) -> tuple[str, list[str], list[list
     html_out = (scroll_box("".join(parts), chart["title"] + ", scrolls sideways") + f'{note}'
                 f'{legend_bins(chart.get("legend", val_col))}')
     headers = [chart.get("row_label", row_col)] + periods
-    table = [[e] + [fmt(cells.get((e, p)), kind) for p in periods] for e in shown]
+    table = [[e] + [as_shown(cells.get((e, p)), kind) for p in periods] for e in shown]
     return html_out, headers, table
 
 
@@ -708,10 +726,10 @@ def chart_lines(chart: dict, data: Dataset, markers: Dataset | None) -> tuple[st
             parts.append(f'<path class="line s{s_index + 1}" d="{" ".join(path)}"/>')
             for x, y in pts:
                 if isinstance(y, (int, float)):
-                    tip = f"{str(facet) + ', ' if facet is not None else ''}{str(s) + ', ' if s is not None else ''}{x}: {fmt(y, kind)}"
+                    tip = f"{str(facet) + ', ' if facet is not None else ''}{str(s) + ', ' if s is not None else ''}{x}: {as_shown(y, kind)}"
                     parts.append(f'<circle class="hit" cx="{sx(x):.1f}" cy="{sy(y):.1f}" r="6" data-tip="{esc(tip)}">'
                                  f'<title>{esc(tip)}</title></circle>')
-                table.append(["" if facet is None else facet, "" if s is None else s, x, fmt(y, kind)])
+                table.append(["" if facet is None else facet, "" if s is None else s, x, as_shown(y, kind)])
             drawn = [(x, y) for x, y in pts if isinstance(y, (int, float))]
             if s is not None and drawn and not small:  # a small panel has no room; its legend names the lines
                 lx, ly = drawn[-1]
@@ -781,17 +799,17 @@ def chart_bars(chart: dict, data: Dataset) -> tuple[str, list[str], list[list]]:
         for gi, g in enumerate(groups):
             v = values.get((c, g))
             y = y0 + gi * (bar + 2)
-            tip = f"{c}{', ' + str(g) if g else ''}: {fmt(v, kind)}"
+            tip = f"{c}{', ' + str(g) if g else ''}: {as_shown(v, kind)}"
             if isinstance(v, (int, float)):
                 w = max(1.5, abs(xpos(v) - x0))
                 x = x0 - w if v < 0 else x0
                 end, anchor = (x - 5, "end") if v < 0 else (x0 + w + 5, "start")
                 parts.append(f'<rect class="bar s{gi + 1}" x="{x:.1f}" y="{y}" width="{w:.1f}" height="{bar}" rx="3"'
                              f' data-tip="{esc(tip)}"><title>{esc(tip)}</title></rect>'
-                             f'<text class="value" x="{end:.1f}" y="{y + bar - 3}" text-anchor="{anchor}">{esc(fmt(v, kind))}</text>')
+                             f'<text class="value" x="{end:.1f}" y="{y + bar - 3}" text-anchor="{anchor}">{esc(as_shown(v, kind))}</text>')
             else:
                 parts.append(f'<text class="value" x="{x0 + 4:.1f}" y="{y + bar - 3}">no data</text>')
-            table.append([c] + ([g] if group_col else []) + [fmt(v, kind)])
+            table.append([c] + ([g] if group_col else []) + [as_shown(v, kind)])
     parts.append(f'<line class="axis" x1="{x0:.1f}" x2="{x0:.1f}" y1="{top}" y2="{height - 20}"/></svg>')
     out = scroll_box("".join(parts), chart["title"] + ", scrolls sideways")
     if group_col:
@@ -912,7 +930,7 @@ class WorldMap:
         default = str(chart.get("default_period", periods[-1]))
         if default not in by_period:
             raise ViewError(f"{chart['title']}: no rows for the default period {default}")
-        table = [[names(code), fmt(v, kind)] for code, v in sorted(by_period[default].items(), key=lambda kv: names(kv[0]))]
+        table = [[names(code), as_shown(v, kind)] for code, v in sorted(by_period[default].items(), key=lambda kv: names(kv[0]))]
         headers = ["Country", f"{chart.get('legend', val_col)}, {default}"]
         if self.error:
             return (f'<p class="empty">No map on this build: {esc(self.error)}. The table below has every value.</p>',
@@ -925,11 +943,11 @@ class WorldMap:
             b = share_bin(value)
             cls = "na" if b is None else f"b{b}"
             name = names(code) if code in names.names else self.names[code]
-            tip = f"{name}, {default}: {fmt(value, kind)}"
+            tip = f"{name}, {default}: {as_shown(value, kind)}"
             parts.append(f'<path class="country {cls}" data-iso="{esc(code)}" data-name="{esc(name)}" d="{d}"'
                          f' data-tip="{esc(tip)}"><title>{esc(tip)}</title></path>')
         parts.append("</svg>")
-        payload = {"periods": periods, "format": kind, "values": by_period, "default": default,
+        payload = {"periods": periods, "format": "share" if kind == "pct" else kind, "values": by_period, "default": default,
                    "regions": self.regions(866)}
         control = ""
         if len(periods) > 1:
@@ -939,8 +957,9 @@ class WorldMap:
                        f'<button type="button" class="play" aria-pressed="false">Play</button></div>')
         missing = sorted(set(self.paths) - set().union(*[set(v) for v in by_period.values()]))
         note = (f'<p class="note">Use + and − to zoom, or double-click a place; drag to move a zoomed map. '
-                f'Hatched: no number here ({len(missing)} map outlines). '
-                'Outlines: Natural Earth 110m (public domain), drawn at build time and not stored in the repository.</p>')
+                + (f'Hatched: no number for that place in any quarter ({len(missing)} of the map\'s outlines). '
+                   if missing else '')
+                + 'Outlines: Natural Earth 110m (public domain), drawn at build time and not stored in the repository.</p>')
         out = (f'<div class="map-wrap" data-map=\'{esc(json.dumps(payload, separators=(",", ":")))}\'>'
                f'{control}' + scroll_box("".join(parts), chart["title"] + ", scrolls sideways") + f'</div>{note}'
                f'{legend_bins(chart.get("legend", val_col))}')
@@ -969,7 +988,7 @@ def render_table(spec: dict, data: Dataset, table_id: str) -> str:
             value = r[c["col"]]
             numeric = isinstance(value, (int, float))
             sort_value = value if numeric else ""
-            cells.append(f'<td{" class=num" if numeric else ""} data-sort="{esc(sort_value)}">{esc(fmt(value, c.get("format", "auto")))}</td>')
+            cells.append(f'<td{" class=num" if numeric else ""} data-sort="{esc(sort_value)}">{esc(as_shown(value, c.get("format", "auto")))}</td>')
         body.append("<tr>" + "".join(cells) + "</tr>")
     filter_box = ""
     example = next((r[c["col"]] for r in rows for c in cols if isinstance(r[c["col"]], str) and r[c["col"]]), "")
@@ -1107,6 +1126,27 @@ def link_terms(text_html: str, terms: list[dict], href: str) -> str:
                 f'title="{esc(t["means"])}">{word}</a>')
 
     return rx.sub(sub, text_html)
+
+
+def words_on_page(page_html: str, terms: list[dict], href: str) -> str:
+    """Define, beside the caveats, each site term that shows anywhere in the page's text: chart
+    titles, tiles and tables use words like "dark" that the finding's first-use link misses.
+    A term is found by its "match" words and its "seen" phrases (a "seen" phrase is a sign of
+    the term but too common or too ambiguous to link, such as "Q1" for quarter)."""
+
+    text = html.unescape(re.sub(r"<[^>]+>", " ", page_html))
+    found = []
+    for t in terms:
+        words = list(t.get("match", [])) + list(t.get("seen", []))
+        if words and re.search(r"(?<![\w-])(" + "|".join(re.escape(w) for w in words) + r")(?![\w-])",
+                               text, re.IGNORECASE):
+            found.append(t)
+    if not found:
+        return ""
+    items = "".join(f'<dt><a href="{href}#t-{esc(t["id"])}">{esc(t["term"])}</a></dt><dd>{esc(t["means"])}</dd>'
+                    for t in found)
+    return (f'<details class="words"><summary>Words used on this page ({len(found)})</summary>'
+            f'<dl>{items}</dl></details>')
 
 
 def data_table_details(headers: list[str], rows: list[list], label: str = "Show the numbers as a table") -> str:
@@ -1551,6 +1591,7 @@ Data as of {esc(human_date(as_of))}.{checked_html}</p>
 <aside class="caveats" aria-labelledby="caveats-h">
 <h2 id="caveats-h" class="kicker">Read this before you use it</h2>
 <ul>{caveats}</ul>
+{words_on_page(finding["text"] + caveats + "".join(blocks), config.get("terms", []), "../how-to-read.html")}
 </aside>
 </div>
 {on_this_page(toc)}
@@ -1917,8 +1958,8 @@ have been checked.</p>
 <p class="note">The answer updates as you choose, and the page address keeps the choice, so a copied link opens the same answer.</p>
 <noscript><p>The lookup needs JavaScript. The same answers are in the files below.</p></noscript>
 {added_note}
-<p>A country counts as dark in a quarter when at least a quarter of its land got fewer than three
-radar passes, the rule in <a href="{esc(config['repo_url'])}/blob/main/{esc(kit.provenance()['method'])}">the
+<p>A country counts as dark in a quarter (three months) when 25% or more of its land got fewer
+than three radar passes in it, the rule in <a href="{esc(config['repo_url'])}/blob/main/{esc(kit.provenance()['method'])}">the
 ledger's method</a>. Country and quarter level only.</p>
 </section>
 <section class="group" aria-labelledby="files-h">
