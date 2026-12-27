@@ -13,7 +13,7 @@ Every public claim in this repository has a record here, so that someone who has
 
 This page is written by a script from the `.json` files in this folder. Change those, not this page.
 
-There are 82 claims here. 35 of them rest on one method only, and each says so.
+There are 85 claims here. 35 of them rest on one method only, and each says so.
 
 | Claim | State | Second check |
 |---|---|---|
@@ -92,6 +92,9 @@ There are 82 claims here. 35 of them rest on one method only, and each says so.
 | [A second test written down first, judging each day from the eight squares around it, also failed: across 293 squares the middle difference was zero, 138 were lower, p 0.94.](#a-second-test-written-down-first-judging-each-day-from-the-eight-squares-around-it-also-failed-across-293-squares-the-middle-difference-was-zero-138-were-lower-p-094) | A test that failed, reported as failed | no |
 | [A third test written down first, that planes at cruising height drop out at least twice as often on jammed days, failed: across 269 squares the middle rate was 1.05 times as high, with 139 squares higher.](#a-third-test-written-down-first-that-planes-at-cruising-height-drop-out-at-least-twice-as-often-on-jammed-days-failed-across-269-squares-the-middle-rate-was-105-times-as-high-with-139-squares-higher) | A test that failed, reported as failed | no |
 | [While Planet held back images of Iran and the Gulf in March and April 2026, Europe's free archives over the same box did not drop: 1,439 radar images and 10,117 camera images, against 1,176 and 10,014 a year before, on all 61 days both years.](#while-planet-held-back-images-of-iran-and-the-gulf-in-march-and-april-2026-europes-free-archives-over-the-same-box-did-not-drop-1439-radar-images-and-10117-camera-images-against-1176-and-10014-a-year-before-on-all-61-days-both-years) | Holds | no |
+| [A list of 36 published tests of how often a rescue search misses someone, each with its source.](#a-list-of-36-published-tests-of-how-often-a-rescue-search-misses-someone-each-with-its-source) | Corrected | yes |
+| [Of the 13 listed tests of a camera or software looking for someone already in the water, 1 gives a wave height and 2 knew the true position without relying on the picture. Neither of those 2 says how often the person was missed.](#of-the-13-listed-tests-of-a-camera-or-software-looking-for-someone-already-in-the-water-1-gives-a-wave-height-and-2-knew-the-true-position-without-relying-on-the-picture-neither-of-those-2-says-how-often-the-person-was-missed) | Corrected | yes |
+| [All 7 listed tests of human eyes over water, run by the US Coast Guard between 1978 and 2005, give the wave height and publish the misses.](#all-7-listed-tests-of-human-eyes-over-water-run-by-the-us-coast-guard-between-1978-and-2005-give-the-wave-height-and-publish-the-misses) | Holds | yes |
 | [In Ukraine the median wait for a free radar image was 2 days, and in Sudan the median wait for a free photo with 30% cloud or less was 2 days, from 2022 to 2025.](#in-ukraine-the-median-wait-for-a-free-radar-image-was-2-days-and-in-sudan-the-median-wait-for-a-free-photo-with-30-cloud-or-less-was-2-days-from-2022-to-2025) | Holds | no |
 | [Sentinel-1B stopped working on 23 December 2021 and Sentinel-1C's data opened on 26 March 2025. The four long dark spells start and end with those dates.](#sentinel-1b-stopped-working-on-23-december-2021-and-sentinel-1cs-data-opened-on-26-march-2025-the-four-long-dark-spells-start-and-end-with-those-dates) | Corrected | yes |
 | [The first free radar image of Khartoum after the war began was taken on 6 April 2025 by Sentinel-1C.](#the-first-free-radar-image-of-khartoum-after-the-war-began-was-taken-on-6-april-2025-by-sentinel-1c) | Holds | no |
@@ -1663,6 +1666,54 @@ There are 82 claims here. 35 of them rest on one method only, and each says so.
 - **Still uncertain:** More satellites were flying in 2026, so the rise says nothing about the hold.
 - **Still uncertain:** These count images, not land covered, and free images are far less sharp.
 - **Still uncertain:** About 3% of the camera images are listed twice, in both years.
+
+### A list of 36 published tests of how often a rescue search misses someone, each with its source.
+
+**Corrected.** Checked 2026-12-27: Every source but one (row 23) was opened at least twice, by two readers.
+
+- **Where we say it:** [README.md](../README.md)
+- **36:** [`rescue_ledger/data/entries.csv`](../rescue_ledger/data/entries.csv), number of rows with `id`
+- **File** [`rescue_ledger/data/entries.csv`](../rescue_ledger/data/entries.csv): made 2026-12-27 with `written by hand from the sources in each row; then python rescue_ledger/scripts/rescue_tool.py check and render`; rerun 2026-12-27: check and render --check pass on 36 rows, after two reviews
+- **Source:** [US Coast Guard R&D Center, CG-D-02-06, searches by plane and helicopter](https://apps.dtic.mil/sti/pdfs/ADA454774.pdf), read 2026-12-27 (read through a web fetch tool, which may give a stored copy)
+- **Source:** [Marine Business News, MARSS and ISO 21195 phase 3, February 2026](https://www.marinebusinessnews.com.au/2026/02/marss-successfully-completes-iso-21195-phase-3-testing-for-mobtronic-man-overboard-detection-system/), read 2026-12-27 (read through a web fetch tool, which may give a stored copy)
+- **Source:** [Nilsen and others, SAVIOUR 2024 drone and helicopter search trial, 2026](https://internationaljournalofdisasterriskmanagement.com/index.php/Vol1/article/view/234), read 2026-12-27 (read through a web fetch tool, which may give a stored copy)
+- **Second, separate check:** yes. A separate reviewer compared 30 of the first 31 rows with their sources, and another looked for missing tests. They led to 5 new rows and about 20 corrections, listed in rescue_ledger/VALIDATION.md.
+- **Still uncertain:** Most pages were read through a tool that answers questions about a page and stops partway through long reports.
+- **Still uncertain:** The list is what we found, mostly in English, not everything there is.
+- **Still uncertain:** Five rows rest on what a maker says about its own product.
+
+### Of the 13 listed tests of a camera or software looking for someone already in the water, 1 gives a wave height and 2 knew the true position without relying on the picture. Neither of those 2 says how often the person was missed.
+
+**Corrected.** Checked 2026-12-27: Counted from the ledger by rescue_tool.py, and the source of each of the 13 rows was opened.
+
+- **Where we say it:** [rescue_ledger/README.md](../rescue_ledger/README.md)
+- **13:** [`rescue_ledger/data/entries.csv`](../rescue_ledger/data/entries.csv), number of rows with `id` where setting sea or lake or mixed, searcher camera and people or software or software and people, target_kind person in water or person on land and in water
+- **1:** [`rescue_ledger/data/entries.csv`](../rescue_ledger/data/entries.csv), number of rows with `id` where setting sea or lake or mixed, searcher camera and people or software or software and people, target_kind person in water or person on land and in water, waves 1.25 to 2.5 m. the other rows say 'not stated' or 'not read'
+- **2:** [`rescue_ledger/data/entries.csv`](../rescue_ledger/data/entries.csv), number of rows with `id` where setting sea or lake or mixed, searcher camera and people or software or software and people, target_kind person in water or person on land and in water, truth known
+- **File** [`rescue_ledger/data/entries.csv`](../rescue_ledger/data/entries.csv): made 2026-12-27 with `written by hand from the sources in each row; then python rescue_ledger/scripts/rescue_tool.py check and render`; rerun 2026-12-27: check and render --check pass on 36 rows, after two reviews
+- **Source:** [Angelis and Boukas, autonomous aerial man-overboard search, arXiv 2612.28444, 17 December 2026](https://arxiv.org/html/2612.28444v1), read 2026-12-27 (read in a browser)
+- **Source:** [Medic and others, thermal drones in maritime search and rescue, Drones 2024](https://www.mdpi.com/2504-446X/8/3/76), read 2026-12-27 (read through a web fetch tool, which may give a stored copy)
+- **Source:** [Hover and others, an infrared camera as a Coast Guard search sensor, OCEANS 82](https://ieeexplore.ieee.org/document/1151782/), read 2026-12-27 (abstract read in a browser; the full text is paid and was not read)
+- **Source:** [Unmanned Systems Technology, ViDAR demonstration to the US Coast Guard, 3 October 2016](https://www.unmannedsystemstechnology.com/2016/10/sentient-demonstrates-uas-mounted-vidar-to-us-coast-guard/), read 2026-12-27 (read through a web fetch tool, which may give a stored copy)
+- **Second, separate check:** yes. A separate reviewer was asked to find a test that breaks this claim. The first wording failed: the reviewer found one test at night with waves given (row 18) and one from 1982 whose results we could not read (row 8). The claim was rewritten.
+- **Still uncertain:** The 1982 US Coast Guard test may give waves, true positions and misses. Only its abstract was read.
+- **Still uncertain:** Some fields are 'not read' and not 'not stated', so a full copy of a paper could change a count.
+- **Still uncertain:** Makers, navies and coast guards may hold results they have not published.
+
+### All 7 listed tests of human eyes over water, run by the US Coast Guard between 1978 and 2005, give the wave height and publish the misses.
+
+**Holds.** Checked 2026-12-27: The wave range and the kind of result were read in each report.
+
+- **Where we say it:** [rescue_ledger/README.md](../rescue_ledger/README.md)
+- **7:** [`rescue_ledger/data/entries.csv`](../rescue_ledger/data/entries.csv), number of rows with `id` where setting sea or lake or mixed, searcher eyes or night goggles, misses counted or by distance
+- **File** [`rescue_ledger/data/entries.csv`](../rescue_ledger/data/entries.csv): made 2026-12-27 with `written by hand from the sources in each row; then python rescue_ledger/scripts/rescue_tool.py check and render`; rerun 2026-12-27: check and render --check pass on 36 rows, after two reviews
+- **Source:** [US Coast Guard R&D Center, CG-D-24-80, visual detection of boats and rafts](https://apps.dtic.mil/sti/pdfs/ADA083565.pdf), read 2026-12-27 (read through a web fetch tool, which may give a stored copy)
+- **Source:** [US Coast Guard R&D Center, CG-D-14-90, night vision goggles](https://apps.dtic.mil/sti/tr/pdf/ADA229392.pdf), read 2026-12-27 (read through a web fetch tool, which may give a stored copy)
+- **Source:** [US Coast Guard R&D Center, CG-D-02-06, searches by plane and helicopter](https://apps.dtic.mil/sti/pdfs/ADA454774.pdf), read 2026-12-27 (read through a web fetch tool, which may give a stored copy)
+- **Second, separate check:** yes. A separate reviewer opened all 7 reports. One wave range was too narrow and was corrected.
+- **Still uncertain:** The ends of the long reports were not read.
+- **Still uncertain:** Two of the reports share some of the same data, so the tests are not fully separate.
+- **Still uncertain:** Rows 1 and 3 used boats and rafts, not people.
 
 ### In Ukraine the median wait for a free radar image was 2 days, and in Sudan the median wait for a free photo with 30% cloud or less was 2 days, from 2022 to 2025.
 
