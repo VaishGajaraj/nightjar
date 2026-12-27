@@ -605,6 +605,23 @@ def test_refuses_to_delete_a_folder_it_did_not_build(tmp_path):
     build.build(tmp_path / "site", use_map=False, only=["nisar"])  # an earlier build is replaced
 
 
+def test_corrections_feed_is_valid_atom_with_one_stable_entry_per_notice(tmp_path):
+    import xml.etree.ElementTree as ET
+    out = tmp_path / "site"
+    build.build(out, use_map=False)
+    feed = ET.fromstring((out / "corrections.xml").read_text(encoding="utf-8"))
+    ns = {"a": "http://www.w3.org/2005/Atom"}
+    entries = feed.findall("a:entry", ns)
+    page = (out / "corrections.html").read_text(encoding="utf-8")
+    assert len(entries) == page.count('<li class="notice ')
+    ids = [e.find("a:id", ns).text for e in entries]
+    assert len(set(ids)) == len(ids)
+    days = [e.find("a:updated", ns).text for e in entries]
+    assert days == sorted(days, reverse=True)
+    assert all(e.find("a:link", ns).get("href").startswith("https://") for e in entries)
+    assert 'type="application/atom+xml"' in (out / "index.html").read_text(encoding="utf-8")
+
+
 def _node(script: str) -> str:
     import shutil
     import subprocess
