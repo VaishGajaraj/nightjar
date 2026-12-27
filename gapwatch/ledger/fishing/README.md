@@ -87,7 +87,7 @@ switch-offs and US longliners 0.63. Among net boats, South Korea had 5.7, the Ph
 - **Not why the net boats went quiet.** The fall starts in 2020 and goes on every year. We don't know the reason.
 - **One tracking source.** Both tracker counts come from Global Fishing Watch. It calls its 2024 figures provisional. A
   change in how it sorts or hears boats could explain part of the fall. The longliners and the boats near land argue
-  against that being most of it. But its count of net boats in the Indian Ocean jumped sevenfold from 2018 to 2024, which
+  against that being most of it. But its count of net boats' days in the Indian Ocean was eight times as high in 2024 as in 2018, which
   shows how far such counts can move.
 - **Not that we saw it first.** A 2026 paper in npj Ocean Sustainability, "Spatio-temporal variation of AIS data
   abnormally for tuna fishing fleets in the Pacific Ocean", covers close ground. Its site was down when we tried
