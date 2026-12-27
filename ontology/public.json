@@ -1,14 +1,16 @@
 {
-  "about": "What the public toolkit and site leave out, and why. Applied to every row that names a country by iso3 code or by name.",
+  "about": "What the public toolkit and site leave out, and why. Applied to every row that names a country by iso3 code or by name, and to every finding whose words name one (\"also\" lists other names).",
   "exclude": [
     {
       "iso3": "PSE",
       "name": "Palestine",
+      "also": ["Palestinian", "Palestinians", "Palestinian Territories", "State of Palestine", "Gaza", "West Bank"],
       "why": "Outside this project's scope (since 17 Dec 2026)."
     },
     {
       "iso3": "ISR",
       "name": "Israel",
+      "also": ["Israeli", "Israelis"],
       "why": "Outside this project's scope (since 17 Dec 2026)."
     }
   ],
