@@ -6,7 +6,7 @@
   "sector": "multi",
   "mechanism": "USAID awards",
   "partner_kind": "mixed",
-  "status": "terminated",
+  "status": "reduced",
   "since": "2025",
   "needs": [
    "people",
@@ -14,8 +14,7 @@
    "presence"
   ],
   "evidence": [
-   "a-cgd-phl",
-   "a-lowy-sea"
+   "fa-usaid-phl"
   ]
  },
  {
@@ -46,7 +45,7 @@
   "sector": "multi",
   "mechanism": "USAID awards",
   "partner_kind": "mixed",
-  "status": "terminated",
+  "status": "reduced",
   "since": "2025",
   "needs": [
    "people",
@@ -54,7 +53,7 @@
    "presence"
   ],
   "evidence": [
-   "a-cgd-idn"
+   "fa-usaid-idn"
   ]
  },
  {
@@ -71,7 +70,7 @@
    "partners"
   ],
   "evidence": [
-   "a-cgd-vnm"
+   "fa-usaid-vnm"
   ],
   "note": "About 65% cut by CGD's estimate, so part of the program remained."
  },
@@ -116,15 +115,15 @@
   "sector": "multi",
   "mechanism": "USAID awards",
   "partner_kind": "mixed",
-  "status": "terminated",
+  "status": "reduced",
   "since": "2025",
   "needs": [
    "people",
    "partners"
   ],
   "evidence": [
-   "a-cgd-khm",
-   "a-who-tb"
+   "a-who-tb",
+   "fa-usaid-khm"
   ]
  },
  {
@@ -155,7 +154,7 @@
   "sector": "multi",
   "mechanism": "USAID awards through US and international organizations",
   "partner_kind": "mixed",
-  "status": "terminated",
+  "status": "reduced",
   "since": "2025",
   "needs": [
    "people",
@@ -163,9 +162,7 @@
    "monitoring"
   ],
   "evidence": [
-   "a-cgd-mmr",
-   "a-lowy-sea",
-   "d-020"
+   "fa-usaid-mmr"
   ],
   "note": "About 34% cut by CGD's estimate of March 2025; Lowy said in November 2026 that almost all US projects had ended."
  },
@@ -244,7 +241,7 @@
    "partners"
   ],
   "evidence": [
-   "a-cgd-bgd"
+   "fa-usaid-bgd"
   ],
   "note": "About 56% cut by CGD's estimate."
  },
@@ -255,7 +252,7 @@
   "sector": "multi",
   "mechanism": "USAID awards",
   "partner_kind": "mixed",
-  "status": "terminated",
+  "status": "reduced",
   "since": "2025",
   "needs": [
    "people",
@@ -263,7 +260,7 @@
    "presence"
   ],
   "evidence": [
-   "a-cgd-npl"
+   "fa-usaid-npl"
   ]
  },
  {
@@ -273,7 +270,7 @@
   "sector": "multi",
   "mechanism": "USAID awards",
   "partner_kind": "mixed",
-  "status": "terminated",
+  "status": "reduced",
   "since": "2025",
   "needs": [
    "people",
@@ -281,7 +278,7 @@
    "presence"
   ],
   "evidence": [
-   "a-cgd-lka"
+   "fa-usaid-lka"
   ]
  },
  {
@@ -291,7 +288,7 @@
   "sector": "multi",
   "mechanism": "USAID awards",
   "partner_kind": "mixed",
-  "status": "terminated",
+  "status": "reduced",
   "since": "2025",
   "needs": [
    "people",
@@ -299,11 +296,11 @@
    "presence"
   ],
   "evidence": [
-   "a-cgd-png",
    "b-038",
    "a-aus-119m",
    "f-012",
-   "f-013"
+   "f-013",
+   "fa-usaid-png"
   ]
  },
  {
@@ -329,16 +326,16 @@
   "sector": "multi",
   "mechanism": "USAID awards",
   "partner_kind": "mixed",
-  "status": "terminated",
+  "status": "reduced",
   "since": "2025",
   "needs": [
    "partners"
   ],
   "evidence": [
-   "a-cgd-pacific",
    "a-lowy-pacific",
    "a-aus-119m",
-   "a-lowy-nofill"
+   "a-lowy-nofill",
+   "fa-usaid-pacific"
   ]
  },
  {

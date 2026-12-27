@@ -71,9 +71,9 @@ Rule 2: programs of MCC and the Peace Corps (US volunteers). Across the Asia-Pac
 - 2023-08-30: Millennium Challenge Corporation compact, Nepal (power transmission and roads): reopened (MCC). [e-035]
 - 2025-02-18: Millennium Challenge Corporation compact, Nepal (power transmission and roads): paused (United States). [e-036]
 - 2025-03: Millennium Challenge Corporation compact, Nepal (power transmission and roads): allowed to continue (United States). Select activities allowed to resume during the review (reported 23 March 2025). [e-037]
-- 2025-03: USAID country program, Nepal: stopped (United States). [a-cgd-npl]
 - 2025-07: Millennium Challenge Corporation compact, Nepal (power transmission and roads): restarted (United States). Continued implementation under an exception to the freeze (reported 2 July 2025). [e-038]
 - 2025-07: Millennium Challenge Corporation compact, Nepal (power transmission and roads): restarted (United States). Resumption announced by Nepal after a US review. [d-042]
+- 2025 (month not known): USAID country program, Nepal: cut back (United States). ForeignAssistance.gov: USAID's new obligations fell 98%, from an average $175.6M a year in FY2023-24 to $3.9M in FY2025. New promises, not ended awards. [fa-usaid-npl]
 - 2026-12: Millennium Challenge Corporation compact, Nepal (power transmission and roads): agreement (MCC and Nepal). Extended to August 2029; US $550M. [e-039]
 
 ## Other countries' aid
@@ -89,7 +89,7 @@ Strong means at least two sources and one claim checked twice. Weaker means less
 - **certification-after-election** (strong, 4 sources): After the coups in Thailand (2006, 2014) and Fiji (2006), military aid came back when the State Department certified an elected government, five weeks to four months after the vote. In Thailand in 2008 the first restored amounts were below the pre-cut level. Know the certification route before a restart is needed.
 - **dod-cannot-substitute** (strong, 10 sources; disputed by c-049): DoD's own aid authorities are narrow, small and shrinking, and need a civilian partner to assess needs and distribute; military lift helps only beside a civilian team.
 - **gains-need-presence** (strong, 3 sources): Stabilization gains rarely outlasted the physical presence of US personnel; build with local authorities that will stay.
-- **local-partners-lost-first** (strong, 4 sources): Local partners are hard to rebuild: they were a small, disputed share of funding before 2025, and in a small 2025 survey over half of local peacebuilding groups had run out of money or expected to.
+- **local-partners-lost-first** (strong, 3 sources): Local partners are hard to rebuild: they were a small, disputed share of funding before 2025, and in a small 2025 survey over half of local peacebuilding groups had run out of money or expected to.
 - **narrow-first-channel** (strong, 5 sources): The long absences studied (Burma, Vietnam, Ecuador) each ended with one narrow, politically safe program first (health, prosthetics or migrant relief), tied to a diplomatic step, before a full mission came back.
 - **ngo-channels-are-the-bridge** (strong, 6 sources): In Cambodia, Thailand, Pakistan and Myanmar, humanitarian, health or NGO programs kept running while aid to the government stopped. In 2025 many local groups ran out of money, so that bridge is weaker now.
 - **political-foundation-first** (strong, 2 sources): Put a political strategy and local governance in place before high-cost sector programs; aid conditioned on results, shared with other donors.
@@ -112,17 +112,16 @@ Strong means at least two sources and one claim checked twice. Weaker means less
 
 ## Not settled
 
-8 claims about this place or its region rest on one source or are disputed. The first few:
-- CGD estimated USAID award cancellations cut about 100% of the Nepal country program, about $128M of FY24-25 obligations. [a-cgd-npl, one source, not yet confirmed]
+7 claims about this place or its region rest on one source or are disputed. The first few:
 - Nepal and China signed a BRI cooperation framework in December 2024 with ten projects to expedite, but by mid-2025 there was little progress amid a dispute over loans versus grants; the article judges China is not filling the US aid gap unconditionally. [d-041, one source, not yet confirmed]
 - Nepal said in July 2025 that the US$500M MCC Nepal Compact (power transmission line and road project) would resume after a US review; seven other USAID-funded projects stalled in February were not addressed. [d-042, one source, not yet confirmed]
 - MCC signed a $500 million compact with Nepal on September 14, 2017 for electricity transmission and road maintenance; Nepal committed $130 million at signing. [e-034, disputed by e-036]
 - Kathmandu Post: Nepal's House endorsed the compact in February 2022 with a 12-point interpretive declaration; MCC notified Nepal on February 18 (2025) that payments were halted under the 90-day freeze; on July 25-26, 2025 the US Embassy told Nepal a State Department review recommended continuing the compact. [e-036, disputed by e-034, e-039]
+- Kathmandu Post reported on March 23, 2025 that the US had permitted select MCC Nepal activities (critical procurements and operational activities) to resume while the review continued. [e-037, one source, not yet confirmed]
 
 ## Sources
 
 - a-aus-119m: Australia redirects foreign aid to Pacific and Southeast Asia after US cuts (SBS News). https://www.sbs.com.au/news/article/budget-redirects-foreign-aid-to-pacific-islands-and-southeast-asia-after-trump-aid-cuts/nneoqzs8t
-- a-cgd-npl: USAID Cuts: New Estimates at the Country Level (Center for Global Development (Sandefur, Kenny)). https://www.cgdev.org/blog/usaid-cuts-new-estimates-country-level
 - b-045: The State Department Does Foreign Aid Better (German Marshall Fund). https://www.gmfus.org/download/article/24191
 - c-049: Trump's Disaster Aid Rebound (Council on Foreign Relations). https://www.cfr.org/expert-brief/trumps-disaster-aid-rebound
 - d-002: 2026 Pacific Aid Map: Australia expands Pacific aid lead as China shifts strategy (Lowy Institute). https://www.lowyinstitute.org/newsroom/2026-pacific-aid-map-australia-expands-pacific-aid-lead-as-china-shifts-strategy

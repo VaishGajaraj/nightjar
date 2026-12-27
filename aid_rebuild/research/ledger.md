@@ -159,16 +159,13 @@ all countries. It is the dated crosswalk the roadmap asked for. Two things it sh
 
 ## Where the measures disagree
 
-CGD estimated award cancellations cut 95% of the Philippines program, 98% of Indonesia's
-and 100% of Nepal's (claims a-cgd-*). The ledger shows FY2025 new obligations down 74%
-(44% without the one military record), 44% and 76%. CGD counts cancelled USAID awards; the ledger counts all new obligations by
-every US agency but MCC, including State's security aid and the bilateral health
-agreements. Use the ledger for "how much new US money went in", and CGD for "how much of
-USAID's program was cancelled".
+The country figures in `cuts.md` count only USAID's new obligations. The ledger above counts
+every US agency but MCC, including State's security aid and the bilateral health agreements,
+so its falls are smaller in some countries. Use the ledger for "how much new US money went in".
 
-Lowy estimated US assistance to Southeast Asia fell 76% in 2025 (claim d-013); the ledger
-shows 52% in new obligations. Lowy measures disbursed development finance by calendar
-year, so the two are not expected to match.
+Earlier versions compared the ledger with CGD and Lowy estimates of ended awards. Those
+estimates rest on a list that reached the public only through news reports and were
+withdrawn on 27 December 2026.
 
 ## How the channels use this
 
