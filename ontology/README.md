@@ -38,11 +38,14 @@ python -m hontology countries                    # the countries the coverage le
 python -m hontology stretches SDN                # quarters in a row with too few free radar pictures
 python -m hontology too-few 2024Q1               # every country with too few pictures that quarter
 python -m hontology changes 2025Q1               # quarters a country started getting too few pictures, or enough again
+python -m hontology zones                        # the sea zones: Western Pacific, South China Sea, North Sea comparison
+python -m hontology sea "Taiwan Strait" 2022Q1   # one sea zone; add --sea to stretches, too-few or changes
 python -m hontology export out/ [--outlines ne_110m_admin_0_countries.geojson]
 ```
 
 "Too few pictures" means fewer than 3 free Sentinel-1 radar pictures in a quarter over at
-least 25% of a country's land, not that radar saw nothing. Every answer repeats this rule,
+least 25% of a country's land (or of a sea zone's 28 km sea squares), not that radar saw
+nothing. Every answer repeats this rule,
 gives the share of land, and lists quarters with no data, so a missing count is never read
 as good coverage.
 

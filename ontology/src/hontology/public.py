@@ -33,6 +33,8 @@ from .store import Store
 LEDGER = "gapwatch/ledger/ledger.csv"
 WORLD = "gapwatch/ledger/world/ledger.csv"
 NISAR = "gapwatch/ledger/nisar/countries.csv"
+SEA = "gapwatch/ledger/sea/ledger.csv"
+SEA_METHOD = "gapwatch/ledger/sea/README.md"
 METHOD = "gapwatch/ledger/LEDGER.md"
 RULES = "ontology/public.json"
 # The ledger's own rules (gapwatch/ledger/LEDGER.md): a place is dark in a quarter when it
@@ -168,24 +170,46 @@ class Toolkit:
 
     # ------------------------------------------------------------ too few pictures over time
     # The rule is not "radar saw nothing": a place counts when it got fewer than 3 free
-    # Sentinel-1 radar pictures in a quarter, and a country counts when that was true of
-    # at least 25% of its land. Every answer below carries the rule and the share of land.
+    # Sentinel-1 radar pictures in a quarter, and a country (or sea zone) counts when that
+    # was true of at least 25% of it. Every answer below carries the rule and the share.
     RULE = (f"A country is counted when at least {round(100 * DARK_SHARE)}% of its land got fewer than "
             f"{MIN_PASSES} free Sentinel-1 radar pictures in the quarter. It does not mean no pictures.")
+    SEA_RULE = (f"A sea zone is counted when at least {round(100 * DARK_SHARE)}% of its sea squares (about 28 km "
+                f"across) got fewer than {MIN_PASSES} free Sentinel-1 radar pictures in the quarter. It does not "
+                "mean no pictures. Zones are rough study boxes, not legal boundaries; the North Sea is a "
+                "well-covered comparison.")
 
-    def _rows_for(self, country: str | None) -> list[dict]:
-        rows = self.coverage_rows()
-        if country is None:
+    def sea_rows(self) -> list[dict]:
+        """One row per sea zone and quarter, from the sea ledger (Western Pacific, South China
+        Sea and a North Sea comparison). Same rule and archive as the land ledgers."""
+        rows = []
+        for r in self._read(SEA):
+            share = _num(r["share_below_minimum"])
+            rows.append({"iso3": r["iso3"], "name": r["name"], "period": f"{r['year']} Q{r['quarter']}",
+                         "sentinel1_share_under_3_passes": share,
+                         "sentinel1_dark": share is not None and share >= DARK_SHARE,
+                         "comparison_zone": "(control)" in r["name"], "ledger": SEA})
+        return rows
+
+    def _kind(self, sea: bool):
+        """Rows, rule and the wording of the share for land countries or sea zones."""
+        if sea:
+            return self.sea_rows(), self.SEA_RULE, "share_of_sea_squares_under_3_pictures"
+        return self.coverage_rows(), self.RULE, "share_of_land_under_3_pictures"
+
+    @staticmethod
+    def _pick(rows: list[dict], name: str | None) -> list[dict]:
+        if name is None:
             return rows
-        want = country.strip().upper()
-        hit = [r for r in rows if r["iso3"] == want or r["name"].upper() == want]
+        want = name.strip().upper()
+        hit = [r for r in rows if want in (r["iso3"].upper(), r["name"].upper())]
         if not hit:
-            raise KeyError(f"{country!r} is not in the crisis ledger (or is on the leave-out list)")
+            raise KeyError(f"{name!r} is not in this ledger (or is on the leave-out list)")
         return hit
 
     @staticmethod
     def _missing(rows: list[dict]) -> dict[str, list[str]]:
-        """Quarters with no ledger row, per country, between its first and last quarter.
+        """Quarters with no ledger row, per place, between its first and last quarter.
         A missing quarter is unknown coverage, not good coverage."""
         seen: dict[str, set[int]] = {}
         for r in rows:
@@ -197,44 +221,48 @@ class Toolkit:
                 out[iso3] = [f"{(i - 1) // 4} Q{(i - 1) % 4 + 1}" for i in gaps]
         return out
 
-    def stretches(self, country: str | None = None) -> dict:
-        """Runs of quarters in which a country got too few free radar pictures (the rule
-        above), longest first. ``ongoing`` is true when the run reaches the country's last
-        quarter on record, so it may not have ended."""
-        rows = self._rows_for(country)
+    def stretches(self, country: str | None = None, *, sea: bool = False) -> dict:
+        """Runs of quarters in which a country (or, with ``sea``, a sea zone) got too few
+        free radar pictures, longest first. ``ongoing`` is true when the run reaches the
+        place's last quarter on record, so it may not have ended."""
+        rows, rule, share = self._kind(sea)
+        rows = self._pick(rows, country)
         last: dict[str, int] = {}
-        for r in rows:  # each country's own last quarter: the ledgers need not end together
+        for r in rows:  # each place's own last quarter: the ledgers need not end together
             last[r["iso3"]] = max(last.get(r["iso3"], 0), quarter_index(r["period"]))
         runs = consecutive_runs(rows, group=lambda r: r["iso3"], index=lambda r: quarter_index(r["period"]),
                                 holds=lambda r: r["sentinel1_dark"])
         out = [{"iso3": run[0]["iso3"], "name": run[0]["name"], "from": run[0]["period"], "to": run[-1]["period"],
                 "quarters": len(run),
-                "highest_share_of_land_under_3_pictures": max(r["sentinel1_share_under_3_passes"] for r in run),
+                f"highest_{share}": max(r["sentinel1_share_under_3_passes"] for r in run),
                 "ongoing": quarter_index(run[-1]["period"]) == last[run[0]["iso3"]]} for run in runs]
-        out.sort(key=lambda s: (-s["quarters"], -s["highest_share_of_land_under_3_pictures"], s["iso3"]))
-        return {"rule": self.RULE, "stretches": out, "quarters_with_no_data": self._missing(rows)}
+        out.sort(key=lambda s: (-s["quarters"], -s[f"highest_{share}"], s["iso3"]))
+        return {"rule": rule, "stretches": out, "quarters_with_no_data": self._missing(rows)}
 
-    def too_few(self, period: str) -> dict:
-        """Every country with too few free radar pictures in one quarter, highest share first."""
+    def too_few(self, period: str, *, sea: bool = False) -> dict:
+        """Every country (or sea zone) with too few free radar pictures in one quarter,
+        highest share first, and every one with no data for that quarter."""
+        all_rows, rule, share = self._kind(sea)
         p = parse_period(period)
-        rows = [r for r in self.coverage_rows() if r["period"] == p]
+        rows = [r for r in all_rows if r["period"] == p]
         if not rows:
             raise KeyError(f"no ledger rows for {p}")
         have = {r["iso3"] for r in rows}
-        no_data = sorted(c["name"] for c in self.countries() if c["iso3"] not in have)
+        names = {r["iso3"]: r["name"] for r in all_rows}
+        no_data = sorted(n for c, n in names.items() if c not in have)
         hit = sorted(({"iso3": r["iso3"], "name": r["name"], "period": r["period"],
-                       "share_of_land_under_3_pictures": r["sentinel1_share_under_3_passes"]}
+                       share: r["sentinel1_share_under_3_passes"]}
                       for r in rows if r["sentinel1_dark"]),
-                     key=lambda r: (-r["share_of_land_under_3_pictures"], r["iso3"]))
-        return {"rule": self.RULE, "period": p, "countries": hit, "countries_with_no_data": no_data}
+                     key=lambda r: (-r[share], r["iso3"]))
+        return {"rule": rule, "period": p, "places": hit, "places_with_no_data": no_data}
 
-    def changes(self, since: str | None = None) -> dict:
-        """Each quarter a country crossed the rule, compared with the quarter before: it
-        started getting too few pictures, or got enough again. This is what an alert would
-        say; ``since`` keeps only changes from that quarter on. A missing quarter is never
-        read as a change, and is listed instead."""
+    def changes(self, since: str | None = None, *, sea: bool = False) -> dict:
+        """Each quarter a country (or sea zone) crossed the rule, compared with the quarter
+        before: it started getting too few pictures, or got enough again. This is what an
+        alert would say; ``since`` keeps only changes from that quarter on. A missing
+        quarter is never read as a change, and is listed instead."""
+        rows_all, rule, share = self._kind(sea)
         floor = quarter_index(parse_period(since)) if since else None
-        rows_all = self.coverage_rows()
         by: dict[str, list[dict]] = {}
         for r in rows_all:
             by.setdefault(r["iso3"], []).append(r)
@@ -251,10 +279,32 @@ class Toolkit:
                 out.append({"iso3": now["iso3"], "name": now["name"], "period": now["period"],
                             "change": "started getting too few pictures" if now["sentinel1_dark"]
                             else "got enough pictures again",
-                            "share_of_land_under_3_pictures_before": before["sentinel1_share_under_3_passes"],
-                            "share_of_land_under_3_pictures_now": now["sentinel1_share_under_3_passes"]})
+                            f"{share}_before": before["sentinel1_share_under_3_passes"],
+                            f"{share}_now": now["sentinel1_share_under_3_passes"]})
         out.sort(key=lambda c: (quarter_index(c["period"]), c["iso3"]))
-        return {"rule": self.RULE, "changes": out, "quarters_with_no_data": self._missing(rows_all)}
+        return {"rule": rule, "changes": out, "quarters_with_no_data": self._missing(rows_all)}
+
+    def sea(self, zone: str | None = None, period: str | None = None) -> dict:
+        """One sea zone's quarters, or one quarter, with the rule beside the numbers."""
+        rows = self._pick(self.sea_rows(), zone)
+        if period is not None:
+            p = parse_period(period)
+            rows = [r for r in rows if r["period"] == p]
+            if not rows:
+                raise KeyError(f"no sea ledger row for {zone or 'any zone'} in {p}")
+        files = [SEA, SEA_METHOD]
+        out = [{"code": r["iso3"], "name": r["name"], "period": r["period"],
+                "share_of_sea_squares_under_3_pictures": r["sentinel1_share_under_3_passes"],
+                "too_few_pictures": r["sentinel1_dark"], "comparison_zone": r["comparison_zone"]} for r in rows]
+        return {"rule": self.SEA_RULE, "quarters": out,
+                "source_files": [{"path": f, "commit": _git(self.root, "log", "-1", "--format=%H", "--", f)}
+                                 for f in files]}
+
+    def zones(self) -> list[dict]:
+        seen = {}
+        for r in self.sea_rows():
+            seen.setdefault(r["iso3"], r["name"])
+        return [{"code": k, "name": v} for k, v in sorted(seen.items(), key=lambda kv: kv[1])]
 
     @staticmethod
     def sentence(r: dict) -> str:
@@ -302,6 +352,8 @@ class Toolkit:
         dump("countries.json", self.countries())
         dump("stretches.json", {**self.stretches(), **meta})
         dump("changes.json", {**self.changes(), **meta})
+        dump("sea.json", {**self.sea(), "stretches": self.stretches(sea=True)["stretches"],
+                          "changes": self.changes(sea=True)["changes"], **meta})
         with open(out / "coverage.csv", "w", encoding="utf-8", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=list(rows[0]))
             w.writeheader()

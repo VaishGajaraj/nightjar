@@ -25,6 +25,9 @@ The public toolkit (only findings that pass the gate; country and quarter level)
   too-few PERIOD                  every country with too few free radar pictures that quarter
   changes [SINCE]                 each quarter a country started getting too few pictures, or enough again
                                   ("too few": under 3 pictures in the quarter over 25% or more of its land)
+  zones                           the sea zones the sea ledger covers (Western Pacific, South China Sea)
+  sea ZONE [PERIOD]               one sea zone's quarters, e.g. `sea Z-SCS 2024Q1` or `sea "Taiwan Strait"`
+  Add --sea to stretches, too-few or changes for sea zones instead of countries.
   export OUT [--outlines FILE]    write findings.json, coverage.csv/json, coverage/<ISO3>.json
                                   (and coverage.geojson from Natural Earth outlines if given)
 """
@@ -38,7 +41,7 @@ from pathlib import Path
 from . import aid, aidbrief
 from .actions import ACTIONS
 from .queries import area_events, claim_context, readiness, search, source_impact
-from .public import Toolkit
+from .public import Toolkit, parse_period
 from .schema import to_pg
 from .store import Refused, Store
 
@@ -87,18 +90,32 @@ def run(cmd, rest, store, root, role) -> int:
         show(store.diff(rest[0]))
     elif cmd == "merge":
         print(f"merged {store.merge(rest[0], role or 'reviewer')} action(s)")
-    elif cmd in ("findings", "coverage", "countries", "export", "stretches", "too-few", "changes"):
+    elif cmd in ("findings", "coverage", "countries", "export", "stretches", "too-few", "changes", "sea", "zones"):
         kit = Toolkit(root)
+        sea = "--sea" in rest
+        rest = [a for a in rest if a != "--sea"]
         if cmd == "findings":
             show(kit.findings())
         elif cmd == "countries":
             show(kit.countries())
         elif cmd == "stretches":
-            show(kit.stretches(" ".join(rest) or None))
+            show(kit.stretches(" ".join(rest) or None, sea=sea))
         elif cmd == "too-few":
-            show(kit.too_few(" ".join(rest)))
+            show(kit.too_few(" ".join(rest), sea=sea))
+        elif cmd == "zones":
+            show(kit.zones())
+        elif cmd == "sea":
+            words = list(rest)
+            period = None
+            if words:
+                try:
+                    period = parse_period(words[-1])
+                    words = words[:-1]
+                except ValueError:
+                    pass
+            show(kit.sea(" ".join(words) or None, period))
         elif cmd == "changes":
-            show(kit.changes(" ".join(rest) or None))
+            show(kit.changes(" ".join(rest) or None, sea=sea))
         elif cmd == "coverage":
             show(kit.coverage(rest[0], " ".join(rest[1:]) or None))
         else:

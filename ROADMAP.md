@@ -43,7 +43,8 @@ Where it and the older lists below differ, this ranking wins.
    26 Dec: the toolkit now lists stretches of quarters with too few free radar pictures,
    the countries with too few in a quarter, and each quarter a country crossed that line
    (`python -m hontology changes`), with the same stretch rule as gapwatch (shared in
-   `hcommon/runs.py`). The monthly run that
+   `hcommon/runs.py`). 27 Dec: the same commands answer for the seventeen sea zones
+   (`--sea`, from item 4's sea ledger). The monthly run that
    would act on those changes is not built yet.
 4. **Sea coverage ledger**: free radar per quarter over the South China Sea, Taiwan
    Strait and Pacific zones, built on Global Fishing Watch's published scene outlines.
