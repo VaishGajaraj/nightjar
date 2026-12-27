@@ -138,16 +138,45 @@ def test_default_transport_retries_server_errors_but_not_client_errors(monkeypat
             raise urllib.error.HTTPError(request.full_url, 502, "Bad Gateway", {}, io.BytesIO(b""))
         return io.BytesIO(b"ok")
 
-    monkeypatch.setattr(pc_rtc.urllib.request, "urlopen", fake_urlopen)
+    import hcommon.http
+
+    monkeypatch.setattr(hcommon.http.urllib.request, "urlopen", fake_urlopen)
     assert pc_rtc._default_transport("https://example.org/x", None, sleep=lambda s: None) == b"ok"
     assert len(calls) == 3
 
     def refuse(request, timeout):
         raise urllib.error.HTTPError(request.full_url, 403, "Forbidden", {}, io.BytesIO(b""))
 
-    monkeypatch.setattr(pc_rtc.urllib.request, "urlopen", refuse)
+    monkeypatch.setattr(hcommon.http.urllib.request, "urlopen", refuse)
     with pytest.raises(urllib.error.HTTPError):
         pc_rtc._default_transport("https://example.org/x", None, sleep=lambda s: None)
+
+    def drop(request, timeout):
+        raise urllib.error.URLError("connection reset")
+
+    monkeypatch.setattr(hcommon.http.urllib.request, "urlopen", drop)
+    with pytest.raises(urllib.error.URLError):  # the network error itself, not a wrapper
+        pc_rtc._default_transport("https://example.org/x", None, sleep=lambda s: None)
+
+
+def test_search_transport_retries_a_dropped_connection(monkeypatch):
+    import io
+    import urllib.error
+
+    import hcommon.http
+    from sudan_radar import search
+
+    calls = []
+
+    def flaky(request, timeout):
+        calls.append(request.full_url)
+        if len(calls) == 1:
+            raise urllib.error.URLError("connection reset")
+        return io.BytesIO(b"7")
+
+    monkeypatch.setattr(hcommon.http.urllib.request, "urlopen", flaky)
+    assert search._default_transport("https://example.org/count", sleep=lambda s: None) == b"7"
+    assert len(calls) == 2
 
 
 def test_frames_of_one_acquisition_count_once_and_are_mosaicked(tmp_path, monkeypatch, capsys):

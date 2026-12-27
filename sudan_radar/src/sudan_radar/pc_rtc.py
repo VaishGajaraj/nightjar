@@ -15,8 +15,6 @@ from __future__ import annotations
 
 import json
 import time
-import urllib.error
-import urllib.request
 from dataclasses import dataclass
 from datetime import date
 from typing import Callable
@@ -34,22 +32,19 @@ Transport = Callable[[str, "bytes | None"], bytes]
 
 
 def _default_transport(url: str, body: bytes | None, *, sleep: Callable[[float], None] = time.sleep) -> bytes:
-    headers = {"User-Agent": "sudan-radar-validation"}
-    if body is not None:
-        headers["Content-Type"] = "application/json"
-    for attempt in range(RETRIES + 1):
-        request = urllib.request.Request(url, data=body, headers=headers, method="POST" if body else "GET")
-        try:
-            with urllib.request.urlopen(request, timeout=120) as response:  # noqa: S310 (fixed https host)
-                return response.read()
-        except urllib.error.HTTPError as error:
-            if error.code < 500 or attempt == RETRIES:
-                raise
-        except urllib.error.URLError:
-            if attempt == RETRIES:
-                raise
-        sleep(5.0 * 2**attempt)
-    raise AssertionError("unreachable")
+    """GET (or POST when there is a body) through the shared retry code in
+    common/src/hcommon/http.py: server errors and dropped connections are tried again, a
+    refusal (4xx) is not, and "too many requests" waits as the server asks. After the last
+    try the network error itself is raised, as before."""
+    from hcommon.http import fetch
+
+    headers = {"Content-Type": "application/json"} if body is not None else None
+    try:
+        return fetch(url, body=body, headers=headers, retries=RETRIES, backoff_base=4.0, timeout=120, sleep=sleep)
+    except RuntimeError as error:
+        if isinstance(error.__cause__, Exception):
+            raise error.__cause__ from None
+        raise
 
 
 @dataclass(frozen=True)

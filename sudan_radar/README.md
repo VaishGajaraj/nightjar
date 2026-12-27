@@ -99,7 +99,7 @@ src/sudan_radar/
   events.py               ground-truth event schema; private footprint loader
   change.py               backscatter t-test, coherence drop, footprint scores
   validate.py             AUC and rates, split by season; public summary
-  search.py               ASF SearchAPI client (stdlib only), per-track stack planning
+  search.py               ASF SearchAPI client (shared retries in hcommon), per-track stack planning
   pc_rtc.py               Sentinel-1 RTC search on Planetary Computer (no account needed)
   loaders.py              GeoTIFF, NISAR GCOV and GSLC-pair readers onto one grid per footprint
                           (NISAR reading itself comes from understory-core, the Understory repo)
@@ -165,7 +165,7 @@ summary adds a pooled table of your check against this run, as in `docs/fire_fla
 
 ```
 cd sudan_radar
-python -m pip install -e ".[test,raster,nisar]"
+python -m pip install -e ../common -e ".[test,raster,nisar]"
 python -m pytest
 ```
 
@@ -238,7 +238,7 @@ The full path, including NISAR, needs an Earthdata login:
    ```
    git clone https://github.com/VaishGajaraj/nightjar && cd nightjar
    python -m venv .venv && source .venv/bin/activate
-   python -m pip install -e "./sudan_radar[test,raster,nisar]"
+   python -m pip install -e ./common -e "./sudan_radar[test,raster,nisar]"
    python -m pytest sudan_radar
    ```
 2. **Get a NASA Earthdata Login** and store it in `~/.netrc` (never in the repo).
