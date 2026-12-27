@@ -36,6 +36,7 @@ import re
 import shutil
 import subprocess
 import sys
+import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field
 from datetime import date, datetime, timezone
@@ -1611,6 +1612,8 @@ Data as of {esc(human_date(as_of))}.{checked_html}</p>
 <blockquote class="citation">Nightjar, &ldquo;{esc(view["title"])}&rdquo;, data as of {esc(human_date(as_of))}, built from commit
 <code>{esc(config["commit"][:7])}</code>. {esc(pages_url(config["repo"]))}/views/{esc(vid)}.html.
 Code and data at that commit: <a href="{repo}/tree/{esc(config["commit"])}">{repo}/tree/{esc(config["commit"][:7])}</a>.</blockquote>
+{report_html(config, view["title"], pages_url(config["repo"]) + "/views/" + vid + ".html",
+             'Fixed mistakes are listed on the <a href="../corrections.html">Corrections</a> page.')}
 </section>
 <section class="evidence" aria-labelledby="evidence-h">
 <h2 id="evidence-h">Evidence chain</h2>
@@ -1635,6 +1638,24 @@ and where the steps to rebuild it are written. Links open each file as it was at
         files.append({"name": f"{d.id}.csv", "text": buffer.getvalue(), "stamp": d.stamp.as_dict(), "files": [st.as_dict() for st in d.stamps]})
     untraced = sorted({st.path for d in datasets.values() for st in d.stamps if st.path not in evidence_registry()})
     return BuiltView(view, page_html, status, as_of, files, stale, untraced)
+
+
+def report_link(config: dict, title: str = "", page_url: str = "") -> str:
+    """A link that opens a new GitHub issue with the page and the exact version already filled
+    in, so a reader who finds a mistake can say what is wrong and where they checked."""
+
+    lines = ([f"Page: {page_url}", f"Built from commit: {config['commit'][:7]}", ""] if page_url else []) + [
+        "What the page says:", "", "What you found instead, and where (a link if you have one):", ""]
+    query = urllib.parse.urlencode({"title": f"Mistake on: {title}" if title else "Mistake on the site",
+                                    "body": "\n".join(lines)})
+    return f'{config["repo_url"]}/issues/new?{query}'
+
+
+def report_html(config: dict, title: str = "", page_url: str = "", tail: str = "") -> str:
+    """'Found a mistake?' with the issue link; tail is the sentence after it, such as where
+    fixed mistakes are listed."""
+    return (f'<p class="report">Found a mistake? <a href="{esc(report_link(config, title, page_url))}">Tell us '
+            f'on GitHub</a> (a free account is needed) with what you checked.{" " + tail if tail else ""}</p>')
 
 
 def pages_url(repo: str) -> str:
@@ -1737,6 +1758,7 @@ def corrections_page(built: list[BuiltView], config: dict) -> str:
 <p>When a check finds that a page said something wrong, the page is fixed and keeps a dated note saying what
 changed. When part of a finding no longer holds, it is marked retired. This list gathers those notes from every
 page, newest first.</p>
+{report_html(config, tail="Each fix is added to this list.")}
 {listing}
 </article>
 """
