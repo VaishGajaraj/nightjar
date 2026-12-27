@@ -93,6 +93,17 @@ works?" Asia-Pacific allies and partners first. Public data only.
   lost about RM2M a year of US money in January 2025. New change kind `reduced` ("cut back") for a
   cut that is not a stop. Four new claims, all passed a second check.
 
+- Round 17 (26 December 2026): every claim opened a second time at its source. The 181 claims the
+  audit had not reopened, plus 5 with no saved words, were compared fact by fact: 133 matched and 53
+  said more than the page and were rewritten, keeping the old wording in `data/rechecks.json`.
+  Every claim now keeps words saved from its page (PR 236).
+- Round 18 (27 December 2026): 15 claims withdrawn because they rested on a list of ended USAID
+  awards that reached the public only through news reports (CGD's country estimates, KFF's count,
+  Lowy's Southeast Asia estimates). They are kept with the reason in `data/withdrawn.jsonl`. The
+  country figures now come from ForeignAssistance.gov: USAID's new obligations in FY2025 against
+  the FY2023-24 average (`fa_ledger/usaid_country.py`). Those channels now read "cut back", not
+  "stopped" (PR 242).
+
 ## Next, in order
 1. **Map the FY2026 accounts** (NSIP, IHA) onto the crosswalk once ForeignAssistance.gov
    reports FY2026 by account.
