@@ -263,6 +263,11 @@ def check(root: Path = ROOT) -> list[str]:
         if not mine:
             problems.append(f"{place}: no chain of evidence for {flat(text)[:80]!r}")
             continue
+        if place.startswith("page:"):
+            view = json.loads((root / "site/views" / f"{place[5:]}.json").read_text(encoding="utf-8"))
+            if view["finding"]["label"] == "confirmed":
+                problems += [f"{place}: says confirmed, but {c['id']} is marked {c['verdict']}"
+                             for c in mine if c.get("verdict") in ("weak", "failed-test")]
         linked = set().union(*[numbers(f.get("says", "")) for c in mine for f in c.get("figures", [])])
         missing = numbers(text) - linked
         if missing:

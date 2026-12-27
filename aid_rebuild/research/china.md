@@ -25,7 +25,7 @@ Lowy shows donor dollar values per country only in interactive charts that I cou
 | Timor-Leste | "Minimal", left out of Lowy's China analysis | ~10% of ODF 2015-23, all grants | Lowy SEA 2025 KF | The US clearly larger |
 | Bangladesh, Sri Lanka, Nepal, Mongolia | No like-for-like source found | — | — | Gap: Lowy covers neither South Asia nor Mongolia |
 
-Regional context: Chinese ODF to Southeast Asia fell 22.7%, to $3.67B, in 2024 (d-011). Lowy estimates that US assistance to the region fell 76% in 2025. The US had been the largest grant donor, giving 23% of all grants in 2024 (d-013). Total ODF to Southeast Asia was $26.1B in 2024 (d-012).
+Regional context: Chinese ODF to Southeast Asia fell 22.7%, to $3.67B, in 2024 (d-011). The US had been the largest grant donor, giving 23% of all grants in 2024 (d-013). Total ODF to Southeast Asia was $26.1B in 2024 (d-012).
 
 ## What 2025-26 evidence shows about China stepping in
 
@@ -43,7 +43,6 @@ Regional context: Chinese ODF to Southeast Asia fell 22.7%, to $3.67B, in 2024 (
 ## Where sources disagree
 
 - **China's 2023 Southeast Asia ODF:** $4.9B in Lowy's 2025 edition, $4.74B in its 2026 edition (a data revision; d-010 vs d-011).
-- **Size of the US cut:** 83% (an announced expectation, global) vs 76% (Lowy's estimate for Southeast Asia) vs 56.9% (global, same article) (d-014 vs d-013).
 - **China's annual aid:** $1.9B in 2023 ODA commitments and ~$5.7B in a typical year (AidData); $5-8B grant-equivalent (CGD); $3.5B for 2024 (an expert quoted by Devex) (d-027 to d-029).
 - **Lowy's own internal splits:** Laos is "more than 60%" in the text but 58.36% in the annex; Vietnam is 11% vs 9.31%; the Philippines implementation rate is 1.5% vs 2%.
 - **Pacific comparison:** one Lowy op-ed (as the fetch tool extracted it) calls Chinese aid "roughly on par" with US aid at ~$250M/yr. That conflicts with the same piece's $42M/yr for the US outside COFA unless COFA is counted. Treat it as ambiguous.

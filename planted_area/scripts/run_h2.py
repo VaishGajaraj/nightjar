@@ -11,6 +11,11 @@ aggregates only.
 
     python planted_area/scripts/run_h2.py            # all five states
     python planted_area/scripts/run_h2.py --squares 3 --states "North Darfur"   # smoke test
+    python planted_area/scripts/run_h2.py --out planted_area/results/h2/rerun_26dec   # keeps the first result
+
+Beside the result it writes scenes.csv: the name of every radar image it read, by state and
+year (added 26 December 2026). An image covers about 250 by 200 km, so its name does not
+say where a square is.
 """
 
 from __future__ import annotations
@@ -158,7 +163,7 @@ def square_cv(square: dict, token: Token) -> dict | None:
     if orbit is None:
         return None
     picked = realdata.equal_scenes(by_year, orbit)
-    out = {"scenes": len(picked[realdata.H2_YEARS[0]])}
+    out = {"scenes": len(picked[realdata.H2_YEARS[0]]), "ids": [(year, s.scene_id) for year, scenes in picked.items() for s in scenes]}
     for year, scenes in picked.items():
         stack = np.stack([read_geotiff(pc_rtc.sign(s.href("vh"), token.get()), grid, resampling="nearest") for s in scenes])
         stack[stack <= 0] = np.nan
@@ -174,6 +179,7 @@ def main() -> int:
     parser.add_argument("--states", nargs="*", default=list(realdata.H2_STATES))
     parser.add_argument("--squares", type=int, default=40, help="fewer than 40 only for a smoke test; not a scored run")
     parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--out", type=Path, default=RESULTS, help="folder for the result and the list of images")
     args = parser.parse_args()
     SQUARES = args.squares
     LOCAL.mkdir(parents=True, exist_ok=True)
@@ -187,7 +193,7 @@ def main() -> int:
 
     shapes = outlines(ROOT / "local" / "ne_10m_admin1.geojson")
     token = Token()
-    summary = {}
+    summary, read = {}, set()
     for state in args.states:
         squares_path = LOCAL / f"squares_{state.replace(' ', '_')}.json"
         if squares_path.exists() and json.loads(squares_path.read_text()).get("target") == SQUARES:
@@ -198,6 +204,7 @@ def main() -> int:
         with ThreadPoolExecutor(args.workers) as pool:
             results = list(pool.map(lambda sq: _safe(square_cv, sq, token, log), squares))
         kept = [r for r in results if r]
+        read |= {(state, year, name) for r in kept for year, name in r["ids"]}
         # Per-square values, for resampling squares to get an error bar. Local only.
         np.savez_compressed(
             LOCAL / f"per_square_{state.replace(' ', '_')}.npz",
@@ -228,9 +235,10 @@ def main() -> int:
     result = realdata.score_h2(shares, changes, realdata.H2_YEARS)
     result["states"] = summary
     result["scored_run"] = SQUARES == 40 and sorted(args.states) == sorted(realdata.H2_STATES)
-    RESULTS.mkdir(parents=True, exist_ok=True)
+    args.out.mkdir(parents=True, exist_ok=True)
     name = "result.json" if result["scored_run"] else "smoke.json"
-    (RESULTS / name).write_text(json.dumps(result, indent=2, default=str))
+    (args.out / name).write_text(json.dumps(result, indent=2, default=str))
+    (args.out / "scenes.csv").write_text("state,year,image\n" + "".join(f"{s},{y},{n}\n" for s, y, n in sorted(read)))
     log(f"direction agreement {result['agree']} of {result['pairs']}; rank correlation by change {result['rank_correlation_by_change']}")
     return 0
 

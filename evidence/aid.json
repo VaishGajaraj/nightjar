@@ -92,8 +92,7 @@
     "fa-complete",
     "fa-sector",
     "usaspending-usaid",
-    "cgd-sf133",
-    "lowy-sea-cuts"
+    "cgd-sf133"
    ],
    "second_check": {
     "independent": false,
@@ -412,26 +411,22 @@
   },
   {
    "id": "aid-claims-file",
-   "claim": "The aid research rests on 298 sourced claims. All 298 have been opened a second time at their source; 85 had a detail wrong at some point and were rewritten.",
+   "claim": "The aid research rests on 294 sourced claims. All have been opened a second time at their source; 85 had a detail wrong at some point and were rewritten, and 15 were withdrawn because they rested on a leaked list.",
    "sensitive": true,
    "pages": [],
    "said_in": [
     {
      "file": "aid_rebuild/README.md",
-     "words": "Built from 298 claims, each tied to the page it was read in"
+     "words": "Built from 294 claims, each tied to the page it was read in"
     },
     {
      "file": "aid_rebuild/README.md",
-     "words": "213 matched as first written, and\n85 had a detail wrong and were rewritten to say only what the page says."
+     "words": "209 matched as first written, and\n85 had a detail wrong and were rewritten to say only what the page says."
     }
    ],
    "figures": [
     {
-     "says": "298",
-     "not_recomputed": "one line per claim in claims.jsonl, which this check can't open; python aid_rebuild/claim_gaps.py prints it"
-    },
-    {
-     "says": "298",
+     "says": "294",
      "path": "aid_rebuild/data/rechecks.json",
      "col": "claim",
      "agg": "count"
@@ -439,6 +434,10 @@
     {
      "says": "85",
      "not_recomputed": "claims whose recheck record keeps an 'original' wording in aid_rebuild/data/rechecks.json"
+    },
+    {
+     "says": "15",
+     "not_recomputed": "one line per withdrawn claim in aid_rebuild/data/withdrawn.jsonl, which this check can't open"
     }
    ],
    "files": [
@@ -459,42 +458,140 @@
     "About 89 claims rest on news or other secondary sources."
    ],
    "verdict": "corrected",
-   "how_checked": "Opened the page behind every one of the 298 claims and compared each number, date, name and qualifier with it. Rewrote 61 claims in all that day, kept the old wording in the recheck log, and saved words from the page for every claim.",
+   "how_checked": "Opened the page behind every one of the 298 claims and compared each number, date, name and qualifier with it. Rewrote 61 claims in all that day, kept the old wording in the recheck log, and saved words from the page for every claim. On 27 December 15 claims that rested on a leaked list of ended awards were withdrawn and 11 official figures added.",
    "checked": "2026-12-26"
   },
   {
    "id": "aid-cgd-country-cuts",
-   "claim": "CGD estimated in March 2025 that USAID award cancellations cut 95% to 100% of the programs in the Philippines, Indonesia, Cambodia, Nepal, Sri Lanka and Papua New Guinea, 72% in Laos, 65% in Vietnam, 56% in Bangladesh and 34% in Myanmar.",
+   "claim": "In ForeignAssistance.gov's own data, USAID's new obligations in the 2025 budget year, against the average of the two years before, fell 98% in Nepal, 92% in Burma, 88% in the Philippines, 81% in Laos and Papua New Guinea, 77% in Sri Lanka, 66% in Cambodia, 64% in Indonesia, 54% in Bangladesh and 25% in Vietnam.",
    "sensitive": false,
    "pages": [],
    "said_in": [
     {
      "file": "aid_rebuild/README.md",
-     "words": "CGD puts the cut at 95-100% in\n   the Philippines, Indonesia, Cambodia, Nepal, Sri Lanka and Papua New Guinea, but at 72% in\n   Laos, 65% in Vietnam, 56% in Bangladesh and 34% in Myanmar"
+     "words": "fell 98% in\n   Nepal, 92% in Burma, 88% in the Philippines, 81% in Laos and Papua New Guinea, 77% in Sri\n   Lanka, 66% in Cambodia, 64% in Indonesia, 54% in Bangladesh and 25% in Vietnam"
     }
    ],
    "figures": [
     {
-     "says": "95% to 100%, 72%, 65%, 56%, 34%",
-     "source": "cgd-country"
+     "says": "98%",
+     "path": "aid_rebuild/fa_ledger/usaid_country.csv",
+     "col": "change",
+     "agg": "sum",
+     "where": {
+      "country_code": "NPL"
+     },
+     "format": "fall"
+    },
+    {
+     "says": "92%",
+     "path": "aid_rebuild/fa_ledger/usaid_country.csv",
+     "col": "change",
+     "agg": "sum",
+     "where": {
+      "country_code": "MMR"
+     },
+     "format": "fall"
+    },
+    {
+     "says": "88%",
+     "path": "aid_rebuild/fa_ledger/usaid_country.csv",
+     "col": "change",
+     "agg": "sum",
+     "where": {
+      "country_code": "PHL"
+     },
+     "format": "fall"
+    },
+    {
+     "says": "81%",
+     "path": "aid_rebuild/fa_ledger/usaid_country.csv",
+     "col": "change",
+     "agg": "sum",
+     "where": {
+      "country_code": "LAO"
+     },
+     "format": "fall"
+    },
+    {
+     "says": "81%",
+     "path": "aid_rebuild/fa_ledger/usaid_country.csv",
+     "col": "change",
+     "agg": "sum",
+     "where": {
+      "country_code": "PNG"
+     },
+     "format": "fall"
+    },
+    {
+     "says": "77%",
+     "path": "aid_rebuild/fa_ledger/usaid_country.csv",
+     "col": "change",
+     "agg": "sum",
+     "where": {
+      "country_code": "LKA"
+     },
+     "format": "fall"
+    },
+    {
+     "says": "66%",
+     "path": "aid_rebuild/fa_ledger/usaid_country.csv",
+     "col": "change",
+     "agg": "sum",
+     "where": {
+      "country_code": "KHM"
+     },
+     "format": "fall"
+    },
+    {
+     "says": "64%",
+     "path": "aid_rebuild/fa_ledger/usaid_country.csv",
+     "col": "change",
+     "agg": "sum",
+     "where": {
+      "country_code": "IDN"
+     },
+     "format": "fall"
+    },
+    {
+     "says": "54%",
+     "path": "aid_rebuild/fa_ledger/usaid_country.csv",
+     "col": "change",
+     "agg": "sum",
+     "where": {
+      "country_code": "BGD"
+     },
+     "format": "fall"
+    },
+    {
+     "says": "25%",
+     "path": "aid_rebuild/fa_ledger/usaid_country.csv",
+     "col": "change",
+     "agg": "sum",
+     "where": {
+      "country_code": "VNM"
+     },
+     "format": "fall"
     }
    ],
    "sources": [
-    "cgd-country",
-    "lowy-sea-cuts"
+    "fa-complete"
    ],
    "second_check": {
-    "independent": true,
-    "what": "Lowy, from its own project list, says almost all US projects in Myanmar and the Philippines were ended. That agrees with CGD on the Philippines and not on Myanmar."
+    "independent": false,
+    "what": "Summed again from partners.csv with separate code on 27 December 2026; the same falls. Estimates of ended awards by CGD and Lowy were not used, because they rest on a list that reached the public only through news reports."
    },
    "doubts": [
-    "We used to say USAID's programs were cancelled \"almost entirely, except where ally interests bought waivers\". CGD's own table does not show that for four of the ten countries.",
-    "CGD worked from lists of cancelled awards in March 2025, and leaves out regional programs. Some awards were later brought back or ended."
+    "This counts new promises of money, not ended awards; a program can lose most new money while old awards keep running.",
+    "FY2025 may still be incomplete in ForeignAssistance.gov. Worldwide, USAspending.gov shows more USAID money promised in FY2025 than this file does.",
+    "Until 27 December this record rested on CGD's estimates of cancelled awards, built from a list described as shared with Congress after earlier leaked copies. Those claims were withdrawn."
    ],
    "verdict": "corrected",
-   "how_checked": "Read the ten rows in CGD's Table 2 and compared each with our claim.",
-   "checked": "2026-12-26",
-   "files": []
+   "how_checked": "Rebuilt the falls from ForeignAssistance.gov's complete activity file (rows with USAID as managing agency) with aid_rebuild/fa_ledger/usaid_country.py.",
+   "checked": "2026-12-27",
+   "files": [
+    "aid_rebuild/fa_ledger/usaid_country.csv"
+   ]
   },
   {
    "id": "aid-china-gap",
@@ -704,7 +801,7 @@
     "aid-claim-pages"
    ],
    "made": "2026-12-26",
-   "sha256": "5dd5b4564391edc7b64e57917291f77ed9f94a076fd5dac44201fc5b75996671",
+   "sha256": "d8decbc4a0f9b40bbc10ccd6f8153d628768fec44a7881a8a45a3acee3a02606",
    "rerun": {
     "date": "2026-12-26",
     "result": "opened the pages behind all 298 claims; 242 matched, 61 were rewritten (5 opened twice)"
@@ -718,7 +815,7 @@
     "aid_rebuild/data/claims.jsonl"
    ],
    "made": "2026-12-26",
-   "sha256": "1e7cc1bfb461b00672bcb46b1c14525858288285e7ad9b1c47d37627e2b14a3b",
+   "sha256": "d9e130761ad2e8519c42558f16f0dbeb47a6326ce07dc04b1885ec9ea19c16a1",
    "rerun": null,
    "note": "Where a claim was changed, its first wording is kept here."
   },
@@ -745,6 +842,16 @@
     "date": "2026-12-26",
     "result": "identical to the saved file"
    }
+  },
+  "aid_rebuild/fa_ledger/usaid_country.csv": {
+   "command": "python aid_rebuild/fa_ledger/usaid_country.py",
+   "script": "aid_rebuild/fa_ledger/usaid_country.py",
+   "inputs": [
+    "aid_rebuild/fa_ledger/partners.csv"
+   ],
+   "made": "2026-12-27",
+   "sha256": "a4b479f146585f79278928534d32fb37b3ff9d538ce9bfb640881082f4fb396c",
+   "rerun": null
   }
  },
  "sources": {
@@ -769,18 +876,6 @@
   "cgd-sf133": {
    "name": "Center for Global Development, using the budget office's SF-133 reports (31 October 2025)",
    "url": "https://www.cgdev.org/blog/reports-us-aids-death-have-been-somewhat-exaggerated",
-   "read": "2026-12-26",
-   "how": "read through a page-reading tool"
-  },
-  "cgd-country": {
-   "name": "Center for Global Development, USAID cuts by country (26 March 2025)",
-   "url": "https://www.cgdev.org/blog/usaid-cuts-new-estimates-country-level",
-   "read": "2026-12-26",
-   "how": "read through a page-reading tool"
-  },
-  "lowy-sea-cuts": {
-   "name": "Lowy Institute, US aid cuts in Southeast Asia (25 November 2026)",
-   "url": "https://www.lowyinstitute.org/the-interpreter/us-aid-cuts-are-hitting-southeast-asia-especially-hard",
    "read": "2026-12-26",
    "how": "read through a page-reading tool"
   },

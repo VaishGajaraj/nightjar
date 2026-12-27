@@ -82,13 +82,72 @@ the world ledger holds no Sentinel-1B scene anywhere in the first quarter of 202
 plan says what ESA means to image, not what a failing satellite will deliver. The 2022 to
 2025 gap began as exactly that kind of failure. [confirmed: the plan and the ledger]
 
-The page keeps only this one plan from 2022 to 2025, so whether the long gap was planned,
-and where, still cannot be read from it.
+## Was the long gap planned? Yes, in the one window we could test (26 December 2026)
+
+Everything else in this repository counts pictures that were **taken**. A plan file says what the satellite was
+**told to take**. So the plans are a separate check, and they can tell a real gap from pictures lost in an archive.
+
+ESA's plans page keeps Sentinel-1A plans only from February 2026 on. For older ones it points to an archive that goes back to
+April 2015, on another site (sentiwiki.copernicus.eu) that this machine isn't allowed to open. ESA's own site still serves one Sentinel-1A
+plan from inside the gap, 27 January to 16 February 2023, which a web search listed. The plans page also still links
+the last plan of Sentinel-1B, 14 January to 3 February 2022. That satellite never carried it out. We set 19 whole days of each
+beside the pictures (`scripts/plan_check.py`, `past_plans.csv`). What would count as agreement was written in the
+script before counting, on the same day.
+
+**The gap was in the plan.** In that window of 2023, ESA's plan left 24% of the world's land outside Antarctica without a pass. The
+archive shows no picture of 24%. They are the same places: 97% of the land with no picture had no pass planned.
+[confirmed for these 19 days]
+
+| Place | No pass planned | No picture taken |
+|---|---|---|
+| Sudan | 84% | 84% |
+| Libya | 74% | 74% |
+| Russia | 66% | 66% |
+| Chad | 48% | 48% |
+| South Sudan | 27% | 27% |
+| North Korea | 22% | 23% |
+| China | 14% | 14% |
+| Ukraine | 0% | 0% |
+| Paracel Islands area | 100% | 100% |
+| Solomon Islands waters | 99% | 100% |
+| Guam and Northern Marianas waters | 90% | 87% |
+| Spratly Islands area | 80% | 81% |
+| South China Sea | 55% | 55% |
+| North Sea | 0% | 0% |
+
+One of the 27 places was more than 5 points apart. In the Yellow Sea the plan left out 38% and the archive 29%, so some pictures were
+taken that were not in this plan. A later plan may have added them.
+
+**The failed satellite had been due to look at almost all of the missing land.** In late January 2022, 97% of the
+land that Sentinel-1A did not photograph was on Sentinel-1B's last plan. This backs up the count in `../world/`, which
+found 92% in another way. [confirmed for these 19 days]
+
+**At sea it is different.** Under 1% of the empty part of the South China Sea was on Sentinel-1B's plan, and none of the Spratly or
+Paracel boxes' empty part. So neither satellite was told to look there, and the failure did not cause that hole. Around the Solomon Islands,
+43% of the empty sea was on its plan. Around Guam it was 23%. [confirmed for these 19 days]
+
+**North Korea was looked at less often, by plan.** A Sentinel-1 satellite flies the same track again every 12 days.
+Of the land in North Korea due a pass in the first week of the 2023 window, only 17% was due that track again 12 days later. For the world it was
+98%, and for South Korea 88%. In the same weeks of 2026, the same satellite's plan repeated all of North Korea's passes. So the pictures
+are not missing from the archive. ESA's plan skipped turns over about half of the country. This test was added after we saw the
+first result. [confirmed for these two windows] We have found no document that says why.
+
+What this can't show:
+- One 19-day window is not three years. The change in 2022 and the return in 2024 can't be read from plans here.
+  The older files on ESA's other site would settle it.
+- The 2023 file is the plan as it stood on 27 January. Later files may have changed it.
+- Plan and archive both come from ESA. The plan is a separate record, not a separate witness.
+
+**What ESA wrote.** We read 18 of its status reports from January 2022 to 2023. The nine from 11 January to 27 June 2022 all say
+that ESA was changing Sentinel-1A's plan "to some extent, to fill some gaps" left by 1B. From late April they add that 1A was "already operated
+close to its maximum capacity". The next one we could read, for 5 to 29 August 2022, no longer says it, and neither do
+the eight after it. None names a country that lost or gained regular coverage. Reports 409 and 410, for July, could not be opened.
 
 ## How to rerun
 
 ```
 gapwatch plan --plans local/plans --from 2026-12-17 --to 2027-01-03 --local local --out local/plans/fc
+python gapwatch/scripts/plan_check.py ...   # the full command is at the top of the script
 python gapwatch/scripts/forecast_test.py --plans local/plans_17dec --from 2026-12-17 --to 2027-01-03 \
     --until 2026-12-25 --outlines local/ne_110m_admin_0_countries.geojson --out forecast_test.csv
 gapwatch plan --plans local/plans --from 2026-11-01 --to 2026-11-30 --check --areas SDN,TCD,PRK --local local --out local/plans/check

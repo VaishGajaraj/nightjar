@@ -29,6 +29,17 @@ def test_each_rule_catches_its_fault():
         assert words in found
 
 
+def test_withdrawn_rows_cannot_come_back():
+    # Row 14 rested on a leaked document; row 15a repeated a claim better sources contradict.
+    assert set(tool.WITHDRAWN) == {"14", "15a"}
+    assert not {r["id"] for r in tool.read()} & set(tool.WITHDRAWN)
+    for number in tool.WITHDRAWN:
+        assert any("withdrawn" in p for p in tool.problems([dict(GOOD, id=number)]))
+    assert any("leaked" in p for p in tool.problems([dict(GOOD, what="A rule, known from a leaked file.")]))
+    table = tool.README.read_text(encoding="utf-8").split(tool.START, 1)[1].split(tool.END, 1)[0]
+    assert "| 14 |" not in table and "| 15a |" not in table
+
+
 def test_old_rows_on_israel_and_gaza_stay():
     assert tool.problems([dict(GOOD, region="Israel and Gaza", added="2026-12-16")]) == []
 

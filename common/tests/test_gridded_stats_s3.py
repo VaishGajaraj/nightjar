@@ -31,10 +31,10 @@ def test_read_daily_both_layouts_agree(tmp_path):
 
 def test_parse_listing():
     xml = (b'<ListBucketResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/">'
-           b"<IsTruncated>false</IsTruncated><Contents><Key>a/b.nc</Key><Size>12</Size></Contents>"
+           b'<IsTruncated>false</IsTruncated><Contents><Key>a/b.nc</Key><Size>12</Size><ETag>"0f3a"</ETag></Contents>'
            b"<CommonPrefixes><Prefix>a/c/</Prefix></CommonPrefixes></ListBucketResult>")
     parsed = s3.parse_listing(xml)
-    assert parsed[0] == [{"key": "a/b.nc", "size": 12}]
+    assert parsed[0] == [{"key": "a/b.nc", "size": 12, "etag": "0f3a"}]
     assert "a/c/" in parsed[1]
 
 

@@ -660,6 +660,39 @@
      "col": "share_dark",
      "agg": "max",
      "format": "pct"
+    },
+    {
+     "says": "24% of land left out of ESA's plan, 28 January to 15 February 2023",
+     "path": "gapwatch/ledger/plans/past_plans.csv",
+     "where": {
+      "place": "WORLD",
+      "from": "2023-01-28"
+     },
+     "col": "no_planned_pass",
+     "agg": "first",
+     "format": "pct"
+    },
+    {
+     "says": "24% of land with no picture in the same days",
+     "path": "gapwatch/ledger/plans/past_plans.csv",
+     "where": {
+      "place": "WORLD",
+      "from": "2023-01-28"
+     },
+     "col": "no_picture",
+     "agg": "first",
+     "format": "pct"
+    },
+    {
+     "says": "97% of the land with no picture had no pass planned",
+     "path": "gapwatch/ledger/plans/past_plans.csv",
+     "where": {
+      "place": "WORLD",
+      "from": "2023-01-28"
+     },
+     "col": "no_picture_and_not_planned",
+     "agg": "first",
+     "format": "pct"
     }
    ],
    "files": [
@@ -671,20 +704,22 @@
    "sources": [
     "pc-sentinel1",
     "asf-sentinel1",
-    "natural-earth"
+    "natural-earth",
+    "esa-plan-1a-2023"
    ],
    "second_check": {
     "independent": true,
-    "what": "NASA keeps its own list of the same European pictures. Counted there for 175 countries, 25% to 28% of the land was dark in the same 13 quarters. It reads higher mainly because that search leaves out the coarse sea-ice mode. On 26 December 2026 every scene of all 31 quarters was also counted again from Microsoft's list with separate code and finer outlines.",
+    "what": "Two. First, ESA's plan of what the satellite was told to take: for 28 January to 15 February 2023 it left 24% of the land without a pass, the archive has no picture of 24%, and 97% of the land with no picture had no pass planned. So the gap was planned, not lost in an archive. Second, NASA keeps its own list of the same European pictures. Counted there for 175 countries, 25% to 28% of the land was dark in the same 13 quarters. It reads higher mainly because that search leaves out the coarse sea-ice mode. On 26 December 2026 every scene of all 31 quarters was also counted again from Microsoft's list with separate code and finer outlines.",
     "file": "gapwatch/ledger/second_archive/global.csv"
    },
    "doubts": [
-    "Both lists hold what Europe released. Neither can show a picture that was taken and never released.",
+    "Both lists hold what Europe released. Neither can show a picture that was taken and never released. For one 19-day window the plan says there was hardly any.",
     "In 49 of 4,309 country-quarters outside the crisis list the two archives differ by more than 10 points. Most are in the far north. The French Southern Lands are unexplained.",
     "The three-pass line was our choice. Counting only land with no pass at all, the share is about a point and a half lower on average.",
     "\"Counting map squares equally\" is loose: squares count equally inside a country, and countries count by their size. If every square on Earth counted the same, it would be 23% to 26%.",
     "North Korea is not in NASA's count.",
-    "\"Unwatched\" is too strong. Free camera satellites, commercial radar and military satellites kept working."
+    "\"Unwatched\" is too strong. Free camera satellites, commercial radar and military satellites kept working.",
+    "ESA's own plan files could be tested for 19 days of January and February 2023 and 19 days of early 2022 only. The older files are on another ESA site that this machine can't open."
    ],
    "verdict": "corrected",
    "how_checked": "Worked out the share again from the country rows, by square and by land, with my own code. Did the same from NASA's rows. Counted every scene of 31 quarters again from the live archive. The land-mode words were corrected: \"28 to 29% in both archives\" is the average, and by quarter it runs from 26% to 30%.",
@@ -843,6 +878,28 @@
     {
      "says": "failed on 23 December 2021",
      "source": "esa-1b-end"
+    },
+    {
+     "says": "97% of the land with no picture in late January 2022 was on Sentinel-1B's last plan",
+     "path": "gapwatch/ledger/plans/past_plans.csv",
+     "where": {
+      "place": "WORLD",
+      "from": "2022-01-15"
+     },
+     "col": "no_picture_but_on_lost_plan",
+     "agg": "first",
+     "format": "pct"
+    },
+    {
+     "says": "96% of the land with no picture in early 2023 was on it too",
+     "path": "gapwatch/ledger/plans/past_plans.csv",
+     "where": {
+      "place": "WORLD",
+      "from": "2023-01-28"
+     },
+     "col": "no_picture_but_on_lost_plan",
+     "agg": "first",
+     "format": "pct"
     }
    ],
    "files": [
@@ -853,18 +910,21 @@
     "natural-earth",
     "esa-1b-end",
     "esa-1c-open",
-    "esa-report-389"
+    "esa-report-389",
+    "esa-plan-1b-2022",
+    "esa-plan-1a-2023"
    ],
    "second_check": {
-    "independent": false,
-    "what": "The older script counts eight countries in another way and agrees: all of the dark land in seven, 93% in Russia. Both use one archive.",
-    "file": "gapwatch/ledger/world/which_satellite.csv"
+    "independent": true,
+    "what": "ESA's orders, not pictures. Sentinel-1B's last plan, for 14 January to 3 February 2022, was never carried out. 97% of the land Sentinel-1A did not photograph in those days was on it. The method and the dates differ from the 92%, so the two numbers need not match. An older script also counts eight countries in another way and agrees: all of the dark land in seven, 93% in Russia.",
+    "file": "gapwatch/ledger/plans/past_plans.csv"
    },
    "doubts": [
     "The lost satellite is only half of the cause. The European Space Agency chose where to point the one that was left, and put Europe first.",
     "The test compares one quarter of 2021 with one quarter of 2023.",
     "It does not hold everywhere: see North Korea and China.",
-    "Of the land that only had enough passes thanks to 1B in 2021, about a quarter was still covered in 2023. So losing 1B made a place likely to go dark, not certain."
+    "Of the land that only had enough passes thanks to 1B in 2021, about a quarter was still covered in 2023. So losing 1B made a place likely to go dark, not certain.",
+    "ESA's own plan files could be tested for 19 days of January and February 2023 and 19 days of early 2022 only. The older files are on another ESA site that this machine can't open."
    ],
    "verdict": "holds",
    "how_checked": "Counted every scene of both quarters for the whole world, split by satellite, with new code. Read ESA's notice of the end of Sentinel-1B.",
@@ -1057,6 +1117,112 @@
      "col": "dark_that_1a_had_covered",
      "agg": "max",
      "format": "pct"
+    },
+    {
+     "says": "17% of North Korea's land due a pass was due it again at the next turn, in ESA's plan of early 2023",
+     "path": "gapwatch/ledger/plans/past_plans.csv",
+     "where": {
+      "place": "PRK",
+      "from": "2023-01-28"
+     },
+     "col": "first_week_planned_again_12_days_on",
+     "agg": "first",
+     "format": "pct"
+    },
+    {
+     "says": "98% for the world",
+     "path": "gapwatch/ledger/plans/past_plans.csv",
+     "where": {
+      "place": "WORLD",
+      "from": "2023-01-28"
+     },
+     "col": "first_week_planned_again_12_days_on",
+     "agg": "first",
+     "format": "pct"
+    },
+    {
+     "says": "88% for South Korea",
+     "path": "gapwatch/ledger/plans/past_plans.csv",
+     "where": {
+      "place": "KOR",
+      "from": "2023-01-28"
+     },
+     "col": "first_week_planned_again_12_days_on",
+     "agg": "first",
+     "format": "pct"
+    },
+    {
+     "says": "all of it in the plan of early 2026",
+     "path": "gapwatch/ledger/plans/past_plans.csv",
+     "where": {
+      "place": "PRK",
+      "from": "2026-02-11"
+     },
+     "col": "first_week_planned_again_12_days_on",
+     "agg": "first",
+     "format": "pct",
+     "between": [
+      0.99,
+      1.0
+     ]
+    },
+    {
+     "says": "22% of North Korea with no pass planned in early 2023",
+     "path": "gapwatch/ledger/plans/past_plans.csv",
+     "where": {
+      "place": "PRK",
+      "from": "2023-01-28"
+     },
+     "col": "no_planned_pass",
+     "agg": "first",
+     "format": "pct"
+    },
+    {
+     "says": "23% with no picture",
+     "path": "gapwatch/ledger/plans/past_plans.csv",
+     "where": {
+      "place": "PRK",
+      "from": "2023-01-28"
+     },
+     "col": "no_picture",
+     "agg": "first",
+     "format": "pct"
+    },
+    {
+     "says": "6 passes over a typical square, January to March 2022",
+     "path": "gapwatch/ledger/indopacific/ledger.csv",
+     "where": {
+      "iso3": "PRK",
+      "year": "2022",
+      "quarter": "1"
+     },
+     "col": "median",
+     "agg": "first",
+     "format": "int"
+    },
+    {
+     "says": "3 passes over a typical square, April to June 2022",
+     "path": "gapwatch/ledger/indopacific/ledger.csv",
+     "where": {
+      "iso3": "PRK",
+      "year": "2022",
+      "quarter": "2"
+     },
+     "col": "median",
+     "agg": "first",
+     "format": "int"
+    },
+    {
+     "says": "2 passes over a typical square, July to September 2022",
+     "path": "gapwatch/ledger/indopacific/ledger.csv",
+     "where": {
+      "iso3": "PRK",
+      "year": "2022",
+      "quarter": "3"
+     },
+     "col": "median",
+     "agg": "first",
+     "format": "int"
     }
    ],
    "files": [
@@ -1065,19 +1231,28 @@
    "sources": [
     "pc-sentinel1",
     "natural-earth",
-    "esa-report-389"
+    "esa-report-389",
+    "esa-plan-1a-2023",
+    "esa-plan-1a-2026",
+    "esa-report-408",
+    "esa-report-411"
    ],
    "second_check": {
-    "independent": false,
-    "what": "For mid-2023 the older script, which uses other outlines and other counting code, agrees: 35% of North Korea's dark land and 65% of China's had not been covered by the working satellite alone in 2021. Both use one archive. North Korea is missing from NASA's copy."
+    "independent": true,
+    "what": "ESA's plan for 27 January to 16 February 2023. Of North Korea's land due a pass in the first week, only 17% was due the same track again 12 days later, against 98% for the world, 88% for South Korea, and all of North Korea in the plan of early 2026. So the working satellite was told to skip turns there. This holds for that window only. China's share is still counted from pictures alone, by two scripts.",
+    "file": "gapwatch/ledger/plans/past_plans.csv"
    },
    "doubts": [
     "We found nothing that says why the plan changed there. ESA's report of January 2022 says only that the plan was under review. Nothing here shows it was about North Korea or China as such.",
     "North Korea is small (215 squares), so one strip of pictures moves its share a lot.",
-    "\"Covered\" means at least three passes in the same quarter of 2021."
+    "\"Covered\" means at least three passes in the same quarter of 2021.",
+    "The jump in July 2022 is partly our three-pass line. A typical square went from 6 passes to 3 to 2 over the first three quarters of 2022, so the thinning began in spring.",
+    "The test of skipped turns was added after we saw the first result.",
+    "ESA's own plan files could be tested for 19 days of January and February 2023 and 19 days of early 2022 only. The older files are on another ESA site that this machine can't open.",
+    "ESA's reports from 11 January to 27 June 2022 say the plan was being changed to fill gaps. The next one read, for August 2022, no longer does. None names North Korea or China. Reports 409 and 410, for July, could not be opened."
    ],
-   "verdict": "holds",
-   "how_checked": "New test, run today on every scene of 2021 and of each quarter from 2022 to early 2025. A first version looked at one quarter only and said \"most of the gap\". Over the whole gap it is about half, so the words were narrowed.",
+   "verdict": "corrected",
+   "how_checked": "New test, run today on every scene of 2021 and of each quarter from 2022 to early 2025. A first version looked at one quarter only and said \"most of the gap\". Over the whole gap it is about half, so the words were narrowed. Then read ESA's plan files. The folder said Sentinel-1A \"had stopped covering\" the land. It had thinned its visits there, and the words were corrected.",
    "checked": "2026-12-26"
   },
   {
@@ -1087,7 +1262,7 @@
    "said_in": [
     {
      "file": "gapwatch/ledger/indopacific/README.md",
-     "words": "On the mainland the 2022 to 2024 gap fell on North Korea (47%)"
+     "words": "Away from the small islands, the 2022 to 2024 gap fell on North Korea (47%)"
     }
    ],
    "figures": [
@@ -1154,6 +1329,50 @@
       0,
       0.001
      ]
+    },
+    {
+     "says": "22% of North Korea with no pass planned, 28 January to 15 February 2023",
+     "path": "gapwatch/ledger/plans/past_plans.csv",
+     "where": {
+      "place": "PRK",
+      "from": "2023-01-28"
+     },
+     "col": "no_planned_pass",
+     "agg": "first",
+     "format": "pct"
+    },
+    {
+     "says": "23% with no picture",
+     "path": "gapwatch/ledger/plans/past_plans.csv",
+     "where": {
+      "place": "PRK",
+      "from": "2023-01-28"
+     },
+     "col": "no_picture",
+     "agg": "first",
+     "format": "pct"
+    },
+    {
+     "says": "14% of China with no pass planned",
+     "path": "gapwatch/ledger/plans/past_plans.csv",
+     "where": {
+      "place": "CHN",
+      "from": "2023-01-28"
+     },
+     "col": "no_planned_pass",
+     "agg": "first",
+     "format": "pct"
+    },
+    {
+     "says": "14% of China with no picture",
+     "path": "gapwatch/ledger/plans/past_plans.csv",
+     "where": {
+      "place": "CHN",
+      "from": "2023-01-28"
+     },
+     "col": "no_picture",
+     "agg": "first",
+     "format": "pct"
     }
    ],
    "files": [
@@ -1162,16 +1381,18 @@
    "sources": [
     "pc-sentinel1",
     "asf-sentinel1",
-    "natural-earth"
+    "natural-earth",
+    "esa-plan-1a-2023"
    ],
    "second_check": {
     "independent": true,
-    "what": "For China, NASA's copy is within 2.6 points in all 31 quarters, and no quarter reaches 25% in either. North Korea could not be counted in NASA's copy, because its search fails there. Only Pyongyang was: no pass in 2022 or 2023.",
+    "what": "ESA's plan and the pictures agree for 28 January to 15 February 2023: 22% of North Korea had no pass planned and 23% no picture; in China both were 14%. For the full three years there is a second archive for China only: NASA's copy is within 2.6 points in all 31 quarters. North Korea could not be counted in NASA's copy, because its search fails there. Only Pyongyang was: no pass in 2022 or 2023.",
     "file": "gapwatch/ledger/second_archive/places.csv"
    },
    "doubts": [
-    "North Korea's country share rests on one archive.",
-    "These are pictures by Europe's free radar only. Other countries' radar and commercial radar kept working."
+    "North Korea's three-year average of 47% rests on one archive. Counting it in NASA's copy, or reading all of ESA's old plan files, would settle it.",
+    "These are pictures by Europe's free radar only. Other countries' radar and commercial radar kept working.",
+    "ESA's own plan files could be tested for 19 days of January and February 2023 and 19 days of early 2022 only. The older files are on another ESA site that this machine can't open."
    ],
    "verdict": "holds",
    "how_checked": "North Korea counted again live in seven quarters with random points: within 2 points every time. China counted again in every quarter of the world recount: within 1 point. Compared China in both archives, quarter by quarter.",
@@ -1216,18 +1437,21 @@
    ],
    "sources": [
     "pc-sentinel1",
-    "natural-earth"
+    "natural-earth",
+    "esa-maps-2016",
+    "esa-plan-1a-2023"
    ],
    "second_check": {
     "independent": false,
-    "what": "None. The 2016 counts were made in one archive only."
+    "what": "That no other country did the same was counted in one archive only. For North Korea itself there is a second source: three of ESA's own maps of what Sentinel-1A was to cover, for 28 January to 9 February, 4 to 16 March and 21 April to 3 May 2016, colour the whole country. ESA's plan of early 2023 skips turns over about half of it (past_plans.csv)."
    },
    "doubts": [
     "\"Covered\" here means under 10% dark. Colombia (20% then 29%), Bolivia (14% then 30%) and Paraguay (23% then 66%) also got darker, from a less complete start.",
-    "Early 2016 was Sentinel-1A's second year, so its plan may still have been growing."
+    "Early 2016 was Sentinel-1A's second year, so its plan may still have been growing.",
+    "That North Korea is the only such country rests on one archive. ESA's yearly plan files for 2016 and 2023 would settle it."
    ],
    "verdict": "holds",
-   "how_checked": "Looked for every country under 10% dark in 2016 and at least 25% dark in 2023 in the saved table. North Korea is the only one. The 2016 scenes were not counted again.",
+   "how_checked": "Looked for every country under 10% dark in 2016 and at least 25% dark in 2023 in the saved table. North Korea is the only one. The 2016 scenes were not counted again. Looked at three of the 22 maps of 2016 on ESA's archive page by eye.",
    "checked": "2026-12-26"
   },
   {
@@ -1385,21 +1609,45 @@
      },
      "col": "dark_that_needed_1b",
      "format": "pct"
+    },
+    {
+     "says": "66% of Russia with no pass planned, 28 January to 15 February 2023",
+     "path": "gapwatch/ledger/plans/past_plans.csv",
+     "where": {
+      "place": "RUS",
+      "from": "2023-01-28"
+     },
+     "col": "no_planned_pass",
+     "agg": "first",
+     "format": "pct"
+    },
+    {
+     "says": "66% with no picture",
+     "path": "gapwatch/ledger/plans/past_plans.csv",
+     "where": {
+      "place": "RUS",
+      "from": "2023-01-28"
+     },
+     "col": "no_picture",
+     "agg": "first",
+     "format": "pct"
     }
    ],
    "sources": [
     "pc-sentinel1",
     "asf-sentinel1",
-    "natural-earth"
+    "natural-earth",
+    "esa-plan-1a-2023"
    ],
    "second_check": {
     "independent": true,
-    "what": "NASA's copy, searched in the land mode only, is darker still. The difference is the coarse sea-ice mode over the Arctic coast.",
+    "what": "NASA's copy, searched in the land mode only, is darker still. The difference is the coarse sea-ice mode over the Arctic coast. ESA's plan for 28 January to 15 February 2023 left 66% of Russia without a pass, and the archive has no picture of 66%. Both weigh squares by size; by land the ledger has 64% that quarter.",
     "file": "gapwatch/ledger/second_archive/world.csv"
    },
    "doubts": [
     "Squares near the pole are smaller. Weighed by land it is 64% to 67%.",
-    "Why Sentinel-1A stopped covering about an eighth of the land it had covered in 2021 is not known."
+    "Why Sentinel-1A stopped covering about an eighth of the land it had covered in 2021 is not known.",
+    "ESA's own plan files could be tested for 19 days of January and February 2023 and 19 days of early 2022 only. The older files are on another ESA site that this machine can't open."
    ],
    "verdict": "holds",
    "how_checked": "Read the 13 quarters in both archives. Counted Russia again in the world recount: within 1 point of the ledger by land.",
@@ -2370,8 +2618,8 @@
    "checked": "2026-12-26"
   },
   {
-   "id": "allies-barely-dark",
-   "claim": "In 2022 to 2024 an average of 1% of Japan and 7% of South Korea got fewer than three free radar passes a quarter.",
+   "id": "allies-low-average",
+   "claim": "In 2022 to 2024 an average of 1% of Japan and 7% of South Korea got fewer than three free radar passes a quarter. The averages hide Okinawa, where the main city got 5 passes in those three years, and one quarter when South Korea was 31% dark.",
    "sensitive": false,
    "pages": [
     "pacific-allies"
@@ -2379,7 +2627,7 @@
    "said_in": [
     {
      "file": "gapwatch/ledger/indopacific/README.md",
-     "words": "barely touched the treaty allies: Japan 1%, South Korea 7%"
+     "words": "the averages for the treaty allies stayed low: Japan 1%, South Korea 7%"
     }
    ],
    "figures": [
@@ -2466,13 +2714,12 @@
     "file": "gapwatch/ledger/second_archive/world.csv"
    },
    "doubts": [
-    "The average hides Okinawa. Naha, its main city, got 5 passes in three years, against 27 in 2021. Both archives agree.",
-    "South Korea was 31% dark in the last quarter of 2023, so \"barely changed\" is generous.",
-    "Japan is an island country, so \"on the mainland\" is the wrong word for it."
+    "Until 27 December 2026 this said the gap \"barely touched\" the allies. The numbers were right and the words were not, so the hidden gaps are now in the finding itself.",
+    "The Tokyo, Seoul and South Korea counts come from one archive."
    ],
-   "verdict": "weak",
+   "verdict": "corrected",
    "how_checked": "Counted Japan and South Korea again live in seven quarters: within 2 points. Counted Naha, Tokyo and Seoul pass by pass.",
-   "checked": "2026-12-26"
+   "checked": "2026-12-27"
   },
   {
    "id": "south-china-sea-dark",
@@ -2601,25 +2848,87 @@
      "col": "passes",
      "agg": "sum",
      "format": "int"
+    },
+    {
+     "says": "55% of the South China Sea with no pass planned, 28 January to 15 February 2023",
+     "path": "gapwatch/ledger/plans/past_plans.csv",
+     "where": {
+      "place": "Z-SCS",
+      "from": "2023-01-28"
+     },
+     "col": "no_planned_pass",
+     "agg": "first",
+     "format": "pct"
+    },
+    {
+     "says": "80% of the Spratly box",
+     "path": "gapwatch/ledger/plans/past_plans.csv",
+     "where": {
+      "place": "Z-SPR",
+      "from": "2023-01-28"
+     },
+     "col": "no_planned_pass",
+     "agg": "first",
+     "format": "pct"
+    },
+    {
+     "says": "100% of the Paracel box",
+     "path": "gapwatch/ledger/plans/past_plans.csv",
+     "where": {
+      "place": "Z-PAR",
+      "from": "2023-01-28"
+     },
+     "col": "no_planned_pass",
+     "agg": "first",
+     "format": "pct"
+    },
+    {
+     "says": "none of the North Sea",
+     "path": "gapwatch/ledger/plans/past_plans.csv",
+     "where": {
+      "place": "Z-NSE",
+      "from": "2023-01-28"
+     },
+     "col": "no_planned_pass",
+     "agg": "first",
+     "format": "pct",
+     "between": [
+      0,
+      0.001
+     ]
+    },
+    {
+     "says": "0.7% of the empty sea was on Sentinel-1B's last plan",
+     "path": "gapwatch/ledger/plans/past_plans.csv",
+     "where": {
+      "place": "Z-SCS",
+      "from": "2022-01-15"
+     },
+     "col": "no_picture_but_on_lost_plan",
+     "agg": "first",
+     "format": "pct"
     }
    ],
    "sources": [
     "pc-sentinel1",
     "asf-sentinel1",
     "natural-earth",
-    "natural-earth-places"
+    "natural-earth-places",
+    "esa-plan-1a-2023",
+    "esa-plan-1b-2022"
    ],
    "second_check": {
-    "independent": false,
-    "what": "One archive for the zones. NASA's copy was asked about one place only, Antelope Reef in the Paracels: 5 passes in 12 years, in every mode. That fits, but it is one place.",
-    "file": "gapwatch/ledger/second_archive/places.csv"
+    "independent": true,
+    "what": "ESA's orders. The plan for 28 January to 15 February 2023 left out 55% of the South China Sea, 80% of the Spratly box, all of the Paracel box and none of the North Sea. The archive has no picture of 55%, 81%, 100% and 0%. Sentinel-1B's last plan left the same sea out, so the hole is by plan and older than the failure. NASA's copy was asked about one place only, Antelope Reef in the Paracels: 5 passes in 12 years, in every mode.",
+    "file": "gapwatch/ledger/plans/past_plans.csv"
    },
    "doubts": [
     "The zones are boxes we drew. Another box gives another share.",
     "The averages hide one lighter quarter: at the end of 2020 the Paracel box was 76% dark and the Spratly box 71%.",
     "The count includes squares on the coast. Counting only squares whose centre is at sea makes the South China Sea a little darker.",
     "Sentinel-1 also takes small open-ocean snapshots (wave mode) that are not in this collection.",
-    "It shows where the satellite did not look. It does not show why, or where ships were."
+    "It shows where the satellite did not look. It does not show why, or where ships were.",
+    "ESA's own plan files could be tested for 19 days of January and February 2023 and 19 days of early 2022 only. The older files are on another ESA site that this machine can't open."
    ],
    "verdict": "holds",
    "how_checked": "Counted all 17 zones again from every scene of 31 quarters with separate code, squares with their centre at sea only: the South China Sea came out within 4 points in every quarter, the Spratlys within 2 and the Paracels the same.",
@@ -2698,21 +3007,69 @@
      "col": "share_below_minimum",
      "agg": "mean",
      "format": "pct"
+    },
+    {
+     "says": "43% of the empty Solomon Islands sea was on Sentinel-1B's last plan",
+     "path": "gapwatch/ledger/plans/past_plans.csv",
+     "where": {
+      "place": "Z-SLB",
+      "from": "2022-01-15"
+     },
+     "col": "no_picture_but_on_lost_plan",
+     "agg": "first",
+     "format": "pct"
+    },
+    {
+     "says": "23% around Guam",
+     "path": "gapwatch/ledger/plans/past_plans.csv",
+     "where": {
+      "place": "Z-GUM",
+      "from": "2022-01-15"
+     },
+     "col": "no_picture_but_on_lost_plan",
+     "agg": "first",
+     "format": "pct"
+    },
+    {
+     "says": "99% of the Solomon Islands sea with no pass planned, early 2023",
+     "path": "gapwatch/ledger/plans/past_plans.csv",
+     "where": {
+      "place": "Z-SLB",
+      "from": "2023-01-28"
+     },
+     "col": "no_planned_pass",
+     "agg": "first",
+     "format": "pct"
+    },
+    {
+     "says": "90% around Guam",
+     "path": "gapwatch/ledger/plans/past_plans.csv",
+     "where": {
+      "place": "Z-GUM",
+      "from": "2023-01-28"
+     },
+     "col": "no_planned_pass",
+     "agg": "first",
+     "format": "pct"
     }
    ],
    "sources": [
     "pc-sentinel1",
     "natural-earth",
-    "esa-1b-end"
+    "esa-1b-end",
+    "esa-plan-1b-2022",
+    "esa-plan-1a-2023"
    ],
    "second_check": {
-    "independent": false,
-    "what": "None. One archive only at sea."
+    "independent": true,
+    "what": "ESA's orders. Sentinel-1B's last plan had been due to cover 43% of the empty sea around the Solomon Islands and 23% around Guam. The one satellite left was told to cover 1% and 10% in early 2023. The size of the loss fits. The order of the 17 boxes was counted in one archive only.",
+    "file": "gapwatch/ledger/plans/past_plans.csv"
    },
    "doubts": [
     "\"The most\" is among our 17 boxes only, not among all seas.",
     "The boxes are ours. Open ocean in a corner pushes a share up.",
-    "Palau's waters and the Luzon Strait got lighter in the same years, so the failure did not darken every sea."
+    "Palau's waters and the Luzon Strait got lighter in the same years, so the failure did not darken every sea.",
+    "ESA's own plan files could be tested for 19 days of January and February 2023 and 19 days of early 2022 only. The older files are on another ESA site that this machine can't open."
    ],
    "verdict": "holds",
    "how_checked": "Ranked the change in all 17 zones: Solomon Islands +45 points, then Korea Strait +37, Sea of Japan +33, East China Sea +20, Guam +18. Counted the zones again live.",
@@ -2814,7 +3171,8 @@
    "doubts": [
     "Nine of the 18 days are tested. The rest is still to come.",
     "The new plan that made the forecast wrong came out on 17 December, the day the window opened. We can't tell from the archive why ESA changed it.",
-    "The test counts squares, not land."
+    "The test counts squares, not land.",
+    "To settle it: test all 18 days after 3 January 2027, then repeat for several windows, each with only the plans published by its first day."
    ],
    "verdict": "failed-test",
    "how_checked": "Downloaded ESA's plan files again, rebuilt the forecast (the same in all 176 countries), and laid 10,121 live scenes of 17 to 25 December over it.",
@@ -2868,7 +3226,8 @@
    },
    "doubts": [
     "This test looks back. It used every plan file of the month, including those published after the month began. So it shows that ESA's latest plan matches what was taken. It does not show that a forecast made weeks ahead would be right. The December forecast was not.",
-    "50 countries were chosen, not all."
+    "50 countries were chosen, not all.",
+    "To settle it: count November's pictures in NASA's copy too, and repeat with only the plans published before the month began."
    ],
    "verdict": "weak",
    "how_checked": "Read all 50 rows again: 49 are within 0.5 points. Not counted again today.",
@@ -3031,11 +3390,12 @@
    "note": "Separate code gave the same counts the same day, at each square's centre."
   },
   "gapwatch/ledger/people/ghsl_global.csv": {
-   "command": "python gapwatch/scripts/ghsl_cells.py local/ghsl 2022,2023,2024,2025, then gapwatch exposure --events local/ghsl/quarters.csv --from-year 2022 --to-year 2025 --at point --part N/6 for N from 1 to 6, then gapwatch exposure-merge",
+   "command": "python gapwatch/scripts/ghsl_cells.py local/ghsl 2022,2023,2024,2025, then gapwatch exposure --events local/ghsl/quarters.csv --from-year 2022 --to-year 2025 --at point --part N/6 for N from 1 to 6, then gapwatch exposure-merge, then the last step: python gapwatch/scripts/ghsl_tables.py years",
    "script": [
     "gapwatch/scripts/ghsl_cells.py",
     "gapwatch/src/gapwatch/exposure.py",
-    "gapwatch/src/gapwatch/cli.py"
+    "gapwatch/src/gapwatch/cli.py",
+    "gapwatch/scripts/ghsl_tables.py"
    ],
    "inputs": [
     "ghsl",
@@ -3044,15 +3404,19 @@
    ],
    "made": "2026-12-19",
    "sha256": "3632c8de0cc7bc917695b27256e24157c2320d2dcf2ff69cca21de5ff8ac958e",
-   "rerun": null,
-   "note": "Not rerun: the EU's download server and site could not be opened on 23 or 26 Dec 2026. The folder's meta.json describes an older count of cities, not this file. Checked against a second population map instead (second_map.csv)."
+   "rerun": {
+    "date": "2026-12-26",
+    "result": "Partly. ghsl_tables.py check added the country rows up again: they match the world rows to within 3 people in every year and exactly in every quarter of 2025, and the four quarters of 2025 match the year in all 175 countries. The count itself was not run again."
+   },
+   "note": "The last step was written on 26 Dec 2026, a week after the table, and worked out from the table. Given the saved country rows it lays out all four tables again, apart from rounding (3 people in the world rows, one share for Western Sahara). The count can't be run again now: the EU's download server and site could not be opened on 23 or 26 Dec 2026. The folder's meta.json describes an older count of cities, not this file. Checked against a second population map instead (second_map.csv)."
   },
   "gapwatch/ledger/people/ghsl_countries.csv": {
-   "command": "python gapwatch/scripts/ghsl_cells.py local/ghsl 2022,2023,2024,2025, then gapwatch exposure --events local/ghsl/quarters.csv --from-year 2022 --to-year 2025 --at point --part N/6 for N from 1 to 6, then gapwatch exposure-merge",
+   "command": "python gapwatch/scripts/ghsl_cells.py local/ghsl 2022,2023,2024,2025, then gapwatch exposure --events local/ghsl/quarters.csv --from-year 2022 --to-year 2025 --at point --part N/6 for N from 1 to 6, then gapwatch exposure-merge, then the last step: python gapwatch/scripts/ghsl_tables.py years",
    "script": [
     "gapwatch/scripts/ghsl_cells.py",
     "gapwatch/src/gapwatch/exposure.py",
-    "gapwatch/src/gapwatch/cli.py"
+    "gapwatch/src/gapwatch/cli.py",
+    "gapwatch/scripts/ghsl_tables.py"
    ],
    "inputs": [
     "ghsl",
@@ -3061,15 +3425,19 @@
    ],
    "made": "2026-12-19",
    "sha256": "c86452def1b81a86ea28f0f7e140604e6e1d00cbb07e7f9adf57ac42ec6f09a8",
-   "rerun": null,
-   "note": "Not rerun: the EU's download server and site could not be opened on 23 or 26 Dec 2026. The folder's meta.json describes an older count of cities, not this file. Checked against a second population map instead (second_map.csv)."
+   "rerun": {
+    "date": "2026-12-26",
+    "result": "Partly. ghsl_tables.py check added the country rows up again: they match the world rows to within 3 people in every year and exactly in every quarter of 2025, and the four quarters of 2025 match the year in all 175 countries. The count itself was not run again."
+   },
+   "note": "The last step was written on 26 Dec 2026, a week after the table, and worked out from the table. Given the saved country rows it lays out all four tables again, apart from rounding (3 people in the world rows, one share for Western Sahara). The count can't be run again now: the EU's download server and site could not be opened on 23 or 26 Dec 2026. The folder's meta.json describes an older count of cities, not this file. Checked against a second population map instead (second_map.csv)."
   },
   "gapwatch/ledger/people/ghsl_2025_quarters.csv": {
-   "command": "python gapwatch/scripts/ghsl_cells.py local/ghsl 2022,2023,2024,2025, then gapwatch exposure --events local/ghsl/quarters.csv --from-year 2022 --to-year 2025 --at point --part N/6 for N from 1 to 6, then gapwatch exposure-merge, run once per quarter of 2025 with an events file holding that quarter only",
+   "command": "python gapwatch/scripts/ghsl_cells.py local/ghsl 2022,2023,2024,2025, then gapwatch exposure --events local/ghsl/quarters.csv --from-year 2022 --to-year 2025 --at point --part N/6 for N from 1 to 6, then gapwatch exposure-merge, run once per quarter of 2025 with an events file holding that quarter only, then the last step: python gapwatch/scripts/ghsl_tables.py quarters",
    "script": [
     "gapwatch/scripts/ghsl_cells.py",
     "gapwatch/src/gapwatch/exposure.py",
-    "gapwatch/src/gapwatch/cli.py"
+    "gapwatch/src/gapwatch/cli.py",
+    "gapwatch/scripts/ghsl_tables.py"
    ],
    "inputs": [
     "ghsl",
@@ -3078,15 +3446,19 @@
    ],
    "made": "2026-12-19",
    "sha256": "328992b0b80d0a0a73c6aebd652f3d9add11e4f1d96612681922f50cdfa25f58",
-   "rerun": null,
-   "note": "Not rerun: the EU's download server and site could not be opened on 23 or 26 Dec 2026. The folder's meta.json describes an older count of cities, not this file. Checked against a second population map instead (second_map.csv)."
+   "rerun": {
+    "date": "2026-12-26",
+    "result": "Partly. ghsl_tables.py check added the country rows up again: they match the world rows to within 3 people in every year and exactly in every quarter of 2025, and the four quarters of 2025 match the year in all 175 countries. The count itself was not run again."
+   },
+   "note": "The last step was written on 26 Dec 2026, a week after the table, and worked out from the table. Given the saved country rows it lays out all four tables again, apart from rounding (3 people in the world rows, one share for Western Sahara). The count can't be run again now: the EU's download server and site could not be opened on 23 or 26 Dec 2026. The folder's meta.json describes an older count of cities, not this file. Checked against a second population map instead (second_map.csv)."
   },
   "gapwatch/ledger/people/ghsl_2025_quarter_countries.csv": {
-   "command": "python gapwatch/scripts/ghsl_cells.py local/ghsl 2022,2023,2024,2025, then gapwatch exposure --events local/ghsl/quarters.csv --from-year 2022 --to-year 2025 --at point --part N/6 for N from 1 to 6, then gapwatch exposure-merge, run once per quarter of 2025 with an events file holding that quarter only",
+   "command": "python gapwatch/scripts/ghsl_cells.py local/ghsl 2022,2023,2024,2025, then gapwatch exposure --events local/ghsl/quarters.csv --from-year 2022 --to-year 2025 --at point --part N/6 for N from 1 to 6, then gapwatch exposure-merge, run once per quarter of 2025 with an events file holding that quarter only, then the last step: python gapwatch/scripts/ghsl_tables.py quarters",
    "script": [
     "gapwatch/scripts/ghsl_cells.py",
     "gapwatch/src/gapwatch/exposure.py",
-    "gapwatch/src/gapwatch/cli.py"
+    "gapwatch/src/gapwatch/cli.py",
+    "gapwatch/scripts/ghsl_tables.py"
    ],
    "inputs": [
     "ghsl",
@@ -3095,8 +3467,11 @@
    ],
    "made": "2026-12-19",
    "sha256": "cc570c42a42c582e3e5ba187309ed63d9fe8e3c3bb9d5df55ca77bed166c9542",
-   "rerun": null,
-   "note": "Not rerun: the EU's download server and site could not be opened on 23 or 26 Dec 2026. The folder's meta.json describes an older count of cities, not this file. Checked against a second population map instead (second_map.csv)."
+   "rerun": {
+    "date": "2026-12-26",
+    "result": "Partly. ghsl_tables.py check added the country rows up again: they match the world rows to within 3 people in every year and exactly in every quarter of 2025, and the four quarters of 2025 match the year in all 175 countries. The count itself was not run again."
+   },
+   "note": "The last step was written on 26 Dec 2026, a week after the table, and worked out from the table. Given the saved country rows it lays out all four tables again, apart from rounding (3 people in the world rows, one share for Western Sahara). The count can't be run again now: the EU's download server and site could not be opened on 23 or 26 Dec 2026. The folder's meta.json describes an older count of cities, not this file. Checked against a second population map instead (second_map.csv)."
   },
   "gapwatch/ledger/people/second_map.csv": {
    "command": "python gapwatch/scripts/world_recount.py people --cache local/recount --population local/kontur_population_20220630_r6.gpkg --out gapwatch/ledger/people/second_map.csv",
@@ -3111,7 +3486,7 @@
    "rerun": null
   },
   "gapwatch/ledger/indopacific/ledger.csv": {
-   "command": "gapwatch ledger --watchlist gapwatch/data/indo_pacific_watchlist.csv --from-year 2019 --outlines 10m --local gapwatch/local --out gapwatch/local/ip (in three shards)",
+   "command": "gapwatch ledger --watchlist gapwatch/data/indo_pacific_watchlist.csv --from-year 2019 --outlines 10m --local gapwatch/local --shard K/6 --out gapwatch/local/ipK for K from 1 to 6, then all areas/*.json files copied into gapwatch/local/ip/areas and the same command run once with --out gapwatch/local/ip and no --shard",
    "script": [
     "gapwatch/src/gapwatch/cli.py",
     "gapwatch/src/gapwatch/ledger.py"
@@ -3121,11 +3496,11 @@
     "natural-earth",
     "gapwatch/data/indo_pacific_watchlist.csv"
    ],
-   "made": "2026-12-19",
-   "sha256": "cbfcd394bf324698740e8ef04f2a5ceed68404210c609be5168ed044afa73503",
+   "made": "2026-12-26",
+   "sha256": "4d7baa0a86fe4b98ec52ff6ec4c5dd978fef02505454f16e7615f5e7fc2cf9de",
    "rerun": {
     "date": "2026-12-26",
-    "result": "161 place-quarters for 13 places counted again from the live archive with separate code and random points. 154 were within 5 points. The 7 others are 5 for Micronesia (40% against 35%) and 2 for the Northern Mariana Islands (8% against 19%, 49% against 35%)."
+    "result": "All 44 places searched again on the live archive and set beside the first run of 19 December: squares, shares and medians are the same in all 1,364 rows. The passes column was too high in 314 rows (13 places) and the list of satellites was wrong in 21, because the old code also counted passes over the neighbours. This file is the new run. Also, 161 place-quarters for 13 places were counted with separate code and random points: 154 were within 5 points. The 7 others are 5 for Micronesia (40% against 35%) and 2 for the Northern Mariana Islands (8% against 19%, 49% against 35%)."
    }
   },
   "gapwatch/ledger/sea/ledger.csv": {
@@ -3191,7 +3566,7 @@
    "note": "Separate code with its own grid gave the same picture the same day: 24 of 48 squares in North Korea and 619 of 1,000 in China were already seen."
   },
   "gapwatch/ledger/indopacific/spells.csv": {
-   "command": "gapwatch ledger --watchlist gapwatch/data/indo_pacific_watchlist.csv --from-year 2019 --outlines 10m --local gapwatch/local --out gapwatch/local/ip (in three shards)",
+   "command": "gapwatch ledger --watchlist gapwatch/data/indo_pacific_watchlist.csv --from-year 2019 --outlines 10m --local gapwatch/local --shard K/6 --out gapwatch/local/ipK for K from 1 to 6, then all areas/*.json files copied into gapwatch/local/ip/areas and the same command run once with --out gapwatch/local/ip and no --shard",
    "script": [
     "gapwatch/src/gapwatch/cli.py",
     "gapwatch/src/gapwatch/ledger.py"
@@ -3201,9 +3576,12 @@
     "natural-earth",
     "gapwatch/data/indo_pacific_watchlist.csv"
    ],
-   "made": "2026-12-19",
+   "made": "2026-12-26",
    "sha256": "ade930ab8a5ab04e3fc227860ef89e469c43239cae3aa2171a1481517f38989a",
-   "rerun": null,
+   "rerun": {
+    "date": "2026-12-26",
+    "result": "All 44 places searched again on the live archive: identical to the file of 19 December, byte for byte."
+   },
    "note": "Written by the same command as ledger.csv, from its rows."
   },
   "gapwatch/ledger/sea/spells.csv": {
@@ -3218,6 +3596,29 @@
    "sha256": "50c0ba41116920713e3960946e68780378d84c03ceaf3e8fe050ad36468c1072",
    "rerun": null,
    "note": "Written by the same command as ledger.csv, from its rows."
+  },
+  "gapwatch/ledger/plans/past_plans.csv": {
+   "command": "python gapwatch/scripts/plan_check.py --cache gapwatch/local/plan_check --outlines gapwatch/local/ne_10m_admin_0_countries.geojson --zones gapwatch/data/sea_zones.csv --out gapwatch/ledger/plans/past_plans.csv --lost 1B.kml --window 2022-01-15:2022-02-02:A:1B.kml --window 2023-01-28:2023-02-15:A:1A_2023.kml --window 2026-02-11:2026-03-01:A:1A_2026.kml (full file names at the top of the script)",
+   "script": [
+    "gapwatch/scripts/plan_check.py",
+    "gapwatch/scripts/world_recount.py",
+    "gapwatch/src/gapwatch/plans.py"
+   ],
+   "inputs": [
+    "esa-plan-1b-2022",
+    "esa-plan-1a-2023",
+    "esa-plan-1a-2026",
+    "pc-sentinel1",
+    "natural-earth",
+    "gapwatch/data/sea_zones.csv"
+   ],
+   "made": "2026-12-26",
+   "sha256": "0d4515b648c4d43490bc66b688285db17300ca507895fe1461e5bad855a18022",
+   "rerun": {
+    "date": "2026-12-26",
+    "result": "Run again the same day, plan files and live archive both read again: the file came out identical, byte for byte."
+   },
+   "note": "ESA's plans page does not link the 2023 file any more. Keep a copy: if ESA takes it down, this can't be run again."
   }
  },
  "sources": {
@@ -3256,6 +3657,42 @@
    "url": "https://data.humdata.org/dataset/kontur-population-dataset-3km",
    "read": "2026-12-23",
    "how": "kontur_population_20220630_r6.gpkg downloaded; the page's listing was read again on 26 December 2026"
+  },
+  "esa-plan-1a-2023": {
+   "name": "Sentinel-1A acquisition plan, 27 January to 16 February 2023 (KML), European Space Agency",
+   "url": "https://sentinels.copernicus.eu/documents/247904/4866447/S1A_MP_USER_20230127T160000_20230216T180000.kml",
+   "read": "2026-12-26",
+   "how": "file downloaded from ESA's site; found through a web search, because the plans page no longer links it. SHA-256 9fd657dd8e09fa9a5f196aed3fc8b302f90fe435b67d967b2134caed14b1d2e0"
+  },
+  "esa-plan-1b-2022": {
+   "name": "Sentinel-1B acquisition plan, 14 January to 3 February 2022 (KML), European Space Agency",
+   "url": "https://sentinels.copernicus.eu/documents/247904/4742709/Sentinel-1B_MP_20220114T160000_20220203T180000.kml",
+   "read": "2026-12-26",
+   "how": "file downloaded from ESA's plans page. SHA-256 f46f5595f7860a48b84fa85c247f995fcda5ccb5f4e95b2004050c133b17c58b"
+  },
+  "esa-plan-1a-2026": {
+   "name": "Sentinel-1A acquisition plan, 10 February to 2 March 2026 (KML), European Space Agency",
+   "url": "https://sentinels.copernicus.eu/documents/d/sentinel/s1a_mp_user_20260210t171627_20260302t194000",
+   "read": "2026-12-26",
+   "how": "file downloaded from ESA's plans page. SHA-256 7908ad74ebff9eaf29e820b3d897b67903cd1cac1089ce113a4ff19b80fa5568"
+  },
+  "esa-maps-2016": {
+   "name": "Sentinel-1 observation scenario archive, maps of 2016 (cycles 70, 73 and 77), European Space Agency",
+   "url": "https://sentinels.copernicus.eu/copernicus/sentinel-1/acquisition-plans/observation-scenario-archive",
+   "read": "2026-12-26",
+   "how": "three maps opened and looked at by eye"
+  },
+  "esa-report-408": {
+   "name": "Sentinel-1 mission status report 408, 14 to 27 June 2022, European Space Agency",
+   "url": "https://sentinels.copernicus.eu/documents/247904/4742744/Sentinel-1-Mission_Status_Report_408-Period-14-27_June_2022.pdf",
+   "read": "2026-12-26",
+   "how": "PDF read in full, with 17 others from January 2022 to 2023; the last one read that says the plan was being changed to fill gaps"
+  },
+  "esa-report-411": {
+   "name": "Sentinel-1 mission status report 411, 5 to 29 August 2022, European Space Agency",
+   "url": "https://sentinels.copernicus.eu/documents/247904/4742744/Sentinel-1-Mission_Status_Report_411-Period-5-29_Aug_2022.pdf",
+   "read": "2026-12-26",
+   "how": "PDF read in full; it no longer mentions the change"
   }
  }
 }

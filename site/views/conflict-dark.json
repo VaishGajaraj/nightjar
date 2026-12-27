@@ -11,8 +11,9 @@
     "scope": "for this event list and this archive",
     "from": "gapwatch/ledger/conflict/README.md"
   },
-  "checked": "2026-12-26T22:45Z",
+  "checked": "2026-12-27T00:33Z",
   "caveats": [
+    "A second list, Insecurity Insight's record of attacks on aid, health care and schools, puts 87% of Sudan's 2024 incidents where radar was dark, 71% in 2023 and 36% in 2025. It tests where the violence was, not how many died.",
     "The 90% is for 2024 only. Over the war's first two years, 47% of Sudan's recorded deaths at a known place were dark. West Darfur, where most of the 2023 deaths were recorded, kept its radar.",
     "Smaller conflicts had large dark shares too from 2022 to 2024: 85% in Argentina (one gang in one city) and 26% in the Central African Republic.",
     "UCDP, a Swedish university's database of war deaths, only records what its sources reported. A place nobody reported from shows no events, so a dark place with no recorded deaths may still have had fighting.",

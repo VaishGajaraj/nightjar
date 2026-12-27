@@ -31,60 +31,6 @@
   "note": "Against 2024, obligations fell 82.26%, 67.5%, 48.9% and 34.42%, and outlays in the same four accounts fell less. (Opened before on 2026-12-19: pass. CGD table (SF-133, Q4 FY25, % change from 2024): DA -82.26, IDA -67.5, MRA -48.9, GHP -34.42; outlay declines smaller in each of these accounts (shown in table, not stated in text).)"
  },
  {
-  "claim": "a-cgd-bgd",
-  "date": "2026-12-26",
-  "result": "pass",
-  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. CGD Table 2: 'Bangladesh | 56 | 0.05 | 229' (absolute cut $m, FY24-25 obligations of cancelled awards).)"
- },
- {
-  "claim": "a-cgd-idn",
-  "date": "2026-12-26",
-  "result": "pass",
-  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. CGD Table 2: 'Indonesia | 98 | 0.01 | 108'.)"
- },
- {
-  "claim": "a-cgd-khm",
-  "date": "2026-12-26",
-  "result": "pass",
-  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. CGD Table 2: 'Cambodia | 98 | 0.14 | 59'.)"
- },
- {
-  "claim": "a-cgd-lka",
-  "date": "2026-12-26",
-  "result": "pass",
-  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. CGD Table 2: 'Sri Lanka | 100 | 0.07 | 53'.)"
- },
- {
-  "claim": "a-cgd-mmr",
-  "date": "2026-12-26",
-  "result": "pass",
-  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. CGD Table 2: 'Myanmar | 34 | 0.08 | 52'.)"
- },
- {
-  "claim": "a-cgd-npl",
-  "date": "2026-12-26",
-  "result": "pass",
-  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. CGD Table 2: 'Nepal | 100 | 0.31 | 128'.)"
- },
- {
-  "claim": "a-cgd-phl",
-  "date": "2026-12-26",
-  "result": "pass",
-  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. CGD Table 2: 'Philippines | 95 | 0.02 | 104'.)"
- },
- {
-  "claim": "a-cgd-png",
-  "date": "2026-12-26",
-  "result": "pass",
-  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. CGD Table 2: 'Papua New Guinea | 100 | 0.08 | 23'.)"
- },
- {
-  "claim": "a-cgd-vnm",
-  "date": "2026-12-26",
-  "result": "pass",
-  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. CGD Table 2: 'Vietnam | 65 | 0.02 | 64'.)"
- },
- {
   "claim": "a-chn-mmr",
   "date": "2026-12-26",
   "result": "pass",
@@ -126,12 +72,6 @@
   "result": "corrected",
   "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: corrected. China 'so far' not rushing to fill gap is stated. Page says China, NZ and Japan 'each contribute roughly $250 million' but gives no trend; it does not report on increases either way.)",
   "original": "Lowy reports China had 'so far' not rushed to fill the Pacific gap, while Japan and New Zealand (~$250M each) showed no reported increases."
- },
- {
-  "claim": "a-lowy-sea",
-  "date": "2026-12-26",
-  "result": "pass",
-  "note": "Opened again; the figures and dates match the page. (Opened before on 2026-12-19: pass. Lowy: 'a 76% decline in US assistance in 2025'; 'almost US$978 million in projects' terminated; Myanmar and Philippines gaps of US$232M and US$176M.)"
  },
  {
   "claim": "a-mmr-2012",
@@ -659,12 +599,6 @@
   "note": "Opened again; the figures and dates match the page."
  },
  {
-  "claim": "a-cgd-lao",
-  "date": "2026-12-26",
-  "result": "pass",
-  "note": "Opened again; the figures and dates match the page."
- },
- {
   "claim": "f-018",
   "date": "2026-12-26",
   "result": "pass",
@@ -717,12 +651,6 @@
   "date": "2026-12-26",
   "result": "pass",
   "note": "Opened again; the figures and dates match the page."
- },
- {
-  "claim": "a-cgd-pacific",
-  "date": "2026-12-26",
-  "result": "pass",
-  "note": "Opened again and compared fact by fact; Table 2 rows (cut as % of country program, % GNI, $m) match: 100% for all four, $2M/$2M/$1M/$1M, Palau 0.58% GNI. Figures only in table; CGD says % assumes its award lists are complete. Authors Sandefur and Kenny. (Opened before on 2026-12-19: pass. CGD Table 2: Palau 100%/$2M, Vanuatu 100%/$2M, Solomon Islands 100%/$1M, Fiji 100%/$1M.)"
  },
  {
   "claim": "c-032",
@@ -933,9 +861,10 @@
  },
  {
   "claim": "d-013",
-  "date": "2026-12-26",
-  "result": "pass",
-  "note": "Opened again and compared fact by fact; Found '76% decline in US assistance in 2025', global 'fall 56.9% in 2025', 23% of grants, 'almost US$978 million in projects have been terminated'. Authors Rahul Nath and Taili Ni. (Opened before on 2026-12-19: pass. Page: 76% decline 2025 vs 56.9% global; 23% of grants 2024; almost US$978M terminated. Stored copy 2026-12-17.)"
+  "date": "2026-12-27",
+  "result": "corrected",
+  "note": "Narrowed: kept only the 23% share of grants, which the saved quote states. Dropped the 76% fall and $978M of ended projects, which Lowy built from a list of ended awards that reached the public only through news reports. (Before: pass. Opened again and compared fact by fact; Found '76% decline in US assistance in 2025', global 'fall 56.9% in 2025', 23% of grants, 'almost US$978 million in projects have been terminated'. Authors Rahul Nath and Taili Ni. (Opened before on 2026-12-19: pass. Page: 76% decline 2025 vs 56.9% global; 23% of grants 2024; almost US$978M terminated. Stored copy 2026-12-17.))",
+  "original": "Lowy estimates US assistance to Southeast Asia fell 76% in 2025 (vs 56.9% globally); the US was the region's largest grant donor with 23% of all grants in 2024; estimated terminated US projects total almost US$978M."
  },
  {
   "claim": "d-037",
@@ -1360,12 +1289,6 @@
   "original": "Devex reported in Dec 2013 that after Bolivia expelled USAID in May 2013, Ecuador barred new or extended USAID programs pending a new bilateral agreement, ending $32M in aid."
  },
  {
-  "claim": "a-kff-list",
-  "date": "2026-12-26",
-  "result": "pass",
-  "note": "Opened again and compared fact by fact; Checked 6,232 awards, more than 5,300 terminated (86%), almost 900 active, $27.7B un-obligated on terminated awards. Stored copy retrieved 2026-12-24. (Opened before on 2026-12-23: pass. KFF, 17 April 2025: more than 6,200 awards, more than 5,300 terminated (86%), almost 900 active, $27.7B unobligated, 615 (80%) of global health awards.)"
- },
- {
   "claim": "a-rescission-act",
   "date": "2026-12-26",
   "result": "corrected",
@@ -1508,13 +1431,6 @@
   "original": "Solomon Islands received US$5.9B ODF spent (US$6.9B committed) 2008-2024; Australia provided 58%; China has been the second-largest aid partner since 2021; the page gives no China or US dollar totals."
  },
  {
-  "claim": "d-020",
-  "date": "2026-12-26",
-  "result": "corrected",
-  "note": "Opened again and compared fact by fact; Compared Myanmar/Philippines amounts, 'grant funding', health gap figure, and date of terminations. What was wrong: Page does not give a year for the terminations; 'in 2025' is not on the page. Gaps are authors' estimates. Other facts match. (Opened before on 2026-12-19: pass. Page: almost all projects terminated in Myanmar, Philippines; US$232M and US$176M gaps; health gap over 20% in Cambodia and Vietnam. Stored copy 2026-12-17.)",
-  "original": "Almost all US projects in Myanmar and the Philippines were terminated in 2025, leaving grant funding gaps of US$232M and US$176M; Cambodia and Vietnam face health funding gaps of over 20%."
- },
- {
   "claim": "a-lowy-26of34",
   "date": "2026-12-26",
   "result": "pass",
@@ -1631,12 +1547,6 @@
   "date": "2026-12-26",
   "result": "pass",
   "note": "Opened again and compared fact by fact; Also 'disaster risk reduction (DRR), mitigation, and preparedness', 'Combatant Commands (CCMDs) design and execute regional programs', 'DSCA approves projects which comply with policy and legal criteria'. Quote stitched by fetch tool from list items. (Opened before on 2026-12-19: pass. DSCA HA page: DRR/preparedness, health, basic education, basic infrastructure; CCMDs design and execute; 'DSCA approves projects'.)"
- },
- {
-  "claim": "a-cgd-country",
-  "date": "2026-12-26",
-  "result": "pass",
-  "note": "Opened again and compared fact by fact; Table ($M): Ukraine 1,433 (text rounds to $1.4 billion), DRC 387, Ethiopia 387, Colombia 309, Uganda 307; based on FY24-25 obligations; 20% regional/global awards excluded. Aug 2025 update corrected the Liberia text; current text reads 2.59%. (Opened before on 2026-12-23: pass. CGD table: Ukraine 1,433, DRC 387, Ethiopia 387, Colombia 309, Uganda 307 ($M); Liberia 2.59% of GNI.)"
  },
  {
   "claim": "c-038",
@@ -1871,5 +1781,71 @@
   "result": "corrected",
   "note": "Opened again and compared fact by fact; Country labels for number blocks not cleanly in extracted text; Solomon Islands text is clearly labeled. What was wrong: Slides are undated (2023 comes from the file name). The extracted text does not label the number blocks by country; the Fiji block is matched by its project sector. Fiji's years are 1968-1998 and 2003-present, not continuous since 1968. (Opened before on 2026-12-23: pass. Slides: Fiji re-entry October 2022, average 70, over 2,500 all-time; Solomon Islands \"set to return; working on Country Agreement\".)",
   "original": "Peace Corps slides from 2023 list Fiji with volunteers back from October 2022, about 70 volunteers on average, and over 2,500 volunteers served since 1968; Solomon Islands is listed as set to return, with a country agreement in progress."
+ },
+ {
+  "claim": "fa-usaid-phl",
+  "date": "2026-12-27",
+  "result": "pass",
+  "note": "Summed again from aid_rebuild/fa_ledger/partners.csv with separate code; the totals match. The raw file was not downloaded again today (it was on 2026-12-26, same SHA-256)."
+ },
+ {
+  "claim": "fa-usaid-idn",
+  "date": "2026-12-27",
+  "result": "pass",
+  "note": "Summed again from aid_rebuild/fa_ledger/partners.csv with separate code; the totals match. The raw file was not downloaded again today (it was on 2026-12-26, same SHA-256)."
+ },
+ {
+  "claim": "fa-usaid-vnm",
+  "date": "2026-12-27",
+  "result": "pass",
+  "note": "Summed again from aid_rebuild/fa_ledger/partners.csv with separate code; the totals match. The raw file was not downloaded again today (it was on 2026-12-26, same SHA-256)."
+ },
+ {
+  "claim": "fa-usaid-lao",
+  "date": "2026-12-27",
+  "result": "pass",
+  "note": "Summed again from aid_rebuild/fa_ledger/partners.csv with separate code; the totals match. The raw file was not downloaded again today (it was on 2026-12-26, same SHA-256)."
+ },
+ {
+  "claim": "fa-usaid-khm",
+  "date": "2026-12-27",
+  "result": "pass",
+  "note": "Summed again from aid_rebuild/fa_ledger/partners.csv with separate code; the totals match. The raw file was not downloaded again today (it was on 2026-12-26, same SHA-256)."
+ },
+ {
+  "claim": "fa-usaid-mmr",
+  "date": "2026-12-27",
+  "result": "pass",
+  "note": "Summed again from aid_rebuild/fa_ledger/partners.csv with separate code; the totals match. The raw file was not downloaded again today (it was on 2026-12-26, same SHA-256)."
+ },
+ {
+  "claim": "fa-usaid-bgd",
+  "date": "2026-12-27",
+  "result": "pass",
+  "note": "Summed again from aid_rebuild/fa_ledger/partners.csv with separate code; the totals match. The raw file was not downloaded again today (it was on 2026-12-26, same SHA-256)."
+ },
+ {
+  "claim": "fa-usaid-npl",
+  "date": "2026-12-27",
+  "result": "pass",
+  "note": "Summed again from aid_rebuild/fa_ledger/partners.csv with separate code; the totals match. The raw file was not downloaded again today (it was on 2026-12-26, same SHA-256)."
+ },
+ {
+  "claim": "fa-usaid-lka",
+  "date": "2026-12-27",
+  "result": "pass",
+  "note": "Summed again from aid_rebuild/fa_ledger/partners.csv with separate code; the totals match. The raw file was not downloaded again today (it was on 2026-12-26, same SHA-256)."
+ },
+ {
+  "claim": "fa-usaid-png",
+  "date": "2026-12-27",
+  "result": "pass",
+  "note": "Summed again from aid_rebuild/fa_ledger/partners.csv with separate code; the totals match. The raw file was not downloaded again today (it was on 2026-12-26, same SHA-256)."
+ },
+ {
+  "claim": "fa-usaid-pacific",
+  "date": "2026-12-27",
+  "result": "pass",
+  "note": "Summed again from aid_rebuild/fa_ledger/partners.csv with separate code; the totals match. The raw file was not downloaded again today (it was on 2026-12-26, same SHA-256)."
  }
 ]

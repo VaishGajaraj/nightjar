@@ -61,12 +61,21 @@ below half is steadier: 77% to 96% on the same redraws, 87% as counted. So "most
 planes flew over could not be judged" is safe, and "exactly 2%" is not. The list of crisis
 countries is the one for June 2026, used for all three years.
 
+A second network says the same (added 26 December 2026). OpenSky, on the same 12 days of 2025, heard
+enough planes over 9% of flown land in the middle crisis country-quarter and 100% in the middle
+Copernicus one. On adsb.lol, by the same simpler rule, it is 3% and 100%. In 16 crisis countries
+neither network heard enough planes over any land in any quarter of 2025, among them Sudan, South
+Sudan, Chad, Ethiopia, Mali and Somalia. Single countries can differ a lot: Guatemala is 71% on
+OpenSky and 20% on adsb.lol, Cuba 21% and 77%. So quote the overall gap, not one country's figure.
+Details: [`second_network.md`](second_network.md).
+
 ## L. Europe's thin spot is the Arctic, which EASA names as a jamming area (confirmed)
 
 Pre-registered test H2 (every Copernicus country-quarter at 0.90 or more) failed: 66 of
 345 country-quarters fell short. Finland and Sweden were short in all 12 quarters, Norway
 and Iceland in 9 (Norway's land here includes Svalbard), Greece and Latvia in 5, the
-rest in fewer. Malta was 0% in 2024 Q1 and fully measurable from 2024 Q2, probably because
+rest in fewer. On OpenSky in 2025, Finland, Sweden, Norway and Iceland were also short in all four
+quarters (by the simpler rule, `second_network.md`). Malta was 0% in 2024 Q1 and fully measurable from 2024 Q2, probably because
 adsb.lol's network grew.
 
 ## M. Where it can hear, the low-integrity signal points where EASA says (exploratory)
@@ -88,6 +97,9 @@ neighbours' (finding K's grid limit). A low NIC can also come from old or faulty
 equipment, which may explain the busy Western European airspaces.
 
 ## N. Five crisis countries were dark to both free radar and open flight tracking at once, four of them for five quarters (confirmed for these archives)
+
+Checked on a second flight network for one of the five quarters (January to March 2025): OpenSky heard
+enough planes over 0% of the land of Sudan, Chad and Libya, and 2% of South Sudan's.
 
 Descriptive, not pre-registered (`overlap_radar.md`). This joins the flight ledger with
 gapwatch's radar ledger (free satellite radar coverage) for 2024 Q1 to 2026 Q3, with the

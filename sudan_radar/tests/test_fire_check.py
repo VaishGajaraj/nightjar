@@ -136,3 +136,11 @@ def test_totals_hold_counts_only_and_leave_small_groups_out():
     assert [(r["area"], r["kind"], r["places"], r["flagged"]) for r in rows] == [
         ("Some Area", "burned", 5, 2), ("Some Area", "shifted 5 km", 20, 1), ("Some Area", "same weeks a year later", 5, 0)]
     assert set(rows[0]) == {"area", "kind", "places", "flagged", "flagged_nominal_or_high"}
+
+
+def test_file_rows_count_and_fingerprint_names_whatever_their_order():
+    fc = _load()
+    days = [{"sat": "npp", "day": "2001-01-01", "files": ["b.nc", "a.nc"]}, {"sat": "n20", "day": "2001-01-01", "files": []}]
+    rows = fc.file_rows(days)
+    assert [(r["satellite"], r["files_over_area"]) for r in rows] == [("n20", 0), ("npp", 2)]
+    assert rows[1]["names_sha256"] == fc.file_rows([{**days[0], "files": ["a.nc", "b.nc"]}])[0]["names_sha256"]

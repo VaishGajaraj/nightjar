@@ -67,8 +67,8 @@ Rule 2: programs of MCC and the Peace Corps (US volunteers). Across the Asia-Pac
 - 1991-04: Humanitarian aid and USAID office in Vietnam after normalization: restarted (United States). Humanitarian aid, mainly prosthetics. [a-vnm-return]
 - 1994-02-03: Humanitarian aid and USAID office in Vietnam after normalization: agreement (United States). Trade embargo ended. [a-vnm-return]
 - 2000-11: Humanitarian aid and USAID office in Vietnam after normalization: reopened (USAID). USAID opened an office in Hanoi; programs grew from under $2M (1996) to over $8M (2001). [a-vnm-return]
-- 2025-03: USAID country program, Vietnam: cut back (United States). CGD estimate, about 65% of the program. [a-cgd-vnm]
 - 2025-03-20: War-legacy work: unexploded ordnance, dioxin cleanup, disability: restarted (United States). Vietnam's foreign ministry said the projects resumed after a brief halt. [a-vnm-legacy]
+- 2025 (month not known): USAID country program, Vietnam: cut back (United States). ForeignAssistance.gov: USAID's new obligations fell 25%, from an average $146.4M a year in FY2023-24 to $109.9M in FY2025. New promises, not ended awards. [fa-usaid-vnm]
 
 ## Other countries' aid
 
@@ -92,7 +92,7 @@ Strong means at least two sources and one claim checked twice. Weaker means less
 - **appropriations-not-the-limit** (strong, 4 sources): After 2025 Congress kept foreign-aid money near prior levels under new accounts, but obligations and disbursements collapsed; delivery capacity, not legal authority, is the binding limit.
 - **certification-after-election** (strong, 4 sources): After the coups in Thailand (2006, 2014) and Fiji (2006), military aid came back when the State Department certified an elected government, five weeks to four months after the vote. In Thailand in 2008 the first restored amounts were below the pre-cut level. Know the certification route before a restart is needed.
 - **gains-need-presence** (strong, 3 sources): Stabilization gains rarely outlasted the physical presence of US personnel; build with local authorities that will stay.
-- **local-partners-lost-first** (strong, 4 sources): Local partners are hard to rebuild: they were a small, disputed share of funding before 2025, and in a small 2025 survey over half of local peacebuilding groups had run out of money or expected to.
+- **local-partners-lost-first** (strong, 3 sources): Local partners are hard to rebuild: they were a small, disputed share of funding before 2025, and in a small 2025 survey over half of local peacebuilding groups had run out of money or expected to.
 - **narrow-first-channel** (strong, 5 sources): The long absences studied (Burma, Vietnam, Ecuador) each ended with one narrow, politically safe program first (health, prosthetics or migrant relief), tied to a diplomatic step, before a full mission came back.
 - **ngo-channels-are-the-bridge** (strong, 6 sources): In Cambodia, Thailand, Pakistan and Myanmar, humanitarian, health or NGO programs kept running while aid to the government stopped. In 2025 many local groups ran out of money, so that bridge is weaker now.
 - **political-foundation-first** (strong, 2 sources): Put a political strategy and local governance in place before high-cost sector programs; aid conditioned on results, shared with other donors.
@@ -114,18 +114,16 @@ Strong means at least two sources and one claim checked twice. Weaker means less
 
 ## Not settled
 
-12 claims about this place or its region rest on one source or are disputed. The first few:
-- CGD estimated USAID award cancellations cut about 65% of the Vietnam country program, about $64M of FY24-25 obligations. [a-cgd-vnm, one source, not yet confirmed]
-- Lowy Institute estimates US assistance to Southeast Asia fell 76% in 2025, with terminated projects worth almost $978M; Myanmar ($232M) and the Philippines ($176M) face the largest grant gaps. [a-lowy-sea, one source, not yet confirmed]
+10 claims about this place or its region rest on one source or are disputed. The first few:
 - Tuoi Tre News reported that Vietnam's Ministry of Foreign Affairs confirmed on Thursday 20 March 2025 that several US-funded war-legacy projects had resumed after a nearly two-month pause, including UXO clearance and dioxin cleanup at Bien Hoa Airport. A USAID-supported project for people with disabilities (2021-2026, more than $5.6 million) also resumed. [a-vnm-legacy, one source, not yet confirmed]
 - Komer (RAND R-967-ARPA, 1972) argued pacification failed for years because it was everybody's business and nobody's, and recommended unified management and ad hoc autonomous organizations for programs outside agency repertoires. [c-032, disputed by c-033]
 - A Canadian Forces College paper (Bennett) notes poor South Vietnamese management, questionable 1967 pacification figures, and Phoenix's condemnation as an 'assassination program', while crediting CORDS with the Accelerated Pacification Campaign's success. [c-033, disputed by c-032]
+- Chinese ODF to Southeast Asia rose by US$1.6B to US$4.9B in 2023 after its lowest recorded level in 2022. [d-010, disputed by d-011]
+- Total Chinese ODF to Southeast Asia fell 22.7% to US$3.67B in 2024 from US$4.74B in 2023; 74% of 2024 Chinese ODF (US$2.7B) was non-concessional; Lowy says China is not filling the gap left by traditional donors' cuts. [d-011, disputed by d-010]
 
 ## Sources
 
 - a-aus-119m: Australia redirects foreign aid to Pacific and Southeast Asia after US cuts (SBS News). https://www.sbs.com.au/news/article/budget-redirects-foreign-aid-to-pacific-islands-and-southeast-asia-after-trump-aid-cuts/nneoqzs8t
-- a-cgd-vnm: USAID Cuts: New Estimates at the Country Level (Center for Global Development (Sandefur, Kenny)). https://www.cgdev.org/blog/usaid-cuts-new-estimates-country-level
-- a-lowy-sea: US aid cuts are hitting Southeast Asia especially hard (Lowy Institute, The Interpreter). https://www.lowyinstitute.org/the-interpreter/us-aid-cuts-are-hitting-southeast-asia-especially-hard
 - a-vnm-legacy: US-funded war legacy projects resume in Vietnam after brief halt (Tuoi Tre News). https://news.tuoitre.vn/us-funded-war-legacy-projects-resume-in-vietnam-after-brief-halt-10385403.htm
 - a-vnm-return: The Vietnam-U.S. Normalization Process (IB98033) (Congressional Research Service via EveryCRSReport). https://www.everycrsreport.com/files/20030103_IB98033_9c7c83803d3b12bf4e3896e3bea81d749ec6722e.html
 - c-032: Bureaucracy Does Its Thing (R-967-ARPA) (RAND Corporation (via DTIC)). https://apps.dtic.mil/sti/pdfs/AD0770405.pdf

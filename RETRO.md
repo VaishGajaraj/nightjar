@@ -754,3 +754,20 @@ finding without one. What was wrong:
 server has been down since at least 23 December. The private village outlines are left out on
 purpose. Most counts still come from one copy of an archive or one list of events, and each
 record says so.
+
+### The second round, same day: a separate method for claims that had one
+
+| Claim | Second method | Result |
+|---|---|---|
+| Sudan 2024: 90% of placed deaths in the dark | Another event list, Insecurity Insight | 87% of its incidents. Backed, for where the violence was |
+| Outside Sudan, almost nothing was dark | The same list | One pass mark missed: 3.5% in 2022, the limit was 3% |
+| Flight tracking hears little over crisis countries | Another network, OpenSky, 2025 only | 9% against 100% in Europe. Backed |
+| The gap was in the plan, not only the archive | ESA's own orders for 19 days of 2023 | 24% of land unplanned, 24% not pictured. Backed |
+| North Korea's land was "dropped" by the working satellite | The same orders | Wrong word. It was still looked at, but too rarely |
+| Guyana, Venezuela, Angola and Colombia were barely watched | Landsat photos, and Google's list of the same photos | Only Guyana holds. The others shrink by half or more |
+| Darfur's radar signal "follows the weather" | Rain totals | Not shown. It matched in 5, 7 and 2 of 10. "Cannot show planting" holds |
+| Mali's gauges went silent in 2012 | The gauges behind CHIRPS | 7 in 2011, 2 in 2012. Backed |
+| Radar saw El Fasher once, on 5 October 2024 | None possible | Withdrawn. The search was read by hand and never saved |
+
+ACLED, the largest other list of war deaths, was not used: its terms don't let software read
+its files without a licence.
