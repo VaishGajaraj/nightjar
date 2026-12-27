@@ -104,6 +104,7 @@ OBJECTS: dict[str, ObjectType] = {o.name: o for o in [
         P("caveats", "list", required=False),
         P("doc", "path", doc="The write-up the finding is stated in."),
         P("digest", "str", doc="Hash of text, label and scope; a validation is stale when it changes."),
+        P("data_digest", "str", required=False, doc="Hash of the page's title, caveats, dataset rules and figures, and of every file it reads; a rerun is stale when it changes."),
     )),
     ObjectType("Correction", "A dated change to a finding's wording or numbers.", (
         P("id", "str", key=True),
@@ -111,6 +112,8 @@ OBJECTS: dict[str, ObjectType] = {o.name: o for o in [
         P("kind", "enum", values=("corrected", "retired")),
         P("text", "text"),
         P("doc", "path"),
+        P("cancels", "list", required=False, doc="The checks that existed when an action recorded this; none of them counts any more."),
+        P("finding_digest", "str", required=False, doc="The finding's digest when an action recorded this; a retired finding stays out until its words change."),
     )),
     ObjectType("Validation", "A check of a finding against its data or sources, with a result.", (
         P("id", "str", key=True),
@@ -122,6 +125,7 @@ OBJECTS: dict[str, ObjectType] = {o.name: o for o in [
         P("note", "text"),
         P("doc", "path", required=False),
         P("finding_digest", "str", required=False, doc="The finding's digest when it was checked."),
+        P("data_digest", "str", required=False, doc="The finding's data digest when it was checked."),
     )),
     ObjectType("Preregistration", "A test fixed in writing before the data was read.", (
         P("path", "path", key=True),

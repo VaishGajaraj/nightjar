@@ -46,7 +46,8 @@ node Finding {
   scope: String?,
   caveats: [String]?,
   doc: String,
-  digest: String
+  digest: String,
+  data_digest: String?
 }
 
 // A dated change to a finding's wording or numbers.
@@ -55,7 +56,9 @@ node Correction {
   date: Date,
   kind: String @check(in ["corrected", "retired"]),
   text: String,
-  doc: String
+  doc: String,
+  cancels: [String]?,
+  finding_digest: String?
 }
 
 // A check of a finding against its data or sources, with a result.
@@ -67,7 +70,8 @@ node Validation {
   scope: String @check(in ["finding", "area"]),
   note: String,
   doc: String?,
-  finding_digest: String?
+  finding_digest: String?,
+  data_digest: String?
 }
 
 // A test fixed in writing before the data was read.

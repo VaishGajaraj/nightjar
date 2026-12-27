@@ -4,24 +4,37 @@ from __future__ import annotations
 
 import csv
 import json
+from datetime import date
 from pathlib import Path
 
 import pytest
 
 from hontology.public import Toolkit, parse_period
+from hontology.actions import apply, run
 from hontology.queries import readiness
 
 ROOT = Path(__file__).resolve().parents[2]
 
 
 @pytest.fixture(scope="module")
-def kit():
-    return Toolkit(ROOT)
+def _checked(_main):
+    """Main plus one finding checked now, so these tests don't depend on what the log holds today."""
+    g = _main
+    for name, params in (("verify_stats", {}), ("record_validation", {"method": "citation_reread", "result": "pass", "note": "test"})):
+        g = apply(g, run(name, {"finding": "radar-crisis", "date": date.today().isoformat(), **params}, g, ROOT))
+    return g
+
+
+@pytest.fixture(scope="module")
+def kit(_checked):
+    k = Toolkit(ROOT)
+    k._graph = _checked
+    return k
 
 
 def test_only_full_tier_findings_are_public(kit):
     full = {r["finding"] for r in readiness(kit.graph) if r["tier"] == "full" and not r["why_not"]}
-    assert set(kit.public_ids()) == full
+    assert set(kit.public_ids()) == full  # none of today's findings names a left-out place
     for f in kit.findings():
         assert f["sources"], f["id"]
         assert any(c["result"] == "pass" for c in f["checks"]), f["id"]
@@ -58,6 +71,41 @@ def test_export_writes_country_files_without_positions(kit, tmp_path):
     with open(tmp_path / "coverage.csv", encoding="utf-8") as fh:
         header = next(csv.reader(fh))
     assert not {"lat", "lon", "latitude", "longitude", "geometry"} & set(header)
+
+
+def test_no_export_file_carries_a_left_out_place(kit, tmp_path):
+    codes = {e["iso3"] for e in kit.left_out}
+    shape = None  # the export copies shapes without reading them
+    outlines = tmp_path / "outlines.json"
+    outlines.write_text(json.dumps({"features": [{"properties": {"ISO_A3": c}, "geometry": shape} for c in sorted(codes | {"SDN"})]}))
+    written = kit.write(tmp_path / "out", outlines)
+    assert "coverage.geojson" in written
+    for rel in written:
+        text = (tmp_path / "out" / rel).read_text(encoding="utf-8")
+        assert not codes & {rel.split("/")[-1].removesuffix(".json")}
+        value = json.loads(text) if not rel.endswith(".csv") else text
+        if isinstance(value, dict):
+            value.pop("left_out", None)  # the one place that says what is missing
+        plain = json.dumps(value)
+        assert not kit._named.search(plain), rel
+        assert not any(f'"{c}"' in plain or f"{c}," in plain for c in codes), rel
+
+
+def test_a_finding_that_names_a_left_out_place_is_not_public(kit, _checked):
+    fid = kit.public_ids()[0]
+    for part, value in (("text", "It also covers Gaza."), ("title", "Israeli skies"), ("caveats", ["Not the West Bank."])):
+        k = Toolkit(ROOT)
+        k._graph = _checked.copy()
+        k._graph.objects[("Finding", fid)][part] = value  # digests untouched, so the gate itself still passes it
+        assert fid not in k.public_ids(), part
+
+
+def test_the_checks_a_finding_is_exported_with_are_the_current_ones(kit, _checked):
+    fid = kit.public_ids()[0]
+    k = Toolkit(ROOT)
+    edits = run("record_correction", {"finding": fid, "date": date.today().isoformat(), "kind": "corrected", "text": "t", "doc": "README.md"}, _checked, ROOT)
+    k._graph = apply(_checked, edits)
+    assert fid not in k.public_ids()
 
 
 def test_added_countries_match_the_world_ledger(kit):
