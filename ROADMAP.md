@@ -64,9 +64,10 @@ Where it and the older lists below differ, this ranking wins.
    shared retry code in `hcommon.http` (it also waits when a server says "too many
    requests"). 26 Dec: gapwatch's country map loader was a second copy of the one in
    `hcommon.regions`; gapwatch now uses the shared one. A map download that breaks off
-   halfway no longer leaves a broken file behind. Next: the radar downloaders in
-   `sudan_radar`, which would make `hcommon` a required install there (a choice for
-   Vaish). The flight study's map script (`adsb_ledger/scripts/country_squares.py`) now
+   halfway no longer leaves a broken file behind. 27 Dec: on Vaish's yes, `sudan_radar`
+   now requires `hcommon`; its catalogue search (`pc_rtc.py`) and ASF search
+   (`search.py`) use the shared retries. On a real Planetary Computer search the old and
+   new code return the same 12 scenes. The flight study's map script (`adsb_ledger/scripts/country_squares.py`) now
    uses the same loader; its output was checked against the old copy on the same map
    file and is identical, line for line (27,630 rows).
    The access ledger's satellite-search counter (`access_ledger/scripts/stac_count.py`)
