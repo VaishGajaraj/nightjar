@@ -19,7 +19,7 @@ on:
         required: false
         default: "run"
         type: choice
-        options: ["run", "ledger", "world", "people", "people-print", "ledger-print", "faults", "nisar", "city-check"]
+        options: ["run", "ledger", "world", "people", "people-print", "ledger-print", "faults", "nisar", "city-check", "fishing"]
       shards:
         description: "World and nisar jobs: which of the six parts to run, as a JSON list"
         required: false
@@ -52,6 +52,14 @@ on:
         description: "City-check job: list each pass (date, satellite, track) for these years (comma-separated) instead of counts"
         required: false
         default: ""
+      fishing_box:
+        description: "Fishing job: west,south,east,north, longitudes 0 to 360"
+        required: false
+        default: "130,-20,210,20"
+      fishing_years:
+        description: "Fishing job: years, comma-separated"
+        required: false
+        default: "2022,2024"
       parts_from_run:
         description: "World job only: earlier run ids (comma-separated, oldest first) whose finished parts to join with this run's"
         required: false
@@ -441,4 +449,28 @@ jobs:
             python gapwatch/scripts/city_check.py gapwatch/local/cities/ne_places.geojson \
               --names "$CITIES" --archive "$ARCHIVE" --year 2021,2022,2023 | tail -n +2
           fi
+          echo "=== end ==="
+
+  fishing:
+    # How much tuna fishing happens where free radar took no picture, counted from NASA's archive
+    # (ASF, every mode) as a second check on the Planetary Computer count. Totals only.
+    if: github.event.inputs.job == 'fishing'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: python -m pip install -e "./common" -e "./gapwatch"
+      - name: Count
+        env:
+          BOX: ${{ github.event.inputs.fishing_box }}
+          YEARS: ${{ github.event.inputs.fishing_years }}
+        run: |
+          python gapwatch/scripts/fishing_dark.py --box="$BOX" --years "$YEARS" --archive asf-all \
+            --commission WCPFC --local gapwatch/local --out gapwatch/local/fishing
+          echo "=== effort.csv ==="; cat gapwatch/local/fishing/effort.csv
+          echo "=== catch.csv ==="; cat gapwatch/local/fishing/catch.csv
           echo "=== end ==="

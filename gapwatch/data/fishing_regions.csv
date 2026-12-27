@@ -1,0 +1,8 @@
+# Boxes for gapwatch/scripts/switchoff_looks.py. Whole degrees, longitudes 0 to 360 (a box over Greenwich
+# ends past 360). Study areas drawn for this count, not legal boundaries.
+name,west,south,east,north,why
+Pacific tuna belt,130,-20,210,20,The warm western and central Pacific where most of the region's tuna is caught
+Off Argentina,290,-55,310,-35,Named as a hot spot for switch-offs by Welch and others 2022
+Northwest Pacific,140,30,180,50,Named as a hot spot for switch-offs by Welch and others 2022
+Off West Africa,330,-10,370,25,Named as a hot spot for switch-offs by Welch and others 2022
+Eastern Pacific,260,-20,285,10,The other side of the Pacific; tuna and squid fleets
