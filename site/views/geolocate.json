@@ -11,7 +11,7 @@
     "scope": "for these three cities",
     "from": "geolocate/results/README.md"
   },
-  "checked": "2026-12-26T22:45Z",
+  "checked": "2026-12-27T00:33Z",
   "notices": [
     {"kind": "corrected", "date": "2026-12-26", "from": "geolocate/results/README.md", "text": "This page led with figures from the first version of the tool. It now gives only the current version's, which can be run again."}
   ],

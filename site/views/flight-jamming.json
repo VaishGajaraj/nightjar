@@ -11,7 +11,7 @@
     "scope": "computed from the archive",
     "from": "adsb_ledger/results/FINDINGS.md"
   },
-  "checked": "2026-12-26T22:45Z",
+  "checked": "2026-12-27T00:33Z",
   "caveats": [
     "On a GPS-jamming map built from this flight data, blank does not mean no jamming. It means the data cannot tell: no receiver heard planes there, too few planes flew, or jamming was strong enough to wipe out their positions.",
     "This is one open network, adsb.lol. A second one, OpenSky, shows the same gap for 12 days of 2025: enough planes heard over 9% of flown land in the middle crisis case, against 100% in Europe. The best-known jamming maps use other networks.",

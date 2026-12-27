@@ -11,7 +11,7 @@
     "scope": "for this archive",
     "from": "gapwatch/ledger/people/README.md"
   },
-  "checked": "2026-12-26T22:45Z",
+  "checked": "2026-12-27T00:33Z",
   "caveats": [
     "The EU's download server has been down since at least 23 December 2026, so this count can't be rebuilt from its source right now. A second free population map, Kontur's, gives close figures: 382, 346 and 359 million for 2022, 2023 and 2024.",
     "Population comes from GHSL, the EU's map of where people live, built from census data and UN estimates (World Population Prospects 2022). It does not track people who moved after that, including those who fled Sudan's war from April 2023. So Sudan's figure shows where its people lived before the war.",
