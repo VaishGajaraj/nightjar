@@ -42,6 +42,10 @@ jobs:
         run: |
           python access_ledger/scripts/ledger_tool.py check
           python access_ledger/scripts/ledger_tool.py render --check
+      - name: Rescue ledger rows follow the rules and the README tables are current
+        run: |
+          python rescue_ledger/scripts/rescue_tool.py check
+          python rescue_ledger/scripts/rescue_tool.py render --check
       - name: Reading-list and reachability tools tests
         run: python -m pytest -q tools/tests
       - name: Every reading-list entry is complete and every cited link is listed
