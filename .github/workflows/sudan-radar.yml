@@ -42,10 +42,16 @@ jobs:
         run: |
           python access_ledger/scripts/ledger_tool.py check
           python access_ledger/scripts/ledger_tool.py render --check
+      - name: Rescue ledger rows follow the rules and the README tables are current
+        run: |
+          python rescue_ledger/scripts/rescue_tool.py check
+          python rescue_ledger/scripts/rescue_tool.py render --check
       - name: Reading-list and reachability tools tests
         run: python -m pytest -q tools/tests
       - name: Every reading-list entry is complete and every cited link is listed
-        run: python tools/check_sources.py research/2026-12-17-reading-list/*.md --cited research/2026-12-17-findings-in-context.md
+        run: |
+          python tools/check_sources.py research/2026-12-17-reading-list/*.md --cited research/2026-12-17-findings-in-context.md
+          python tools/check_sources.py learn/sources.md --cited learn/*.md
       - name: Install shared parts (hcommon)
         run: python -m pip install -e "./common[test,gridded]"
       - name: Access ledger counter tests

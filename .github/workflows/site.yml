@@ -1,11 +1,11 @@
 name: site
 
-# Builds the static site in site/ from committed results. The public edition (only
-# findings that pass the ontology's gate, leave-out list applied, lookup and exports)
-# goes to GitHub Pages on every push to main; the full edition is kept as an artifact.
-# Publishing needs Pages switched on by hand in the repository's settings, with "GitHub
-# Actions" as the source. This workflow never switches Pages on: until someone does, the
-# deploy step stops at "Pages is off" and publishes nothing, without failing the run.
+# Builds the static site in site/ from committed results: the public edition (only
+# findings that pass the ontology's gate, leave-out list applied, lookup and exports) and
+# the full edition, both kept as artifacts. Nothing is published on a push. The public
+# edition goes to GitHub Pages only when this workflow is started by hand with "deploy"
+# ticked, and only once Pages is switched on in the repository's settings; the workflow
+# never switches Pages on itself.
 on:
   push:
     branches: [main]
@@ -82,7 +82,9 @@ jobs:
           path: browser-check
 
   deploy:
-    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && inputs.deploy)
+    # Publishing happens only when someone starts this workflow by hand with "deploy" ticked.
+    # A push to main builds and checks the site but never publishes it.
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy
     needs: [build, browser]
     runs-on: ubuntu-latest
     continue-on-error: true

@@ -22,6 +22,7 @@ Every finding has a label. **Confirmed** means we read it in the original source
 | If you want to | Open |
 |---|---|
 | Know why this exists and what it will not do | [`MANIFESTO.md`](MANIFESTO.md) |
+| Learn how to report on war and war crimes, from zero | [`learn/`](learn/), a study path with exercises |
 | See the findings as charts and maps | [`site/`](site/), a website built from the saved results |
 | See what was wrong and has been corrected | [`RETRO.md`](RETRO.md) and the `VALIDATION.md` in each folder |
 | See what comes next | [`ROADMAP.md`](ROADMAP.md) |
@@ -30,6 +31,7 @@ The work, folder by folder:
 
 - [`gapwatch/`](gapwatch/): counts what the free satellites saw. Its [`ledger/`](gapwatch/ledger/) folder holds a record per country and quarter since 2019 for 36 crisis countries, [the rest of the world](gapwatch/ledger/world/), [Pacific islands and US allies](gapwatch/ledger/indopacific/) and [Asian seas](gapwatch/ledger/sea/). [Pacific tuna](gapwatch/ledger/fishing/) sets fishing against what trackers and radar saw. Others count [people](gapwatch/ledger/people/), [war deaths](gapwatch/ledger/conflict/), [days until the first picture](gapwatch/ledger/latency/) and [places that ordinary satellite photos missed too](gapwatch/ledger/blind/).
 - [`access_ledger/`](access_ledger/): who limited what Earth-watching satellites could show, and when. 39 dated rows, each with its source.
+- [`rescue_ledger/`](rescue_ledger/): how often rescue searches miss someone. 36 published tests of lookouts, cameras and software, and which conditions none of them covers.
 - [`adsb_ledger/`](adsb_ledger/): where open flight tracking hears enough planes to tell whether GPS was being jammed.
 - [`sudan_radar/`](sudan_radar/): whether free radar, or the fire satellites, can show a burned village in rural Sudan.
 - [`planted_area/`](planted_area/): whether free radar can tell if rain-fed fields were planted, as an early warning of famine. In the first real test it could not: nearby land that the map does not mark as fields moved the same way.
@@ -42,6 +44,7 @@ The parts that keep it honest:
 - [`evidence/`](evidence/): the chain of evidence for every public claim: the sentence, the file and cell behind each number, the command that made it, the original source, and what is still uncertain.
 - [`ontology/`](ontology/): a database linking every finding to its sources, checks and corrections. A finding cannot go into a post without a current check.
 - [`common/`](common/): code shared by all the projects. [`tools/`](tools/): checks that run on every change, and a monthly rerun of the main tables from the live archives.
+- [`learn/`](learn/): the basics for someone new to this work: aid, the laws of war, protecting people, checking pictures, and what carries over from the defense industry.
 - [`research/`](research/): reading notes, and searches for whether someone had already done the work.
 - [`funding/`](funding/): what grant programs ask for, and how well this project fits them.
 - [`studio/`](studio/) and [`posts/`](posts/drafts/): draft posts and videos. Nothing is published from here automatically. The plan for them is in [`EDITORIAL.md`](EDITORIAL.md).

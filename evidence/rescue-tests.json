@@ -1,0 +1,288 @@
+{
+ "claims": [
+  {
+   "id": "rescue-ledger-whole",
+   "claim": "A list of 36 published tests of how often a rescue search misses someone, each with its source.",
+   "sensitive": false,
+   "pages": [],
+   "said_in": [
+    {
+     "file": "README.md",
+     "words": "36 published tests of lookouts, cameras and software"
+    }
+   ],
+   "figures": [
+    {
+     "says": "36",
+     "path": "rescue_ledger/data/entries.csv",
+     "col": "id",
+     "agg": "count",
+     "format": "int"
+    }
+   ],
+   "files": [
+    "rescue_ledger/data/entries.csv"
+   ],
+   "sources": [
+    "rescue-uscg-2006",
+    "rescue-iso-marss",
+    "rescue-saviour"
+   ],
+   "second_check": {
+    "independent": true,
+    "what": "A separate reviewer compared 30 of the first 31 rows with their sources, and another looked for missing tests. They led to 5 new rows and about 20 corrections, listed in rescue_ledger/VALIDATION.md."
+   },
+   "doubts": [
+    "Most pages were read through a tool that answers questions about a page and stops partway through long reports.",
+    "The list is what we found, mostly in English, not everything there is.",
+    "Five rows rest on what a maker says about its own product."
+   ],
+   "verdict": "corrected",
+   "checked": "2026-12-27",
+   "how_checked": "Every source but one (row 23) was opened at least twice, by two readers."
+  },
+  {
+   "id": "rescue-cameras-over-water",
+   "claim": "Of the 13 listed tests of a camera or software looking for someone already in the water, 1 gives a wave height and 2 knew the true position without relying on the picture. Neither of those 2 says how often the person was missed.",
+   "sensitive": false,
+   "pages": [],
+   "said_in": [
+    {
+     "file": "rescue_ledger/README.md",
+     "words": "13 rows cover a camera or software looking for someone already in the water. Only 1 gives a wave height."
+    }
+   ],
+   "figures": [
+    {
+     "says": "13",
+     "path": "rescue_ledger/data/entries.csv",
+     "col": "id",
+     "agg": "count",
+     "format": "int",
+     "where": {
+      "setting": [
+       "sea",
+       "lake",
+       "mixed"
+      ],
+      "searcher": [
+       "camera and people",
+       "software",
+       "software and people"
+      ],
+      "target_kind": [
+       "person in water",
+       "person on land and in water"
+      ]
+     }
+    },
+    {
+     "says": "1",
+     "path": "rescue_ledger/data/entries.csv",
+     "col": "id",
+     "agg": "count",
+     "format": "int",
+     "where": {
+      "setting": [
+       "sea",
+       "lake",
+       "mixed"
+      ],
+      "searcher": [
+       "camera and people",
+       "software",
+       "software and people"
+      ],
+      "target_kind": [
+       "person in water",
+       "person on land and in water"
+      ],
+      "waves": "1.25 to 2.5 m"
+     },
+     "note": "the other rows say 'not stated' or 'not read'"
+    },
+    {
+     "says": "2",
+     "path": "rescue_ledger/data/entries.csv",
+     "col": "id",
+     "agg": "count",
+     "format": "int",
+     "where": {
+      "setting": [
+       "sea",
+       "lake",
+       "mixed"
+      ],
+      "searcher": [
+       "camera and people",
+       "software",
+       "software and people"
+      ],
+      "target_kind": [
+       "person in water",
+       "person on land and in water"
+      ],
+      "truth": "known"
+     }
+    }
+   ],
+   "files": [
+    "rescue_ledger/data/entries.csv"
+   ],
+   "sources": [
+    "rescue-danish",
+    "rescue-medic",
+    "rescue-flir-1982",
+    "rescue-vidar"
+   ],
+   "second_check": {
+    "independent": true,
+    "what": "A separate reviewer was asked to find a test that breaks this claim. The first wording failed: the reviewer found one test at night with waves given (row 18) and one from 1982 whose results we could not read (row 8). The claim was rewritten."
+   },
+   "doubts": [
+    "The 1982 US Coast Guard test may give waves, true positions and misses. Only its abstract was read.",
+    "Some fields are 'not read' and not 'not stated', so a full copy of a paper could change a count.",
+    "Makers, navies and coast guards may hold results they have not published."
+   ],
+   "verdict": "corrected",
+   "checked": "2026-12-27",
+   "how_checked": "Counted from the ledger by rescue_tool.py, and the source of each of the 13 rows was opened."
+  },
+  {
+   "id": "rescue-eyes-over-water",
+   "claim": "All 7 listed tests of human eyes over water, run by the US Coast Guard between 1978 and 2005, give the wave height and publish the misses.",
+   "sensitive": false,
+   "pages": [],
+   "said_in": [
+    {
+     "file": "rescue_ledger/README.md",
+     "words": "All 7 do. The US Coast Guard ran them between 1978 and 2005"
+    }
+   ],
+   "figures": [
+    {
+     "says": "7",
+     "path": "rescue_ledger/data/entries.csv",
+     "col": "id",
+     "agg": "count",
+     "format": "int",
+     "where": {
+      "setting": [
+       "sea",
+       "lake",
+       "mixed"
+      ],
+      "searcher": [
+       "eyes",
+       "night goggles"
+      ],
+      "misses": [
+       "counted",
+       "by distance"
+      ]
+     }
+    }
+   ],
+   "files": [
+    "rescue_ledger/data/entries.csv"
+   ],
+   "sources": [
+    "rescue-uscg-1980",
+    "rescue-uscg-1990",
+    "rescue-uscg-2006"
+   ],
+   "second_check": {
+    "independent": true,
+    "what": "A separate reviewer opened all 7 reports. One wave range was too narrow and was corrected."
+   },
+   "doubts": [
+    "The ends of the long reports were not read.",
+    "Two of the reports share some of the same data, so the tests are not fully separate.",
+    "Rows 1 and 3 used boats and rafts, not people."
+   ],
+   "verdict": "holds",
+   "checked": "2026-12-27",
+   "how_checked": "The wave range and the kind of result were read in each report."
+  }
+ ],
+ "files": {
+  "rescue_ledger/data/entries.csv": {
+   "command": "written by hand from the sources in each row; then python rescue_ledger/scripts/rescue_tool.py check and render",
+   "script": "rescue_ledger/scripts/rescue_tool.py",
+   "inputs": [
+    "rescue-uscg-1980",
+    "rescue-uscg-1990",
+    "rescue-uscg-2006",
+    "rescue-flir-1982",
+    "rescue-vidar",
+    "rescue-medic",
+    "rescue-danish",
+    "rescue-iso-marss",
+    "rescue-saviour"
+   ],
+   "made": "2026-12-27",
+   "sha256": "f0ef7659e7aa6dcd9579f2a26fb9229a96114a05582ae02c4c1171e8d2673d07",
+   "rerun": {
+    "date": "2026-12-27",
+    "result": "check and render --check pass on 36 rows, after two reviews"
+   },
+   "note": "Every row carries its own web addresses."
+  }
+ },
+ "sources": {
+  "rescue-uscg-1980": {
+   "name": "US Coast Guard R&D Center, CG-D-24-80, visual detection of boats and rafts",
+   "url": "https://apps.dtic.mil/sti/pdfs/ADA083565.pdf",
+   "read": "2026-12-27",
+   "how": "read through a web fetch tool, which may give a stored copy"
+  },
+  "rescue-uscg-1990": {
+   "name": "US Coast Guard R&D Center, CG-D-14-90, night vision goggles",
+   "url": "https://apps.dtic.mil/sti/tr/pdf/ADA229392.pdf",
+   "read": "2026-12-27",
+   "how": "read through a web fetch tool, which may give a stored copy"
+  },
+  "rescue-uscg-2006": {
+   "name": "US Coast Guard R&D Center, CG-D-02-06, searches by plane and helicopter",
+   "url": "https://apps.dtic.mil/sti/pdfs/ADA454774.pdf",
+   "read": "2026-12-27",
+   "how": "read through a web fetch tool, which may give a stored copy"
+  },
+  "rescue-flir-1982": {
+   "name": "Hover and others, an infrared camera as a Coast Guard search sensor, OCEANS 82",
+   "url": "https://ieeexplore.ieee.org/document/1151782/",
+   "read": "2026-12-27",
+   "how": "abstract read in a browser; the full text is paid and was not read"
+  },
+  "rescue-vidar": {
+   "name": "Unmanned Systems Technology, ViDAR demonstration to the US Coast Guard, 3 October 2016",
+   "url": "https://www.unmannedsystemstechnology.com/2016/10/sentient-demonstrates-uas-mounted-vidar-to-us-coast-guard/",
+   "read": "2026-12-27",
+   "how": "read through a web fetch tool, which may give a stored copy"
+  },
+  "rescue-medic": {
+   "name": "Medic and others, thermal drones in maritime search and rescue, Drones 2024",
+   "url": "https://www.mdpi.com/2504-446X/8/3/76",
+   "read": "2026-12-27",
+   "how": "read through a web fetch tool, which may give a stored copy"
+  },
+  "rescue-danish": {
+   "name": "Angelis and Boukas, autonomous aerial man-overboard search, arXiv 2612.28444, 17 December 2026",
+   "url": "https://arxiv.org/html/2612.28444v1",
+   "read": "2026-12-27",
+   "how": "read in a browser"
+  },
+  "rescue-iso-marss": {
+   "name": "Marine Business News, MARSS and ISO 21195 phase 3, February 2026",
+   "url": "https://www.marinebusinessnews.com.au/2026/02/marss-successfully-completes-iso-21195-phase-3-testing-for-mobtronic-man-overboard-detection-system/",
+   "read": "2026-12-27",
+   "how": "read through a web fetch tool, which may give a stored copy"
+  },
+  "rescue-saviour": {
+   "name": "Nilsen and others, SAVIOUR 2024 drone and helicopter search trial, 2026",
+   "url": "https://internationaljournalofdisasterriskmanagement.com/index.php/Vol1/article/view/234",
+   "read": "2026-12-27",
+   "how": "read through a web fetch tool, which may give a stored copy"
+  }
+ }
+}
