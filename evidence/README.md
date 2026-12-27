@@ -13,12 +13,12 @@ Every public claim in this repository has a record here, so that someone who has
 
 This page is written by a script from the `.json` files in this folder. Change those, not this page.
 
-There are 81 claims here. 51 of them rest on one method only, and each says so.
+There are 81 claims here. 52 of them rest on one method only, and each says so.
 
 | Claim | State | Second check |
 |---|---|---|
 | [One $554M military record for the Philippines, booked in September 2024, makes the fall look bigger: without it the fall is 33%, or 48% without the Compact states.](#one-554m-military-record-for-the-philippines-booked-in-september-2024-makes-the-fall-look-bigger-without-it-the-fall-is-33-or-48-without-the-compact-states) | Holds | yes |
-| [The aid research rests on 298 sourced claims. All 298 have been opened a second time at their source; 85 had a detail wrong at some point and were rewritten.](#the-aid-research-rests-on-298-sourced-claims-all-298-have-been-opened-a-second-time-at-their-source-85-had-a-detail-wrong-at-some-point-and-were-rewritten) | Corrected | no |
+| [The aid research rests on 294 sourced claims. All have been opened a second time at their source; 85 had a detail wrong at some point and were rewritten, and 15 were withdrawn because they rested on a leaked list.](#the-aid-research-rests-on-294-sourced-claims-all-have-been-opened-a-second-time-at-their-source-85-had-a-detail-wrong-at-some-point-and-were-rewritten-and-15-were-withdrawn-because-they-rested-on-a-leaked-list) | Corrected | no |
 | [We found no sign that China filled the gap left by the 2025 US cuts in the Asia-Pacific.](#we-found-no-sign-that-china-filled-the-gap-left-by-the-2025-us-cuts-in-the-asia-pacific) | Corrected | yes |
 | [After the March 2025 Myanmar earthquake the US promised $9M and sent three USAID staff, who got notice that their jobs were ending; about ten days after the quake no full US disaster team was there.](#after-the-march-2025-myanmar-earthquake-the-us-promised-9m-and-sent-three-usaid-staff-who-got-notice-that-their-jobs-were-ending-about-ten-days-after-the-quake-no-full-us-disaster-team-was-there) | Corrected | yes |
 | [The broken satellite opened North Korea's radar gap: 23% of the country went dark in early 2022. From July 2022 it was 66%, and about two thirds of that dark land had been covered in 2021 by the satellite that kept working. In China that share was at most 41%.](#the-broken-satellite-opened-north-koreas-radar-gap-23-of-the-country-went-dark-in-early-2022-from-july-2022-it-was-66-and-about-two-thirds-of-that-dark-land-had-been-covered-in-2021-by-the-satellite-that-kept-working-in-china-that-share-was-at-most-41) | Holds | no |
@@ -66,7 +66,7 @@ There are 81 claims here. 51 of them rest on one method only, and each says so.
 | [Without the three Compact states (Micronesia, the Marshall Islands and Palau), new US aid promises to the region fell 54%.](#without-the-three-compact-states-micronesia-the-marshall-islands-and-palau-new-us-aid-promises-to-the-region-fell-54) | Holds | no |
 | [Among the named kinds of aid to the region, health fell least (13%), while environment (88%), democracy and governance (81%) and education (77%) fell most.](#among-the-named-kinds-of-aid-to-the-region-health-fell-least-13-while-environment-88-democracy-and-governance-81-and-education-77-fell-most) | Holds | no |
 | [For the 2026 budget year, agencies had reported $71M of new promises to these countries, in entries that run to June 2026 at the latest.](#for-the-2026-budget-year-agencies-had-reported-71m-of-new-promises-to-these-countries-in-entries-that-run-to-june-2026-at-the-latest) | Corrected | no |
-| [CGD estimated in March 2025 that USAID award cancellations cut 95% to 100% of the programs in the Philippines, Indonesia, Cambodia, Nepal, Sri Lanka and Papua New Guinea, 72% in Laos, 65% in Vietnam, 56% in Bangladesh and 34% in Myanmar.](#cgd-estimated-in-march-2025-that-usaid-award-cancellations-cut-95-to-100-of-the-programs-in-the-philippines-indonesia-cambodia-nepal-sri-lanka-and-papua-new-guinea-72-in-laos-65-in-vietnam-56-in-bangladesh-and-34-in-myanmar) | Corrected | yes |
+| [In ForeignAssistance.gov's own data, USAID's new obligations in the 2025 budget year, against the average of the two years before, fell 98% in Nepal, 92% in Burma, 88% in the Philippines, 81% in Laos and Papua New Guinea, 77% in Sri Lanka, 66% in Cambodia, 64% in Indonesia, 54% in Bangladesh and 25% in Vietnam.](#in-foreignassistancegovs-own-data-usaids-new-obligations-in-the-2025-budget-year-against-the-average-of-the-two-years-before-fell-98-in-nepal-92-in-burma-88-in-the-philippines-81-in-laos-and-papua-new-guinea-77-in-sri-lanka-66-in-cambodia-64-in-indonesia-54-in-bangladesh-and-25-in-vietnam) | Corrected | no |
 | [GAO counted about 13,600 USAID staff in January 2025 and 241 in April 2026, and about 6,780 of 7,510 awards ended, while Congress kept foreign aid money for 2026 near the old level ($35.0B, down 3.6%).](#gao-counted-about-13600-usaid-staff-in-january-2025-and-241-in-april-2026-and-about-6780-of-7510-awards-ended-while-congress-kept-foreign-aid-money-for-2026-near-the-old-level-350b-down-36) | Holds | no |
 | [After the coups in Thailand (2006 and 2014) and Fiji (2006), US military aid came back once the State Department certified an elected government.](#after-the-coups-in-thailand-2006-and-2014-and-fiji-2006-us-military-aid-came-back-once-the-state-department-certified-an-elected-government) | Corrected | no |
 | [From 2022 to early 2025, 21% to 25% of the world's land outside Antarctica got fewer than three free radar passes a quarter, against 0.7% to 2.9% in 2019 to 2021.](#from-2022-to-early-2025-21-to-25-of-the-worlds-land-outside-antarctica-got-fewer-than-three-free-radar-passes-a-quarter-against-07-to-29-in-2019-to-2021) | Corrected | yes |
@@ -117,14 +117,14 @@ There are 81 claims here. 51 of them rest on one method only, and each says so.
 - **Second, separate check:** yes. The US and the Philippines said in public on 30 July 2024 that $500M of military money would come from a special 2024 law.
 - **Still uncertain:** The record is $554M in 2025 dollars and the public promise was $500M. We take them to be mostly the same money; the file does not say so.
 
-### The aid research rests on 298 sourced claims. All 298 have been opened a second time at their source; 85 had a detail wrong at some point and were rewritten.
+### The aid research rests on 294 sourced claims. All have been opened a second time at their source; 85 had a detail wrong at some point and were rewritten, and 15 were withdrawn because they rested on a leaked list.
 
-**Corrected.** Checked 2026-12-26: Opened the page behind every one of the 298 claims and compared each number, date, name and qualifier with it. Rewrote 61 claims in all that day, kept the old wording in the recheck log, and saved words from the page for every claim.
+**Corrected.** Checked 2026-12-26: Opened the page behind every one of the 298 claims and compared each number, date, name and qualifier with it. Rewrote 61 claims in all that day, kept the old wording in the recheck log, and saved words from the page for every claim. On 27 December 15 claims that rested on a leaked list of ended awards were withdrawn and 11 official figures added.
 
 - **Where we say it:** [aid_rebuild/README.md](../aid_rebuild/README.md)
-- **298:** not worked out again: one line per claim in claims.jsonl, which this check can't open; python aid_rebuild/claim_gaps.py prints it
-- **298:** [`aid_rebuild/data/rechecks.json`](../aid_rebuild/data/rechecks.json), number of rows with `claim`
+- **294:** [`aid_rebuild/data/rechecks.json`](../aid_rebuild/data/rechecks.json), number of rows with `claim`
 - **85:** not worked out again: claims whose recheck record keeps an 'original' wording in aid_rebuild/data/rechecks.json
+- **15:** not worked out again: one line per withdrawn claim in aid_rebuild/data/withdrawn.jsonl, which this check can't open
 - **File** [`aid_rebuild/data/claims.jsonl`](../aid_rebuild/data/claims.jsonl): made 2026-12-26 with `written by hand: one line per claim, with its web address and the words it rests on`; rerun 2026-12-26: opened the pages behind all 298 claims; 242 matched, 61 were rewritten (5 opened twice)
 - **File** [`aid_rebuild/data/rechecks.json`](../aid_rebuild/data/rechecks.json): made 2026-12-26 with `written by hand: one record per claim opened a second time`; never rerun since
 - **Source:** [The 208 pages listed in the claims file, each with its own web address](https://github.com/VaishGajaraj/nightjar/blob/main/aid_rebuild/data/claims.jsonl), read 2026-12-26 (all 298 claims opened on 26 December 2026 through a page-reading tool; the day of each reading is in data/rechecks.json)
@@ -928,7 +928,6 @@ There are 81 claims here. 51 of them rest on one method only, and each says so.
 - **Source:** [ForeignAssistance.gov, summary by country and kind of aid (US Department of State), changed 2 September 2026](https://s3.amazonaws.com/files.explorer.devtechlab.com/us_foreign_aid_usg_sector.csv), read 2026-12-26 (downloaded in full; SHA-256 462c27b5..., the same as on 19 December. It agrees with the complete file to the dollar)
 - **Source:** [USAspending.gov, USAID's budget by year](https://api.usaspending.gov/api/v2/agency/072/budgetary_resources/), read 2026-12-26 (read through a page-reading tool)
 - **Source:** [Center for Global Development, using the budget office's SF-133 reports (31 October 2025)](https://www.cgdev.org/blog/reports-us-aids-death-have-been-somewhat-exaggerated), read 2026-12-26 (read through a page-reading tool)
-- **Source:** [Lowy Institute, US aid cuts in Southeast Asia (25 November 2026)](https://www.lowyinstitute.org/the-interpreter/us-aid-cuts-are-hitting-southeast-asia-especially-hard), read 2026-12-26 (read through a page-reading tool)
 - **Second, separate check:** none; one method only. None for this region. The size is roughly backed up worldwide: USAspending.gov is filled in by agencies from their own budget accounts, not from ForeignAssistance.gov. For USAID alone, worldwide, it shows new promises falling 50% (from $31.8B a year to $15.8B); ForeignAssistance.gov shows 56% for the same agency's money. CGD, using the budget office's own reports, also finds health fell least of the accounts it lists. Neither source could be read for the Asia-Pacific alone, so the exact 39% rests on ForeignAssistance.gov.
 - **Still uncertain:** The size depends on the starting year: 26% from FY2023, 48% from FY2024.
 - **Still uncertain:** ForeignAssistance.gov may still be missing some of FY2025. For USAID worldwide it shows $13.7B, against $15.8B on USAspending.gov. If the same share were missing in this region, the fall would be about 37%. The FY2025 world total for money paid out also grew 0.9% between the July and September 2026 versions of the file.
@@ -985,17 +984,27 @@ There are 81 claims here. 51 of them rest on one method only, and each says so.
 - **Still uncertain:** We used to say "to about August". That was a guess from the day the file was changed. The newest dated entry for any country is June 2026 (USAID and State); the Peace Corps and Interior Department stop in December 2025 and MCC in January 2026.
 - **Still uncertain:** Late reports will raise it. It can't be compared with a full year.
 
-### CGD estimated in March 2025 that USAID award cancellations cut 95% to 100% of the programs in the Philippines, Indonesia, Cambodia, Nepal, Sri Lanka and Papua New Guinea, 72% in Laos, 65% in Vietnam, 56% in Bangladesh and 34% in Myanmar.
+### In ForeignAssistance.gov's own data, USAID's new obligations in the 2025 budget year, against the average of the two years before, fell 98% in Nepal, 92% in Burma, 88% in the Philippines, 81% in Laos and Papua New Guinea, 77% in Sri Lanka, 66% in Cambodia, 64% in Indonesia, 54% in Bangladesh and 25% in Vietnam.
 
-**Corrected.** Checked 2026-12-26: Read the ten rows in CGD's Table 2 and compared each with our claim.
+**Corrected.** Checked 2026-12-27: Rebuilt the falls from ForeignAssistance.gov's complete activity file (rows with USAID as managing agency) with aid_rebuild/fa_ledger/usaid_country.py.
 
 - **Where we say it:** [aid_rebuild/README.md](../aid_rebuild/README.md)
-- **95% to 100%, 72%, 65%, 56%, 34%:** from [Center for Global Development, USAID cuts by country (26 March 2025)](https://www.cgdev.org/blog/usaid-cuts-new-estimates-country-level)
-- **Source:** [Center for Global Development, USAID cuts by country (26 March 2025)](https://www.cgdev.org/blog/usaid-cuts-new-estimates-country-level), read 2026-12-26 (read through a page-reading tool)
-- **Source:** [Lowy Institute, US aid cuts in Southeast Asia (25 November 2026)](https://www.lowyinstitute.org/the-interpreter/us-aid-cuts-are-hitting-southeast-asia-especially-hard), read 2026-12-26 (read through a page-reading tool)
-- **Second, separate check:** yes. Lowy, from its own project list, says almost all US projects in Myanmar and the Philippines were ended. That agrees with CGD on the Philippines and not on Myanmar.
-- **Still uncertain:** We used to say USAID's programs were cancelled "almost entirely, except where ally interests bought waivers". CGD's own table does not show that for four of the ten countries.
-- **Still uncertain:** CGD worked from lists of cancelled awards in March 2025, and leaves out regional programs. Some awards were later brought back or ended.
+- **98%:** [`aid_rebuild/fa_ledger/usaid_country.csv`](../aid_rebuild/fa_ledger/usaid_country.csv), sum of `change` where country_code NPL
+- **92%:** [`aid_rebuild/fa_ledger/usaid_country.csv`](../aid_rebuild/fa_ledger/usaid_country.csv), sum of `change` where country_code MMR
+- **88%:** [`aid_rebuild/fa_ledger/usaid_country.csv`](../aid_rebuild/fa_ledger/usaid_country.csv), sum of `change` where country_code PHL
+- **81%:** [`aid_rebuild/fa_ledger/usaid_country.csv`](../aid_rebuild/fa_ledger/usaid_country.csv), sum of `change` where country_code LAO
+- **81%:** [`aid_rebuild/fa_ledger/usaid_country.csv`](../aid_rebuild/fa_ledger/usaid_country.csv), sum of `change` where country_code PNG
+- **77%:** [`aid_rebuild/fa_ledger/usaid_country.csv`](../aid_rebuild/fa_ledger/usaid_country.csv), sum of `change` where country_code LKA
+- **66%:** [`aid_rebuild/fa_ledger/usaid_country.csv`](../aid_rebuild/fa_ledger/usaid_country.csv), sum of `change` where country_code KHM
+- **64%:** [`aid_rebuild/fa_ledger/usaid_country.csv`](../aid_rebuild/fa_ledger/usaid_country.csv), sum of `change` where country_code IDN
+- **54%:** [`aid_rebuild/fa_ledger/usaid_country.csv`](../aid_rebuild/fa_ledger/usaid_country.csv), sum of `change` where country_code BGD
+- **25%:** [`aid_rebuild/fa_ledger/usaid_country.csv`](../aid_rebuild/fa_ledger/usaid_country.csv), sum of `change` where country_code VNM
+- **File** [`aid_rebuild/fa_ledger/usaid_country.csv`](../aid_rebuild/fa_ledger/usaid_country.csv): made 2026-12-27 with `python aid_rebuild/fa_ledger/usaid_country.py`; never rerun since
+- **Source:** [ForeignAssistance.gov, complete activity file (US Department of State), changed 2 September 2026](https://s3.amazonaws.com/files.explorer.devtechlab.com/us_foreign_aid_complete.csv), read 2026-12-26 (downloaded in full; SHA-256 db909dd0..., the same as on 19 December. The website itself could not be reached; this is the server behind its download page)
+- **Second, separate check:** none; one method only. Summed again from partners.csv with separate code on 27 December 2026; the same falls. Estimates of ended awards by CGD and Lowy were not used, because they rest on a list that reached the public only through news reports.
+- **Still uncertain:** This counts new promises of money, not ended awards; a program can lose most new money while old awards keep running.
+- **Still uncertain:** FY2025 may still be incomplete in ForeignAssistance.gov. Worldwide, USAspending.gov shows more USAID money promised in FY2025 than this file does.
+- **Still uncertain:** Until 27 December this record rested on CGD's estimates of cancelled awards, built from a list described as shared with Congress after earlier leaked copies. Those claims were withdrawn.
 
 ### GAO counted about 13,600 USAID staff in January 2025 and 241 in April 2026, and about 6,780 of 7,510 awards ended, while Congress kept foreign aid money for 2026 near the old level ($35.0B, down 3.6%).
 

@@ -4,12 +4,14 @@ A sourced research base and a working ontology for re-establishing US humanitari
 development aid in places where it was removed, with weight on US allies, the
 Asia-Pacific and competition with China. Public, unclassified sources only.
 
-Built from 298 claims, each tied to the page it was read in (208 pages): official records
+Built from 294 claims, each tied to the page it was read in (207 pages): official records
 (GAO, CRS, inspectors general, statute, appropriations), public joint and DoD doctrine,
 budget documents, aid-tracking datasets, think-tank analysis from across the spectrum, and
-news. 209 claims were read in the primary page; 89 rest on reputable secondary sources. A
-second reader has now reopened the source of all 298 claims. 213 matched as first written, and
-85 had a detail wrong and were rewritten to say only what the page says. Every claim now keeps
+news. 219 claims were read in the primary page; 75 rest on reputable secondary sources. A
+second reader has now reopened the source of all 294 claims. 209 matched as first written, and
+85 had a detail wrong and were rewritten to say only what the page says. 15 more were withdrawn
+because they rested on a list of ended awards that reached the public only through news
+reports (`data/withdrawn.jsonl`). Every claim now keeps
 words saved from its page (`claim_gaps.py` checks both). Alongside the claims is a ledger of US obligations
 (money promised) and disbursements (money paid out) from ForeignAssistance.gov's own data
 (`fa_ledger/`), down to agency and partner type.
@@ -26,13 +28,14 @@ words saved from its page (`claim_gaps.py` checks both). Alongside the claims is
    response, then an agreement, then an office). Each was tied to a diplomatic step. Shorter
    breaks don't fit this: in Thailand and Fiji, military aid came back through a State
    Department certificate (point 6).
-3. **USAID's programs were cancelled almost entirely in six Asia-Pacific countries and in
-   part in four others.** CGD puts the cut at 95-100% in
-   the Philippines, Indonesia, Cambodia, Nepal, Sri Lanka and Papua New Guinea, but at 72% in
-   Laos, 65% in Vietnam, 56% in Bangladesh and 34% in Myanmar (March 2025). Lowy, writing in
-   November 2026, says almost all US projects in Myanmar had ended. Demining in
-   Cambodia, war-legacy work in Vietnam and Rohingya food survived through waivers or
-   quick restarts. Those are the cheapest footholds for a wider return.
+3. **USAID's new promises of money fell by more than three quarters in six Asia-Pacific
+   countries, by a half to two thirds in three more, and by a quarter in Vietnam.** In ForeignAssistance.gov's
+   own data, USAID's new obligations in FY2025 against the FY2023-24 average fell 98% in
+   Nepal, 92% in Burma, 88% in the Philippines, 81% in Laos and Papua New Guinea, 77% in Sri
+   Lanka, 66% in Cambodia, 64% in Indonesia, 54% in Bangladesh and 25% in Vietnam. These are
+   new promises, not ended awards. Demining in Cambodia, war-legacy work in Vietnam and
+   Rohingya food survived through waivers or quick restarts. Those are the cheapest footholds
+   for a wider return.
 4. **We found no sign that China filled the gap.** Lowy's 2026 Southeast Asia and Pacific
    reports and CGD say it has not. We found no published total for what China paid out in 2025,
    so this can still change. China pledged fast after disasters ($137M
@@ -99,7 +102,8 @@ python -m hontology query channels terminated  # every channel with one status
 
 | Path | What it is |
 |---|---|
-| `data/claims.jsonl` | 298 sourced claims: text, label, place, period, source and its address, any disagreement |
+| `data/claims.jsonl` | 294 sourced claims: text, label, place, period, source and its address, any disagreement |
+| `data/withdrawn.jsonl` | Claims taken out, each with the day and the reason |
 | `data/channels.json`, `data/changes.json` | Aid channels and their dated changes, each tied to claims |
 | `data/cases.json` | 17 cut-and-return cases used as analogues |
 | `data/capabilities.json`, `data/lessons.json` | What is hard to rebuild, and lessons tied to it |
@@ -121,9 +125,9 @@ python -m hontology query channels terminated  # every channel with one status
   USAspending.gov (which agencies fill in separately, from their budget accounts) shows $15.8B
   promised in FY2025, against $13.7B here. For FY2023 and FY2024 the two are within 5%. If the
   same share were missing in the Asia-Pacific, the fall would be about 37%, not 39%.
-- Country figures for 2025 cuts are estimates by CGD and the Lowy Institute from award
-  lists; they measure different things (obligations, disbursements, program counts) and
-  are not compared directly.
+- Country figures for 2025 cuts count new promises (obligations) in ForeignAssistance.gov,
+  not ended awards. Estimates of ended awards by country (CGD, Lowy, KFF) were withdrawn on
+  27 December 2026: they rest on a list that reached the public only through news reports.
 - Some doctrine (current JP 3-07, JP 3-57, JP 3-08) could not be opened; older editions
   were read and are labelled as such.
 - Nothing here is classified, restricted or leaked, and no private individual is named.

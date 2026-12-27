@@ -71,8 +71,8 @@ Rule 2: programs of MCC and the Peace Corps (US volunteers). Across the Asia-Pac
 - 2025-01-24: Mine and unexploded-ordnance clearance support: paused (United States). [a-khm-freeze]
 - 2025-02: Mine and unexploded-ordnance clearance support: another donor promised money (China). Announced about two weeks after the US freeze; disbursement not confirmed. [a-chn-khm]
 - 2025-02: Mine and unexploded-ordnance clearance support: allowed to continue (United States). Waiver let scheduled aid continue to November 2025. [a-khm-waiver]
-- 2025-03: USAID country program, Cambodia: stopped (United States). CGD estimate, about 98% of the program. [a-cgd-khm]
 - 2025-09-29: Mine and unexploded-ordnance clearance support: restarted (United States). New money for November 2025 to April 2026. [a-khm-waiver]
+- 2025 (month not known): USAID country program, Cambodia: cut back (United States). ForeignAssistance.gov: USAID's new obligations fell 66%, from an average $102.5M a year in FY2023-24 to $34.6M in FY2025. New promises, not ended awards. [fa-usaid-khm]
 
 ## Other countries' aid
 
@@ -98,7 +98,7 @@ Strong means at least two sources and one claim checked twice. Weaker means less
 - **certification-after-election** (strong, 4 sources): After the coups in Thailand (2006, 2014) and Fiji (2006), military aid came back when the State Department certified an elected government, five weeks to four months after the vote. In Thailand in 2008 the first restored amounts were below the pre-cut level. Know the certification route before a restart is needed.
 - **dod-cannot-substitute** (strong, 10 sources; disputed by c-049): DoD's own aid authorities are narrow, small and shrinking, and need a civilian partner to assess needs and distribute; military lift helps only beside a civilian team.
 - **gains-need-presence** (strong, 3 sources): Stabilization gains rarely outlasted the physical presence of US personnel; build with local authorities that will stay.
-- **local-partners-lost-first** (strong, 4 sources): Local partners are hard to rebuild: they were a small, disputed share of funding before 2025, and in a small 2025 survey over half of local peacebuilding groups had run out of money or expected to.
+- **local-partners-lost-first** (strong, 3 sources): Local partners are hard to rebuild: they were a small, disputed share of funding before 2025, and in a small 2025 survey over half of local peacebuilding groups had run out of money or expected to.
 - **narrow-first-channel** (strong, 5 sources): The long absences studied (Burma, Vietnam, Ecuador) each ended with one narrow, politically safe program first (health, prosthetics or migrant relief), tied to a diplomatic step, before a full mission came back.
 - **ngo-channels-are-the-bridge** (strong, 6 sources): In Cambodia, Thailand, Pakistan and Myanmar, humanitarian, health or NGO programs kept running while aid to the government stopped. In 2025 many local groups ran out of money, so that bridge is weaker now.
 - **political-foundation-first** (strong, 2 sources): Put a political strategy and local governance in place before high-cost sector programs; aid conditioned on results, shared with other donors.
@@ -122,21 +122,19 @@ Strong means at least two sources and one claim checked twice. Weaker means less
 
 ## Not settled
 
-18 claims about this place or its region rest on one source or are disputed. The first few:
-- CGD estimated USAID award cancellations cut about 98% of the Cambodia country program, about $59M of FY24-25 obligations. [a-cgd-khm, one source, not yet confirmed]
+16 claims about this place or its region rest on one source or are disputed. The first few:
 - China announced $4.4M for a year-long Cambodian mine/UXO clearance project about two weeks after the US freeze; this was a pledge, disbursement unconfirmed. [a-chn-khm, one source, not yet confirmed]
 - The 24 Jan 2025 State freeze suspended US grants to Cambodia's mine action centre (CMAC), which halted work in eight provinces and planned to furlough 210 of ~1,700 staff; CMAC gets about $2M/yr from the US. [a-khm-freeze, one source, not yet confirmed]
 - A waiver soon after the freeze let $6.36M of scheduled US demining aid continue through Nov 2025; on 29 Sep 2025 the US Embassy announced a further $675,000 for Nov 2025-Apr 2026. US support since 1993 exceeds $220M. [a-khm-waiver, one source, not yet confirmed]
-- Lowy Institute estimates US assistance to Southeast Asia fell 76% in 2025, with terminated projects worth almost $978M; Myanmar ($232M) and the Philippines ($176M) face the largest grant gaps. [a-lowy-sea, one source, not yet confirmed]
+- Chinese ODF to Southeast Asia rose by US$1.6B to US$4.9B in 2023 after its lowest recorded level in 2022. [d-010, disputed by d-011]
+- Total Chinese ODF to Southeast Asia fell 22.7% to US$3.67B in 2024 from US$4.74B in 2023; 74% of 2024 Chinese ODF (US$2.7B) was non-concessional; Lowy says China is not filling the gap left by traditional donors' cuts. [d-011, disputed by d-010]
 
 ## Sources
 
 - a-aus-119m: Australia redirects foreign aid to Pacific and Southeast Asia after US cuts (SBS News). https://www.sbs.com.au/news/article/budget-redirects-foreign-aid-to-pacific-islands-and-southeast-asia-after-trump-aid-cuts/nneoqzs8t
-- a-cgd-khm: USAID Cuts: New Estimates at the Country Level (Center for Global Development (Sandefur, Kenny)). https://www.cgdev.org/blog/usaid-cuts-new-estimates-country-level
 - a-chn-khm: Beijing announces $4.4 million in funding for landmine clearance in Cambodia (Radio Free Asia). https://rfa.org/english/cambodia/2025/02/10/cambodia-china-mine-clearance-grant/
 - a-khm-freeze: Beijing announces $4.4 million in funding for landmine clearance in Cambodia (Radio Free Asia). https://rfa.org/english/cambodia/2025/02/10/cambodia-china-mine-clearance-grant/
 - a-khm-waiver: U.S. renews foreign aid funding to clear land mines in Cambodia (PBS NewsHour (AP)). https://www.pbs.org/newshour/world/u-s-renews-foreign-aid-funding-to-clear-land-mines-in-cambodia
-- a-lowy-sea: US aid cuts are hitting Southeast Asia especially hard (Lowy Institute, The Interpreter). https://www.lowyinstitute.org/the-interpreter/us-aid-cuts-are-hitting-southeast-asia-especially-hard
 - b-045: The State Department Does Foreign Aid Better (German Marshall Fund). https://www.gmfus.org/download/article/24191
 - c-049: Trump's Disaster Aid Rebound (Council on Foreign Relations). https://www.cfr.org/expert-brief/trumps-disaster-aid-rebound
 - d-002: 2026 Pacific Aid Map: Australia expands Pacific aid lead as China shifts strategy (Lowy Institute). https://www.lowyinstitute.org/newsroom/2026-pacific-aid-map-australia-expands-pacific-aid-lead-as-china-shifts-strategy
