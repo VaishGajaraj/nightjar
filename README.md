@@ -22,6 +22,7 @@ Every finding has a label. **Confirmed** means we read it in the original source
 | If you want to | Open |
 |---|---|
 | Know why this exists and what it will not do | [`MANIFESTO.md`](MANIFESTO.md) |
+| Learn how to report on war and war crimes, from zero | [`learn/`](learn/), a study path with exercises |
 | See the findings as charts and maps | [`site/`](site/), a website built from the saved results |
 | See what was wrong and has been corrected | [`RETRO.md`](RETRO.md) and the `VALIDATION.md` in each folder |
 | See what comes next | [`ROADMAP.md`](ROADMAP.md) |
@@ -43,6 +44,7 @@ The parts that keep it honest:
 - [`evidence/`](evidence/): the chain of evidence for every public claim: the sentence, the file and cell behind each number, the command that made it, the original source, and what is still uncertain.
 - [`ontology/`](ontology/): a database linking every finding to its sources, checks and corrections. A finding cannot go into a post without a current check.
 - [`common/`](common/): code shared by all the projects. [`tools/`](tools/): checks that run on every change, and a monthly rerun of the main tables from the live archives.
+- [`learn/`](learn/): the basics for someone new to this work: aid, the laws of war, protecting people, checking pictures, and what carries over from the defense industry.
 - [`research/`](research/): reading notes, and searches for whether someone had already done the work.
 - [`funding/`](funding/): what grant programs ask for, and how well this project fits them.
 - [`studio/`](studio/) and [`posts/`](posts/drafts/): draft posts and videos. Nothing is published from here automatically. The plan for them is in [`EDITORIAL.md`](EDITORIAL.md).
