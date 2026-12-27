@@ -1262,7 +1262,7 @@
    "said_in": [
     {
      "file": "gapwatch/ledger/indopacific/README.md",
-     "words": "On the mainland the 2022 to 2024 gap fell on North Korea (47%)"
+     "words": "Away from the small islands, the 2022 to 2024 gap fell on North Korea (47%)"
     }
    ],
    "figures": [
@@ -2618,8 +2618,8 @@
    "checked": "2026-12-26"
   },
   {
-   "id": "allies-barely-dark",
-   "claim": "In 2022 to 2024 an average of 1% of Japan and 7% of South Korea got fewer than three free radar passes a quarter.",
+   "id": "allies-low-average",
+   "claim": "In 2022 to 2024 an average of 1% of Japan and 7% of South Korea got fewer than three free radar passes a quarter. The averages hide Okinawa, where the main city got 5 passes in those three years, and one quarter when South Korea was 31% dark.",
    "sensitive": false,
    "pages": [
     "pacific-allies"
@@ -2627,7 +2627,7 @@
    "said_in": [
     {
      "file": "gapwatch/ledger/indopacific/README.md",
-     "words": "barely touched the treaty allies: Japan 1%, South Korea 7%"
+     "words": "the averages for the treaty allies stayed low: Japan 1%, South Korea 7%"
     }
    ],
    "figures": [
@@ -2714,13 +2714,12 @@
     "file": "gapwatch/ledger/second_archive/world.csv"
    },
    "doubts": [
-    "The average hides Okinawa. Naha, its main city, got 5 passes in three years, against 27 in 2021. Both archives agree.",
-    "South Korea was 31% dark in the last quarter of 2023, so \"barely changed\" is generous.",
-    "Japan is an island country, so \"on the mainland\" is the wrong word for it."
+    "Until 27 December 2026 this said the gap \"barely touched\" the allies. The numbers were right and the words were not, so the hidden gaps are now in the finding itself.",
+    "The Tokyo, Seoul and South Korea counts come from one archive."
    ],
-   "verdict": "weak",
+   "verdict": "corrected",
    "how_checked": "Counted Japan and South Korea again live in seven quarters: within 2 points. Counted Naha, Tokyo and Seoul pass by pass.",
-   "checked": "2026-12-26"
+   "checked": "2026-12-27"
   },
   {
    "id": "south-china-sea-dark",

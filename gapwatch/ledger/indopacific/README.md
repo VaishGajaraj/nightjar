@@ -45,8 +45,8 @@ of 2019 to 2021. (Corrected 26 December 2026: this line said "US territories and
 | Solomon Islands | Pacific Islands Forum | 0% | 97% | 0% |
 | Kiribati | Pacific Islands Forum | 96% | 100% | 58% |
 
-**On the mainland the 2022 to 2024 gap fell on North Korea (47%), Mongolia (75%), Australia
-(37%) and China (12%),** and barely touched the treaty allies: Japan 1%, South Korea 7%,
+**Away from the small islands, the 2022 to 2024 gap fell on North Korea (47%), Mongolia (75%), Australia
+(37%) and China (12%),** and the averages for the treaty allies stayed low: Japan 1%, South Korea 7%,
 the Philippines and New Zealand under 1%. Taiwan, Vietnam, Thailand and the rest of
 Southeast Asia stayed fully covered. All were back near 0% by 2025 Q3.
 [confirmed for this archive]
@@ -55,6 +55,8 @@ Southeast Asia stayed fully covered. All were back near 0% by 2025 Q3.
 end of 2023. And Japan's 1% hides Okinawa: Naha, its main city, got 5 passes in the three years 2022 to 2024, against 27
 in 2021 alone. Tokyo and Seoul kept regular coverage. [confirmed in two archives for Naha; Tokyo, Seoul and South Korea for
 this archive] (Added 26 December 2026.)
+Until 27 December this file said the gap "barely touched" the allies. The averages were right, but that
+wording hid Okinawa.
 
 ## The quarterly watch
 
