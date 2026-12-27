@@ -330,8 +330,12 @@ class Toolkit:
         (site/static/lookup.js), so the command line and the page never disagree."""
 
         def pct(x: float) -> str:
+            # as the site writes a share: one decimal under 10%, "0%" only when no land was under
             p = 100 * x
-            return f"{p:.1f}%" if 0 < p < 1 else f"{round(p)}%"  # "0%" only when no land was under
+            if p == 0 or p >= 10:
+                return f"{p:.0f}%"
+            one = f"{p:.1f}"
+            return "under 0.1%" if one == "0.0" else (one[:-2] if one.endswith(".0") else one) + "%"
 
         if r["sentinel1_dark"]:
             head = f"Not well. Free Sentinel-1 radar was dark over {r['name']} in {r['period']}"

@@ -264,3 +264,18 @@ maritime ledger (item 4) as they land, and the automatic stale-citation notice (
     was found; the note says it has not been checked again since its wording changed.
     Card lines with jargon ("median crisis country-quarter", "FY2025", "state-years",
     an unexplained "NISAR") are rewritten in plain words.
+34. Done 27 December, from a fresh read of each page as a first-time reader:
+    - Tables, chart labels and map tips showed shares under 10% rounded to whole numbers,
+      so the world table said 3% beside a "What to notice" line that said 2.9%. They now
+      keep one decimal under 10%, and a share above zero prints as "under 0.1%", never 0.
+      Claims are still checked with the rounding they were written in (`fmt(..., "pct")`,
+      used by `tools/evidence.py` and the ontology's rerun); only what the page shows
+      changed (`as_shown`). The map script and the country lookup round the same way,
+      tested on every 0.001% below 10%; both rounded a tie such as 2.25% differently from
+      Python before.
+    - Charts and tiles use words like "dark" and "2022 Q1" that the finding's first-use link
+      never reaches. Each page now lists, beside its caveats, the words it uses and what
+      they mean (`words_on_page`, from `site.json` terms; a term's "seen" phrases count but
+      are never linked).
+    - The definition of "dark" said "a quarter or more of its land", which reads as three
+      months. It now says 25%. The map note no longer says "(0 map outlines)".

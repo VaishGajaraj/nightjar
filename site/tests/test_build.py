@@ -618,9 +618,27 @@ def test_map_script_formats_shares_exactly_like_the_builder():
     source = (SITE / "static" / "site.js").read_text(encoding="utf-8")
     start = source.index("  function whole(")
     body = source[start:source.index("  Array.prototype", start)]
-    values = [n / 1000 for n in range(0, 1001)]
-    out = _node(f"{body}; console.log(JSON.stringify({json.dumps(values)}.map(v => fmt(v, 'pct'))))")
-    assert json.loads(out) == [build.fmt(v, "pct") for v in values]
+    # every 0.1% and, below 10%, every 0.001%: exact ties such as 2.25% round to even in both
+    values = [n / 1000 for n in range(0, 1001)] + [n / 100000 for n in range(0, 10001)]
+    for kind in ("pct", "pct1", "share"):
+        out = _node(f"{body}; console.log(JSON.stringify({json.dumps(values)}.map(v => fmt(v, '{kind}'))))")
+        assert json.loads(out) == [build.fmt(v, kind) for v in values]
+
+
+def test_a_small_share_keeps_its_first_decimal_in_tables_and_never_reads_as_zero():
+    assert build.as_shown(0.029, "pct") == "2.9%"   # a table beside text that says 2.9% said 3%
+    assert build.as_shown(0.03, "pct") == "3%" and build.as_shown(0.0004, "pct") == "under 0.1%"
+    assert build.as_shown(0, "pct") == "0%" and build.as_shown(0.42, "pct") == "42%"
+    assert build.fmt(0.029, "pct") == "3%"  # claims are still checked with their own rounding
+
+
+def test_lookup_writes_a_share_exactly_like_the_pages():
+    source = (SITE / "static" / "lookup.js").read_text(encoding="utf-8")
+    start = source.index("  function pct(")
+    body = source[start:source.index("  // The page asks", start)]
+    values = [n / 1000 for n in range(0, 1001)] + [n / 100000 for n in range(0, 10001)]
+    out = _node(f"{body}; console.log(JSON.stringify({json.dumps(values)}.map(pct)))")
+    assert json.loads(out) == [build.fmt(v, "share") for v in values]
 
 
 def test_lookup_never_says_zero_for_a_small_share_or_a_missing_one():
@@ -751,3 +769,14 @@ def test_a_finding_waiting_for_a_recheck_says_so_beside_its_label(repo):
 def test_every_unready_finding_gets_a_plain_reason():
     for fid, why in build.recheck_pending({}).items():
         assert why and "_" not in why, fid
+
+
+def test_words_on_page_defines_a_term_used_anywhere_on_the_page_and_nothing_else():
+    terms = [{"id": "dark", "term": "Dark", "match": ["dark"], "means": "Too few pictures."},
+             {"id": "quarter", "term": "Quarter", "match": [], "seen": ["Q1"], "means": "Three months."},
+             {"id": "optical", "term": "Optical", "match": ["optical"], "means": "Photos."}]
+    out = build.words_on_page('<h2 class="figure-title">Share dark</h2><td>2022 Q1</td>', terms, "../how-to-read.html")
+    assert "Words used on this page (2)" in out and "Too few pictures." in out and "Three months." in out
+    assert "Photos." not in out and 'href="../how-to-read.html#t-dark"' in out
+    assert build.words_on_page("<p>darkness and Q10</p>", terms, "x") == ""  # whole words only
+    assert build.words_on_page('<a href="dark.html">x</a>', terms, "x") == ""  # never a word inside a tag

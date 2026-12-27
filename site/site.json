@@ -45,6 +45,7 @@
       "id": "quarter",
       "term": "Quarter",
       "match": [],
+      "seen": ["Q1", "Q2", "Q3", "Q4", "average quarter", "worst quarter", "first quarter", "each quarter", "any quarter", "in a quarter", "by quarter"],
       "means": "Three months. 2024 Q1 is January to March 2024."
     },
     {
@@ -53,7 +54,7 @@
       "match": [
         "dark"
       ],
-      "means": "A place got fewer than three passes in a quarter, so the free pictures could not show what changed there. A country counts as dark when a quarter or more of its land was dark."
+      "means": "A place got fewer than three passes in three months, so the free pictures could not show what changed there. A country counts as dark when 25% or more of its land was dark."
     },
     {
       "id": "country-quarter",
