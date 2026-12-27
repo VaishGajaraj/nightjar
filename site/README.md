@@ -14,7 +14,9 @@ python -m pytest -q site/tests
 Open `site/_build/index.html` in a browser. Standard library only; the map needs one
 download of Natural Earth outlines into `site/.cache/` (git-ignored). Use `--no-map` when
 offline. GitHub Actions (`.github/workflows/site.yml`) builds the site on every push and
-pull request. The public edition goes to GitHub Pages on every push to main.
+pull request. Once Pages is switched on by hand in the repository settings, the public
+edition goes to GitHub Pages on every push to main. The workflow never switches Pages on
+itself.
 
 ```
 python site/build.py --public --out site/_build   # the edition that goes to GitHub Pages
