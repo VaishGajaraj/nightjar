@@ -72,6 +72,11 @@ Where it and the older lists below differ, this ranking wins.
    The access ledger's satellite-search counter (`access_ledger/scripts/stac_count.py`)
    now uses the shared retries too, with its first tests; on three real searches (zero,
    one and three pages of results) its counts match the old code exactly.
+   gapwatch's edge-image check (`gapwatch/scripts/edge_image_check.py`) now sends its
+   catalogue searches and image-access requests through the shared retries; on a real
+   search the old and new code return the same 6 images. Left as they are: the flight
+   study's file-size check (it needs a HEAD request, which the shared code does not do
+   yet) and the population map's tile download (tiles are large, so they stream to disk).
 10. to 14. **Park or retire**: climate's question of cause (keep a rain-gauge ledger;
     Stimson's Mekong Dam Monitor already covers the Mekong), planted area (except the
     controlled 82% crop-loss test, reviewed before any post), geolocate headline tests,
