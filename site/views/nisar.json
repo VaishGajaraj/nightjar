@@ -73,6 +73,10 @@
       "format": "pct1"
     }
   ],
+  "checks": [
+    {"label": "Crisis countries counted, July to September 2026", "dataset": "q3", "col": "name", "agg": "count_distinct", "format": "int"},
+    {"label": "Highest share of a country with fewer than three NISAR passes, July to September 2026", "dataset": "q3", "col": "nisar_share_dark", "agg": "max", "format": "pct1"}
+  ],
   "charts": [
     {
       "type": "map",

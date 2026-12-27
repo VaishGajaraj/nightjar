@@ -72,6 +72,10 @@
     {"label": "State-years where the radar moved the same way as the harvest", "dataset": "summary", "where": {"matched": "Yes"}, "col": "state", "agg": "count", "format": "int"},
     {"label": "State-years tested", "dataset": "summary", "col": "state", "agg": "count", "format": "int"}
   ],
+  "checks": [
+    {"label": "State-years where the radar moved the same way as the harvest", "dataset": "summary", "where": {"matched": "Yes"}, "col": "state", "agg": "count", "format": "int"},
+    {"label": "State-years tested", "dataset": "summary", "col": "state", "agg": "count", "format": "int"}
+  ],
   "charts": [
     {
       "type": "bars",

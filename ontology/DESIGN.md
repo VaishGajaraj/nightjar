@@ -9,8 +9,9 @@ repository's own findings, sources and Sudan event tables. Labels as elsewhere:
 This folder is a bookkeeping layer. It lists each finding the repository has made, the
 data and sources behind it, and the checks done on it. A finding may go into a public post
 only after two checks pass: its numbers are recomputed from the saved data, and its cited
-sources are read again. On 23 December 2026 all 15 findings were checked again. Those checks
-are waiting in `branches/` for the owner to approve, and no finding passes until they are.
+sources are read again. On 23 December 2026 all 15 findings were checked again, and the
+owner approved those checks on 27 December, so all 15 pass. New checks wait in `branches/`
+until the owner approves them.
 The rest of this document explains the design in more detail.
 
 ## 1. The idea in one paragraph
@@ -193,10 +194,10 @@ Each answer lists ids, so an agent can cite exactly what it read.
    a post may state it now, and if not, why. **Run this before restating any finding
    anywhere.**
 2. `query ready`: every finding, its tier and what stands between it and a post. On
-   23 Dec, all 15 findings pass in full once that day's checks are approved. `sudan-fire` joined them: its
-   village outlines stay out of git, but the counts per area are now saved.
+   27 Dec, all 15 findings pass in full. `sudan-fire` is among them: its village outlines
+   stay out of git, but the counts per area are now saved.
 3. `query source <source>`: if this source turned out wrong, which data, findings and
-   posts would need checking again. On 23 Dec, Sentinel-1 on Planetary Computer fed 14
+   posts would need checking again. On 27 Dec, Sentinel-1 on Planetary Computer fed 14
    datasets and 9 findings.
 4. `query area <area>`: events in a country and its regions, by kind, by the group that
    reported them and by file, and any reported event without a comparison window. For
@@ -248,8 +249,16 @@ tried to get past the gate and could, six ways:
 
 What is still not covered: whether a reread really happened, and claims that aren't a single
 number. Those rest on the reviewer reading the note. A change to a caveat forces a new rerun but
-not a new reread, so read the caveats when you merge one. nisar, planted-area and radar-crisis
-list no `checks`, only page tiles, so a figure missing from their text does not fail them.
+not a new reread, so read the caveats when you merge one. Until 27 Dec, nisar, planted-area
+and radar-crisis listed no `checks`, only page tiles, so a figure missing from their text did
+not fail them. Each now lists the figures its text states as checks. One figure in
+radar-crisis is still unchecked: "Seven dark spells" is written as a word, and the check
+matches digits only.
+
+**Who approves a check (since 27 Dec).** The agent that writes a check does not approve it.
+Checks are staged in `branches/`, the owner says yes, and only then are they merged into the
+log, marked "owner". The owner's yes counts the checks; it is given on a summary, not on a
+second sum. `VALIDATION.md` records each approval.
 
 **What the checks caught, 18 to 19 Dec.**
 

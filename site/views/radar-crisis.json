@@ -79,6 +79,9 @@
       "format": "int"
     }
   ],
+  "checks": [
+    {"label": "Sudan's worst quarter, share of land dark", "dataset": "spells", "where": {"name": "Sudan"}, "col": "worst_share", "format": "pct"}
+  ],
   "charts": [
     {
       "type": "map",
