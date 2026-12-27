@@ -129,7 +129,7 @@
       "default_period": "2026 Q3",
       "legend": "Share of flown land that cannot be judged",
       "title": "Share of each crisis country's flown land where GPS jamming cannot be checked",
-      "notice": "In the median crisis country-quarter, only 2% of flown land could be checked, and 282 of 323 country-quarters were below half.",
+      "notice": "In a typical crisis country, only 2% of the land planes flew over could be checked in three months. In 282 of 323 such three-month periods, less than half could be.",
       "caption": "A stronger blue means less of the land planes flew over can be checked, the same as on the radar maps. Grey stripes: not a watchlist country, or no flights heard."
     }
   ],
