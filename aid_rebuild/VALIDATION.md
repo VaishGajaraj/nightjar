@@ -271,7 +271,7 @@ of 7,510 awards ended) stays.
 - A channel needs either a claim or a measured table behind it.
 - Lesson tiers are computed, never stored, so a new recheck or a new contesting claim
   changes them at once.
-- No claim mentions the topics the owner ruled out.
+- No claim mentions the topics that are out of scope.
 
 ## Could not verify
 

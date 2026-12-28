@@ -52,7 +52,6 @@ Read from Khthon's site and its Suakin piece (December 2026).
   data stays in the code's tests, where it only checks that the code runs.
 - Written in Vaish's voice: first person, plain words, real paragraphs of varied
   length, no em dashes, signed "V.".
-- Nothing about his other professional work.
 
 ## Findings worth a post (running list)
 
