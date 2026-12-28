@@ -234,7 +234,7 @@ What went badly:
 
 ## Retrospective, 17 December 2026 (after the fire and one-satellite work)
 
-Vaish asked for another hard look. I re-ran each headline on every measure the repo
+This was another hard look. I re-ran each headline on every measure the repo
 already holds, looking for a claim that rested on one choice of mine.
 
 - **The three-pass line holds, and the headline gets plainer.** Every "dark" figure in
@@ -278,7 +278,7 @@ already holds, looking for a claim that rested on one choice of mine.
 
 ## Review of the manifesto, the flight ledger and the access ledger, 17 December 2026
 
-Vaish asked for another hard look. An independent reviewer, not given my conclusions,
+This was another hard look. An independent reviewer, not given my conclusions,
 read the manifesto, the flight-tracking ledger and the access ledger against their
 sources. What it found, and what changed:
 

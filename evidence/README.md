@@ -646,7 +646,7 @@ There are 89 claims here. 37 of them rest on one method only, and each says so.
 - **Still uncertain:** Counting only countries with 50,000 positions or more gives 8, 11 and 10, so single years depend on the cut-off.
 - **Still uncertain:** Neighbours share map squares, so the top countries are not separate pieces of evidence.
 - **Still uncertain:** This was explored after the counting, not written down first.
-- **Still uncertain:** This is the flight result closest to needing a prepublication look. It uses only an open archive and a public bulletin, gives one number per country per year, and names no place and no source of jamming.
+- **Still uncertain:** It uses only an open archive and a public bulletin, gives one number per country per year, and names no place and no source of jamming.
 
 ### Sudan, Chad, Libya and South Sudan were dark to both free radar and open flight tracking in all 5 quarters from January 2024 to March 2025, and Colombia in the first 2. All 22 radar-dark country-quarters were dark to flight tracking too, but flight tracking was dark in 370 of all 396, so the overlap is expected.
 

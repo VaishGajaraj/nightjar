@@ -196,8 +196,8 @@ Statements in the README, cases and lessons that said more than their claims do,
 - "Every return started with one narrow channel." True of Burma, Vietnam and Ecuador, not of Thailand or Fiji.
 - "Restarts after coups came by certification soon after an election." True of Thailand (twice) and Fiji.
   Cambodia, Indonesia and Pakistan ended in other ways, and aid to Myanmar's government never came back.
-- "USAID's programs were cancelled almost entirely, except where ally interests bought waivers." CGD's own
-  table shows 34% in Myanmar, 56% in Bangladesh, 65% in Vietnam and 72% in Laos. The briefs' timelines called
+- "USAID's programs were cancelled almost entirely, except where ally interests bought waivers." Not
+  true of Myanmar, Bangladesh, Vietnam or Laos, where only part was cut. The briefs' timelines called
   the first three "stopped"; they now say "cut back".
 - "Every quantitative source says China did not fill the gap" named AidData, whose figures stop in 2023. And
   "delivered far less than it announced" is not known for 2025.
@@ -254,7 +254,7 @@ list of ended and kept awards that CGD says was "shared with Congress", after ea
 projects link to news copies of the same list (Politico). We found no official public release of
 it. This project uses nothing leaked, so 15 claims were withdrawn and moved, with the reason, to
 `data/withdrawn.jsonl`: a-cgd-country, the ten country claims a-cgd-phl to a-cgd-png,
-a-cgd-pacific, a-kff-list, a-lowy-sea and d-020. d-013 was narrowed to the one fact from Lowy's
+a-cgd-pacific, a-kff-list, a-lowy-sea and d-020. That file keeps the reasons and leaves out the figures. d-013 was narrowed to the one fact from Lowy's
 own map (the US gave 23% of grants to Southeast Asia in 2024).
 
 In their place, 11 new claims give USAID's new obligations by country from ForeignAssistance.gov,
@@ -271,7 +271,7 @@ of 7,510 awards ended) stays.
 - A channel needs either a claim or a measured table behind it.
 - Lesson tiers are computed, never stored, so a new recheck or a new contesting claim
   changes them at once.
-- No claim mentions the topics the owner ruled out.
+- No claim mentions the topics that are out of scope.
 
 ## Could not verify
 

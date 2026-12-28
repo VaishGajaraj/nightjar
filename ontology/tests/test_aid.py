@@ -70,7 +70,7 @@ def test_channel_with_an_unknown_status_is_refused():
                                 "partner_kind": "ngo", "status": "vibes", "since": "2025"})
 
 
-def test_no_claim_touches_topics_the_owner_ruled_out():
+def test_no_claim_touches_topics_out_of_scope():
     text = (DATA / "claims.jsonl").read_text(encoding="utf-8").lower()
     for word in ("israel", "gaza", "west bank"):
         assert word not in text

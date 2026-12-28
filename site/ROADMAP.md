@@ -94,7 +94,7 @@ unlabelled findings and numbers that are not in the cited documents.
 
 ## From the repo-wide plan (19 December 2026)
 
-See `../research/2026-12-19-improvement-plan.md`. For the site: go live once Pages is set
+For the site: go live once Pages is set
 to GitHub Actions (item 2), then pages for the allied coverage watch (item 3) and the
 maritime ledger (item 4) as they land, and the automatic stale-citation notice (item 14).
 

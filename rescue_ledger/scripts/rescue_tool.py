@@ -13,7 +13,7 @@ for people. The README's counts and tables are generated from it between the `co
 A row is refused when a field is empty, a fixed-choice field holds another word, the label does
 not start with confirmed, likely or unverified, a quote runs past 25 words, the source has no web
 address, an id repeats, more was found than there were chances, misses are "counted" without both
-numbers, or the row rests on leaked material or is about Israel or Gaza (the owner's rules).
+numbers, or the row rests on leaked material or is about Israel or Gaza (out of scope).
 """
 
 from __future__ import annotations
@@ -90,7 +90,7 @@ def problems(rows: list[dict]) -> list[str]:
         if LEAKED.search(text):
             out.append(f"{where}: rests on leaked material, which this project does not use")
         if LEFT_OUT.search(text):
-            out.append(f"{where}: no rows on Israel or Gaza (owner's rule)")
+            out.append(f"{where}: no rows on Israel or Gaza (out of scope)")
         if "|" in text:
             out.append(f"{where}: a field holds '|', which breaks the table")
     return out

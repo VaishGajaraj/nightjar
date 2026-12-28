@@ -1,6 +1,6 @@
 # Photo geolocation: what exists, and where a new tool adds something (16 Dec 2026)
 
-Question from Vaish: could we build a tool that estimates where a photo was taken from
+Question: could we build a tool that estimates where a photo was taken from
 public street and map data, as GeoGuessr players and verification groups do? This note
 surveys what exists before anything is built.
 

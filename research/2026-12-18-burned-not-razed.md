@@ -1,8 +1,8 @@
 # Correction, 18 December 2026: "burned", not "razed"
 
 On 17 December the repo switched the word for Yale's 41 North Darfur villages from
-"burned" to "razed", because Yale's report title uses "razed". On 18 December Vaish
-asked us to use the word most people in this field use. That word is "burned", so the
+"burned" to "razed", because Yale's report title uses "razed". On 18 December we
+chose the word most people in this field use. That word is "burned", so the
 repo now says burned again. The counts, dates and results did not change.
 
 What the field says about villages seen destroyed by fire from satellites, read on

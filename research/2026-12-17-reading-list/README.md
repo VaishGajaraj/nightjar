@@ -55,7 +55,7 @@ Nine load-bearing sources were reopened at the source before the write-up used t
 
 ## What was left out, and why
 
-- By the owner's choice, one research area is out of scope; sources centred on it were
+- One research area is out of scope; sources centred on it were
   skipped and no direction here touches it.
 - Hosts blocked from this machine (63 of 89 tried; 19 open, the rest flaky or unclear) are listed in `reachability.csv`, made
   by `python tools/reachability.py research/2026-12-17-reading-list/*.md --out

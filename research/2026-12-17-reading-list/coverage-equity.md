@@ -223,7 +223,7 @@ All links below were opened in this session (17 Dec 2026). Where a page was read
 - **2. Flood observability at scale: which floods had any free radar look?**
   - Question: Across all floods in a public catalogue for 2021–2026, what share had at least one Sentinel-1 IW look within 3 and within 6 days of onset, by region and by quarter?
   - Why it matters: It replicates and extends Wagner et al.'s 104-event count (10 with no data) and checks their Africa result against our dark Sahel.
-  - Data: GDACS flood event list (https://www.gdacs.org/gdacsapi/..., **timed out at 2026-12-17T21:00Z**; the owner allowed this host earlier, so it may only be slow) and the Planetary Computer Sentinel-1 STAC (200). ReliefWeb disasters API was **blocked here (proxy 403 at 2026-12-17T21:00Z)**.
+  - Data: GDACS flood event list (https://www.gdacs.org/gdacsapi/..., **timed out at 2026-12-17T21:00Z**, so it may only be slow) and the Planetary Computer Sentinel-1 STAC (200). ReliefWeb disasters API was **blocked here (proxy 403 at 2026-12-17T21:00Z)**.
   - Pre-registerable test:
     - H: the share of floods with no look within 6 days is at least 3 times higher in gapwatch-dark countries than in EU countries in 2022–24, and the ratio falls below 1.5 after 2025Q2.
     - Measure: event-level look or no-look within 3 and 6 days.

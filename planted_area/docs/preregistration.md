@@ -70,7 +70,7 @@ Two seasons of change (2019 to 2020, 2020 to 2021) over about 8 semi-mechanized 
 `season_cv` needs only backscatter (GRD), which Planetary Computer serves and this
 machine reads. `sowing_dip` needs coherence, which needs complex (SLC) scenes from
 NASA's ASF; those are refused from this machine and are large. Hypotheses 1 and 3
-wait until SLC pairs can be processed (in GitHub's runners or on Vaish's machine).
+wait until SLC pairs can be processed (in GitHub's runners or on another machine).
 Hypothesis 2 can run first. Running 2 before 1 and 3 is fixed here, so its result
 cannot steer how 1 and 3 are run.
 

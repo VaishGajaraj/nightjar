@@ -68,4 +68,4 @@ Compiled 2026-12-19. Claim ids refer to `../data/claims.jsonl`. CRS reports were
 - Fiji's first restored assistance program.
 - USAID's role in Indonesia's post-1998 transition. Skipped because it was not well sourced in my budget.
 
-No prepublication-review items: all sources are public, and no private individuals are named.
+All sources are public, and no private individuals are named.

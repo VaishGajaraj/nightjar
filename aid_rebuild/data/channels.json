@@ -72,7 +72,7 @@
   "evidence": [
    "fa-usaid-vnm"
   ],
-  "note": "About 65% cut by CGD's estimate, so part of the program remained."
+  "note": "Outside estimates of the share cut are not used here; see VALIDATION.md."
  },
  {
   "id": "vnm:war-legacy",
@@ -164,7 +164,7 @@
   "evidence": [
    "fa-usaid-mmr"
   ],
-  "note": "About 34% cut by CGD's estimate of March 2025; Lowy said in November 2026 that almost all US projects had ended."
+  "note": "Outside estimates of the share cut are not used here; see VALIDATION.md."
  },
  {
   "id": "mmr:mission-2012",
@@ -243,7 +243,7 @@
   "evidence": [
    "fa-usaid-bgd"
   ],
-  "note": "About 56% cut by CGD's estimate."
+  "note": "Outside estimates of the share cut are not used here; see VALIDATION.md."
  },
  {
   "id": "npl:usaid-bilateral",

@@ -22,19 +22,18 @@ named steps ("actions") that check their rules before writing anything, such as 
 finding can't go into a post unless it was checked after its wording last changed". The
 two parts need each other. Without fixed types, agents writing freely fill the record
 with half-checked links. Without named steps, nothing stops an agent from skipping a
-check. Palantir's documentation makes the same point: "semantics must be paired with
-kinetics" [confirmed, 1]. A third part decides when an agent's change joins the shared
+check. A third part decides when an agent's change joins the shared
 record. The agent's steps are first saved on a side copy (a "branch"), with a note of
 everything they read. Merging replays each step against the current record, and refuses
 if anything the agent read has changed or the step now gives a different result. So no
 change lands on facts that have moved on since.
 
-## 2. What was built, and where I pushed back
+## 2. What was built, and what was not
 
-| Asked for | Built | Why |
+| Idea | Built | Why |
 |---|---|---|
-| Omnigraph schema and engine | One Python schema (`schema.py`) that checks every write, and a copy in Omnigraph's format (`schema.pg`). The Omnigraph program itself is **not** installed. | Omnigraph is a Rust program installed by a script, with no Python library [confirmed, 5]. Installing it needs your yes, and every tool here is Python. The copy lets you try Omnigraph later. It was written from the docs and has **not** been tested in Omnigraph [unverified]. |
-| Palantir-style actions | Seven named actions, each with rules that must hold first. Each returns its changes, which are checked before anything is written (`actions.py`). | The most useful part. It turns "no claim goes into a post without a fresh rerun and a reread of its source" into code instead of a habit. |
+| Omnigraph schema and engine | One Python schema (`schema.py`) that checks every write, and a copy in Omnigraph's format (`schema.pg`). The Omnigraph program itself is **not** installed. | Omnigraph is a Rust program installed by a script, with no Python library [confirmed, 2]. Every tool here is Python. The copy lets you try Omnigraph later. It was written from the docs and has **not** been tested in Omnigraph [unverified]. |
+| Named actions | Seven named actions, each with rules that must hold first. Each returns its changes, which are checked before anything is written (`actions.py`). | The most useful part. It turns "no claim goes into a post without a fresh rerun and a reread of its source" into code instead of a habit. |
 | Permission rules (Cedar) | About a dozen lines of rules in Cedar's style (`policy.py`): nothing is allowed unless a rule allows it, and a rule that forbids always wins. | Cedar itself would be a new library for four rules. The rules sit in one place, so moving them to Cedar later is easy. |
 | A branch per agent, merged after human review | Staged steps in `branches/<name>.jsonl`, reviewed in the pull request, merged with `python -m hontology merge`, logged in `log/main.jsonl`. | Git already keeps versions and handles review. This layer adds what git can't: refusing a merge when something it relied on has changed (section 7). |
 | Search that mixes links, keywords and meaning | Walks along typed links, plus a small keyword search that only picks where to start. No meaning-based (vector) search. | The record has about 1,000 objects. Vector search would need a model download and gain nothing at this size. |
@@ -46,31 +45,21 @@ extra step. Nothing changes main except a merged action.
 
 ## 3. Sources read
 
-1. Palantir, *The Ontology system* (architecture centre): objects, properties and links
-   as the semantic layer; "semantics must be paired with kinetics"; data, logic, action
-   and security integrated, with access control over both people and AI agents.
-   palantir.com/docs/foundry/architecture-center/ontology-system/ [confirmed]
-2. Palantir, *Core concepts*: "An object type is the schema definition of a real-world
-   entity or event"; "A link type is the schema definition of a relationship between two
-   object types"; actions, functions and interfaces defined the same way.
-   palantir.com/docs/foundry/ontology/core-concepts/ [confirmed]
-3. Palantir, *Action types overview*: an action is "the definition of a set of changes or
-   edits to objects, property values, and links that a user can take at once", with side
-   effects such as notifications, and edits written to a writeback dataset.
-   palantir.com/docs/foundry/action-types/overview/ [confirmed]. The detail on submission
-   criteria sits on pages not read here [unverified].
-4. Wilczynski, Gregoire-Wright and Jackson, *Concept-centric Software Development*,
-   arXiv:2304.14975 (2023). The first author is from Palantir. Software is organised
+The idea of typed objects, links and actions is not new. It comes from the published
+documentation of commercial data platforms.
+
+1. Wilczynski, Gregoire-Wright and Jackson, *Concept-centric Software Development*,
+   arXiv:2304.14975 (2023). Software is organised
    around shared, governed "concepts". [confirmed that it exists and who wrote it; only
    the abstract was read]
-5. ModernRelay, Omnigraph README and docs (github.com/ModernRelay/omnigraph, version 0.14,
+2. ModernRelay, Omnigraph README and docs (github.com/ModernRelay/omnigraph, version 0.14,
    MIT licence). Branchable graph on the Lance format; `.pg` schemas with `@key`,
    `@unique`, `@index`, `@range`, `@check` and `@card`, enforced on every write; stored
    `.gq` queries; three-way merges that refuse on seven kinds of conflict; Cedar policy
    enforced server-side on every mutation; graph, BM25 and vector search fused in one
    query; MCP endpoint. [confirmed from the README and docs site. The docs give no full
    grammar, so `schema.pg` here is a best reading of it.]
-6. *The Ontological Intelligence Stack*: **not found**. A search turned up a Substack post
+3. *The Ontological Intelligence Stack*: **not found**. A search turned up a Substack post
    called "What a Modern Ontology Stack Actually Looks Like" and an INCOSE 2024 paper,
    *Towards a Systems Engineering Ontology Stack* (Gregory and Salado). Neither has that
    title, so it isn't relied on here.
@@ -207,7 +196,7 @@ Each answer lists ids, so an agent can cite exactly what it read.
 
 ## 9. Decisions made, and questions still open
 
-**What "checked" means (Vaish decided, 18 Dec 2026).** A finding is checked when two
+**What "checked" means (decided 18 Dec 2026).** A finding is checked when two
 things pass:
 
 - **A rerun:** its figures are worked out again from the saved data and match its text.
@@ -264,7 +253,7 @@ list no `checks`, only page tiles, so a figure missing from their text does not 
   satellite failed. Three other seas lost more. The page now says so, with a dated
   correction.
 
-**Which word for the Yale villages (Vaish decided, 18 Dec).** "Burned", the word most
+**Which word for the Yale villages (decided 18 Dec).** "Burned", the word most
 groups in this field use: Human Rights Watch, the Centre for Information Resilience and
 Yale's own text. Yale's report titles say "razed" and are quoted as written. Details:
 `research/2026-12-18-burned-not-razed.md`.
@@ -277,7 +266,7 @@ Still open:
 1. **Split the "likely" label in two?** For example "likely" for claims backed by
    sources that agree, and "searched" for claims that nobody has done this before.
 2. **Try the real Omnigraph?** Only worth it if the graph outgrows plain files or the aid
-   plan in section 10 goes ahead. Installing it needs your yes.
+   plan in section 10 goes ahead. It is not installed.
 
 ## 10. Proposal: the same model for aid work, through a US and allied lens
 
@@ -342,9 +331,6 @@ satellites go dark where aid also stopped?
   dataset carries them.
 - Country and region level only.
 - Nothing leaked, hacked or restricted.
-- **Anything about US government programmes or China should go to you for
-  prepublication review before it is posted**, given your background. Your earlier
-  answer on prepublication review is still open.
 
 ## 11. How to run it
 

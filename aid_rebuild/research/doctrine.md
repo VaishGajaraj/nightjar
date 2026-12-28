@@ -69,5 +69,5 @@ Lesson: exercises build the trust behind fast responses. But the visible militar
 - Current ADP 3-07 and FM 3-57 primary texts.
 - CORDS staffing numbers and the Huk study's author.
 
-## Prepublication-review flags
+## Handle with care
 Nothing here is classified, FOUO or CUI. The CALL 24-844 PDF was not opened and its distribution marking was not checked, so I used only the public army.mil article. Taiwan and Ryukyu scenario mentions (War on the Rocks) are public commentary, but they touch contingency planning. Keep them framed as public analysis.

@@ -78,7 +78,7 @@ class Toolkit:
         self._codes = {e["iso3"].upper() for e in self.left_out}
         self._names = {n.lower() for e in self.left_out for n in (e["name"], *e.get("also", []))}
         self._named = re.compile(r"\b(?:" + "|".join(re.escape(n) for n in sorted(self._names)) + r")\b", re.I) if self._names else None
-        # Countries off the crisis watchlist that the owner asked to add, read from the world
+        # Countries off the crisis watchlist that are added on purpose, read from the world
         # ledger (same method and archive); "name" is the short name shown and looked up.
         self.added = {e["iso3"].upper(): e for e in rules.get("also_from_world_ledger", [])}
         self._graph = None

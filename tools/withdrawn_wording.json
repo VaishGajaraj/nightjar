@@ -44,12 +44,7 @@
    "59a50b0:EDITORIAL.md"
   ],
   "may_quote": {
-   "EDITORIAL.md": 1,
-   "posts/drafts/auto/editorial-a-two-years-without-radar-sudan-s-war-happened/captions.srt": 1,
-   "posts/drafts/auto/editorial-a-two-years-without-radar-sudan-s-war-happened/manifest.json": 1,
-   "posts/drafts/auto/editorial-a-two-years-without-radar-sudan-s-war-happened/newsletter.md": 1,
-   "posts/drafts/auto/editorial-a-two-years-without-radar-sudan-s-war-happened/script.md": 1,
-   "posts/drafts/auto/editorial-a-two-years-without-radar-sudan-s-war-happened/thread.md": 1
+   "EDITORIAL.md": 1
   }
  },
  {
@@ -205,23 +200,20 @@
   ]
  },
  {
-  "id": "lowy-76-percent",
-  "old_words": "US assistance to Southeast Asia fell 76% in 2025",
-  "find": "(assistance|aid) to Southeast Asia fell 76%|deeper fall for Southeast Asia, 76%",
+  "id": "lowy-region-fall",
+  "old_words": "US assistance to Southeast Asia fell by Lowy's estimated share in 2025",
+  "find": "(assistance|aid) to Southeast Asia fell (\\d+%|by Lowy's estimated share)|deeper fall for Southeast Asia, \\d+%",
   "now": "not used: Lowy built it from a list of ended awards that reached the public only through news reports",
   "since": "2026-12-27",
   "recorded_in": "aid_rebuild/VALIDATION.md",
   "was_live_at": [
    "cd44e77:aid_rebuild/data/claims.jsonl",
    "47d4ed1:evidence/aid.json"
-  ],
-  "may_quote": {
-   "aid_rebuild/data/rechecks.json": 1
-  }
+  ]
  },
  {
   "id": "cgd-award-cuts",
-  "old_words": "CGD estimated USAID award cancellations cut about 95% of the Philippines country program",
+  "old_words": "CGD estimated USAID award cancellations cut most of the Philippines country program",
   "find": "CGD estimated (USAID award cancellations|cancelled-award cuts|100% cuts)",
   "now": "not used: it rests on a list of ended awards with no official public release",
   "since": "2026-12-27",
