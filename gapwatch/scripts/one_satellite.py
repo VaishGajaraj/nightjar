@@ -6,7 +6,7 @@
 
 Sentinel-1 flew alone twice: Sentinel-1A from its start until Sentinel-1B's data
 opened on 26 September 2016, and again after Sentinel-1B failed on 23 December 2021
-until Sentinel-1C's data arrived in spring 2025. ESA's mission manager described the
+until Sentinel-1C's data arrived in spring 2025. An ESA talk described the
 second period's plan as "tuned to preserve time series worldwide", "compared to 2016"
 (FRINGE 2023, slide 8). This compares each country's dark share in the first half of
 2016 (one satellite, after the first year of ramp-up) with 2023 (one satellite) and

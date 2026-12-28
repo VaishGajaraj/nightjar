@@ -1,0 +1,267 @@
+[
+ {
+  "id": "esa-mission-manager",
+  "old_words": "ESA's mission manager described the second plan",
+  "find": "mission manager",
+  "now": "an ESA talk (FRINGE 2023); the slides do not say who gave it",
+  "since": "2026-12-17",
+  "recorded_in": "gapwatch/VALIDATION.md",
+  "was_live_at": [
+   "618a991:gapwatch/ledger/world/README.md",
+   "ec31c1a:gapwatch/ledger/faults/README.md"
+  ]
+ },
+ {
+  "id": "only-one-looking",
+  "old_words": "wherever the dead satellite had been the only one looking, nobody looked",
+  "find": "had been the only one looking",
+  "now": "false: some of that land was still photographed",
+  "since": "2026-12-16",
+  "recorded_in": "RETRO.md",
+  "was_live_at": [
+   "cfa8312:posts/drafts/02-the-war-europes-free-radar-didnt-see.md"
+  ]
+ },
+ {
+  "id": "nobody-chose",
+  "old_words": "nobody chose to stop watching Sudan",
+  "find": "nobody chose to stop",
+  "now": "no sign that anyone chose it, but ESA did choose where its one satellite would look",
+  "since": "2026-12-26",
+  "recorded_in": "RETRO.md",
+  "was_live_at": [
+   "59a50b0:EDITORIAL.md"
+  ]
+ },
+ {
+  "id": "two-thirds-of-sudan",
+  "old_words": "two thirds of Sudan and three quarters of Darfur had no image",
+  "find": "two thirds of Sudan and three quarters",
+  "now": "77% of Sudan and 66% of Darfur; the old figures covered 2023 only and took in neighbours",
+  "since": "2026-12-26",
+  "recorded_in": "RETRO.md",
+  "was_live_at": [
+   "59a50b0:EDITORIAL.md"
+  ],
+  "may_quote": {
+   "EDITORIAL.md": 1,
+   "posts/drafts/auto/editorial-a-two-years-without-radar-sudan-s-war-happened/captions.srt": 1,
+   "posts/drafts/auto/editorial-a-two-years-without-radar-sudan-s-war-happened/manifest.json": 1,
+   "posts/drafts/auto/editorial-a-two-years-without-radar-sudan-s-war-happened/newsletter.md": 1,
+   "posts/drafts/auto/editorial-a-two-years-without-radar-sudan-s-war-happened/script.md": 1,
+   "posts/drafts/auto/editorial-a-two-years-without-radar-sudan-s-war-happened/thread.md": 1
+  }
+ },
+ {
+  "id": "only-fire-record",
+  "old_words": "the only open fire record of those years",
+  "find": "the only open fire record",
+  "now": "the main one",
+  "since": "2026-12-26",
+  "recorded_in": "sudan_radar/VALIDATION.md",
+  "was_live_at": [
+   "2e23ff2:sudan_radar/docs/critique.md"
+  ],
+  "may_quote": {
+   "sudan_radar/docs/preregistration.md": 1
+  }
+ },
+ {
+  "id": "rain-is-not-why",
+  "old_words": "Rain is not why burned villages changed less",
+  "find": "rain is not why burned villages changed",
+  "now": "withdrawn: 38 of 39 pairs had wetter images in 2024, so the test could not tell",
+  "since": "2026-12-23",
+  "recorded_in": "sudan_radar/VALIDATION.md",
+  "was_live_at": [
+   "3a1b31f:sudan_radar/docs/critique.md"
+  ],
+  "may_quote": {
+   "sudan_radar/docs/critique.md": 1
+  }
+ },
+ {
+  "id": "jamming-denominator",
+  "old_words": "It is the denominator under the jamming maps",
+  "find": "the denominator under the jamming maps",
+  "now": "a count of one open network; the best-known maps use others",
+  "since": "2026-12-26",
+  "recorded_in": "adsb_ledger/VALIDATION.md",
+  "was_live_at": [
+   "ffb9c05:adsb_ledger/README.md"
+  ]
+ },
+ {
+  "id": "until-this-repository",
+  "old_words": "nobody counted it until this repository did",
+  "find": "until this repository did",
+  "now": "nobody found who had counted it across countries; a poster and a forum thread had noticed it first",
+  "since": "2026-12-17",
+  "recorded_in": "RETRO.md",
+  "was_live_at": [
+   "fd2a90c:MANIFESTO.md"
+  ]
+ },
+ {
+  "id": "sudan-143-passes",
+  "old_words": "Sudan had 143 passes",
+  "find": "Sudan had 143 (NISAR )?passes",
+  "now": "withdrawn: the count took in the search box round Sudan, neighbours included",
+  "since": "2026-12-23",
+  "recorded_in": "gapwatch/VALIDATION.md",
+  "was_live_at": [
+   "81f9209:site/views/nisar.json"
+  ],
+  "may_quote": {
+   "gapwatch/ledger/nisar/README.md": 1
+  }
+ },
+ {
+  "id": "people-228-265",
+  "old_words": "at least 228 to 265 million people lived where free radar went dark",
+  "find": "228 to 265 million",
+  "now": "352 to 383 million",
+  "since": "2026-12-19",
+  "recorded_in": "RETRO.md",
+  "was_live_at": [
+   "85d6da5:posts/drafts/02-the-war-europes-free-radar-didnt-see.md"
+  ],
+  "may_quote": {
+   "posts/drafts/02-the-war-europes-free-radar-didnt-see.md": 1
+  }
+ },
+ {
+  "id": "no-look-of-either-kind",
+  "old_words": "28% of Colombia had no free look of either kind",
+  "find": "no free look of either kind",
+  "now": "fewer than three looks of each kind; land with none at all was less",
+  "since": "2026-12-23",
+  "recorded_in": "gapwatch/VALIDATION.md",
+  "was_live_at": [
+   "81f9209:site/views/radar-blind.json"
+  ],
+  "may_quote": {
+   "gapwatch/ledger/blind/README.md": 1
+  }
+ },
+ {
+  "id": "capella-customers",
+  "old_words": "imaged Khartoum's airport for its customers from April 2023",
+  "find": "for its customers from April",
+  "now": "the case study uses archive images and names no customers",
+  "since": "2026-12-17",
+  "recorded_in": "gapwatch/VALIDATION.md",
+  "was_live_at": [
+   "0e2f6fb:posts/drafts/02-the-war-europes-free-radar-didnt-see.md"
+  ]
+ },
+ {
+  "id": "seen-clear-hundreds",
+  "old_words": "The misses were seen clear hundreds of times",
+  "find": "seen clear hundreds of times",
+  "now": "wrong for Kutum, where it was 38 to 45 clear looks a village",
+  "since": "2026-12-26",
+  "recorded_in": "sudan_radar/VALIDATION.md",
+  "was_live_at": [
+   "47d4ed1:ROADMAP.md"
+  ],
+  "may_quote": {
+   "evidence/README.md": 1,
+   "evidence/field-tests.json": 1
+  }
+ },
+ {
+  "id": "aid-fell-40",
+  "old_words": "New US obligations to 25 Asia-Pacific countries fell 40%",
+  "find": "25 Asia-Pacific countries fell 40%",
+  "now": "26 countries, 39%; small programs had been left out",
+  "since": "2026-12-23",
+  "recorded_in": "aid_rebuild/VALIDATION.md",
+  "was_live_at": [
+   "eabadf3:aid_rebuild/README.md",
+   "e91a631:site/views/aid-asia-pacific.json"
+  ]
+ },
+ {
+  "id": "aid-only-49m",
+  "old_words": "Only about $49M was obligated in FY2026",
+  "find": "only about \\$49M",
+  "now": "$71M, and late reports will raise it",
+  "since": "2026-12-19",
+  "recorded_in": "aid_rebuild/VALIDATION.md",
+  "was_live_at": [
+   "e91a631:site/views/aid-asia-pacific.json"
+  ]
+ },
+ {
+  "id": "aid-every-return",
+  "old_words": "Every return in the record started with one narrow channel",
+  "find": "every return in the record",
+  "now": "not Thailand or Fiji: aid came back once an elected government was certified",
+  "since": "2026-12-23",
+  "recorded_in": "RETRO.md",
+  "was_live_at": [
+   "cd44e77:aid_rebuild/README.md"
+  ]
+ },
+ {
+  "id": "lowy-76-percent",
+  "old_words": "US assistance to Southeast Asia fell 76% in 2025",
+  "find": "(assistance|aid) to Southeast Asia fell 76%|deeper fall for Southeast Asia, 76%",
+  "now": "not used: Lowy built it from a list of ended awards that reached the public only through news reports",
+  "since": "2026-12-27",
+  "recorded_in": "aid_rebuild/VALIDATION.md",
+  "was_live_at": [
+   "cd44e77:aid_rebuild/data/claims.jsonl",
+   "47d4ed1:evidence/aid.json"
+  ],
+  "may_quote": {
+   "aid_rebuild/data/rechecks.json": 1
+  }
+ },
+ {
+  "id": "cgd-award-cuts",
+  "old_words": "CGD estimated USAID award cancellations cut about 95% of the Philippines country program",
+  "find": "CGD estimated (USAID award cancellations|cancelled-award cuts|100% cuts)",
+  "now": "not used: it rests on a list of ended awards with no official public release",
+  "since": "2026-12-27",
+  "recorded_in": "aid_rebuild/VALIDATION.md",
+  "was_live_at": [
+   "cd44e77:aid_rebuild/data/claims.jsonl"
+  ]
+ },
+ {
+  "id": "japan-nz-no-increase",
+  "old_words": "Japan and NZ showed no increases",
+  "find": "Japan and (NZ|New Zealand) showed no increase",
+  "now": "the source gives no trend for either",
+  "since": "2026-12-19",
+  "recorded_in": "aid_rebuild/data/rechecks.json",
+  "was_live_at": [
+   "47d4ed1:aid_rebuild/research/cuts.md"
+  ]
+ },
+ {
+  "id": "civilian-corps-every",
+  "old_words": "Every attempt to build a standing civilian surge force went underfunded",
+  "find": "every attempt (to build a|at a) (standing civilian surge force|surge corps)",
+  "now": "the sources show it for the corps they name, not for every attempt",
+  "since": "2026-12-26",
+  "recorded_in": "aid_rebuild/data/lessons.json",
+  "was_live_at": [
+   "47d4ed1:aid_rebuild/research/lessons.md"
+  ]
+ },
+ {
+  "id": "lowy-pacific-report",
+  "old_words": "Lowy's 2026 Southeast Asia and Pacific reports and CGD say it has not",
+  "find": "Lowy's (2026 Southeast Asia and Pacific reports|Pacific report \\(2026\\), CGD)",
+  "now": "the Pacific report does not discuss it; a Lowy article of November 2025 does",
+  "since": "2026-12-26",
+  "recorded_in": "aid_rebuild/VALIDATION.md",
+  "was_live_at": [
+   "47d4ed1:aid_rebuild/README.md",
+   "47d4ed1:aid_rebuild/research/china.md"
+  ]
+ }
+]

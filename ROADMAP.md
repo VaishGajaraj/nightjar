@@ -154,7 +154,7 @@ ranks thirteen directions under "Next directions from the literature" below.
   (`sudan_radar/docs/preregistration_fire.md`), then run on NOAA's VIIRS fire product
   (a satellite sensor that flags heat from fires): 56 to 57% of the 55 confirmed burned
   villages had a flag within 1 km, against 7 to 12% of discs 5 km away and of the same
-  places a year later. The misses were seen clear hundreds of times, so cloud does not
+  places a year later. The missed villages were seen clear on most passes, so cloud does not
   explain them (`sudan_radar/docs/fire_flags.md`). The sites were partly found with
   VIIRS, and Yale's own per-village checks match these flags exactly (16 of 55 had no
   heat detection in either), so the rate is an upper bound. CIR's Sudan Witness fire map
