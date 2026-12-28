@@ -843,7 +843,7 @@
     "aid-claim-pages"
    ],
    "made": "2026-12-26",
-   "sha256": "16cdcb475d928ac6b82a4fe76bdef00fc094e5d89b9ab0998960e4d7ee06a26c",
+   "sha256": "9cb2108d7cf6c71cb8038a88e2ca22a1b511b445c0a0201486a83f252d12d938",
    "rerun": {
     "date": "2026-12-26",
     "result": "opened the pages behind all 298 claims; 242 matched, 61 were rewritten (5 opened twice)"
