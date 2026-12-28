@@ -272,6 +272,7 @@ figcaption { margin-bottom: 0.5rem; }
 .stat-source { overflow-wrap: anywhere; }
 .cite { margin-top: 2rem; }
 .cite h2 { font-size: 1.3rem; }
+.report { margin: 0.8rem 0 0; font-size: 0.95rem; }
 .citation { margin: 0.5rem 0 0; padding: 0.6rem 0.9rem; border-left: 3px solid var(--axis); background: var(--surface); font-size: 0.92rem; overflow-wrap: anywhere; }
 a.term { color: inherit; text-decoration: underline dotted; text-underline-offset: 0.2em; }
 a.term:hover, a.term:focus-visible { color: var(--link, inherit); text-decoration-style: solid; }

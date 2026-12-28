@@ -150,8 +150,8 @@ Caucasus, Israel and Tunisia at 0%, Morocco at most 3.5%. [confirmed for this ar
 
 Sentinel-1 has flown with only one satellite twice. The first time was Sentinel-1A alone
 before Sentinel-1B's data opened on 26 September 2016. The second was Sentinel-1A again,
-from Sentinel-1B's failure (23 December 2021) until Sentinel-1C in spring 2025. ESA's
-mission manager described the second plan as "tuned to preserve time series worldwide",
+from Sentinel-1B's failure (23 December 2021) until Sentinel-1C in spring 2025. An
+ESA talk described the second plan as "tuned to preserve time series worldwide",
 "compared to 2016" (FRINGE 2023, slide 8; access ledger entry 18c). So the same ledger was
 run for the first half of 2016 and set beside 2023 (`scripts/one_satellite.py`, table
 `one_satellite.csv`).

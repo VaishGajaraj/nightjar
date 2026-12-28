@@ -6,6 +6,29 @@ that a village in Darfur, Sudan, was burned. Its yardstick is villages that Yale
 Humanitarian Research Lab (HRL) confirmed burned in 2024. Earlier checks are recorded in
 `docs/critique.md` and `../gapwatch/VALIDATION.md`.
 
+## 28 December 2026: does the fire test have a fair comparison?
+
+A reviewer said the test has no unburned villages, so "23 of 41" is a catch rate with no
+false alarm rate beside it. **Half right.** The page did show two comparisons with the same
+dates and the same sky: points on the map 5 km away (18 of 164 flagged) and the same villages
+a year later (4 of 41). But the points are not villages, and the page did not say so.
+
+**What was added.** 135 other villages in North Darfur and 26 around Kutum, 2 to 10 km from
+the burned ones, from a US State Department list. The rules were written and pushed (commit
+4e022b3) before their fires were counted. One of the 135 had a flag, and none of the 26.
+
+**Counted a second time** with separate code (distances on a sphere, its own reading of the
+list and the dates): 1 of 134 and 0 of 26. The one missing village sits on the 2 km edge,
+where the two ways of measuring distance differ. The burned villages came out at 23 and 8 again. The village
+list was downloaded again: byte for byte the one used on 19 and 23 December. The fire files are the
+2,561 listed in `results/fire/files_read.csv`, and their names match its checksums.
+
+**What was wrong before.** The 11% was read as the rate of flags by chance. It was too high
+for that: 13 of the 18 flagged points lay less than 2 km from another burned village.
+
+**Still open.** Nobody has confirmed that the other villages were unburned, and the months
+after the harvest were not tested.
+
 ## 26 December 2026: the chain of evidence
 
 Each claim was followed from the sentence to its source. Records: `../evidence/`.

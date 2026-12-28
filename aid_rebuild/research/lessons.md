@@ -11,7 +11,7 @@ Claim ids (b-0xx) refer to `../data/claims.jsonl`. Sources are tagged **evidence
 
 **2. People and surge capacity**
 - Staff rotation and dependence on contractors wiped out institutional memory: "annual lobotomies" (b-006). In 2003 USAID had no in-house surge capacity, and six in ten overseas staff were contractors (b-013). The OIG's 2025 humanitarian lessons repeat the point (b-021). *Evidence.*
-- Every attempt to build a standing civilian surge force went underfunded. The Civilian Reserve Corps was authorized but never funded and was dropped after the 2010 QDDR (b-030). The 2008-2012 Development Leadership Initiative missed its hiring targets (b-031). In 2024 State's conflict bureau (CSO) was "not adequately staffed to expand" (b-032). SIGAR was still recommending a civilian response corps in 2018 (b-004).
+- The standing civilian surge forces set up after 2004 were never fully staffed or funded. The Civilian Reserve Corps was authorized but never funded and was dropped after the 2010 QDDR (b-030). The 2008-2012 Development Leadership Initiative missed its hiring targets (b-031). In 2024 State's conflict bureau (CSO) was "not adequately staffed to expand" (b-032). SIGAR was still recommending a civilian response corps in 2018 (b-004).
 - 2025: USAID went from about 13,600 staff to 241 (b-017); by December State was rehiring the same roles, "a recreation of the things that we just tore down" (b-047).
 
 **3. Local partners (localization)**
@@ -49,7 +49,7 @@ Claim ids (b-0xx) refer to `../data/claims.jsonl`. Sources are tagged **evidence
 - **2026:** State OIG and GAO find staffing, data and guidance gaps (b-022, b-018).
 
 ## What is hardest to rebuild
-1. **Experienced people and their knowledge.** Every attempt at a surge corps since 2004 fell short (b-030, b-031, b-032). In 2025 the workforce shrank by about 98% (b-017). The OIG says reliance on short-term staff erodes knowledge (b-021, b-023).
+1. **Experienced people and their knowledge.** The surge corps set up after 2004 fell short (b-030, b-031, b-032). In 2025 the workforce shrank by about 98% (b-017). The OIG says reliance on short-term staff erodes knowledge (b-021, b-023).
 2. **Partner networks, especially local ones.** Closed organizations don't reopen when funding returns (b-050); even pro-State GMF warns idling makes it "fall into disrepair" (b-045).
 3. **Data time series.** A gap in surveys or early-warning data can't be filled later. FEWS NET promised to "fill gaps," but the missed months are lost (b-028). DHS came back smaller (b-029). PEPFAR baselines are missing just as new agreements depend on them (b-051, b-054).
 4. **Commodities in the supply pipeline.** Food spoils and contraceptives expire while no one decides what to do with them (b-019, b-026, b-025).

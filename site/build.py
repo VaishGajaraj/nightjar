@@ -36,6 +36,7 @@ import re
 import shutil
 import subprocess
 import sys
+import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field
 from datetime import date, datetime, timezone
@@ -1300,6 +1301,7 @@ def page(title: str, body: str, config: dict, depth: int = 0, description: str =
 <title>{esc(title)} | {esc(config["title"])}</title>
 <meta name="description" content="{esc(description or config["tagline"])}">{meta}
 <link rel="stylesheet" href="{up}static/site.css">
+<link rel="alternate" type="application/atom+xml" title="{esc(config["title"])} corrections" href="{up}corrections.xml">
 </head>
 <body>
 <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="hatch-bg" width="6" height="6"/><line class="hatch-line" x1="0" y1="0" x2="0" y2="6"/></pattern></defs></svg>
@@ -1315,6 +1317,7 @@ def page(title: str, body: str, config: dict, depth: int = 0, description: str =
 <p>{esc(config["footer"])}</p>
 <p>Built {esc(human_date(config["built"]))} from commit <code>{esc(config["commit"][:7])}</code>.
 No position of a person, village or site is published here.</p>
+<p>Follow every correction as a feed: <a href="{up}corrections.xml">corrections.xml</a>.</p>
 </div></footer>
 <div class="tip" role="status" aria-live="polite" hidden></div>
 <script src="{up}static/site.js" defer></script>{config.get("extra_script", "")}
@@ -1611,6 +1614,8 @@ Data as of {esc(human_date(as_of))}.{checked_html}</p>
 <blockquote class="citation">Nightjar, &ldquo;{esc(view["title"])}&rdquo;, data as of {esc(human_date(as_of))}, built from commit
 <code>{esc(config["commit"][:7])}</code>. {esc(pages_url(config["repo"]))}/views/{esc(vid)}.html.
 Code and data at that commit: <a href="{repo}/tree/{esc(config["commit"])}">{repo}/tree/{esc(config["commit"][:7])}</a>.</blockquote>
+{report_html(config, view["title"], pages_url(config["repo"]) + "/views/" + vid + ".html",
+             'Fixed mistakes are listed on the <a href="../corrections.html">Corrections</a> page.')}
 </section>
 <section class="evidence" aria-labelledby="evidence-h">
 <h2 id="evidence-h">Evidence chain</h2>
@@ -1635,6 +1640,24 @@ and where the steps to rebuild it are written. Links open each file as it was at
         files.append({"name": f"{d.id}.csv", "text": buffer.getvalue(), "stamp": d.stamp.as_dict(), "files": [st.as_dict() for st in d.stamps]})
     untraced = sorted({st.path for d in datasets.values() for st in d.stamps if st.path not in evidence_registry()})
     return BuiltView(view, page_html, status, as_of, files, stale, untraced)
+
+
+def report_link(config: dict, title: str = "", page_url: str = "") -> str:
+    """A link that opens a new GitHub issue with the page and the exact version already filled
+    in, so a reader who finds a mistake can say what is wrong and where they checked."""
+
+    lines = ([f"Page: {page_url}", f"Built from commit: {config['commit'][:7]}", ""] if page_url else []) + [
+        "What the page says:", "", "What you found instead, and where (a link if you have one):", ""]
+    query = urllib.parse.urlencode({"title": f"Mistake on: {title}" if title else "Mistake on the site",
+                                    "body": "\n".join(lines)})
+    return f'{config["repo_url"]}/issues/new?{query}'
+
+
+def report_html(config: dict, title: str = "", page_url: str = "", tail: str = "") -> str:
+    """'Found a mistake?' with the issue link; tail is the sentence after it, such as where
+    fixed mistakes are listed."""
+    return (f'<p class="report">Found a mistake? <a href="{esc(report_link(config, title, page_url))}">Tell us '
+            f'on GitHub</a> (a free account is needed) with what you checked.{" " + tail if tail else ""}</p>')
 
 
 def pages_url(repo: str) -> str:
@@ -1714,6 +1737,42 @@ def index_page(built: list[BuiltView], config: dict) -> str:
     return page("All findings", body, config, path="index.html", image="og/index.png" if lead is not None else "")
 
 
+def corrections_feed(built: list[BuiltView], config: dict) -> str:
+    """The Corrections page as an Atom feed (corrections.xml), so a reader, a reporter or a
+    newsroom tool can follow every correction and retirement without checking back. Built
+    from the same notices as the page, newest first; addresses are absolute, as feeds need."""
+
+    from xml.sax.saxutils import escape as x
+
+    site = pages_url(config["repo"])
+    # an entry's id must not change when a newer notice is added above it, so it comes from
+    # the page, the day and the words, not from the notice's place in the list
+    rows = sorted(((n["date"], b.view["title"], b.view["id"], n)
+                   for b in built for n in b.view.get("notices", [])),
+                  key=lambda r: (r[0], r[1]), reverse=True)
+    updated = (rows[0][0] if rows else config["built"][:10]) + "T00:00:00Z"
+    entries = "".join(
+        f"""<entry>
+<id>{x(site)}/views/{x(vid)}.html#notice-{hashlib.sha1(f"{vid}|{day}|{n['text']}".encode()).hexdigest()[:10]}</id>
+<title>{x(NOTICE_KINDS[n["kind"]])}: {x(title)}</title>
+<updated>{x(day)}T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="{x(site)}/views/{x(vid)}.html"/>
+<content type="text">{x(n["text"])} Recorded in {x(n["from"])}.</content>
+</entry>
+""" for day, title, vid, n in rows)
+    return f"""<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<id>{x(site)}/corrections.xml</id>
+<title>{x(config["title"])}: corrections</title>
+<subtitle>Every correction and retirement on the site, newest first.</subtitle>
+<updated>{updated}</updated>
+<author><name>{x(config["title"])}</name></author>
+<link rel="self" type="application/atom+xml" href="{x(site)}/corrections.xml"/>
+<link rel="alternate" type="text/html" href="{x(site)}/corrections.html"/>
+{entries}</feed>
+"""
+
+
 def corrections_page(built: list[BuiltView], config: dict) -> str:
     """Every correction and retirement on the site in one list, newest first, so a reader
     can see what changed without opening each page. Only pages in this edition are listed."""
@@ -1737,6 +1796,7 @@ def corrections_page(built: list[BuiltView], config: dict) -> str:
 <p>When a check finds that a page said something wrong, the page is fixed and keeps a dated note saying what
 changed. When part of a finding no longer holds, it is marked retired. This list gathers those notes from every
 page, newest first.</p>
+{report_html(config, tail="Each fix is added to this list.")}
 {listing}
 </article>
 """
@@ -1892,6 +1952,7 @@ def _build(out: Path | None, *, use_map: bool, cache: Path | None, only, public:
     (out / "index.html").write_text(index_page(built, config), encoding="utf-8")
     (out / "how-to-read.html").write_text(how_to_read_page(config), encoding="utf-8")
     (out / "corrections.html").write_text(corrections_page(built, config), encoding="utf-8")
+    (out / "corrections.xml").write_text(corrections_feed(built, config), encoding="utf-8")
     (out / "data" / "index.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
     if kit is not None:
         outlines = (cache or SITE / ".cache") / "ne_110m_admin_0_countries.geojson"

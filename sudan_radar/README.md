@@ -115,6 +115,7 @@ scripts/archive_gap.py    how much of a region Sentinel-1 imaged each year
 scripts/build_aois.py     rebuilds the private outlines from Yale's public report
 scripts/date_by_date.py   what each radar date looked like, and which dates drive the AUC
 scripts/fire_check.py     fire satellite flags at confirmed burned villages (VIIRS)
+scripts/fire_villages.py  the same at other villages nearby, for a false alarm rate
 scripts/fire_modis.py     the same for the older MODIS sensor
 results/fire/             flag counts per group, written by fire_check.py; clear_looks.csv
                           is typed from what the two summary commands print
@@ -180,7 +181,8 @@ been ruled out. See the 23 December entry in `docs/critique.md`. What was rechec
 how, is in [`VALIDATION.md`](VALIDATION.md).
 
 Fire flags (17 December 2026, recounted 23 December): NOAA's VIIRS fire product flagged 56 to 57% of the 55
-confirmed burned villages within 1 km, against about one in ten nearby or a year later.
+confirmed burned villages within 1 km. Of other villages 2 to 10 km away, it flagged 1 of
+135 in North Darfur and none of 26 around Kutum (28 December; not confirmed unburned).
 The ground was clear on most passes, so cloud
 does not explain the misses. Yale's own check, on NASA's data and in places at twice the
 distance, found a fire at 39 of the 55 (71%). The villages were partly found with fire data, so read the
