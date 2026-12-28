@@ -113,7 +113,7 @@ whether to continue. "Thread" names the work session that owns it, where one exi
      not a new detector [likely]. Zone-level counts only; no vessel names or tracks.
   6. A monthly refresh that runs with nobody watching and opens a pull request when a
      watched country or zone goes dark or comes back. This is the "coverage-gap alerts"
-     path in `MONETIZATION.md`, run free first.
+     idea, run free first.
 - **Who else.** ESA's plans and per-place forecasters (swathcast, overpass-planner) are
   already logged in `ROADMAP.md` 2c; Purdue's Khartoum study names the two-year gap for
   one city; CSIS AMTI (the Asia Maritime Transparency Initiative at the Center for
@@ -293,7 +293,7 @@ of their files.
 ## What needs Vaish
 
 - **Settings.** Pages source = GitHub Actions (asked 18 December). A licence for the
-  repository (none today; `MONETIZATION.md` names it as a precondition for any dataset use).
+  repository (none today; others need one before they can reuse the data).
 - **Network hosts.** The Sentinel-2 image host (H7a and direction 1), data.humdata.org (the
   State Department Darfur list), jeodpp.jrc.ec.europa.eu (population grids), and a NASA
   Earthdata login for NISAR images. Lowy and AidData hosts to be checked first.
