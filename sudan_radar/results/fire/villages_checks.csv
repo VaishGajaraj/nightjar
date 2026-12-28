@@ -1,0 +1,7 @@
+area,kind,places,flagged,flagged_nominal_or_high,flagged_within_2km
+North Darfur,"other villages 2 to 10 km away, with or without a mapped building",151,1,0,2
+North Darfur,other villages 2 to 14 km away,205,1,0,
+North Darfur,"other villages 0.5 to 2 km away, too close to tell apart",18,3,2,11
+Kutum,"other villages 2 to 10 km away, with or without a mapped building",28,0,0,1
+Kutum,other villages 2 to 14 km away,51,0,0,
+Kutum,"other villages 0.5 to 2 km away, too close to tell apart",9,0,0,2

@@ -32,10 +32,10 @@ An early page here said that 1 to 6% of the world's war deaths from 2022 to 2025
 
 ### 3. The alarm that is usually wrong
 
-NOAA's fire satellites flagged 23 of 41 villages that Yale researchers had confirmed burned. They also flagged 18 of 164 same-size patches of land a few kilometers away, where no burning was known ([source](../sudan_radar/docs/fire_flags.md)).
+NOAA's fire satellites flagged 23 of 41 villages that Yale researchers had confirmed burned. In the same weeks they flagged 1 of 135 other villages nearby, where no burning was known. A year later, in the same weeks, they flagged 6 of those 135 ([source](../sudan_radar/docs/fire_flags.md)).
 
-- a. What share of burned villages did it catch? What share of the other patches did it flag?
-- b. Suppose you check 10,000 villages and 1 in 100 was burned. How many flags will you get, and what share of them are real?
+- a. What share of burned villages did it catch? What share of the other villages did it flag, in each year?
+- b. Suppose you check 10,000 villages and 1 in 100 was burned. How many flags will you get, and what share of them are real? Work it out with each year's rate.
 - c. The 41 villages were partly **found** with fire satellites. Which way does that push your answer to (a)?
 
 ## Working with sources

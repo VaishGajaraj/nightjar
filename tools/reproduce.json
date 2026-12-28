@@ -139,7 +139,7 @@
     },
     {
       "id": "sudan-radar-auc and sudan-fire",
-      "why": "Site footprints are kept out of the repository by rule. sudan_radar/scripts/build_aois.py rebuilds them in local/ from Yale's public report, and fire_check.py fires and totals then recount the fire flags in under an hour; not wired here. Last rerun by hand on 23 Dec 2026 (sudan_radar/VALIDATION.md)."
+      "why": "Site footprints are kept out of the repository by rule. sudan_radar/scripts/build_aois.py rebuilds them in local/ from Yale's public report, and fire_check.py fires and totals, then fire_villages.py, recount the fire flags in under an hour; not wired here. Last rerun by hand on 28 Dec 2026 (sudan_radar/VALIDATION.md)."
     },
     {
       "id": "flight ledger",

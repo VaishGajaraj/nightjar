@@ -2,7 +2,7 @@
  "claims": [
   {
    "id": "fire-flags-burned-villages",
-   "claim": "NOAA's fire product flagged 23 of the 41 North Darfur villages Yale confirmed burned (56%), against 18 of 164 same-size places 5 km away (11%) and 4 of the same 41 places a year later (10%). In Kutum it flagged 8 of 14 (57%).",
+   "claim": "NOAA's fire product flagged 23 of the 41 North Darfur villages Yale confirmed burned (56%), against 1 of 135 other villages 2 to 10 km away in the same weeks. In Kutum it flagged 8 of 14 (57%), against none of 26. The 56% is likely too high for burnings in general.",
    "sensitive": true,
    "pages": [
     "sudan-fire"
@@ -19,6 +19,10 @@
     {
      "file": "sudan_radar/docs/fire_flags.md",
      "words": "23 of the 41 villages Yale HRL confirmed burned between 31 March and 12 June 2024 had a flag (56%)"
+    },
+    {
+     "file": "sudan_radar/docs/fire_flags.md",
+     "words": "1 of 135 other villages"
     }
    ],
    "figures": [
@@ -56,13 +60,110 @@
      "format": "pct"
     },
     {
+     "says": "1",
+     "path": "sudan_radar/results/fire/villages.csv",
+     "where": {
+      "area": "North Darfur",
+      "kind": "other villages 2 to 10 km away"
+     },
+     "col": "flagged"
+    },
+    {
+     "says": "135",
+     "path": "sudan_radar/results/fire/villages.csv",
+     "where": {
+      "area": "North Darfur",
+      "kind": "other villages 2 to 10 km away"
+     },
+     "col": "places"
+    },
+    {
+     "says": "none",
+     "path": "sudan_radar/results/fire/villages.csv",
+     "where": {
+      "area": "Kutum",
+      "kind": "other villages 2 to 10 km away"
+     },
+     "col": "flagged",
+     "between": [
+      0,
+      0
+     ]
+    },
+    {
+     "says": "26",
+     "path": "sudan_radar/results/fire/villages.csv",
+     "where": {
+      "area": "Kutum",
+      "kind": "other villages 2 to 10 km away"
+     },
+     "col": "places"
+    },
+    {
+     "says": "6",
+     "path": "sudan_radar/results/fire/villages.csv",
+     "where": {
+      "area": "North Darfur",
+      "kind": "other villages 2 to 10 km away, same weeks a year later"
+     },
+     "col": "flagged",
+     "note": "the same weeks of 2025"
+    },
+    {
+     "says": "4%",
+     "path": "sudan_radar/results/fire/villages.csv",
+     "where": {
+      "area": "North Darfur",
+      "kind": "other villages 2 to 10 km away, same weeks a year later"
+     },
+     "ratio": {
+      "num": "flagged",
+      "den": "places",
+      "by": "area"
+     },
+     "agg": "max",
+     "format": "pct",
+     "note": "the same weeks of 2025"
+    },
+    {
+     "says": "13",
+     "path": "sudan_radar/results/fire/map_points.csv",
+     "where": {
+      "area": "North Darfur",
+      "distance": "less than 2 km from another burned village"
+     },
+     "col": "flagged",
+     "note": "of the 18 flagged points"
+    },
+    {
+     "says": "18",
+     "path": "sudan_radar/results/fire/villages_checks.csv",
+     "where": {
+      "area": "North Darfur",
+      "kind": "other villages 0.5 to 2 km away, too close to tell apart"
+     },
+     "col": "places",
+     "note": "villages right beside a burned one, left out of the comparison"
+    },
+    {
+     "says": "3",
+     "path": "sudan_radar/results/fire/villages_checks.csv",
+     "where": {
+      "area": "North Darfur",
+      "kind": "other villages 0.5 to 2 km away, too close to tell apart"
+     },
+     "col": "flagged",
+     "note": "villages right beside a burned one, left out of the comparison"
+    },
+    {
      "says": "18",
      "path": "sudan_radar/results/fire/totals.csv",
      "where": {
       "area": "North Darfur",
       "kind": "shifted 5 km"
      },
-     "col": "flagged"
+     "col": "flagged",
+     "note": "the first comparison, still shown lower on the page"
     },
     {
      "says": "164",
@@ -71,7 +172,8 @@
       "area": "North Darfur",
       "kind": "shifted 5 km"
      },
-     "col": "places"
+     "col": "places",
+     "note": "the first comparison, still shown lower on the page"
     },
     {
      "says": "11%",
@@ -86,7 +188,8 @@
       "by": "area"
      },
      "agg": "max",
-     "format": "pct"
+     "format": "pct",
+     "note": "the first comparison, still shown lower on the page"
     },
     {
      "says": "5 km",
@@ -100,7 +203,7 @@
       164,
       164
      ],
-     "note": "the distance is a setting, fixed in docs/preregistration_fire.md"
+     "note": "the distance is a setting, fixed in docs/preregistration_fire.md; the first comparison, still shown lower on the page"
     },
     {
      "says": "4",
@@ -109,7 +212,8 @@
       "area": "North Darfur",
       "kind": "same weeks a year later"
      },
-     "col": "flagged"
+     "col": "flagged",
+     "note": "the first comparison, still shown lower on the page"
     },
     {
      "says": "10%",
@@ -124,7 +228,8 @@
       "by": "area"
      },
      "agg": "max",
-     "format": "pct"
+     "format": "pct",
+     "note": "the first comparison, still shown lower on the page"
     },
     {
      "says": "8",
@@ -177,23 +282,6 @@
      ]
     },
     {
-     "says": "about a tenth",
-     "path": "sudan_radar/results/fire/totals.csv",
-     "where": {
-      "kind": "shifted 5 km"
-     },
-     "ratio": {
-      "num": "flagged",
-      "den": "places",
-      "by": "kind"
-     },
-     "agg": "max",
-     "between": [
-      0.08,
-      0.13
-     ]
-    },
-    {
      "says": "1 km",
      "not_recomputed": "a setting: how near a fire had to be, fixed in sudan_radar/docs/preregistration_fire.md"
     },
@@ -226,16 +314,28 @@
      },
      "agg": "max",
      "format": "pct"
+    },
+    {
+     "says": "2 to 10 km",
+     "not_recomputed": "a setting: how far the other villages may lie from a burned one, fixed in sudan_radar/docs/preregistration_fire.md, amendment 1"
+    },
+    {
+     "says": "at least 75 communities",
+     "source": "yale-razing"
     }
    ],
    "files": [
     "sudan_radar/results/fire/against_source_check.csv",
-    "sudan_radar/results/fire/files_read.csv"
+    "sudan_radar/results/fire/files_read.csv",
+    "sudan_radar/results/fire/villages_test.csv",
+    "sudan_radar/results/fire/villages_checks.csv"
    ],
    "sources": [
     "yale-razing",
     "yale-kutum",
-    "noaa-viirs-fire"
+    "noaa-viirs-fire",
+    "state-darfur-villages",
+    "open-buildings"
    ],
    "second_check": {
     "independent": false,
@@ -243,15 +343,16 @@
     "file": "sudan_radar/results/fire/at_2km/totals.csv"
    },
    "doubts": [
-    "Yale used fire detections to help find and date these villages, so the true share of burnings that get a flag is likely lower.",
-    "The share depends on the product and the distance. Within 2 km NOAA flags 66%, but flags by chance rise from 11% to 26%. In Yale's check of NASA's data it was about seven in ten.",
+    "Nobody has confirmed that the other villages were unburned. Yale says at least 75 communities in the area were attacked and names 41, so a few may have burned too.",
+    "Yale used fire detections to help find and date the burned villages, so the true share of burnings that get a flag is likely lower.",
+    "The low false alarm rate is for these weeks only. In the same weeks of 2025, 6 of the 135 had a flag, and nobody has checked why. The months after the harvest were not tested.",
+    "The share depends on the product and the distance. Within 2 km NOAA flags 66%. In Yale's check of NASA's data it was about seven in ten.",
     "A flag near a village does not prove that the attack made the fire.",
-    "2025 was also a war year in North Darfur, so it is not a quiet year to compare with.",
     "NASA's own fire list could not be reached from here, so its side is Yale's count."
    ],
    "verdict": "holds",
-   "how_checked": "I downloaded Yale's March 2026 report, rebuilt the 41 positions from it (identical), and counted the flags again with my own code from NOAA's files. Every count was the same. On a second full read the same day the names of the 2,561 files were saved, the counts were the same, and Yale's Kutum report was opened: all 14 positions match.",
-   "checked": "2026-12-26"
+   "how_checked": "I downloaded Yale's March 2026 report, rebuilt the 41 positions from it (identical), and counted the flags again with my own code from NOAA's files. Every count was the same. On a second full read the same day the names of the 2,561 files were saved, the counts were the same, and Yale's Kutum report was opened: all 14 positions match. On 28 December the other villages were added, with the rules written first, and counted twice with separate code: 1 flagged both times in North Darfur (of 135, and of 134 when distance is measured another way) and none of 26 around Kutum.",
+   "checked": "2026-12-28"
   },
   {
    "id": "fire-flags-cloud",
@@ -1751,6 +1852,96 @@
    "made": "2026-12-26",
    "rerun": null,
    "sha256": "c217ca7434faec58d2364bf2352aadcf048357fc1a07a199cdf445d0043102d4"
+  },
+  "sudan_radar/results/fire/villages.csv": {
+   "command": "python sudan_radar/scripts/fire_check.py fires; python sudan_radar/scripts/fire_villages.py pick; python sudan_radar/scripts/fire_villages.py count --write sudan_radar/results/fire",
+   "script": [
+    "sudan_radar/scripts/fire_check.py",
+    "sudan_radar/scripts/fire_villages.py"
+   ],
+   "inputs": [
+    "noaa-viirs-fire",
+    "yale-razing",
+    "yale-kutum",
+    "state-darfur-villages",
+    "open-buildings",
+    "sudan_radar/data/events_yale_hrl_2024.csv",
+    "sudan_radar/data/events_yale_hrl_kutum_oct2024.csv"
+   ],
+   "made": "2026-12-28",
+   "rerun": {
+    "date": "2026-12-28",
+    "result": "Counted again with separate code: the same flags. One village on the 2 km edge drops out when distance is measured another way (134, not 135)."
+   },
+   "private_inputs": "The village positions, in sudan_radar/local/, which is never committed. A stranger can rebuild the 41 North Darfur positions from Yale's public report with sudan_radar/scripts/build_aois.py. The 14 Kutum positions have to be typed in by hand from Table 1 of Yale's October 2024 report. The other villages' positions are in the public list.",
+   "note": "",
+   "sha256": "d09d5f4d7faa18385e2d725279608ca16ca7a67b7ee70f18316eade2295ae80d"
+  },
+  "sudan_radar/results/fire/villages_checks.csv": {
+   "command": "python sudan_radar/scripts/fire_check.py fires; python sudan_radar/scripts/fire_villages.py pick; python sudan_radar/scripts/fire_villages.py count --write sudan_radar/results/fire",
+   "script": [
+    "sudan_radar/scripts/fire_check.py",
+    "sudan_radar/scripts/fire_villages.py"
+   ],
+   "inputs": [
+    "noaa-viirs-fire",
+    "yale-razing",
+    "yale-kutum",
+    "state-darfur-villages",
+    "open-buildings",
+    "sudan_radar/data/events_yale_hrl_2024.csv",
+    "sudan_radar/data/events_yale_hrl_kutum_oct2024.csv"
+   ],
+   "made": "2026-12-28",
+   "rerun": null,
+   "private_inputs": "The village positions, in sudan_radar/local/, which is never committed. A stranger can rebuild the 41 North Darfur positions from Yale's public report with sudan_radar/scripts/build_aois.py. The 14 Kutum positions have to be typed in by hand from Table 1 of Yale's October 2024 report. The other villages' positions are in the public list.",
+   "note": "",
+   "sha256": "299542cfb03eaeae326e7180ee7593887c657f7371e9b90c75bfb123ba936f88"
+  },
+  "sudan_radar/results/fire/villages_test.csv": {
+   "command": "python sudan_radar/scripts/fire_check.py fires; python sudan_radar/scripts/fire_villages.py pick; python sudan_radar/scripts/fire_villages.py count --write sudan_radar/results/fire",
+   "script": [
+    "sudan_radar/scripts/fire_check.py",
+    "sudan_radar/scripts/fire_villages.py"
+   ],
+   "inputs": [
+    "noaa-viirs-fire",
+    "yale-razing",
+    "yale-kutum",
+    "state-darfur-villages",
+    "open-buildings",
+    "sudan_radar/data/events_yale_hrl_2024.csv",
+    "sudan_radar/data/events_yale_hrl_kutum_oct2024.csv"
+   ],
+   "made": "2026-12-28",
+   "rerun": null,
+   "private_inputs": "The village positions, in sudan_radar/local/, which is never committed. A stranger can rebuild the 41 North Darfur positions from Yale's public report with sudan_radar/scripts/build_aois.py. The 14 Kutum positions have to be typed in by hand from Table 1 of Yale's October 2024 report. The other villages' positions are in the public list.",
+   "note": "",
+   "sha256": "b4341de9dabf2aa491fe49eabe53ea1202b4cf42f615f2c14860f4d543fc5d32"
+  },
+  "sudan_radar/results/fire/map_points.csv": {
+   "command": "python sudan_radar/scripts/fire_check.py fires; python sudan_radar/scripts/fire_villages.py pick; python sudan_radar/scripts/fire_villages.py count --write sudan_radar/results/fire",
+   "script": [
+    "sudan_radar/scripts/fire_check.py",
+    "sudan_radar/scripts/fire_villages.py"
+   ],
+   "inputs": [
+    "noaa-viirs-fire",
+    "yale-razing",
+    "yale-kutum",
+    "state-darfur-villages",
+    "open-buildings",
+    "sudan_radar/data/events_yale_hrl_2024.csv",
+    "sudan_radar/data/events_yale_hrl_kutum_oct2024.csv"
+   ],
+   "made": "2026-12-28",
+   "rerun": {
+    "date": "2026-12-28",
+    "result": "Counted again with separate code: the same flags. One village on the 2 km edge drops out when distance is measured another way (134, not 135)."
+   },
+   "private_inputs": "The village positions, in sudan_radar/local/, which is never committed. A stranger can rebuild the 41 North Darfur positions from Yale's public report with sudan_radar/scripts/build_aois.py. The 14 Kutum positions have to be typed in by hand from Table 1 of Yale's October 2024 report. The other villages' positions are in the public list.",
+   "note": "",
+   "sha256": "db412f9fbc4559fb5923467eabaefbdd3e994429ebd36489ef05d41aa89f51d1"
   }
  },
  "sources": {
@@ -1861,6 +2052,18 @@
    "url": "https://storage.googleapis.com/gcp-public-data-sentinel-2/index.csv.gz",
    "read": "2026-12-26",
    "how": "the whole list (3.9 GB, sha256 d4706d3985ea5e9077ed524c131d6884953fd06efff2da7ba5b0012a2eba4148) read by script; it ends in August 2024"
+  },
+  "state-darfur-villages": {
+   "name": "US State Department, Humanitarian Information Unit, Darfur Damaged and Destroyed Villages, December 2010",
+   "url": "https://data.humdata.org/dataset/darfur-damaged-and-destroyed-villages",
+   "read": "2026-12-28",
+   "how": "the CSV file was downloaded and read by script: 9,183 villages, 5,647 marked no damage. Public domain"
+  },
+  "open-buildings": {
+   "name": "Google, Open Buildings v3",
+   "url": "https://sites.research.google/gr/open-buildings/",
+   "read": "2026-12-28",
+   "how": "the one file that covers the area (542 MB) was read by script from Google's public bucket, only to see which villages have a building within 200 m"
   }
  }
 }

@@ -69,10 +69,15 @@ def area_near(points: dict[str, tuple[float, float]], rows: Iterable[dict], *, r
     """
     out = {k: {"area_m2": 0.0, "buildings": 0} for k in points}
     pad_lat = radius_m / 110_574.0
-    boxes = []
+    # Points are filed by map square, so a building is only compared with points beside it.
+    size = max(pad_lat, 0.01)
+    squares: dict[tuple[int, int], list] = {}
     for k, (lon, lat) in points.items():
         pad_lon = radius_m / (111_320.0 * max(math.cos(math.radians(lat)), 1e-6))
-        boxes.append((k, lon, lat, lon - pad_lon, lon + pad_lon, lat - pad_lat, lat + pad_lat))
+        box = (k, lon, lat, lon - pad_lon, lon + pad_lon, lat - pad_lat, lat + pad_lat)
+        for i in range(math.floor(box[3] / size), math.floor(box[4] / size) + 1):
+            for j in range(math.floor(box[5] / size), math.floor(box[6] / size) + 1):
+                squares.setdefault((i, j), []).append(box)
     for row in rows:
         try:
             if float(row["confidence"]) < min_confidence:
@@ -80,7 +85,7 @@ def area_near(points: dict[str, tuple[float, float]], rows: Iterable[dict], *, r
             blat, blon = float(row["latitude"]), float(row["longitude"])
         except (KeyError, ValueError):
             continue
-        for k, lon, lat, x0, x1, y0, y1 in boxes:
+        for k, lon, lat, x0, x1, y0, y1 in squares.get((math.floor(blon / size), math.floor(blat / size)), ()):
             if x0 <= blon <= x1 and y0 <= blat <= y1 and _metres(lon, lat, blon, blat) <= radius_m:
                 out[k]["area_m2"] += float(row["area_in_meters"])
                 out[k]["buildings"] += 1

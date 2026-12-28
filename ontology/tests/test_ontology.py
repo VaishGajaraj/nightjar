@@ -100,13 +100,15 @@ def test_checked_means_rerun_plus_cited_source(store):
     # longer counts, and the new checks decide
     assert any(v["result"] == "fail" and v["method"] == "citation_reread"
                for v in (g.get("Validation", vid) for vid in g.into("VALIDATES", "people-dark")))
+    # the test checks are dated today, because a check older than the page's newest correction is void
+    today = date.today().isoformat()
     # one kind alone counts, at the lower tier, only where the other is recorded as not possible
-    edits = A.run("record_validation", {"finding": "sudan-fire", "date": "2026-12-23", "method": "citation_reread",
+    edits = A.run("record_validation", {"finding": "sudan-fire", "date": today, "method": "citation_reread",
                                         "result": "pass", "note": "test"}, g, ROOT)
     one = A.apply(g, edits)
     assert A.tier(one, "sudan-fire") is None
     assert "no passing rerun of its figures, and none recorded as not possible" in A.publishable(one, "sudan-fire")
-    edits = A.run("record_validation", {"finding": "sudan-fire", "date": "2026-12-23", "method": "rerun_from_source",
+    edits = A.run("record_validation", {"finding": "sudan-fire", "date": today, "method": "rerun_from_source",
                                         "result": "not_possible", "note": "test"}, one, ROOT)
     assert A.tier(A.apply(one, edits), "sudan-fire") == "single"
 
@@ -148,7 +150,9 @@ def test_queries_on_real_data(store):
     assert "radar-crisis" in source_impact(g, "mpc-sentinel-1-grd")["findings"]
     sdn = area_events(g, "SDN")
     assert sdn["events"] == {"burned": 55, "control": 110} and sdn["reported_without_a_control"] == []
-    assert search(g, "burned villages fire")[0]["id"] == "sudan-fire"
+    # the finding or one of its corrections comes first, and the finding itself is near the top
+    hits = [r["id"] for r in search(g, "burned villages fire")]
+    assert hits[0].split(":")[0] == "sudan-fire" and "sudan-fire" in hits[:3]
     json.dumps(ctx)
 
 

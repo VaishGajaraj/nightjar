@@ -24,3 +24,11 @@ def test_radius_edge():
     stream = io.BytesIO(gzip.compress(CSV.encode()))
     # 0.001 degrees of latitude is about 111 m: inside 150 m, outside 100 m
     assert area_near({"a": (20.0, 10.0)}, rows_from(stream), radius_m=100)["a"]["buildings"] == 1
+
+
+def test_points_in_different_map_squares_each_get_their_own_buildings():
+    points = {"west": (-30.0, -40.0), "east": (-29.0, -40.0), "edge": (-29.99, -40.0)}
+    rows = [{"latitude": "-40.0", "longitude": lon, "area_in_meters": "10", "confidence": "0.9"}
+            for lon in ("-30.0005", "-29.9905", "-29.0005", "-28.5")]
+    got = area_near(points, rows, radius_m=200)
+    assert {k: v["buildings"] for k, v in got.items()} == {"west": 1, "east": 1, "edge": 1}

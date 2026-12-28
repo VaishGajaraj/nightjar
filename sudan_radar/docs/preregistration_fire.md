@@ -80,4 +80,47 @@ the cause of a flag is not determined by this test.
 
 ## Amendments
 
-None yet.
+### Amendment 1 (28 December 2026): real villages as the comparison
+
+Written before any fire data was read at the villages named here. The results for the
+burned villages, the shifted discs and the later year were already known.
+
+**Why.** A reviewer said the test has no unburned villages in it, so its hit rate has no
+false alarm rate beside it. That is half right. The test has two comparisons, but the main one
+is a set of points on the map 5 km from each village, mostly open land. Lived-in places may
+have more fires of every kind: cooking, rubbish, field clearing. If so, the points make the
+fire satellites look better at telling burned villages apart than they are.
+
+**Comparison villages.** From the US State Department's "Darfur Damaged and Destroyed
+Villages" list (December 2010, public domain, Humanitarian Data Exchange), every village
+that
+
+- the list marks "no damage" and does not mark as a secondary town,
+- lies at least 2 km from all 55 burned villages, so that no 1 km circle is shared,
+- lies at most 10 km from the nearest burned village, whose dates it takes, and
+- has at least one building within 200 m in Google's Open Buildings v3 (confidence 0.7 or
+  more), as a sign that the village was still there lately.
+
+The choice was made by `scripts/fire_villages.py pick`, which reads no fire data. It gave
+**135 villages in North Darfur and 26 around Kutum**. The list is a good match for the
+places Yale studied: 36 of Yale's 41 villages are on it within 500 m.
+
+**These are not confirmed unburned villages.** "No damage" means up to 2010. Yale's report
+names 41 burned villages but says at least 75 communities in the area had been attacked. So
+some comparison villages may have burned in 2024 too. That can only push their flag rate
+up, so the rate is a ceiling on false alarms, not an exact figure.
+
+**Fixed settings.** The same fire product, dates, 1 km circle and flag classes as above.
+
+**Test (H10).** The share of burned villages with a flag minus the share of comparison
+villages with a flag, North Darfur. The 95% range comes from drawing 0.1 degree map squares
+again 2,000 times (seed 7), because neighbouring villages share fires. **Pass:** the lower
+end is above zero. Kutum is reported the same way, without a pass mark, because it is small.
+
+**Also reported, whichever way they come out:** flags of nominal or high confidence only; a
+2 km circle; the comparison villages in the same weeks of 2025; comparison villages with or
+without a mapped building; and a wider ring, out to 14 km.
+
+**What will be said.** The comparison villages' rate replaces the 5 km points as the page's
+main comparison, whatever it is. If the test fails, the page will say that a fire flag does
+not tell a burned village from any other village.
