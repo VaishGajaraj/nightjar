@@ -1301,6 +1301,7 @@ def page(title: str, body: str, config: dict, depth: int = 0, description: str =
 <title>{esc(title)} | {esc(config["title"])}</title>
 <meta name="description" content="{esc(description or config["tagline"])}">{meta}
 <link rel="stylesheet" href="{up}static/site.css">
+<link rel="alternate" type="application/atom+xml" title="{esc(config["title"])} corrections" href="{up}corrections.xml">
 </head>
 <body>
 <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="hatch-bg" width="6" height="6"/><line class="hatch-line" x1="0" y1="0" x2="0" y2="6"/></pattern></defs></svg>
@@ -1316,6 +1317,7 @@ def page(title: str, body: str, config: dict, depth: int = 0, description: str =
 <p>{esc(config["footer"])}</p>
 <p>Built {esc(human_date(config["built"]))} from commit <code>{esc(config["commit"][:7])}</code>.
 No position of a person, village or site is published here.</p>
+<p>Follow every correction as a feed: <a href="{up}corrections.xml">corrections.xml</a>.</p>
 </div></footer>
 <div class="tip" role="status" aria-live="polite" hidden></div>
 <script src="{up}static/site.js" defer></script>{config.get("extra_script", "")}
@@ -1735,6 +1737,42 @@ def index_page(built: list[BuiltView], config: dict) -> str:
     return page("All findings", body, config, path="index.html", image="og/index.png" if lead is not None else "")
 
 
+def corrections_feed(built: list[BuiltView], config: dict) -> str:
+    """The Corrections page as an Atom feed (corrections.xml), so a reader, a reporter or a
+    newsroom tool can follow every correction and retirement without checking back. Built
+    from the same notices as the page, newest first; addresses are absolute, as feeds need."""
+
+    from xml.sax.saxutils import escape as x
+
+    site = pages_url(config["repo"])
+    # an entry's id must not change when a newer notice is added above it, so it comes from
+    # the page, the day and the words, not from the notice's place in the list
+    rows = sorted(((n["date"], b.view["title"], b.view["id"], n)
+                   for b in built for n in b.view.get("notices", [])),
+                  key=lambda r: (r[0], r[1]), reverse=True)
+    updated = (rows[0][0] if rows else config["built"][:10]) + "T00:00:00Z"
+    entries = "".join(
+        f"""<entry>
+<id>{x(site)}/views/{x(vid)}.html#notice-{hashlib.sha1(f"{vid}|{day}|{n['text']}".encode()).hexdigest()[:10]}</id>
+<title>{x(NOTICE_KINDS[n["kind"]])}: {x(title)}</title>
+<updated>{x(day)}T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="{x(site)}/views/{x(vid)}.html"/>
+<content type="text">{x(n["text"])} Recorded in {x(n["from"])}.</content>
+</entry>
+""" for day, title, vid, n in rows)
+    return f"""<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<id>{x(site)}/corrections.xml</id>
+<title>{x(config["title"])}: corrections</title>
+<subtitle>Every correction and retirement on the site, newest first.</subtitle>
+<updated>{updated}</updated>
+<author><name>{x(config["title"])}</name></author>
+<link rel="self" type="application/atom+xml" href="{x(site)}/corrections.xml"/>
+<link rel="alternate" type="text/html" href="{x(site)}/corrections.html"/>
+{entries}</feed>
+"""
+
+
 def corrections_page(built: list[BuiltView], config: dict) -> str:
     """Every correction and retirement on the site in one list, newest first, so a reader
     can see what changed without opening each page. Only pages in this edition are listed."""
@@ -1914,6 +1952,7 @@ def _build(out: Path | None, *, use_map: bool, cache: Path | None, only, public:
     (out / "index.html").write_text(index_page(built, config), encoding="utf-8")
     (out / "how-to-read.html").write_text(how_to_read_page(config), encoding="utf-8")
     (out / "corrections.html").write_text(corrections_page(built, config), encoding="utf-8")
+    (out / "corrections.xml").write_text(corrections_feed(built, config), encoding="utf-8")
     (out / "data" / "index.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
     if kit is not None:
         outlines = (cache or SITE / ".cache") / "ne_110m_admin_0_countries.geojson"

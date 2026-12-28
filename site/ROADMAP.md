@@ -286,3 +286,9 @@ maritime ledger (item 4) as they land, and the automatic stale-citation notice (
     and where (`report_link`, `report_html`). The Corrections page has the same link. The
     Sudan fire page was re-read after the Sudan radar README changed its install steps;
     nothing the page states changed.
+36. Done 27 December: the Corrections page is also a feed (`corrections.xml`, Atom), so a
+    reader, a reporter or a newsroom tool can follow every correction and retirement
+    without checking back. It is built from the same dated notices, newest first, with
+    absolute addresses; an entry's id comes from the page, the day and the notice's words,
+    so it does not change when a newer notice is added above it. Every page links it in
+    its head and footer (`corrections_feed`).
