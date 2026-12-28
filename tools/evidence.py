@@ -23,6 +23,8 @@ The check fails when
 - a saved file changed since it was last fingerprinted, or its script is gone;
 - a source has no web address or no day it was read;
 - the doubts or the second check are blank;
+- a claim on a page does not say what else would give the same number, or what a percentage in it
+  is a share of;
 - a page's rebuild step in `site/evidence.json` points at a line that has moved, or a file a page
   reads is described in no area;
 - a claim marked withdrawn is still being made.
@@ -47,7 +49,8 @@ FOLDER = "evidence"
 VERDICTS = {"holds": "Holds", "corrected": "Corrected", "weak": "Weak: read the doubts", "failed-test": "A test that failed, reported as failed",
             "withdrawn": "Withdrawn"}
 CHAIN_KEYS = {"id", "claim", "sensitive", "said_in", "pages", "figures", "files", "sources", "second_check", "doubts",
-              "verdict", "checked", "how_checked"}
+              "verdict", "checked", "how_checked", "rival", "share"}
+ANSWERS = ("ruled out", "partly", "open")
 STAT_KEYS = {"col", "where", "agg", "ratio", "format"}
 DATA_KEYS = {"path", "table", "records", "filter", "derive", "aggregate", "melt", "then_derive"}
 FIGURE_KEYS = {"says", "note", "source", "not_recomputed", "between", "divide_by"} | STAT_KEYS | DATA_KEYS
@@ -182,6 +185,21 @@ def bad_day(text) -> bool:
         return True
 
 
+def unasked(c: dict) -> list[str]:
+    """The two questions a claim must answer before it goes on a page.
+
+    Most of our wrong headlines had the right number. Either something else would have given
+    the same number, or the words did not say what the number was a share of.
+    """
+
+    out, rival, share = [], c.get("rival") or {}, c.get("share") or {}
+    if len(rival.get("else", "")) < 15 or rival.get("answer") not in ANSWERS or len(rival.get("how", "")) < 15:
+        out.append(f"say what else would give the same number (rival: else, answer as {', '.join(ANSWERS)}, how)")
+    if "%" in c.get("claim", "") and not (share.get("of") and share.get("left_out")):
+        out.append("a share of what? say what the percentage counts and what it leaves out (share: of, left_out)")
+    return out
+
+
 def check(root: Path = ROOT) -> list[str]:
     chains, files, sources = load(root)
     problems, cache, names = [], {}, site().Names()
@@ -201,6 +219,8 @@ def check(root: Path = ROOT) -> list[str]:
         second = c.get("second_check", {})
         if "independent" not in second or not second.get("what"):
             problems.append(f"{at}: second_check needs \"independent\" (true or false) and \"what\"")
+        if c.get("pages") and c.get("verdict") != "withdrawn":
+            problems += [f"{at}: {line}" for line in unasked(c)]
         if not c.get("sources"):
             problems.append(f"{at}: no source")
         problems += [f"{at}: no source called {s}" for s in c.get("sources", []) if s not in sources]
@@ -316,6 +336,10 @@ def describe(c: dict, files: dict, sources: dict) -> str:
         out += [f"- **File** [`{rel}`](../{rel}): made {f['made']} with `{f['command']}`; {last}"]
     out += [f"- **Source:** [{sources[s]['name']}]({sources[s]['url']}), read {sources[s]['read']} ({sources[s]['how']})" for s in c["sources"]]
     out += [f"- **Second, separate check:** {'yes' if second['independent'] else 'none; one method only'}. {second['what']}"]
+    if c.get("rival"):
+        out += [f"- **What else would give this number?** {c['rival']['else']} **{c['rival']['answer'].capitalize()}.** {c['rival']['how']}"]
+    if c.get("share"):
+        out += [f"- **A share of what?** {c['share']['of']}. Left out: {c['share']['left_out']}."]
     out += [f"- **Still uncertain:** {d}" for d in c["doubts"]]
     return "\n".join(out) + "\n"
 
@@ -327,10 +351,10 @@ def render(root: Path = ROOT) -> str:
     alone = sum(not c["second_check"]["independent"] for c in chains if c["verdict"] != "withdrawn")
     head = (root / FOLDER / "ABOUT.md").read_text(encoding="utf-8").rstrip()
     out = [head, "", f"There are {n} claims here. {alone} of them rest on one method only, and each says so.", "",
-           "| Claim | State | Second check |", "|---|---|---|"]
+           "| Claim | State | Second check | Could something else give this number? |", "|---|---|---|---|"]
     for c in chains:
         slug = re.sub(r"[^\w\- ]", "", c["claim"].lower()).replace(" ", "-")
-        out.append(f"| [{c['claim']}](#{slug}) | {VERDICTS[c['verdict']]} | {'yes' if c['second_check']['independent'] else 'no'} |")
+        out.append(f"| [{c['claim']}](#{slug}) | {VERDICTS[c['verdict']]} | {'yes' if c['second_check']['independent'] else 'no'} | {(c.get('rival') or {}).get('answer', 'not asked yet')} |")
     for title, keep in (("The most sensitive claims", True), ("The rest", False)):
         out += ["", f"## {title}", ""] + [describe(c, files, sources) for c in chains if bool(c.get("sensitive")) is keep]
     return "\n".join(out).rstrip() + "\n"

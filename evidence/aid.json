@@ -108,7 +108,16 @@
    ],
    "verdict": "holds",
    "how_checked": "Downloaded both ForeignAssistance.gov files again (same fingerprint as recorded), added up the raw rows with separate code, and got the same totals. Rebuilt every table with the committed scripts: identical. Read USAspending.gov and CGD for a separate view.",
-   "checked": "2026-12-26"
+   "checked": "2026-12-26",
+   "rival": {
+    "else": "The two years before could have been unusually high, or 2025 could still be missing late reports.",
+    "answer": "partly",
+    "how": "Counted from 2023 alone the fall is 26%, from 2024 alone 48%. If this file missed as much here as it does for USAID worldwide, the fall would be about 37%."
+   },
+   "share": {
+    "of": "all new promises to 26 Asia-Pacific countries, in 2025 dollars",
+    "left_out": "the Millennium Challenge Corporation; with it the fall would be 48%"
+   }
   },
   {
    "id": "aid-without-compact-states",
@@ -173,7 +182,16 @@
    ],
    "verdict": "holds",
    "how_checked": "Added up the raw rows again without the three states, with separate code: $2,644M to $1,226M.",
-   "checked": "2026-12-26"
+   "checked": "2026-12-26",
+   "rival": {
+    "else": "The same two: high years before, or late reports for 2025.",
+    "answer": "partly",
+    "how": "Nobody else publishes the region without these states, so it leans on the check made for the whole region."
+   },
+   "share": {
+    "of": "new promises to the same countries without those three",
+    "left_out": "the Millennium Challenge Corporation and the three Compact states"
+   }
   },
   {
    "id": "aid-by-kind",
@@ -313,7 +331,16 @@
    ],
    "verdict": "holds",
    "how_checked": "Added up the raw rows by kind with separate code. All four match.",
-   "checked": "2026-12-26"
+   "checked": "2026-12-26",
+   "rival": {
+    "else": "The order could come from how the government sorts programs into kinds.",
+    "answer": "partly",
+    "how": "Worldwide, a separate count from the budget office's reports also puts health least. The order inside this region has no separate check."
+   },
+   "share": {
+    "of": "new promises of each kind, against its own average in 2023 and 2024",
+    "left_out": "\"multi-sector\", which rose 23% and is almost all payments to the Compact states"
+   }
   },
   {
    "id": "aid-fy2026-so-far",
@@ -355,7 +382,12 @@
    ],
    "verdict": "corrected",
    "how_checked": "Added up the raw rows again ($70.8M) and looked at the date on every FY2026 row in the full file.",
-   "checked": "2026-12-26"
+   "checked": "2026-12-26",
+   "rival": {
+    "else": "The amount could be small because reports are late, not because little was promised.",
+    "answer": "open",
+    "how": "Worldwide the same file shows $4.6B for USAID where another government site shows $10.8B, so reports are clearly late."
+   }
   },
   {
    "id": "aid-philippines-record",
@@ -407,7 +439,16 @@
    ],
    "verdict": "holds",
    "how_checked": "Found the single record in the raw file, worked the falls out again without it, and read the joint statement.",
-   "checked": "2026-12-26"
+   "checked": "2026-12-26",
+   "rival": {
+    "else": "The record could be ordinary yearly money that happened to be booked late.",
+    "answer": "ruled out",
+    "how": "The US and the Philippines announced $500M from a special 2024 law on 30 July 2024."
+   },
+   "share": {
+    "of": "the same totals, with the one record taken out",
+    "left_out": "nothing else"
+   }
   },
   {
    "id": "aid-claims-file",

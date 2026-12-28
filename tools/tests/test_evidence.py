@@ -142,3 +142,38 @@ def test_a_rebuild_step_that_moved_is_refused(repo):
     step["line"] += 1
     path.write_text(json.dumps(data), encoding="utf-8")
     broken(repo, "is no longer its rebuild step")
+
+
+def change(repo: Path, claim: str, **new) -> None:
+    path, data, c = area(repo, claim)
+    c.update(new)
+    for key in [k for k, v in new.items() if v is None]:
+        del c[key]
+    path.write_text(json.dumps(data), encoding="utf-8")
+
+
+def test_a_page_must_say_what_else_could_give_its_number(repo):
+    change(repo, "fire-flags-burned-villages", rival=None)
+    assert any("what else would give the same number" in p for p in ev.check(repo))
+
+
+@pytest.mark.parametrize("rival", [
+    {"else": "Fires burn everywhere.", "answer": "no", "how": "We looked at other villages nearby."},
+    {"else": "Fires burn everywhere.", "answer": "ruled out", "how": ""},
+    {"else": "", "answer": "open", "how": "Nobody has tested it so far."},
+])
+def test_the_answer_must_be_one_of_three_and_say_how(repo, rival):
+    change(repo, "fire-flags-burned-villages", rival=rival)
+    assert any("what else would give the same number" in p for p in ev.check(repo))
+
+
+def test_a_page_with_a_percentage_must_say_what_it_is_a_share_of(repo):
+    change(repo, "war-deaths-dark-share", share=None)
+    assert any("a share of what" in p for p in ev.check(repo))
+    change(repo, "war-deaths-dark-share", share={"of": "war deaths tied to a known place", "left_out": ""})
+    assert any("a share of what" in p for p in ev.check(repo))
+
+
+def test_claims_that_are_on_no_page_need_neither(repo):
+    assert "rival" not in area(repo, "khartoum-no-radar")[2]
+    assert ev.check(repo) == []

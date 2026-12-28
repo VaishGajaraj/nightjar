@@ -182,7 +182,16 @@
    ],
    "verdict": "holds",
    "checked": "2026-12-26",
-   "how_checked": "Counted deaths and places again from UCDP's own file, then searched the live archive for every placed event of 2021 to 2025 with new code (tools/recount.py). For most wars, we counted countries: of the 28 with at least 1,000 placed deaths from 2022 to 2024, 26 had under 10% dark. The other two are Sudan and the Central African Republic."
+   "how_checked": "Counted deaths and places again from UCDP's own file, then searched the live archive for every placed event of 2021 to 2025 with new code (tools/recount.py). For most wars, we counted countries: of the 28 with at least 1,000 placed deaths from 2022 to 2024, 26 had under 10% dark. The other two are Sudan and the Central African Republic.",
+   "rival": {
+    "else": "The dark places could be the ones nobody reports from.",
+    "answer": "open",
+    "how": "This count can't tell. It holds only deaths that were reported and placed."
+   },
+   "share": {
+    "of": "war deaths tied to a known place",
+    "left_out": "52% of recorded deaths, which are tied only to a region, a country or a vague area"
+   }
   },
   {
    "id": "sudan-deaths-dark-2024",
@@ -397,7 +406,16 @@
    ],
    "verdict": "holds",
    "checked": "2026-12-26",
-   "how_checked": "Matched every placed Sudan event of 2021 to 2025 to every live radar image with new code, and ran the repository's own command again for Sudan; both gave the saved counts. Then tested with a second event list (gapwatch/scripts/second_list.py)."
+   "how_checked": "Matched every placed Sudan event of 2021 to 2025 to every live radar image with new code, and ran the repository's own command again for Sudan; both gave the saved counts. Then tested with a second event list (gapwatch/scripts/second_list.py).",
+   "rival": {
+    "else": "One long entry, or one list's habits, could make the share.",
+    "answer": "ruled out",
+    "how": "A second list from another publisher puts 87% of its 2024 incidents in the dark. The one big entry falls in 2023, not 2024."
+   },
+   "share": {
+    "of": "war deaths in Sudan tied to a known place, in 2024 alone",
+    "left_out": "12% of that year's recorded deaths, which have no usable place. Over the war's first two years it was 47%"
+   }
   },
   {
    "id": "sudan-share-of-dark-deaths",
@@ -519,7 +537,16 @@
    ],
    "verdict": "holds",
    "checked": "2026-12-26",
-   "how_checked": "Added up the saved table by hand-written code, then compared with a new count of every placed event in every country."
+   "how_checked": "Added up the saved table by hand-written code, then compared with a new count of every placed event in every country.",
+   "rival": {
+    "else": "Sudan could lead only because its deaths are easier to place than Ethiopia's or Ukraine's.",
+    "answer": "open",
+    "how": "Most of Ethiopia's and more than half of Ukraine's deaths are not placed, so this can't be ruled out. A second list agrees only that it was mostly Sudan."
+   },
+   "share": {
+    "of": "placed war deaths that fell where radar was dark",
+    "left_out": "deaths with no known place"
+   }
   },
   {
    "id": "sudan-first-image",
@@ -619,7 +646,16 @@
    ],
    "verdict": "holds",
    "checked": "2026-12-26",
-   "how_checked": "Picked the events from UCDP's file and measured every wait again with new code against the live archive. The whole command was also run again for all four countries, and gave the same table."
+   "how_checked": "Picked the events from UCDP's file and measured every wait again with new code against the live archive. The whole command was also run again for all four countries, and gave the same table.",
+   "rival": {
+    "else": "Sudan could have had thin radar even before the gap.",
+    "answer": "partly",
+    "how": "It did: the wait was already 6 days against Ukraine's 1. In 2024 most places had no image at all."
+   },
+   "share": {
+    "of": "reported single-day events placed within 25 km",
+    "left_out": "longer events and events with no known place"
+   }
   },
   {
    "id": "first-image-ukraine-and-photos",
@@ -711,7 +747,16 @@
    ],
    "verdict": "holds",
    "checked": "2026-12-26",
-   "how_checked": "Measured the waits again with new code: 21,825 Ukraine events for radar and 1,422 Sudan events for photos. The whole command was also run again for all four countries, and gave the same table."
+   "how_checked": "Measured the waits again with new code: 21,825 Ukraine events for radar and 1,422 Sudan events for photos. The whole command was also run again for all four countries, and gave the same table.",
+   "rival": {
+    "else": "The photo could be cloudy over the place itself.",
+    "answer": "open",
+    "how": "The cloud figure is for the whole picture, so this can't be ruled out."
+   },
+   "share": {
+    "of": "pictures: 30% is the cloud limit",
+    "left_out": "photos with more cloud than that"
+   }
   },
   {
    "id": "seven-dark-spells",
@@ -820,7 +865,16 @@
    ],
    "verdict": "holds",
    "checked": "2026-12-26",
-   "how_checked": "Worked out the spells again from both saved tables with new code, ran the ledger command again for the seven countries, and counted Sudan separately with tools/recount.py."
+   "how_checked": "Worked out the spells again from both saved tables with new code, ran the ledger command again for the seven countries, and counted Sudan separately with tools/recount.py.",
+   "rival": {
+    "else": "Images could be missing from the copy we counted.",
+    "answer": "ruled out",
+    "how": "NASA's copy gives the same seven spells, quarter for quarter."
+   },
+   "share": {
+    "of": "each country's land",
+    "left_out": "countries whose crisis ended before June 2026"
+   }
   },
   {
    "id": "why-the-gap",
@@ -883,7 +937,12 @@
    ],
    "verdict": "corrected",
    "checked": "2026-12-26",
-   "how_checked": "Opened ESA's pages on the end of Sentinel-1B and the opening of Sentinel-1C and its May 2022 slides, and counted images by satellite in the live archive."
+   "how_checked": "Opened ESA's pages on the end of Sentinel-1B and the opening of Sentinel-1C and its May 2022 slides, and counted images by satellite in the live archive.",
+   "rival": {
+    "else": "The failure could match the dates by chance, with ESA's choices as the real cause.",
+    "answer": "partly",
+    "how": "Every 2021 image of five Sudanese cities came from the satellite that failed. Why the other one was not sent there is not known; ESA has not been asked."
+   }
   },
   {
    "id": "khartoum-no-radar",
