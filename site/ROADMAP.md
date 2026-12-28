@@ -279,3 +279,10 @@ maritime ledger (item 4) as they land, and the automatic stale-citation notice (
       are never linked).
     - The definition of "dark" said "a quarter or more of its land", which reads as three
       months. It now says 25%. The map note no longer says "(0 map outlines)".
+35. Done 27 December, after the site went public: no page told a reader how to report a
+    mistake. Each finding page now ends its "Cite this page" box with "Found a mistake?",
+    a link that opens a GitHub issue with the page's address and the commit it was built
+    from already filled in, and two prompts: what the page says, and what the reader found
+    and where (`report_link`, `report_html`). The Corrections page has the same link. The
+    Sudan fire page was re-read after the Sudan radar README changed its install steps;
+    nothing the page states changed.

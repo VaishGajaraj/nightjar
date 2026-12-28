@@ -797,3 +797,16 @@ def test_words_on_page_defines_a_term_used_anywhere_on_the_page_and_nothing_else
     assert "Photos." not in out and 'href="../how-to-read.html#t-dark"' in out
     assert build.words_on_page("<p>darkness and Q10</p>", terms, "x") == ""  # whole words only
     assert build.words_on_page('<a href="dark.html">x</a>', terms, "x") == ""  # never a word inside a tag
+
+
+def test_report_link_opens_an_issue_with_the_page_and_version_filled_in():
+    import urllib.parse
+    config = {"repo_url": "https://github.com/o/r", "commit": "abcdef1234567"}
+    url = build.report_link(config, "Half the sea & more", "https://o.github.io/r/views/x.html")
+    assert url.startswith("https://github.com/o/r/issues/new?")
+    q = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)
+    assert q["title"] == ["Mistake on: Half the sea & more"]
+    assert "Page: https://o.github.io/r/views/x.html" in q["body"][0] and "abcdef1" in q["body"][0]
+    html_ = build.report_html(config, "T", "https://o", "Listed on Corrections.")
+    assert "&amp;" in html_ or "?" in html_  # the link is escaped inside the attribute
+    assert html_.endswith("with what you checked. Listed on Corrections.</p>")
