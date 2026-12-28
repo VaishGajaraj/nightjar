@@ -302,9 +302,8 @@ published work doing it; that is a claim about my search, so it is labelled like
 
 ### 2b. A public coverage ledger, and the monitor that writes it (first version merged)
 
-Modelled on how WireScreen and The Wire China pair a dataset with a publication
-(`research/2026-12-16-wirescreen-teardown.md`). Not taken from them: sales to defence or
-intelligence buyers, files on individual people, and paywalled data.
+Modelled on how some research companies pair a dataset with a publication. Not taken from
+them: sales to defence or intelligence buyers, files on individual people, and paywalled data.
 
 - **What.** `gapwatch/`: for every country rated High or Very High in the INFORM
   Severity Index (a crisis rating), count how much of it free radar (Sentinel-1) and
