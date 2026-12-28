@@ -18,8 +18,8 @@ spec.loader.exec_module(ub)
 def box(country, west):
     """A region one degree wide, on the equator."""
 
-    ring = [[west, 0], [west + 1, 0], [west + 1, 1], [west, 1], [west, 0]]
-    return {"type": "Feature", "properties": {"adm0_a3": country}, "geometry": {"type": "Polygon", "coordinates": [ring]}}
+    from shapely.geometry import box as shape_of, mapping
+    return {"properties": {"adm0_a3": country}, "geometry": mapping(shape_of(west, 0, west + 1, 1))}
 
 
 def event(place, lon, region="", sides="1", year=2023, country="Aland", deaths=10, qs=((2023, 1),)):
