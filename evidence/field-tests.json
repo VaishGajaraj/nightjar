@@ -137,6 +137,26 @@
     },
     {
      "says": "18",
+     "path": "sudan_radar/results/fire/villages_checks.csv",
+     "where": {
+      "area": "North Darfur",
+      "kind": "other villages 0.5 to 2 km away, too close to tell apart"
+     },
+     "col": "places",
+     "note": "villages right beside a burned one, left out of the comparison"
+    },
+    {
+     "says": "3",
+     "path": "sudan_radar/results/fire/villages_checks.csv",
+     "where": {
+      "area": "North Darfur",
+      "kind": "other villages 0.5 to 2 km away, too close to tell apart"
+     },
+     "col": "flagged",
+     "note": "villages right beside a burned one, left out of the comparison"
+    },
+    {
+     "says": "18",
      "path": "sudan_radar/results/fire/totals.csv",
      "where": {
       "area": "North Darfur",
@@ -1876,7 +1896,7 @@
    "rerun": null,
    "private_inputs": "The village positions, in sudan_radar/local/, which is never committed. A stranger can rebuild the 41 North Darfur positions from Yale's public report with sudan_radar/scripts/build_aois.py. The 14 Kutum positions have to be typed in by hand from Table 1 of Yale's October 2024 report. The other villages' positions are in the public list.",
    "note": "",
-   "sha256": "259412eebc06f54849d9d0d6bcc34751a0e6fcf982aec82f7c41edb63090384f"
+   "sha256": "299542cfb03eaeae326e7180ee7593887c657f7371e9b90c75bfb123ba936f88"
   },
   "sudan_radar/results/fire/villages_test.csv": {
    "command": "python sudan_radar/scripts/fire_check.py fires; python sudan_radar/scripts/fire_villages.py pick; python sudan_radar/scripts/fire_villages.py count --write sudan_radar/results/fire",

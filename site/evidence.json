@@ -369,7 +369,7 @@
       "record": "evidence/field-tests.json",
       "rebuild": {
         "doc": "sudan_radar/docs/fire_flags.md",
-        "line": 270,
+        "line": 277,
         "starts": "Rerun: `python3 sudan_radar/scripts/build_aois.py`"
       },
       "gaps": [
@@ -384,7 +384,7 @@
       "record": "evidence/field-tests.json",
       "rebuild": {
         "doc": "sudan_radar/docs/fire_flags.md",
-        "line": 114,
+        "line": 121,
         "starts": "Rerun: save the [village list]"
       },
       "gaps": [

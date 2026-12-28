@@ -87,6 +87,13 @@ of above zero. Around Kutum it is 57 points (30 to 75), with no mark set. Counti
 mapped building too, or going out to 14 km, still finds the same single flag in North Darfur
 and none around Kutum.
 
+**Villages right beside a burned one.** The rules leave out villages less than 2 km from a
+burned village, because their circles overlap. There are 18 such villages in North Darfur, more
+than 500 m but less than 2 km away, and 3 had a flag. (There are 9 around Kutum, and none did.)
+Nobody can say from the flags alone whether the fire was theirs or their neighbour's. So a flag points to an area, not
+to one exact village. This was counted afterwards and was not in the rules
+(`../results/fire/villages_checks.csv`).
+
 **Why the map points looked worse.** Of the 18 flagged points in North Darfur, 13 were less
 than 2 km from another burned village, so they likely caught that village's fire. Of the
 points farther away, 5 of 120 had a flag (4%). This split was made after the counts

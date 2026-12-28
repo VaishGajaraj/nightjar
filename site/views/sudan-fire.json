@@ -37,11 +37,11 @@
       "text": "This page compared the burned villages with points on the map 5 km away, which are mostly open land, not villages. It now compares them with 135 real villages nearby in North Darfur, and 26 around Kutum. The burned villages' counts did not change. The false alarm rate it shows did: 11% of the points had a flag, but only 1 of the 135 villages. Most of the flagged points were close to another burned village."
     }
   ],
-  "checked": "2026-12-28T06:41Z",
+  "checked": "2026-12-28T06:43Z",
   "caveats": [
     "Nobody has confirmed that the other villages were left alone. A US government list says they had no damage up to 2010, a recent map shows buildings there, and Yale's reports don't name them. Yale says at least 75 communities in the area were attacked, so some of them may have burned too.",
     "The burned villages are not independent of the fire satellite. Yale's analysts used its heat detections, along with photos, to find possible destruction and narrow down dates. So the true share of burnings that get a flag is likely lower than 56%.",
-    "A flag does not say what burned or who lit it. Crop fires, grass fires and cooking fires can cause one too.",
+    "A flag does not say what burned, who lit it, or exactly which village it was. Crop fires, grass fires and cooking fires can cause one too. Villages less than 2 km from a burned one were left out, because the flag could be their neighbour's fire: 3 of 18 such villages had one.",
     "The low false alarm rate holds for these places and weeks only: April to mid-June in North Darfur, and early October around Kutum. The winter months, after the harvest, were not tested. In the same weeks of 2025, 6 of the 135 other villages had a flag (4%), and nobody has checked why.",
     "The share depends on the fire data and the distance. This is NOAA's product within 1 km. Yale's own check used NASA's data, out to 2 km in North Darfur, and found a fire at 39 of the 55 villages (71%).",
     "A flagged village was usually flagged only once. The misses are probably fires too small or too short to happen while the satellite passed overhead.",

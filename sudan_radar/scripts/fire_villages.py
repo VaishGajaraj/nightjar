@@ -44,14 +44,17 @@ BURNED, OTHER = "burned", "other villages 2 to 10 km away"
 YEAR = ", same weeks a year later"
 ANY_BUILDING = "other villages 2 to 10 km away, with or without a mapped building"
 WIDER = "other villages 2 to 14 km away"
+# Under SAME_KM a listed village is taken to be the burned one. From there to MIN_KM its circle
+# overlaps the burned village's, so a flag cannot be told apart from the neighbour's fire.
+SAME_KM, CLOSE = 0.5, "other villages 0.5 to 2 km away, too close to tell apart"
 
 
 def km(lon1: float, lat1: float, lon2: float, lat2: float) -> float:
     return math.hypot((lon1 - lon2) * 111.32 * math.cos(math.radians((lat1 + lat2) / 2)), (lat1 - lat2) * 110.57)
 
 
-def candidates(rows: list[dict], sites: list[dict], max_km: float = WIDER_KM) -> list[dict]:
-    """Listed villages with no recorded damage, at least MIN_KM from every burned village and
+def candidates(rows: list[dict], sites: list[dict], max_km: float = WIDER_KM, min_km: float = MIN_KM) -> list[dict]:
+    """Listed villages with no recorded damage, at least ``min_km`` from every burned village and
     at most ``max_km`` from the nearest one, whose dates they take."""
     out = []
     for i, row in enumerate(rows):
@@ -63,7 +66,7 @@ def candidates(rows: list[dict], sites: list[dict], max_km: float = WIDER_KM) ->
             continue
         near = min(sites, key=lambda s: km(lon, lat, s["lon"], s["lat"]))
         gap = km(lon, lat, near["lon"], near["lat"])
-        if MIN_KM <= gap <= max_km:
+        if min_km <= gap <= max_km:
             out.append({"id": f"v{i}", "group": near["group"], "lon": lon, "lat": lat, "km": gap,
                         "start": near["start"].isoformat(), "end": near["end"].isoformat()})
     return out
@@ -133,11 +136,15 @@ def flags(places: list[dict], days: list[dict], radius_km: float, min_class: int
     return [got[i] for i in range(len(places))]
 
 
-def count(write: Path | None) -> None:
-    saved = json.loads(SAVED.read_text())
-    villages = [{**v, "start": date.fromisoformat(v["start"]), "end": date.fromisoformat(v["end"])}
-                for v in saved["villages"]]
+def with_dates(villages: list[dict]) -> list[dict]:
+    return [{**v, "start": date.fromisoformat(v["start"]), "end": date.fromisoformat(v["end"])} for v in villages]
+
+
+def count(village_csv: Path, write: Path | None) -> None:
+    villages = with_dates(json.loads(SAVED.read_text())["villages"])
     sites = fc.load_sites()
+    with village_csv.open(encoding="latin-1", newline="") as handle:
+        close = with_dates(candidates(list(csv.DictReader(handle)), sites, MIN_KM, SAME_KM))
     days = [json.loads(line) for line in (fc.LOCAL / "fires.jsonl").read_text().splitlines()]
     if any(r["failed"] for r in days):
         raise SystemExit("some fire files failed; run 'fire_check.py fires' again")
@@ -150,7 +157,8 @@ def count(write: Path | None) -> None:
         sets = [(BURNED, burned), (OTHER, main),
                 (BURNED + YEAR, [next_year(s) for s in burned]), (OTHER + YEAR, [next_year(v) for v in main]),
                 (ANY_BUILDING, [v for v in listed if v["km"] <= MAX_KM]),
-                (WIDER, [v for v in listed if v["buildings"] > 0])]
+                (WIDER, [v for v in listed if v["buildings"] > 0]),
+                (CLOSE, [v for v in close if v["group"] == group and v["km"] < MIN_KM])]
         for kind, places in sets:
             if len(places) < 5:
                 print(f"{area}, {kind}: fewer than five places, left out")
@@ -160,7 +168,7 @@ def count(write: Path | None) -> None:
                    "flagged_nominal_or_high": sum(flags(places, days, 1.0, 8))}
             # The saved fire pixels reach 2 km past the 10 km ring but not past the 14 km one.
             row["flagged_within_2km"] = "" if kind == WIDER else sum(flags(places, days, 2.0))
-            (checks if kind in (ANY_BUILDING, WIDER) else rows).append(row)
+            (checks if kind in (ANY_BUILDING, WIDER, CLOSE) else rows).append(row)
         if len(main) >= 5:
             a, b = flags(burned, days, 1.0), flags(main, days, 1.0)
             low, high = gap_interval(list(zip(map(block, burned), a)), list(zip(map(block, main), b)))
@@ -194,7 +202,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.step == "pick":
         pick(args.villages)
     else:
-        count(args.write)
+        count(args.villages, args.write)
     return 0
 
 

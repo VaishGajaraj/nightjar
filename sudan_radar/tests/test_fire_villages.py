@@ -37,7 +37,10 @@ def test_candidates_keep_undamaged_villages_in_the_ring_and_take_the_nearest_dat
 def test_a_village_near_any_burned_village_is_left_out():
     fv = _load()
     # 5 km from "a" but 1 km from "c".
-    assert fv.candidates([listed(5.0)], [site("a", -40.0), site("c", -40.0 + 6.0 / 110.57)]) == []
+    sites = [site("a", -40.0), site("c", -40.0 + 6.0 / 110.57)]
+    assert fv.candidates([listed(5.0)], sites) == []
+    # The closer ring picks it up instead, but not a listed village that is the burned one.
+    assert [v["id"] for v in fv.candidates([listed(5.0), listed(0.1)], sites, fv.MIN_KM, fv.SAME_KM)] == ["v0"]
 
 
 def test_flags_and_next_year_follow_the_place_and_its_dates():
