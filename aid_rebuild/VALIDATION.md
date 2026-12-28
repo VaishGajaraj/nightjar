@@ -196,8 +196,8 @@ Statements in the README, cases and lessons that said more than their claims do,
 - "Every return started with one narrow channel." True of Burma, Vietnam and Ecuador, not of Thailand or Fiji.
 - "Restarts after coups came by certification soon after an election." True of Thailand (twice) and Fiji.
   Cambodia, Indonesia and Pakistan ended in other ways, and aid to Myanmar's government never came back.
-- "USAID's programs were cancelled almost entirely, except where ally interests bought waivers." CGD's own
-  table shows 34% in Myanmar, 56% in Bangladesh, 65% in Vietnam and 72% in Laos. The briefs' timelines called
+- "USAID's programs were cancelled almost entirely, except where ally interests bought waivers." Not
+  true of Myanmar, Bangladesh, Vietnam or Laos, where only part was cut. The briefs' timelines called
   the first three "stopped"; they now say "cut back".
 - "Every quantitative source says China did not fill the gap" named AidData, whose figures stop in 2023. And
   "delivered far less than it announced" is not known for 2025.
