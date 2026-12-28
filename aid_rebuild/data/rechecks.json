@@ -863,8 +863,8 @@
   "claim": "d-013",
   "date": "2026-12-27",
   "result": "corrected",
-  "note": "Narrowed: kept only the 23% share of grants, which the saved quote states. Dropped the 76% fall and $978M of ended projects, which Lowy built from a list of ended awards that reached the public only through news reports. (Before: pass. Opened again and compared fact by fact; Found '76% decline in US assistance in 2025', global 'fall 56.9% in 2025', 23% of grants, 'almost US$978 million in projects have been terminated'. Authors Rahul Nath and Taili Ni. (Opened before on 2026-12-19: pass. Page: 76% decline 2025 vs 56.9% global; 23% of grants 2024; almost US$978M terminated. Stored copy 2026-12-17.))",
-  "original": "Lowy estimates US assistance to Southeast Asia fell 76% in 2025 (vs 56.9% globally); the US was the region's largest grant donor with 23% of all grants in 2024; estimated terminated US projects total almost US$978M."
+  "note": "Narrowed: kept only the 23% share of grants, which the saved quote states. Dropped the regional fall and the value of ended projects, which Lowy built from a list of ended awards that reached the public only through news reports. The dropped figures are left out of this record.",
+  "original": "Lowy's estimate of the 2025 fall in US assistance to Southeast Asia (figure left out); the US was the region's largest grant donor with 23% of all grants in 2024; Lowy's estimate of the value of ended US projects (figure left out)."
  },
  {
   "claim": "d-037",

@@ -843,7 +843,7 @@
     "aid-claim-pages"
    ],
    "made": "2026-12-26",
-   "sha256": "d8decbc4a0f9b40bbc10ccd6f8153d628768fec44a7881a8a45a3acee3a02606",
+   "sha256": "16cdcb475d928ac6b82a4fe76bdef00fc094e5d89b9ab0998960e4d7ee06a26c",
    "rerun": {
     "date": "2026-12-26",
     "result": "opened the pages behind all 298 claims; 242 matched, 61 were rewritten (5 opened twice)"
@@ -857,7 +857,7 @@
     "aid_rebuild/data/claims.jsonl"
    ],
    "made": "2026-12-26",
-   "sha256": "d9e130761ad2e8519c42558f16f0dbeb47a6326ce07dc04b1885ec9ea19c16a1",
+   "sha256": "e99f1a4d5470d2f691241b4bb6f579a364b356719276f0544384f3087589b5c5",
    "rerun": null,
    "note": "Where a claim was changed, its first wording is kept here."
   },
