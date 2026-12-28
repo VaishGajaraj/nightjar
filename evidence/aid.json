@@ -103,7 +103,7 @@
     "ForeignAssistance.gov may still be missing some of FY2025. For USAID worldwide it shows $13.7B, against $15.8B on USAspending.gov. If the same share were missing in this region, the fall would be about 37%. The FY2025 world total for money paid out also grew 0.9% between the July and September 2026 versions of the file.",
     "It counts promises (obligations), minus old promises taken back, not money paid out. Money paid out fell about 25% by the same measure, and lags behind.",
     "It leaves out the Millennium Challenge Corporation, which promises five years of money on one day. With it the fall would be 48%.",
-    "The Lowy Institute estimates a deeper fall for Southeast Asia, 76% in 2025. Our figure for Southeast Asia is 52%. Lowy measures something else (its own project list, by calendar year) and does not say how it got 76%.",
+    "Another estimate for Southeast Asia is deeper than our 52%. It is not quoted here, because it was built from a list of ended awards that reached the public only through news reports.",
     "Amounts are in 2025 dollars. In plain dollars the fall is 37%."
    ],
    "verdict": "holds",
@@ -601,7 +601,7 @@
    "said_in": [
     {
      "file": "aid_rebuild/README.md",
-     "words": "**We found no sign that China filled the gap.** Lowy's 2026 Southeast Asia and Pacific\n   reports and CGD say it has not."
+     "words": "**We found no sign that China filled the gap.** Lowy's 2026 Southeast Asia report, a 2025\n   Lowy article on the Pacific and CGD say it has not."
     }
    ],
    "figures": [
@@ -625,6 +625,7 @@
    "doubts": [
     "We found no published total for what China paid out in 2025. Lowy's newest full year is 2024.",
     "CGD wrote in March 2025, two months after the cuts began.",
+    "We used to say Lowy's 2026 Pacific report said it too. It does not discuss it; a Lowy article of November 2025 does.",
     "We used to say \"every quantitative source\" agrees and named AidData. Its figures stop in 2023, so it can't speak to 2025. We also used to say China delivered far less than it promised in 2025; we found no figures for that.",
     "China did pay for some things: cash, food and houses after disasters, and small grants for refugees."
    ],

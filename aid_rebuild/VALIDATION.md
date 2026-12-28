@@ -183,7 +183,7 @@ A new reader treated everything above as unproven.
 | Both ForeignAssistance.gov files downloaded again | Same SHA-256 as recorded. The live files have not changed since 2 September 2026 |
 | Every table in `fa_ledger/` rebuilt with the committed scripts | All identical, except that two pairs of tied rows in `summary.md` could swap places; fixed |
 | 39%, 54%, $2,011M, $3,299M, $71M, the falls by kind, 928 / 828 / 84, by separate code | All match |
-| "FY2026 to about August" | **Wrong.** The newest entry for any country is June 2026. Corrected here; still to fix in the briefs' opening lines, which come from `ontology/` |
+| "FY2026 to about August" | **Wrong.** The newest entry for any country is June 2026. Corrected here, and in the briefs' opening lines the same day |
 | Size of the fall, against USAspending.gov | Same direction, a little smaller for USAID worldwide (50% against 56%). See `research/ledger.md` |
 | The 20 claims added on 24 December | All reopened. 14 matched, **6 had a detail wrong**, though each had passed this folder's own recheck on 24 or 25 December: g-001, h-004, i-002, i-003, j-001, j-002 |
 | 40 older claims, drawn at random (seed 20261226), weighted to harm, China and money | All reopened. 39 matched, 1 corrected (c-036) |

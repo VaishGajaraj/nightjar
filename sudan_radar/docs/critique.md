@@ -483,7 +483,7 @@ Both tests pass: 25% of 1,484 villages the US State Department confirmed destroy
 areas (H8a, 22.5 points, 15.6 to 30.0), and destroyed villages' Terra rate rose from
 2.4% before the war to 13.1% (H8b, 10.6 points, 6.2 to 15.6). (Terra is one of the two
 satellites that carry MODIS.) The headline is the miss rate: about three in four
-confirmed burnings left no trace in the only open fire record of those years. Full
+confirmed burnings left no trace in the main open fire record of those years. Full
 write-up: `darfur_2003_fire.md`.
 
 What to watch:
@@ -512,11 +512,12 @@ before-images, than in the control year. 2024 was the wetter year.
 with the lower end above 0.21.
 
 What it means: the two years differ in rain, but picking pairs with similar rain does
-not bring the score up to chance against 2021. Rain is not why burned villages changed
-less. [likely: one rain record, coarse five-day blocks] With vegetation (H7a) and rain
-(H9) both ruled out, and size explaining only part (H7b), the most direct reading left
-is the exploratory one: the emptied villages are the most reversed, so what happens to
-the ground after people leave may matter more than the burning itself.
+not bring the score up to chance against 2021. (This entry went on to say that rain is
+not the reason burned villages changed less. Withdrawn on 23 December, see below: the
+pairs were never truly matched on rain.) With vegetation (H7a) ruled out and size
+explaining only part (H7b), the most direct reading left at the time was the exploratory
+one: the emptied villages are the most reversed, so what happens to the ground after
+people leave may matter more than the burning itself.
 
 ## 23 December 2026: the "reversal" comes from which image dates are averaged, and rain is not ruled out
 

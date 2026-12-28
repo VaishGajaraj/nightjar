@@ -72,7 +72,7 @@ were withdrawn on 27 December 2026 (`../data/withdrawn.jsonl`).
 | Quad, EU, Russia | Myanmar quake | >$20M joint Quad pledge; EU $2.7M; Russia sent rescuers | Pledges and deployments [a-csis-chn] |
 
 Counter-evidence that gaps were not filled:
-- Lowy finds China had "so far" not rushed into the Pacific, and Japan and NZ showed no increases [a-lowy-nofill].
+- Lowy finds China had "so far" not rushed into the Pacific; it gives no trend for Japan or New Zealand [a-lowy-nofill].
 - 26 of 34 DAC donors made record cuts in 2025 [a-lowy-26of34].
 - Germany, the UK, Japan and Saudi Arabia also cut humanitarian funding [a-cfr-cutters].
 - Total DAC ODA fell 23.1% in real terms [a-oecd-23].

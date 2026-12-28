@@ -36,8 +36,8 @@ words saved from its page (`claim_gaps.py` checks both). Alongside the claims is
    new promises, not ended awards. Demining in Cambodia, war-legacy work in Vietnam and
    Rohingya food survived through waivers or quick restarts. Those are the cheapest footholds
    for a wider return.
-4. **We found no sign that China filled the gap.** Lowy's 2026 Southeast Asia and Pacific
-   reports and CGD say it has not. We found no published total for what China paid out in 2025,
+4. **We found no sign that China filled the gap.** Lowy's 2026 Southeast Asia report, a 2025
+   Lowy article on the Pacific and CGD say it has not. We found no published total for what China paid out in 2025,
    so this can still change. China pledged fast after disasters ($137M
    for the Myanmar earthquake, against a $13.9M first batch) and gave a few small grants
    (Cambodian demining, Rohingya cooking gas). Where it is large, its money is mostly
@@ -112,7 +112,7 @@ python -m hontology query channels terminated  # every channel with one status
 | `fa_ledger/` | `build.py` turns ForeignAssistance.gov's USG sector file into `ledger.csv` (all countries, FY2019-FY2026). `extract_complete.py` streams the 3.7 GB activity file into `partners.csv` (agency and partner type, no names), `activities.csv` (how many activities received money each year, no names or ids) `crosswalk.csv` (US categories to DAC codes) and `large_items.csv` (single records of $100M or more). `measure.py` writes `obligations.csv` (every total comes from here) and `measured_channels.csv` (a status per channel; small ones are left out, so never add it up); `live.py` writes `live_channels.csv`; `summarize.py` writes `summary.md`. Both provenance files hold addresses and SHA-256s |
 | `research/cases.md` | Eight cut-and-restore cases checked at source: Cambodia, Myanmar, Thailand twice, Fiji, Indonesia, Nepal's MCC compact, Pakistan |
 | `research/china.md` | What China actually disbursed versus pledged, against US aid, by country |
-| `research/ledger.md` | What the ledger shows, and where it disagrees with CGD and Lowy estimates |
+| `research/ledger.md` | What the ledger shows, and what was corrected in it |
 | `ROADMAP.md` | What is done and what comes next |
 | `research/cuts.md` | Where and when aid was cut, by country and sector; who filled gaps; data standards |
 | `research/lessons.md` | Inspector-general, GAO and institutional-history lessons, and the debate on where aid should sit |

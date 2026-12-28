@@ -11,6 +11,8 @@ Every public claim in this repository has a record here, so that someone who has
 
 `python tools/evidence.py check` runs on every change. It stops a new finding from going in without its record, and it stops a number that no longer comes out of its file. It can't tell whether the original source is right, and it can't read numbers written as words, such as "a quarter". A person has to check those.
 
+`python tools/withdrawn_wording.py` runs too. It keeps a list of sentences we took back, and stops them from being used anywhere else.
+
 This page is written by a script from the `.json` files in this folder. Change those, not this page.
 
 There are 88 claims here. 37 of them rest on one method only, and each says so.
@@ -155,6 +157,7 @@ There are 88 claims here. 37 of them rest on one method only, and each says so.
 - **Second, separate check:** yes. Three separate writers agree: Lowy (its own database), CGD (March 2025) and Devex, whose 10 experts could not name a project in Asia where China directly replaced USAID money. Lowy's staff are also quoted by Devex.
 - **Still uncertain:** We found no published total for what China paid out in 2025. Lowy's newest full year is 2024.
 - **Still uncertain:** CGD wrote in March 2025, two months after the cuts began.
+- **Still uncertain:** We used to say Lowy's 2026 Pacific report said it too. It does not discuss it; a Lowy article of November 2025 does.
 - **Still uncertain:** We used to say "every quantitative source" agrees and named AidData. Its figures stop in 2023, so it can't speak to 2025. We also used to say China delivered far less than it promised in 2025; we found no figures for that.
 - **Still uncertain:** China did pay for some things: cash, food and houses after disasters, and small grants for refugees.
 
@@ -1151,7 +1154,7 @@ There are 88 claims here. 37 of them rest on one method only, and each says so.
 - **Still uncertain:** ForeignAssistance.gov may still be missing some of FY2025. For USAID worldwide it shows $13.7B, against $15.8B on USAspending.gov. If the same share were missing in this region, the fall would be about 37%. The FY2025 world total for money paid out also grew 0.9% between the July and September 2026 versions of the file.
 - **Still uncertain:** It counts promises (obligations), minus old promises taken back, not money paid out. Money paid out fell about 25% by the same measure, and lags behind.
 - **Still uncertain:** It leaves out the Millennium Challenge Corporation, which promises five years of money on one day. With it the fall would be 48%.
-- **Still uncertain:** The Lowy Institute estimates a deeper fall for Southeast Asia, 76% in 2025. Our figure for Southeast Asia is 52%. Lowy measures something else (its own project list, by calendar year) and does not say how it got 76%.
+- **Still uncertain:** Another estimate for Southeast Asia is deeper than our 52%. It is not quoted here, because it was built from a list of ended awards that reached the public only through news reports.
 - **Still uncertain:** Amounts are in 2025 dollars. In plain dollars the fall is 37%.
 
 ### Without the three Compact states (Micronesia, the Marshall Islands and Palau), new US aid promises to the region fell 54%.
