@@ -174,7 +174,7 @@
     "what": "Not confirmed by a separate method. All 103,143 placed events were counted again with new code and gave 1.2%, 2.3%, 5.7% and 3.9%, but from the same list and the same archive. A second list, of incidents and not deaths, gives 3.5%, 3.0%, 2.5% and 0.7% outside Sudan for 2022 to 2025. We had said at most 3% would count as agreement, so 2022 failed. The rough step was using whole-country shares: with seven more countries split by state, which we did not plan, 2022 falls to 2.7%. With Sudan included, 4% to 11% of that list's incidents were dark each year, because it records more of Sudan."
    },
    "doubts": [
-    "52% of the deaths UCDP recorded from 2021 to 2025 can't be checked, because it ties them only to a region, a country or a vague area. 79% of those are in Ethiopia and Ukraine. The share for all deaths is not known.",
+    "52% of the deaths UCDP recorded from 2021 to 2025 are not in this share, because it ties them only to a region, a country or a vague area. They were counted on their own on 28 December 2026: see the record on all recorded deaths.",
     "UCDP lists only what its sources reported. A place nobody reported from has no deaths in the list, and such places may be the dark ones.",
     "Known place is generous. It includes events placed within 25 km, and events placed at the centre of a district.",
     "No script was kept for two small steps: cutting UCDP's file to 2021 to 2025, and joining in the events the coarse map left out. The new count needs neither.",
@@ -190,7 +190,179 @@
    },
    "share": {
     "of": "war deaths tied to a known place",
-    "left_out": "52% of recorded deaths, which are tied only to a region, a country or a vague area"
+    "left_out": "52% of recorded deaths, which are tied only to a region, a country or a vague area; they have their own record"
+   }
+  },
+  {
+   "id": "all-war-deaths-in-view",
+   "claim": "Counting every war death UCDP recorded, with a known place or not, at least 6 in 10 happened where free radar was looking, in every year from 2022 to 2025.",
+   "sensitive": true,
+   "pages": [
+    "conflict-dark"
+   ],
+   "said_in": [
+    {
+     "file": "README.md",
+     "words": "Counting every war death on record, at least 6 in 10 happened where free radar was looking, in every year from 2022 to 2025."
+    },
+    {
+     "file": "gapwatch/ledger/conflict/unplaced/README.md",
+     "words": "at least 6 in 10 of all the war deaths UCDP recorded happened where free"
+    }
+   ],
+   "figures": [
+    {
+     "says": "6 in 10, the rest being at most 38% dark in the worst year, 2024",
+     "path": "gapwatch/ledger/conflict/unplaced/bounds.csv",
+     "filter": [
+      {
+       "column": "rule",
+       "equals": "wide"
+      },
+      {
+       "column": "area",
+       "equals": "World"
+      },
+      {
+       "column": "period",
+       "in": [
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+       ]
+      }
+     ],
+     "col": "share_high",
+     "agg": "max",
+     "between": [
+      0.35,
+      0.4
+     ]
+    },
+    {
+     "says": "at most 13% of all deaths dark in 2022",
+     "path": "gapwatch/ledger/conflict/unplaced/bounds.csv",
+     "where": {
+      "rule": "wide",
+      "area": "World",
+      "period": "2022"
+     },
+     "col": "share_high",
+     "format": "pct"
+    },
+    {
+     "says": "at most 20% of all deaths dark in 2023",
+     "path": "gapwatch/ledger/conflict/unplaced/bounds.csv",
+     "where": {
+      "rule": "wide",
+      "area": "World",
+      "period": "2023"
+     },
+     "col": "share_high",
+     "format": "pct"
+    },
+    {
+     "says": "at most 38% of all deaths dark in 2024",
+     "path": "gapwatch/ledger/conflict/unplaced/bounds.csv",
+     "where": {
+      "rule": "wide",
+      "area": "World",
+      "period": "2024"
+     },
+     "col": "share_high",
+     "format": "pct"
+    },
+    {
+     "says": "at most 10% of all deaths dark in 2025",
+     "path": "gapwatch/ledger/conflict/unplaced/bounds.csv",
+     "where": {
+      "rule": "wide",
+      "area": "World",
+      "period": "2025"
+     },
+     "col": "share_high",
+     "format": "pct"
+    },
+    {
+     "says": "no dark square over any of Ukraine's 195,179 unplaced deaths in NASA's copy",
+     "path": "gapwatch/ledger/conflict/unplaced/nasa.csv",
+     "where": {
+      "archive_copy": "NASA",
+      "area": "Ukraine"
+     },
+     "col": "could_be_dark",
+     "agg": "sum",
+     "between": [
+      0,
+      0
+     ]
+    },
+    {
+     "says": "nor over Ethiopia's 162,742",
+     "path": "gapwatch/ledger/conflict/unplaced/nasa.csv",
+     "where": {
+      "archive_copy": "NASA",
+      "area": "Ethiopia"
+     },
+     "col": "could_be_dark",
+     "agg": "sum",
+     "between": [
+      0,
+      0
+     ]
+    },
+    {
+     "says": "195,179 deaths in Ukraine",
+     "path": "gapwatch/ledger/conflict/unplaced/nasa.csv",
+     "where": {
+      "archive_copy": "NASA",
+      "area": "Ukraine"
+     },
+     "col": "deaths_unplaced",
+     "agg": "sum",
+     "format": "int"
+    },
+    {
+     "says": "162,742 deaths in Ethiopia",
+     "path": "gapwatch/ledger/conflict/unplaced/nasa.csv",
+     "where": {
+      "archive_copy": "NASA",
+      "area": "Ethiopia"
+     },
+     "col": "deaths_unplaced",
+     "agg": "sum",
+     "format": "int"
+    }
+   ],
+   "sources": [
+    "ucdp-ged-26-1",
+    "ucdp-codebook-26-1",
+    "pc-sentinel1",
+    "natural-earth"
+   ],
+   "second_check": {
+    "independent": true,
+    "file": "gapwatch/ledger/conflict/unplaced/nasa.csv",
+    "what": "NASA's copy of the archive, by whole countries, with other outlines and no shared counting code: at most 1.0%, 2.5%, 8.9% and 4.8% of all recorded deaths could have been dark in 2022 to 2025. That count keeps each death inside the country UCDP names, so it is tighter. The event list is the same one."
+   },
+   "doubts": [
+    "UCDP lists only what its sources reported. A place with no radar and no reporters shows nothing here.",
+    "\"At least 6 in 10\" is the worst case. It is probably more than 9 in 10, but that rests on a rule added after the count was seen, and on UCDP being right that a death happened in Ukraine and not just over the border.",
+    "One UCDP entry holds 121,848 deaths in northern Ethiopia in 2022. If that number is wrong, the shares for 2022 change.",
+    "Free radar passing over does not mean that its pictures showed the harm."
+   ],
+   "verdict": "holds",
+   "checked": "2026-12-28",
+   "how_checked": "Rules and pass marks written and committed first (gapwatch/docs/preregistration_unplaced.md). For deaths UCDP can place, the place was hidden and the true share fell between the lowest and highest in 161 of 161 country-years.",
+   "rival": {
+    "else": "All the deaths with no exact place could have been in the few dark corners.",
+    "answer": "ruled out",
+    "how": "That is what the 6 in 10 already assumes. Every such death is counted as dark if any square it could have been in was dark."
+   },
+   "share": {
+    "of": "all war deaths UCDP recorded that year, placed or not",
+    "left_out": "deaths no source reported"
    }
   },
   {
@@ -419,7 +591,7 @@
   },
   {
    "id": "sudan-share-of-dark-deaths",
-   "claim": "Sudan holds 85% of all the recorded war deaths from 2022 to 2024 that fell where free radar was dark.",
+   "claim": "Of the war deaths UCDP could tie to a known place, Sudan holds 85% of those from 2022 to 2024 that fell where free radar was dark.",
    "sensitive": true,
    "pages": [
     "conflict-dark"
@@ -517,6 +689,36 @@
      "col": "dark_incidents",
      "divide_by": 1099.3,
      "format": "pct"
+    },
+    {
+     "says": "8,352 deaths, the fewest of all recorded dark deaths that could be Sudan's",
+     "path": "gapwatch/ledger/conflict/unplaced/bounds.csv",
+     "where": {
+      "rule": "wide",
+      "area": "Sudan",
+      "period": "2022 to 2024"
+     },
+     "col": "unplaced_dark_low",
+     "between": [
+      58,
+      58
+     ],
+     "note": "58 of the unplaced deaths, added to the 8,294 with a known place"
+    },
+    {
+     "says": "137,665 deaths, the most that could be everyone else's",
+     "path": "gapwatch/ledger/conflict/unplaced/bounds.csv",
+     "where": {
+      "rule": "wide",
+      "area": "World without Sudan",
+      "period": "2022 to 2024"
+     },
+     "col": "unplaced_dark_high",
+     "between": [
+      136254,
+      136254
+     ],
+     "note": "added to 1,411 with a known place"
     }
    ],
    "sources": [
@@ -533,15 +735,15 @@
    },
    "doubts": [
     "Sudan is the only large war with a big dark share, but not the only country with one: Argentina 85% (one gang in one city), the Central African Republic 26% and Chad 21% of their own placed deaths.",
-    "Only deaths with a known place are counted. Most of Ethiopia's and more than half of Ukraine's are not placed."
+    "Only deaths with a known place are counted. Most of Ethiopia's and more than half of Ukraine's are not placed. Counting every recorded death, Sudan's share of the dark ones could be anywhere from 6% to 87%."
    ],
-   "verdict": "holds",
-   "checked": "2026-12-26",
-   "how_checked": "Added up the saved table by hand-written code, then compared with a new count of every placed event in every country.",
+   "verdict": "corrected",
+   "checked": "2026-12-28",
+   "how_checked": "Added up the saved table by hand-written code, then compared with a new count of every placed event in every country. On 28 December 2026 the deaths with no exact place were counted at their lowest and highest. That showed the claim needs the words \"known place\", which it did not have.",
    "rival": {
     "else": "Sudan could lead only because its deaths are easier to place than Ethiopia's or Ukraine's.",
     "answer": "open",
-    "how": "Most of Ethiopia's and more than half of Ukraine's deaths are not placed, so this can't be ruled out. A second list agrees only that it was mostly Sudan."
+    "how": "It can't be ruled out. Counting the deaths with no exact place at their worst case, Sudan's share could be as low as 6% or as high as 87%. A second list agrees only that it was mostly Sudan."
    },
    "share": {
     "of": "placed war deaths that fell where radar was dark",
@@ -1781,6 +1983,52 @@
     "result": "Only Sudan's rows were checked. The logs of runs 49869443987 and 49919878997 on GitHub still show them for 2021 to 2023: 39,154,652 of 44,904,116 city-dweller-quarters dark in 2023, which is the 9,788,663 a quarter saved here."
    },
    "note": "NASA's archive can't be reached from here to run it again."
+  },
+  "gapwatch/ledger/conflict/unplaced/bounds.csv": {
+   "command": "python gapwatch/scripts/unplaced_bounds.py gapwatch/local/ucdp/GEDEvent_v26_1.csv --regions gapwatch/local/ne_10m_admin_1_states_provinces.geojson --cache gapwatch/local/recount --out gapwatch/ledger/conflict/unplaced",
+   "script": "gapwatch/scripts/unplaced_bounds.py",
+   "inputs": [
+    "ucdp-ged-26-1",
+    "natural-earth",
+    "pc-sentinel1",
+    "gapwatch/ledger/conflict/recount.csv"
+   ],
+   "made": "2026-12-28",
+   "sha256": "d0855015c1729f40500dc5284584552d31cae12761d2825de0fc889a58718211",
+   "rerun": {
+    "date": "2026-12-28",
+    "result": "Run again the same day from the same download: every number the same"
+   }
+  },
+  "gapwatch/ledger/conflict/unplaced/countries.csv": {
+   "command": "python gapwatch/scripts/unplaced_bounds.py gapwatch/local/ucdp/GEDEvent_v26_1.csv --regions gapwatch/local/ne_10m_admin_1_states_provinces.geojson --cache gapwatch/local/recount --out gapwatch/ledger/conflict/unplaced",
+   "script": "gapwatch/scripts/unplaced_bounds.py",
+   "inputs": [
+    "ucdp-ged-26-1",
+    "natural-earth",
+    "pc-sentinel1"
+   ],
+   "made": "2026-12-28",
+   "sha256": "e127b80f84a4483ea21f94cbf1da1e71e6611820c5e803fb9426dff20b3a6ff7",
+   "rerun": {
+    "date": "2026-12-28",
+    "result": "Run again the same day from the same download: every number the same"
+   }
+  },
+  "gapwatch/ledger/conflict/unplaced/nasa.csv": {
+   "command": "python gapwatch/scripts/unplaced_nasa.py gapwatch/local/ucdp/GEDEvent_v26_1.csv --out gapwatch/ledger/conflict/unplaced/nasa.csv",
+   "script": "gapwatch/scripts/unplaced_nasa.py",
+   "inputs": [
+    "ucdp-ged-26-1",
+    "gapwatch/ledger/second_archive/crisis.csv",
+    "gapwatch/ledger/second_archive/world.csv"
+   ],
+   "made": "2026-12-28",
+   "sha256": "96ae2e5ebdfee707d42992c7b5bd8d7e873f2f65207c3883186d297e5ce7a5f5",
+   "rerun": {
+    "date": "2026-12-28",
+    "result": "Run again the same day from the same download: every number the same"
+   }
   }
  },
  "sources": {
