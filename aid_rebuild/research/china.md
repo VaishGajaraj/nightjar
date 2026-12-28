@@ -18,10 +18,10 @@ Lowy shows donor dollar values per country only in interactive charts that I cou
 | Myanmar | ~$340M/yr average, mostly non-concessional loans, 13% implemented; 2023 spending was 0.3% of 2015's | Grants only after the coup, 85% implemented; 2023 was the highest since before 2015 | Lowy SEA 2025 KF, 2015-23 | The US delivered more real grant aid than China |
 | Laos | 58% of ODF since 2015; $223M in 2023 (16% of 2015-19 average) | No US-only figure; US/UK/EU education ODA = 22% of the government education budget | Lowy SEA 2025 KF | China dominates, but its flow fell sharply |
 | Cambodia | 28% of ODF in 2023 (45% in 2021); 89% loans | Named as a partner, no figure | Lowy SEA 2025 KF | The US share is small but in health and demining |
-| Philippines | ~1% of ODF 2015-22 | | Lowy 2025 | China barely present |
+| Philippines | ~1% of ODF 2015-22 | No figure used | Lowy 2025 | China barely present |
 | Indonesia | ~10% share since 2021; $567.5M in 2024, all non-concessional | No figure | Lowy SEA 2025/2026 | Not aid in the ODA sense |
 | Thailand | >1/3 of ODF 2015-23; $175k in 2024 | US + South Korea + Germany ≈ 11% | Lowy SEA 2025/2026 | China's pipeline ended |
-| Vietnam | ~11% of ODF, under 2%/yr since 2020 | Health gap of >20% after 2025 cuts | Lowy 2025 / Interpreter 2026 | China small |
+| Vietnam | ~11% of ODF, under 2%/yr since 2020 | No figure used | Lowy 2025 | China small |
 | Timor-Leste | "Minimal", left out of Lowy's China analysis | ~10% of ODF 2015-23, all grants | Lowy SEA 2025 KF | The US clearly larger |
 | Bangladesh, Sri Lanka, Nepal, Mongolia | No like-for-like source found | — | — | Gap: Lowy covers neither South Asia nor Mongolia |
 
