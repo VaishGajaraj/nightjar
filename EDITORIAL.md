@@ -2,8 +2,8 @@
 
 This file is the plan for turning the work in this repository into posts on Vaish's
 Substack. It lists the findings worth writing about, the rules every post follows, and
-the posts in the queue. Drafts live in `posts/drafts/` until he reads the full text and
-decides to publish. Nothing here is published automatically.
+the posts in the queue. Drafts live in `posts/drafts/` until the author has read the full
+text and decides to publish. Nothing here is published automatically.
 
 ## The niche
 
@@ -141,7 +141,7 @@ Planetary Computer and NASA's Alaska Satellite Facility (ASF).
   images were fetched again on 26 December 2026 and gave the same counts:
   `sudan_radar/results/radar_test/totals.csv`.
 - **Why it is honest to write about now.** As a story about method: how a researcher
-  stops himself from believing a result he found by looking, and pre-registers the
+  avoids believing a result found by looking, and pre-registers the
   direction (amendment 6) before testing it on new data.
 - **Unconfirmed.** Everything about whether it is real. It could be season, the
   satellite's noise floor (the weakest echo it can measure), or shared weather. Must

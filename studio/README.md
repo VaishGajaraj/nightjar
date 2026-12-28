@@ -61,7 +61,7 @@ paid step is a choice and not a default.
 | Cards and motion | matplotlib + ffmpeg | Remotion (React video) | Free for individuals and companies of up to 3 people; company licences from $25 a seat a month | Worth it later for animated maps; not needed for cards. |
 | Rewording | template, no model | Claude API | Opus 5.5 $4 / $20, Haiku 5.5 $0.10 / $0.50 per million tokens in / out | Roughly a few cents a draft on Opus at low effort, a fraction of a cent on Haiku. Needs an API key. |
 | Scheduling reels | none: drafts only | Buffer | Free: 3 channels, 10 queued posts each. Essentials $6 a channel a month ($5 yearly) | Has an API; the page does not say whether it can create drafts. |
-| Scheduling text | none: drafts only | Typefully (already connected) | Free 10 posts a month; Creator $99 a year | X, LinkedIn, Threads, Bluesky, Mastodon. No Instagram, TikTok or YouTube, so not for reels. |
+| Scheduling text | none: drafts only | Typefully | Free 10 posts a month; Creator $99 a year | X, LinkedIn, Threads, Bluesky, Mastodon. No Instagram, TikTok or YouTube, so not for reels. |
 | Newsletter | `newsletter.md` to paste | Substack | Free | No official API for creating posts, so a person pastes the section in. |
 
 What publishing a reel would take, from each platform's developer pages:

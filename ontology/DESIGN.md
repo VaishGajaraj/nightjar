@@ -28,11 +28,11 @@ everything they read. Merging replays each step against the current record, and 
 if anything the agent read has changed or the step now gives a different result. So no
 change lands on facts that have moved on since.
 
-## 2. What was built, and where I pushed back
+## 2. What was built, and what was not
 
-| Asked for | Built | Why |
+| Idea | Built | Why |
 |---|---|---|
-| Omnigraph schema and engine | One Python schema (`schema.py`) that checks every write, and a copy in Omnigraph's format (`schema.pg`). The Omnigraph program itself is **not** installed. | Omnigraph is a Rust program installed by a script, with no Python library [confirmed, 2]. Installing it needs your yes, and every tool here is Python. The copy lets you try Omnigraph later. It was written from the docs and has **not** been tested in Omnigraph [unverified]. |
+| Omnigraph schema and engine | One Python schema (`schema.py`) that checks every write, and a copy in Omnigraph's format (`schema.pg`). The Omnigraph program itself is **not** installed. | Omnigraph is a Rust program installed by a script, with no Python library [confirmed, 2]. Every tool here is Python. The copy lets you try Omnigraph later. It was written from the docs and has **not** been tested in Omnigraph [unverified]. |
 | Named actions | Seven named actions, each with rules that must hold first. Each returns its changes, which are checked before anything is written (`actions.py`). | The most useful part. It turns "no claim goes into a post without a fresh rerun and a reread of its source" into code instead of a habit. |
 | Permission rules (Cedar) | About a dozen lines of rules in Cedar's style (`policy.py`): nothing is allowed unless a rule allows it, and a rule that forbids always wins. | Cedar itself would be a new library for four rules. The rules sit in one place, so moving them to Cedar later is easy. |
 | A branch per agent, merged after human review | Staged steps in `branches/<name>.jsonl`, reviewed in the pull request, merged with `python -m hontology merge`, logged in `log/main.jsonl`. | Git already keeps versions and handles review. This layer adds what git can't: refusing a merge when something it relied on has changed (section 7). |
@@ -266,7 +266,7 @@ Still open:
 1. **Split the "likely" label in two?** For example "likely" for claims backed by
    sources that agree, and "searched" for claims that nobody has done this before.
 2. **Try the real Omnigraph?** Only worth it if the graph outgrows plain files or the aid
-   plan in section 10 goes ahead. Installing it needs your yes.
+   plan in section 10 goes ahead. It is not installed.
 
 ## 10. Proposal: the same model for aid work, through a US and allied lens
 
@@ -331,9 +331,6 @@ satellites go dark where aid also stopped?
   dataset carries them.
 - Country and region level only.
 - Nothing leaked, hacked or restricted.
-- **Anything about US government programmes or China should go to you for
-  prepublication review before it is posted**, given your background. Your earlier
-  answer on prepublication review is still open.
 
 ## 11. How to run it
 

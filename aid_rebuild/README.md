@@ -132,9 +132,8 @@ python -m hontology query channels terminated  # every channel with one status
   were read and are labelled as such.
 - Nothing here is classified, restricted or leaked, and no private individual is named.
   One item touches contingency planning: public commentary on Taiwan and Ryukyu disaster
-  scenarios is mentioned in `research/doctrine.md` as public analysis only. Nothing was
-  found that needs prepublication review, but that line should be kept framed as
-  commentary if anything is published from it.
+  scenarios is mentioned in `research/doctrine.md` as public analysis only. Keep it
+  framed as commentary if anything is published from it.
 - ForeignAssistance.gov itself was not reachable from the build machine; the file came
   from the host its download page uses, and its totals match Pew's published figures
   from ForeignAssistance.gov to within 1% (`fa_ledger/provenance.json`).

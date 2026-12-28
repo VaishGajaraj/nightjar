@@ -1,6 +1,6 @@
 # B. Lessons from building, cutting and rebuilding US civilian aid
 
-Claim ids (b-0xx) refer to `../data/claims.jsonl`. Sources are tagged **evidence** (audits, evaluations, data), **self-assessment** (an agency on its own work) or **advocacy/analysis**. All material is public and unclassified; nothing appears to need prepublication review.
+Claim ids (b-0xx) refer to `../data/claims.jsonl`. Sources are tagged **evidence** (audits, evaluations, data), **self-assessment** (an agency on its own work) or **advocacy/analysis**. All material is public and unclassified.
 
 ## Lessons by theme
 

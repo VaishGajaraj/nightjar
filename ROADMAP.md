@@ -37,7 +37,7 @@ Where this and the older lists below differ, this ranking wins.
 3. **Indo-Pacific and allies coverage watch** in gapwatch: an allied watchlist,
    first-image latency (direction 5), plan against archive (direction 4), and a monthly
    refresh that runs with nobody watching and opens a pull request when a watched place
-   goes dark or comes back. China's rows are public since 19 Dec (his "Add China").
+   goes dark or comes back. China's rows are public since 19 Dec.
    26 Dec: the toolkit now lists stretches of quarters with too few free radar pictures,
    the countries with too few in a quarter, and each quarter a country crossed that line
    (`python -m hontology changes`), with the same stretch rule as gapwatch (shared in
@@ -539,7 +539,7 @@ Next for 2b, in order:
   open gauge days in central and northern Mali fell sharply in the onset year, 2012
   (`climate_extremism/results/tests.md`). Corrected 23 Dec: the Euphrates and Tigris drop
   came in 2006, eight years before the onset there, so it is not a sign of the war.
-- **Part 2 (17 Dec 2026, after he allowed the UCDP and CHIRPS hosts).** Pre-registered
+- **Part 2 (17 Dec 2026, once the UCDP and CHIRPS hosts could be reached).** Pre-registered
   separately (`climate_extremism/PREREGISTRATION_events.md`). UCDP events were not
   located or sourced worse in dry seasons (both tests failed). H5 passed as
   pre-registered (the record changed the answer in all five areas), but with
