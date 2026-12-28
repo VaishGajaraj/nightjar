@@ -5,7 +5,7 @@
   "title": "Did the radar gap fall on the wars?",
   "question": "Of the war deaths recorded at a known place from 2021 to 2025, how many happened where the free radar satellite took fewer than three pictures in three months?",
   "finding": {
-    "text": "Mostly not. Worldwide, 1 to 6% a year of the conflict deaths recorded at a known place from 2022 to 2025 fell where free radar was dark. Sudan is the main exception: 90% of its recorded conflict deaths in 2024 fell where free radar was dark, against 17% in 2023 and 8% in 2025. Of the deaths with a known place, Sudan alone holds 85% of the dark ones from 2022 to 2024. Counting every recorded death, with a known place or not, at least 6 in 10 happened where radar was looking, in every year from 2022 to 2025.",
+    "text": "Mostly not. Worldwide, 1 to 6% a year of the conflict deaths recorded at a known place from 2022 to 2025 fell where free radar was dark. Sudan is the main exception: 90% of its recorded conflict deaths in 2024 fell where free radar was dark, against 17% in 2023 and 8% in 2025. Of the deaths with a known place, Sudan alone holds 85% of the dark ones from 2022 to 2024. Counting every recorded death, with a known place or not, at most 38% fell in the dark in any year from 2022 to 2025, so at least 6 in 10 were in view.",
     "short": "Worldwide, 1 to 6% a year of the conflict deaths recorded at a known place happened where free radar took fewer than three pictures in three months; in Sudan in 2024, 90%.",
     "label": "confirmed",
     "scope": "for this event list and this archive",
@@ -79,12 +79,13 @@
       ],
       "source": "UCDP Georeferenced Event Dataset 26.1; Sentinel-1 on Microsoft Planetary Computer"
     },
-    {"id": "all_deaths", "path": "gapwatch/ledger/conflict/unplaced/bounds.csv", "filter": [{"column": "rule", "equals": "wide"}, {"column": "area", "equals": "World"}, {"column": "period", "in": ["2022", "2023", "2024", "2025"]}], "columns": ["period", "deaths_placed", "deaths_unplaced", "share_low", "share_high"], "source": "UCDP Georeferenced Event Dataset 26.1; Sentinel-1 on Microsoft Planetary Computer; Natural Earth outlines"},
+    {"id": "all_deaths", "path": "gapwatch/ledger/conflict/unplaced/bounds.csv", "filter": [{"column": "rule", "equals": "wide"}, {"column": "area", "equals": "World"}, {"column": "period", "in": ["2022", "2023", "2024", "2025"]}], "columns": ["period", "deaths_placed", "deaths_unplaced", "share_low", "share_high"], "source": "UCDP Georeferenced Event Dataset 26.1; Sentinel-1 on Microsoft Planetary Computer"},
     {"id": "sudan_2024", "path": "gapwatch/ledger/conflict/sudan_by_quarter.csv", "filter": [{"column": "year", "equals": 2024}], "aggregate": {"by": [], "sum": ["weight", "weight_dark"]}, "then_derive": [{"op": "ratio", "out": "share_deaths_dark", "num": "weight_dark", "den": "weight"}], "columns": ["share_deaths_dark"], "source": "UCDP Georeferenced Event Dataset 26.1; Sentinel-1 on Microsoft Planetary Computer"}
   ],
   "checks": [
     {"label": "Highest share of a year's conflict deaths recorded at a known place where radar was dark, 2022 to 2025", "dataset": "world", "where": {"year": {"gte": 2022}}, "col": "share_deaths_dark_10m", "agg": "max", "format": "pct", "in_text": "1 to {} a year of the conflict deaths"},
-    {"label": "Sudan, share of 2024's recorded conflict deaths where radar was dark", "dataset": "sudan_2024", "col": "share_deaths_dark", "format": "pct", "in_text": "{} of its recorded conflict deaths in 2024"}
+    {"label": "Sudan, share of 2024's recorded conflict deaths where radar was dark", "dataset": "sudan_2024", "col": "share_deaths_dark", "format": "pct", "in_text": "{} of its recorded conflict deaths in 2024"},
+    {"label": "Highest possible share of a year's recorded war deaths where radar was dark, with a known place or not, 2022 to 2025", "dataset": "all_deaths", "col": "share_high", "agg": "max", "format": "pct", "in_text": "at most {} fell in the dark"}
   ],
   "stats": [
     {
