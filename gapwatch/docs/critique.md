@@ -312,7 +312,7 @@ got fewer than three passes a quarter. Critique:
     The check now runs in CI (the automatic checks on every change). It cannot tell whether
     a label is right, only whether it is there.
 
-37. *Invented numbers were still sitting next to real ones.* Vaish set a rule: every
+37. *Invented numbers were still sitting next to real ones.* The project's rule is that every
     result comes from real public data. Post 1 still quoted three numbers from a run on
     invented villages, the editorial plan leaned on that run for two post ideas, the
     planted-fields README still printed an invented results table, and the top README

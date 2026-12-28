@@ -4,7 +4,7 @@ This note traces where the US government's claim that climate change feeds confl
 extremism came from. It then judges whether the climate study is useful, seen through US
 strategic interests abroad.
 
-Written at Vaish's request on 18 December 2026. Labels:
+Written on 18 December 2026. Labels:
 **confirmed** (read in the source itself on 18 Dec 2026), **likely** (a reliable
 secondary report, source not read directly), **unverified**. No new data was fetched;
 one check re-read the committed Amendment 3 results.
@@ -135,7 +135,7 @@ matters only against a strong reading of the "threat multiplier" line.
    The 2022 Global Fragility Act priority list (Haiti, Libya, Mozambique, Papua New
    Guinea, coastal West Africa) is another US-set place list where the tools here
    could check event-data quality. Any China-focused write-up should stay on public
-   data and go to Vaish for review before anything is published.
+   data and be reviewed before anything is published.
 4. **Keep the code.** `hcommon.gdelt`, the series bootstrap and the decisive panel model
    are reusable. A cheap next use that fits the new focus: run the same GDELT-against-UCDP
    tracking check for Sudan, which the radar study relies on. That would show whether

@@ -12,22 +12,9 @@ Where a manifesto makes a claim, "confirmed" means confirmed that the document s
 
 ---
 
-## Task 1. Which company is "the American intelligence corporation"?
+## American Intelligence Corporation (AIC): basic facts
 
-### Ranking
-
-| Rank | Candidate | Evidence | Fit |
-|---|---|---|---|
-| 1 | **American Intelligence Corporation (AIC)**, americanintelligence.com, New York | The name matches the dictation word for word. The site has a top-level "Manifesto" page with a "Read the manifesto" button (confirmed, homepage). Its CEO-signed manifesto is a long essay (confirmed). It was in the news in December 2026: Reuters (via GV Wire, 10 Dec 2026) reported the Air Force restricted Platform One after AIC said it found code from Chinese companies in Iron Bank images (confirmed on the syndicated Reuters page). | Very strong |
-| 2 | Palantir Technologies | Posted a widely covered 22-point "mini manifesto" on X on 18 April 2026, drawn from Karp and Zamiska's book *The Technological Republic* (confirmed by TechCrunch, Fortune, Gizmodo). The most famous "intelligence company with a manifesto". But the name does not match, and Fortune's article does not show Palantir calling itself an "American intelligence" company. | Strong runner-up if he was thinking of the famous case |
-| 3 | Anduril Industries | Has a formal "Mission Document", *Rebooting the Arsenal of Democracy* (June 2022) (confirmed). A defense company, not an intelligence company; name does not match. | Moderate |
-| - | Vannevar Labs, Primer, Strider, Govini, Shield AI, Hadrian, Castelion, Saronic, Mach Industries | Searches for "American intelligence" plus manifesto returned none of these as matches. Not individually checked for manifesto pages. | Weak (unverified) |
-
-**Best guess: American Intelligence Corporation (americanintelligence.com). Confidence: high (about 85%).** The exact name, a page literally titled Manifesto, and its December 2026 news prominence all fit. Second guess: Palantir (about 10%).
-
-A note on relevance to this repo: AIC's own news page shows it does open-data findings, not just a manifesto. Its 27 Nov 2026 post traces Iron Bank container images to companies on the Section 1260H list using six public datasets (confirmed, its page). That overlaps with this repo's own 1260H work. It also does not publish its method (see below), which is the contrast worth drawing.
-
-### AIC basic facts (all from its own pages unless noted)
+All from its own pages unless noted.
 
 - Tagline: "AI infrastructure for systems integration" (confirmed, homepage).
 - Self-description: "The American Intelligence Corporation builds artificial intelligence technologies for the United States of America." (confirmed, homepage)
@@ -38,7 +25,7 @@ A note on relevance to this repo: AIC's own news page shows it does open-data fi
 
 ---
 
-## Task 2. The manifestos
+## The manifestos
 
 ### 1. American Intelligence Corporation: "Manifesto"
 
@@ -159,10 +146,6 @@ https://forensic-architecture.org returned only a "requires JavaScript" stub to 
 - **Moral and predictive claims without evidence.** Palantir's points ("the atomic age is ending", cultures "regressive and harmful") are assertions; nothing in the quoted points cites data.
 - **Ethics without teeth.** Helsing commits to customer guidelines for democracies but does not publish them or name an exclusion. None of the three US defense documents states a refusal.
 - **NGOs are not immune.** Khthon's About page uses emotive language and does not state its funding. Bellingcat's "cited by several courts" is asserted without naming them on that page.
-
-### What this suggests for this repo's own manifesto (for the owner to decide)
-
-The defense manifestos supply the form (an opening scene, a quotable creed, a named problem, proof of motion, a call to the reader). The investigative groups supply what the defense ones lack: published methods, confidence labels, corrections, and stated refusals. A manifesto built from real findings (for example the radar-coverage ledger) and carrying Khthon-style confidence labels would stand apart from both groups.
 
 ---
 

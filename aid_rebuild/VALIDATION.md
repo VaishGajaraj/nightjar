@@ -254,7 +254,7 @@ list of ended and kept awards that CGD says was "shared with Congress", after ea
 projects link to news copies of the same list (Politico). We found no official public release of
 it. This project uses nothing leaked, so 15 claims were withdrawn and moved, with the reason, to
 `data/withdrawn.jsonl`: a-cgd-country, the ten country claims a-cgd-phl to a-cgd-png,
-a-cgd-pacific, a-kff-list, a-lowy-sea and d-020. d-013 was narrowed to the one fact from Lowy's
+a-cgd-pacific, a-kff-list, a-lowy-sea and d-020. That file keeps the reasons and leaves out the figures. d-013 was narrowed to the one fact from Lowy's
 own map (the US gave 23% of grants to Southeast Asia in 2024).
 
 In their place, 11 new claims give USAID's new obligations by country from ForeignAssistance.gov,

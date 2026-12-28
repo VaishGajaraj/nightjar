@@ -23,10 +23,8 @@ code public and failures reported as plainly as successes.
 ## Plan of big improvements (19 December 2026)
 
 Every project was judged for what is solid, what is weak, the big step forward and
-whether to continue, against the manifesto's bar and the owner's US and allied focus
-(18 December). Full assessment, earlier work by others and next steps per work session:
-[`research/2026-12-19-improvement-plan.md`](research/2026-12-19-improvement-plan.md).
-Where it and the older lists below differ, this ranking wins.
+whether to continue, against the manifesto's bar and the project's US and allied focus.
+Where this and the older lists below differ, this ranking wins.
 
 1. **Clear the code review's rerun queue and make every headline repeatable** (world
    job with area-weighted shares, radar AUC without the three mismatched placebo pairs,
@@ -34,8 +32,8 @@ Where it and the older lists below differ, this ranking wins.
    automatic (CI) job that rebuilds each project's headline table and fails on any
    difference.
 2. **Go public with what already holds**: the site live on GitHub Pages, a licence, the
-   coverage lookup and one refreshed written post. Needs Vaish: the Pages setting, a
-   licence, his yes on the text.
+   coverage lookup and one refreshed written post. Still needed: the Pages setting, a
+   licence, a yes on the text.
 3. **Indo-Pacific and allies coverage watch** in gapwatch: an allied watchlist,
    first-image latency (direction 5), plan against archive (direction 4), and a monthly
    refresh that runs with nobody watching and opens a pull request when a watched place
@@ -64,7 +62,7 @@ Where it and the older lists below differ, this ranking wins.
    shared retry code in `hcommon.http` (it also waits when a server says "too many
    requests"). 26 Dec: gapwatch's country map loader was a second copy of the one in
    `hcommon.regions`; gapwatch now uses the shared one. A map download that breaks off
-   halfway no longer leaves a broken file behind. 27 Dec: on Vaish's yes, `sudan_radar`
+   halfway no longer leaves a broken file behind. 27 Dec: `sudan_radar`
    now requires `hcommon`; its catalogue search (`pc_rtc.py`) and ASF search
    (`search.py`) use the shared retries. On a real Planetary Computer search the old and
    new code return the same 12 scenes. The flight study's map script (`adsb_ledger/scripts/country_squares.py`) now
@@ -119,9 +117,7 @@ Where it and the older lists below differ, this ranking wins.
 ## Frame (16 December 2026)
 
 Purpose and evidence rules are in `MANIFESTO.md`: count what the open instruments could
-have seen, and find out who decided when they went dark. Ranked next directions, earlier
-work and a log of reachable hosts: `research/2026-12-16-next-directions.md`. A second
-pass on 17 December read 212 sources against our findings
+have seen, and find out who decided when they went dark. A pass on 17 December read 212 sources against our findings
 (`research/2026-12-17-reading-list/`, `research/2026-12-17-findings-in-context.md`) and
 ranks thirteen directions under "Next directions from the literature" below.
 
@@ -225,8 +221,8 @@ communities that Yale's Humanitarian Research Lab confirmed burned between 31 Ma
 | Fire flags, VIIRS and MODIS, on the 55 villages of 2024 | done 17 Dec: VIIRS 31 of 55, MODIS 5 of 55 (`docs/fire_flags.md`) |
 | MODIS on the 2003-04 Darfur burnings | done 19 Dec (amendment 8, pre-registered): of 1,484 villages the US State Department confirmed destroyed in 2003-04, 25% (18 to 33%) had a MODIS fire within 1 km, against 2.5% of undamaged villages nearby; both tests pass, yet about three in four confirmed burnings left no trace (`sudan_radar/docs/darfur_2003_fire.md`) |
 
-**Blocks only Vaish can lift:** a NASA Earthdata login, and either running the
-search and download steps on his own machine or allowing this cloud machine to reach
+**Blocks:** a NASA Earthdata login, and either running the
+search and download steps on another machine or allowing this cloud machine to reach
 a radar archive (for example Microsoft's Planetary Computer, which serves
 Sentinel-1 terrain-corrected backscatter without an account).
 
@@ -471,7 +467,7 @@ Next for 2b, in order:
   second gap to report.
 - **Result.** July to September 2026: every one of the 36 crisis countries had at most
   0.2% of its land below three NISAR looks. So NISAR reaches Darfur.
-  `gapwatch/ledger/nisar/`. Next: the village test in L-band, which needs Vaish's free
+  `gapwatch/ledger/nisar/`. Next: the village test in L-band, which needs a free
   NASA Earthdata login to download images.
 
 ### 2h. Same mode in both archives (done, 16 December 2026)
@@ -760,7 +756,7 @@ machines.
 13. **Did open commercial releases go where free radar went dark?** (access_ledger)
     Maxar and Umbra open-data buckets (reachable) against gapwatch's dark quarters.
 
-Parked until the owner allows a host or gives a login: NISAR L-band on 2026 burnings
+Parked until a host or login is available: NISAR L-band on 2026 burnings
 (NASA Earthdata login); an official crop-area disagreement ledger (fao.org, USDA FAS);
 an early-warning outage ledger (fews.net, ipcinfo.org, IOM DTM); rapid-mapping equity
 (Copernicus EMS, Disasters Charter); open Ukraine damage tools on Sudanese towns

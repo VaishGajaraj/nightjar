@@ -32,7 +32,7 @@ run), a UCDP country page, the ACLED dashboard, an Our World in Data archive pag
 
 - **Plain English.** Write for a reader with a high school education and no background on
   the project. Say what a term means the first time (a pass is one satellite picture of a
-  place; a quarter is three months). Keep it short and leave out filler. This is Vaish's
+  place; a quarter is three months). Keep it short and leave out filler. This is the
   rule for all writing in the project (19 December 2026).
 
 1. **Answer first.** Each page opens with the question, the finding in one or two

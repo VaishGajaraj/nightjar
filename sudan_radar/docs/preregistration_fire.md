@@ -8,8 +8,8 @@ dated amendment below, and a null result is reported like any other.
 
 Investigators use satellite active-fire flags (NASA FIRMS, built on VIIRS) to date and
 corroborate village burnings in Sudan. CIR's Sudan Witness methodology reports both a
-false flag and a confirmed burning with no flag, but gives no miss rate [confirmed, see
-`research/2026-12-16-next-directions.md`]. This test measures one: of the villages Yale
+false flag and a confirmed burning with no flag, but gives no miss rate [confirmed,
+https://www.info-res.org/_files/ugd/186c16_a52e61646b374537ae16f45d05121cc6.pdf]. This test measures one: of the villages Yale
 HRL confirmed burned, how many carried any VIIRS fire flag nearby during their window,
 and how many times was the ground there seen clear at all.
 

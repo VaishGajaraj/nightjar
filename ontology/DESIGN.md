@@ -207,7 +207,7 @@ Each answer lists ids, so an agent can cite exactly what it read.
 
 ## 9. Decisions made, and questions still open
 
-**What "checked" means (Vaish decided, 18 Dec 2026).** A finding is checked when two
+**What "checked" means (decided 18 Dec 2026).** A finding is checked when two
 things pass:
 
 - **A rerun:** its figures are worked out again from the saved data and match its text.
@@ -264,7 +264,7 @@ list no `checks`, only page tiles, so a figure missing from their text does not 
   satellite failed. Three other seas lost more. The page now says so, with a dated
   correction.
 
-**Which word for the Yale villages (Vaish decided, 18 Dec).** "Burned", the word most
+**Which word for the Yale villages (decided 18 Dec).** "Burned", the word most
 groups in this field use: Human Rights Watch, the Centre for Information Resilience and
 Yale's own text. Yale's report titles say "razed" and are quoted as written. Details:
 `research/2026-12-18-burned-not-razed.md`.
