@@ -15,6 +15,9 @@ The village list is the US State Department's "Darfur Damaged and Destroyed Vill
 list with the same LAT_DD, LONG_DD, STATUS and SEC_TOWN columns works. Whether a village
 still had buildings lately comes from Google's Open Buildings v3 (hcommon.buildings).
 
+It also splits the 5 km points by whether another burned village lies close by, which shows
+why they are flagged more often than villages are (added after the count, not pre-registered).
+
 Only totals are printed or written outside local/. Groups under five places are left out.
 """
 
@@ -39,6 +42,8 @@ BLOCK_DEG, RESAMPLES, SEED = 0.1, 2000, 7
 SAVED = fc.ROOT / "local" / "villages" / "comparison.json"
 BURNED, OTHER = "burned", "other villages 2 to 10 km away"
 YEAR = ", same weeks a year later"
+ANY_BUILDING = "other villages 2 to 10 km away, with or without a mapped building"
+WIDER = "other villages 2 to 14 km away"
 
 
 def km(lon1: float, lat1: float, lon2: float, lat2: float) -> float:
@@ -113,6 +118,16 @@ def gap_interval(burned: list[tuple], other: list[tuple], resamples: int = RESAM
     return out[int(0.025 * resamples)], out[int(0.975 * resamples) - 1]
 
 
+def split_points(discs: list[dict], sites: list[dict]) -> tuple[list[dict], list[dict]]:
+    """The 5 km points of fire_check.py, split by whether some other burned village lies
+    within MIN_KM of the point. Those near one can pick up that village's fire."""
+    near, far = [], []
+    for d in discs:
+        gap = min(km(d["lon"], d["lat"], s["lon"], s["lat"]) for s in sites if s["id"] != d["site"])
+        (near if gap < MIN_KM else far).append(d)
+    return near, far
+
+
 def flags(places: list[dict], days: list[dict], radius_km: float, min_class: int = 7) -> list[bool]:
     got = fc.flagged_places([{**p, "n": i} for i, p in enumerate(places)], days, radius_km, min_class)
     return [got[i] for i in range(len(places))]
@@ -126,7 +141,7 @@ def count(write: Path | None) -> None:
     days = [json.loads(line) for line in (fc.LOCAL / "fires.jsonl").read_text().splitlines()]
     if any(r["failed"] for r in days):
         raise SystemExit("some fire files failed; run 'fire_check.py fires' again")
-    rows, tests = [], []
+    rows, checks, tests, points = [], [], [], []
     for group in dict.fromkeys(s["group"] for s in sites):
         area = group.replace("_", " ").title()
         burned = [s for s in sites if s["group"] == group]
@@ -134,8 +149,8 @@ def count(write: Path | None) -> None:
         main = [v for v in listed if v["km"] <= MAX_KM and v["buildings"] > 0]
         sets = [(BURNED, burned), (OTHER, main),
                 (BURNED + YEAR, [next_year(s) for s in burned]), (OTHER + YEAR, [next_year(v) for v in main]),
-                ("other villages 2 to 10 km away, with or without a mapped building", [v for v in listed if v["km"] <= MAX_KM]),
-                ("other villages 2 to 14 km away", [v for v in listed if v["buildings"] > 0])]
+                (ANY_BUILDING, [v for v in listed if v["km"] <= MAX_KM]),
+                (WIDER, [v for v in listed if v["buildings"] > 0])]
         for kind, places in sets:
             if len(places) < 5:
                 print(f"{area}, {kind}: fewer than five places, left out")
@@ -144,8 +159,8 @@ def count(write: Path | None) -> None:
             row = {"area": area, "kind": kind, "places": len(places), "flagged": sum(one),
                    "flagged_nominal_or_high": sum(flags(places, days, 1.0, 8))}
             # The saved fire pixels reach 2 km past the 10 km ring but not past the 14 km one.
-            row["flagged_within_2km"] = "" if kind.endswith("14 km away") else sum(flags(places, days, 2.0))
-            rows.append(row)
+            row["flagged_within_2km"] = "" if kind == WIDER else sum(flags(places, days, 2.0))
+            (checks if kind in (ANY_BUILDING, WIDER) else rows).append(row)
         if len(main) >= 5:
             a, b = flags(burned, days, 1.0), flags(main, days, 1.0)
             low, high = gap_interval(list(zip(map(block, burned), a)), list(zip(map(block, main), b)))
@@ -153,7 +168,12 @@ def count(write: Path | None) -> None:
                           "difference": round(sum(a) / len(a) - sum(b) / len(b), 4),
                           "low": round(low, 4), "high": round(high, 4),
                           "fisher_p": float(f"{fc.fisher_one_sided(sum(a), len(a) - sum(a), sum(b), len(b) - sum(b)):.2g}")})
-    for name, table in (("villages.csv", rows), ("villages_test.csv", tests)):
+        near, far = split_points([d for d in fc.discs(sites) if d["group"] == group and d["kind"].startswith("shift")], sites)
+        for where, places in (("less than 2 km from another burned village", near), ("2 km or more", far)):
+            if len(places) >= 5:
+                points.append({"area": area, "distance": where, "places": len(places), "flagged": sum(flags(places, days, 1.0))})
+    for name, table in (("villages.csv", rows), ("villages_checks.csv", checks), ("villages_test.csv", tests),
+                        ("map_points.csv", points)):
         print(name)
         for row in table:
             print("  " + ", ".join(f"{k} {v}" for k, v in row.items()))

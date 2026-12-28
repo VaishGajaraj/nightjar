@@ -369,11 +369,26 @@
       "record": "evidence/field-tests.json",
       "rebuild": {
         "doc": "sudan_radar/docs/fire_flags.md",
-        "line": 206,
+        "line": 270,
         "starts": "Rerun: `python3 sudan_radar/scripts/build_aois.py`"
       },
       "gaps": [
         "The files read are listed by day in files_read.csv. The village outlines are private, so a reader has to rebuild them from Yale's reports."
+      ]
+    },
+    "sudan_radar/results/fire/villages.csv": {
+      "made_by": [
+        "sudan_radar/scripts/fire_check.py",
+        "sudan_radar/scripts/fire_villages.py"
+      ],
+      "record": "evidence/field-tests.json",
+      "rebuild": {
+        "doc": "sudan_radar/docs/fire_flags.md",
+        "line": 114,
+        "starts": "Rerun: save the [village list]"
+      },
+      "gaps": [
+        "The burned villages' outlines are private, so a reader has to rebuild them from Yale's reports. The other villages are in the public list."
       ]
     }
   }

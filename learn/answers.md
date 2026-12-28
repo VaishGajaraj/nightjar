@@ -19,9 +19,9 @@ New images can be added to the archive or taken out of it, so your count for Kyi
 
 ## 3. The alarm that is usually wrong
 
-- a. It caught 23 of 41, or **56%**. It flagged 18 of 164 other patches, or **11%**.
-- b. Of 10,000 villages, 100 burned and 9,900 didn't. Expect about 56 true flags and about 1,087 false ones. So about **1,143 flags, and only 5% of them real**. If half of the villages had burned, about 84% of the flags would be real. The satellite is the same. Only the rarity changed.
-  One doubt: "no burning was known" isn't proof that nothing burned, so a few of the 18 may have been real fires.
+- a. It caught 23 of 41, or **56%**. It flagged 1 of 135 other villages, or **0.7%**, and 6 of 135, or **4%**, a year later.
+- b. Of 10,000 villages, 100 burned and 9,900 didn't. Expect about 56 true flags. At the first rate, expect about 73 false ones. So about **129 flags, and only 43% of them real**. At the later rate, expect about 440 false ones, so **only 11% are real**. If half of the villages had burned, about 99% of the flags would be real at the first rate. The satellite is the same. Only the rarity changed.
+  One doubt: "no burning was known" isn't proof that nothing burned, so some of those flags may have been real burnings.
 - c. It makes the 56% look **too good**. Villages that the fire satellites missed were less likely to get on the list at all. Our own page treats 56% as an upper limit.
 
 **The lesson:** a fire flag is a reason to look at a place, not proof that it burned.

@@ -1,4 +1,4 @@
-# Did the fire satellites flag the burned villages? (result, 17 December 2026)
+# Did the fire satellites flag the burned villages? (result, 17 December 2026; village comparison added 28 December)
 
 Satellites that spot fires by their heat are a common first check for burned villages.
 This page reports how often one such product flagged villages in Sudan that Yale's
@@ -9,7 +9,8 @@ Administration.
 
 The test was fixed in `preregistration_fire.md` and merged before any fire data for the
 sites was read. This page reports what `scripts/fire_check.py summary` printed, and
-nothing per site. The flag counts were recounted on 23 December 2026 from the public
+nothing per site. The comparison with other villages came later: its rules are amendment 1
+in the same file, fixed on 28 December before those villages were counted. The flag counts were recounted on 23 December 2026 from the public
 archive with outlines rebuilt from Yale's report. Every count came out the same
 (`../results/fire/totals.csv`, and `../VALIDATION.md` for how).
 
@@ -18,10 +19,18 @@ archive with outlines rebuilt from Yale's report. Every count came out the same
 **About half of the confirmed burned villages carried a VIIRS fire flag within 1 km
 during their window, and cloud does not explain the misses: the ground was clear on most
 passes** [confirmed for this product and these 55 villages]. In North Darfur, 23 of the 41 villages Yale HRL confirmed
-burned between 31 March and 12 June 2024 had a flag (56%), against 18 of 164 discs of the
-same size 5 km away (11%) and 4 of the same 41 places over the same weeks of 2025 (10%).
-For the 14 Kutum villages burned 2 to 12 October 2024, 8 had a flag (57%), against 7 of 56
-shifted discs (12%) and 1 of 14 a year later (7%). The burned villages beat the shifted
+burned between 31 March and 12 June 2024 had a flag (56%), against 1 of 135 other villages
+2 to 10 km away in the same weeks. For the 14 Kutum villages burned 2 to 12 October 2024,
+8 had a flag (57%), against none of 26 other villages.
+
+Two warnings go with those numbers. Yale used fire satellites to help find these villages,
+so 56% is likely too high for burnings in general. And nobody has confirmed that the other
+villages were left alone: they are villages that Yale's reports don't name.
+
+**The first comparison, with points on the map.** Until 28 December this page compared the
+burned villages with discs of the same size 5 km away: 18 of 164 had a flag in North Darfur
+(11%) and 7 of 56 around Kutum (12%). A year later, 4 of the same 41 places had one (10%),
+and 1 of 14 (7%). The burned villages beat the shifted
 discs in both sets (one-sided Fisher exact test, which gives the chance that a gap this
 large is luck: p < 0.001 for North Darfur, p = 0.001 for Kutum).
 
@@ -51,6 +60,60 @@ of this product on AWS (Amazon's cloud), which shortens two North Darfur windows
 the source starts in November 2023. No site was dropped, and no granule (data file)
 failed to download. The search read 35,192 granule headers and used 1,193 matching
 granules across the two satellites.
+
+## Real villages as the comparison (28 December 2026)
+
+A reviewer said this test has no unburned villages in it. That was half right. It had two
+comparisons, but one was a set of points on the map and the other was the same villages a
+year later. Neither says how often an ordinary village gets a fire flag in the same weeks.
+
+So I took a public list of Darfur villages, made by the US State Department in 2010, and
+picked every village that the list marks "no damage", that lies 2 to 10 km from a burned
+village, and that still has a building on Google's recent map. That gave 135 villages in
+North Darfur and 26 around Kutum. The rules were fixed before their fires were counted
+(`preregistration_fire.md`, amendment 1).
+
+| Villages | How many | Flag within 1 km | Nominal or high only | Flag within 2 km |
+|---|---|---|---|---|
+| North Darfur, burned | 41 | 23 (56%) | 19 (46%) | 27 (66%) |
+| North Darfur, other villages | 135 | 1 (1%) | 0 | 2 (1%) |
+| North Darfur, burned, a year later | 41 | 4 (10%) | 4 (10%) | 11 (27%) |
+| North Darfur, other villages, a year later | 135 | 6 (4%) | 6 (4%) | 13 (10%) |
+| Kutum, burned | 14 | 8 (57%) | 7 (50%) | 10 (71%) |
+| Kutum, other villages | 26 | 0 | 0 | 1 (4%) |
+
+**The test passes.** In North Darfur the gap is 55 points (95% range 42 to 69), against a mark
+of above zero. Around Kutum it is 57 points (30 to 75), with no mark set. Counting villages with no
+mapped building too, or going out to 14 km, still finds the same single flag in North Darfur
+and none around Kutum.
+
+**Why the map points looked worse.** Of the 18 flagged points in North Darfur, 13 were less
+than 2 km from another burned village, so they likely caught that village's fire. Of the
+points farther away, 5 of 120 had a flag (4%). This split was made after the counts
+(`../results/fire/map_points.csv`). So the old 11% was too high as a false alarm rate, not
+too low.
+
+**What this still can't show.**
+
+- **Whether the other villages were really unburned.** Yale's report names 41 villages but says
+  at least 75 communities in the area had been attacked. The list only covers damage up to
+  2010. A burned village that got a flag would push the rate up. A burned village with no
+  flag would hide in the group and push it down a little. (Amendment 1 said it could only
+  push the rate up. That was wrong.) If 34 of the 135 had burned unseen, the rate would
+  be 1 in 101, still about 1%.
+- **Other seasons.** These weeks are mostly April to mid-June, before the rains, and early October. Fields and grass
+  burn at other times of year, above all after the harvest. The rate there was not measured.
+- **Other years.** In the same weeks of 2025, 6 of the 135 had a flag. Nobody has checked
+  whether those were attacks, farm fires or something else.
+- **What burned.** A flag is heat near a village. It does not name a cause.
+
+Yale's report has one more piece of evidence, from NASA's data: in the same weeks of 2019
+to 2023, all five years together, only two fire detections fell within 2 km of these 41 villages. So
+these villages did not usually have fires at that time of year.
+
+Rerun: save the [village list](https://data.humdata.org/dataset/darfur-damaged-and-destroyed-villages)
+as `sudan_radar/local/villages/list.csv`, then `fire_villages.py pick` and `fire_villages.py
+count --write sudan_radar/results/fire`.
 
 ## What else the run showed (exploratory, not pre-registered)
 
@@ -88,8 +151,8 @@ yes or no (9 of 14 yes). Set against this run's flags, pooled over the 55 villag
   of those 8, and Yale's detection for one of them is dated the day after this run's
   window ends.
 - So this run adds no burned village that the source's own fire check had missed. What
-  it adds is the comparison: the shifted discs and the year-later weeks, which show that
-  a flag within 1 km is about five times as common at a burned village as nearby.
+  it adds is the comparison: the shifted discs, the year-later weeks and, since 28 December,
+  the other villages, which show how rarely a flag turns up where no burning is known.
 - 16 of the 55 confirmed burnings (29%) had no thermal detection in either product. Yale
   confirmed them from imagery alone.
 - Because thermal detections were one of the inputs used to find these villages, the set
@@ -185,10 +248,11 @@ cross-checks).
   method, so its rate may differ [likely].
 - A flag near a village is "a fire flag within 1 km". This test does not show that the
   flag came from the attack rather than a cooking fire, a field burn or a neighbouring
-  village. The shifted discs and the 2025 weeks say how often that happens by chance
-  (about one in ten over a window of this length).
-- The shifted discs are mostly open land, and by 2025 many of the villages were empty.
-  So part of the gap could be that lived-in villages have more fires of every kind.
+  village. The other villages nearby say how often that happened in the same weeks: 1 of
+  135 in North Darfur and none of 26 around Kutum.
+- (Answered 28 December.) This page used to warn that the shifted discs are mostly open
+  land, so part of the gap could be that lived-in villages have more fires of every kind.
+  The other villages show that this was not so in these weeks.
 - 2025 was also a war year in North Darfur, so the comparison year is not a quiet year.
 - For a monitor, the practical reading is that a missing fire flag says little about
   whether a village burned. How often it is missing depends on the product and the
@@ -253,8 +317,10 @@ The wider circle also catches many more fires by chance:
 | Places 5 km away | 18 of 164 (11%) | 42 of 164 (26%) |
 | Same villages a year later | 4 of 41 (10%) | 11 of 41 (27%) |
 
-So a flag within 1 km is about five times as common at a burned village as nearby, and
-a flag within 2 km only about two and a half times. The wider circle finds a few more
+So a flag within 1 km is about five times as common at a burned village as at these points,
+and a flag within 2 km only about two and a half times. (Many of the points lie close to
+another burned village, so both gaps are too small. Against other villages, see above, the 2 km
+count is 27 of 41 against 2 of 135.) The wider circle finds a few more
 burnings and is a much weaker sign that something burned there. At 2 km NOAA also flags a few
 villages where Yale's check found nothing. At 1 km it never did.
 
