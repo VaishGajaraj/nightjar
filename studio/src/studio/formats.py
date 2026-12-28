@@ -12,7 +12,7 @@ import textwrap
 from .script import Script
 
 HEADER = ("<!-- Draft written by studio from {ref} (commit {commit}). Not published. "
-          "Each public post needs V.'s yes on the full text. -->")
+          "Each public post needs the author's yes on the full text. -->")
 THREAD_LIMIT = 280
 
 
