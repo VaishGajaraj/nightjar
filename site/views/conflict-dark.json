@@ -5,23 +5,25 @@
   "title": "Did the radar gap fall on the wars?",
   "question": "Of the war deaths recorded at a known place from 2021 to 2025, how many happened where the free radar satellite took fewer than three pictures in three months?",
   "finding": {
-    "text": "Mostly not. Worldwide, 1 to 6% a year of the conflict deaths recorded at a known place from 2022 to 2025 fell where free radar was dark. Sudan is the main exception: 90% of its recorded conflict deaths in 2024 fell where free radar was dark, against 17% in 2023 and 8% in 2025. Sudan alone holds 85% of all dark deaths from 2022 to 2024.",
+    "text": "Mostly not. Worldwide, 1 to 6% a year of the conflict deaths recorded at a known place from 2022 to 2025 fell where free radar was dark. Sudan is the main exception: 90% of its recorded conflict deaths in 2024 fell where free radar was dark, against 17% in 2023 and 8% in 2025. Of the deaths with a known place, Sudan alone holds 85% of the dark ones from 2022 to 2024. Counting every recorded death, with a known place or not, at least 6 in 10 happened where radar was looking, in every year from 2022 to 2025.",
     "short": "Worldwide, 1 to 6% a year of the conflict deaths recorded at a known place happened where free radar took fewer than three pictures in three months; in Sudan in 2024, 90%.",
     "label": "confirmed",
     "scope": "for this event list and this archive",
     "from": "gapwatch/ledger/conflict/README.md"
   },
-  "checked": "2026-12-27T00:33Z",
+  "checked": "2026-12-28T08:11Z",
   "caveats": [
     "A second list, Insecurity Insight's record of attacks on aid, health care and schools, puts 87% of Sudan's 2024 incidents where radar was dark, 71% in 2023 and 36% in 2025. It tests where the violence was, not how many died.",
     "The 90% is for 2024 only. Over the war's first two years, 47% of Sudan's recorded deaths at a known place were dark. West Darfur, where most of the 2023 deaths were recorded, kept its radar.",
     "Smaller conflicts had large dark shares too from 2022 to 2024: 85% in Argentina (one gang in one city) and 26% in the Central African Republic.",
     "UCDP, a Swedish university's database of war deaths, only records what its sources reported. A place nobody reported from shows no events, so a dark place with no recorded deaths may still have had fighting.",
-    "Each event is checked at the place where it was reported. Events placed only in a region or a whole country are left out. They are 15% of the events but hold 52% of the deaths, most of them in Ethiopia and Ukraine, where no placed death was dark.",
+    "Each event is checked at the place where it was reported. Events placed only in a region or a whole country are left out of the charts. They are 15% of the events but hold 52% of the deaths. The table of lowest and highest shares counts them all: a death is in the highest share if any place it could have been in was dark.",
+    "Sudan's 85% is only for deaths with a known place. For all recorded deaths, its share of the dark ones could be anywhere from 6% to 87%.",
     "Event locations are not stored here. Only counts per country and year are published.",
     "The world chart uses the most detailed country outlines from Natural Earth, a free map dataset. Rougher outlines left out 8,029 events near coasts and borders. Counting them lowered the 2024 share from 6.8% to 5.7%."
   ],
   "notices": [
+    {"kind": "corrected", "date": "2026-12-28", "from": "gapwatch/VALIDATION.md", "text": "This page said Sudan holds 85% of all dark deaths. That is true only of deaths with a known place, and it now says so. It also left out the 52% of deaths that have no exact place. They are now counted at their lowest and highest."},
     {"kind": "corrected", "date": "2026-12-26", "from": "gapwatch/ledger/conflict/README.md", "text": "This page gave Sudan's 90% without saying that it is 2024 only. The shares for 2023 (17%) and 2025 (8%) are now beside it."},
     {
       "kind": "corrected",
@@ -77,6 +79,7 @@
       ],
       "source": "UCDP Georeferenced Event Dataset 26.1; Sentinel-1 on Microsoft Planetary Computer"
     },
+    {"id": "all_deaths", "path": "gapwatch/ledger/conflict/unplaced/bounds.csv", "filter": [{"column": "rule", "equals": "wide"}, {"column": "area", "equals": "World"}, {"column": "period", "in": ["2022", "2023", "2024", "2025"]}], "columns": ["period", "deaths_placed", "deaths_unplaced", "share_low", "share_high"], "source": "UCDP Georeferenced Event Dataset 26.1; Sentinel-1 on Microsoft Planetary Computer; Natural Earth outlines"},
     {"id": "sudan_2024", "path": "gapwatch/ledger/conflict/sudan_by_quarter.csv", "filter": [{"column": "year", "equals": 2024}], "aggregate": {"by": [], "sum": ["weight", "weight_dark"]}, "then_derive": [{"op": "ratio", "out": "share_deaths_dark", "num": "weight_dark", "den": "weight"}], "columns": ["share_deaths_dark"], "source": "UCDP Georeferenced Event Dataset 26.1; Sentinel-1 on Microsoft Planetary Computer"}
   ],
   "checks": [
@@ -123,6 +126,18 @@
   ],
   "tables": [
     {
+      "dataset": "all_deaths",
+      "title": "Every recorded war death, with a known place or not",
+      "caption": "Deaths with no exact place can't be put on a map. The lowest share counts one as dark only if everywhere it could have been was dark. The highest counts it if anywhere was. The truth is between.",
+      "columns": [
+        {"col": "period", "label": "Year"},
+        {"col": "deaths_placed", "label": "Deaths with a known place", "format": "int"},
+        {"col": "deaths_unplaced", "label": "Deaths with no exact place", "format": "int"},
+        {"col": "share_low", "label": "Lowest share dark", "format": "pct1"},
+        {"col": "share_high", "label": "Highest share dark", "format": "pct1"}
+      ]
+    },
+    {
       "dataset": "sudan",
       "title": "Sudan, quarter by quarter",
       "caption": "Events and deaths are UCDP's best estimates.",
@@ -160,6 +175,10 @@
     }
   ],
   "method": [
+    {
+      "path": "gapwatch/ledger/conflict/unplaced/README.md",
+      "text": "How the deaths with no exact place were counted"
+    },
     {
       "path": "gapwatch/ledger/conflict/README.md",
       "text": "Method, Sudan by kind of violence, exact places only"

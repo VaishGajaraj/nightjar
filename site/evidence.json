@@ -85,6 +85,18 @@
       },
       "gaps": []
     },
+    "gapwatch/ledger/conflict/unplaced/bounds.csv": {
+      "made_by": [
+        "gapwatch/scripts/unplaced_bounds.py"
+      ],
+      "record": "evidence/sudan-wars.json",
+      "rebuild": {
+        "doc": "gapwatch/ledger/conflict/unplaced/README.md",
+        "line": 125,
+        "starts": "python gapwatch/scripts/unplaced_bounds.py gapwatch"
+      },
+      "gaps": []
+    },
     "gapwatch/ledger/latency/latency.csv": {
       "made_by": [
         "gapwatch/scripts/latency.py"
