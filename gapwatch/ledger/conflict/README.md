@@ -9,16 +9,22 @@ fighting, and how many deaths, happened in places the free radar was not looking
 to 2025, and 1 to 6% of their deaths, happened where free radar was dark, while nearly a
 quarter of the world's land was dark by the same rule until early 2025. Sudan is the
 exception: 90% of its recorded conflict deaths in 2024 fell where free radar took fewer
-than three looks that quarter, and Sudan alone holds 85% of all dark deaths from 2022 to
-2024.** [confirmed for this event list and this archive]
+than three looks that quarter. Of the deaths with a known place, Sudan alone holds 85% of all dark deaths from 2022 to 2024.** [confirmed for this event list and this archive]
 
 **"At a known place" matters.** UCDP ties some events only to a region or a whole country.
-They can't be checked and are left out. They are 15% of the 2021 to 2025 events but hold
+They are left out of the shares on this page. They are 15% of the 2021 to 2025 events but hold
 52% of the deaths (596,757 of 1,157,048), 79% of them in Ethiopia and Ukraine, where no placed
 death was dark. So the shares here describe about half of the recorded deaths. Table:
 `unplaced.csv`. (Added 23 December 2026: this page used to give only the number of events
 left out, and said "of recorded conflict deaths". It also gave the 1 to 6% for 2021 to 2025,
 but 2021, before the gap, was 0.1%.)
+
+**What about the other half? (28 December 2026)** We worked out the lowest and the highest answer for the deaths with no exact
+place ([`unplaced/`](unplaced/)). Counting every recorded death, at least 6 in 10 were in view in every year from 2022
+to 2025, and it is probably more than 9 in 10. In Ethiopia and Ukraine, which hold most of the unplaced deaths, two archives agree that
+free radar was passing over. But the 85% can't be stretched to all deaths: Sudan's share of every dark death
+could be anywhere from 6% to 87%. This page used to say that these deaths "can't be checked", and gave the 85% without
+"with a known place".
 
 So the Sentinel-1 gap of 2022 to early 2025 mostly fell on places where little fighting
 was recorded. Where war and the gap did overlap, it was almost entirely Sudan.
@@ -273,4 +279,4 @@ at most 3%. The 85% and the world's 1 to 6% still rest on UCDP alone.
 
 Files: `exposure.csv` (country, year), `totals.csv` (per year), `meta.json` (settings and
 left-out counts), `unplaced.csv` (events and deaths with and without a usable place, per
-year; made with `scripts/unplaced_deaths.py`).
+year; made with `scripts/unplaced_deaths.py`), `unplaced/` (the lowest and highest answer for those deaths).
