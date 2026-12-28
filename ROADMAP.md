@@ -311,8 +311,7 @@ to defence or intelligence buyers, files on individual people, and paywalled dat
 - **Users.** Investigators and newsrooms, humanitarian mapping teams deciding where to
   request commercial images, ESA and Copernicus as an outside check, researchers
   separating "nothing there" from "nobody looked".
-- **Publication loop.** Each month, one chart from the ledger (like The Wire China's "Big
-  Picture" page) and, when it shows something, a Field Test post. First chart built (16
+- **Publication loop.** Each month, one chart from the ledger and, when it shows something, a Field Test post. First chart built (16
   Dec): `gapwatch chart` draws the share of land without free radar by quarter from
   `global.csv` as a static SVG image, no map (`gapwatch/ledger/world/chart.svg`).
 - **Backtest (16 Dec).** Run as if on 30 June 2023, it flags Sudan (83% of the country

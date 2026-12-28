@@ -1,6 +1,6 @@
 """The ledger's one-page chart: share of land without free radar, quarter by quarter.
 
-A fixed, repeatable data page in the spirit of The Wire China's "Big Picture": one
+A fixed, repeatable data page: one
 series, read from `global.csv`, drawn as a static SVG with no map and no place on it.
 """
 
