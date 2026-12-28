@@ -17,7 +17,7 @@ Every public claim in this repository has a record here, so that someone who has
 
 This page is written by a script from the `.json` files in this folder. Change those, not this page.
 
-There are 88 claims here. 37 of them rest on one method only, and each says so.
+There are 89 claims here. 37 of them rest on one method only, and each says so.
 
 | Claim | State | Second check | Could something else give this number? |
 |---|---|---|---|
@@ -62,8 +62,9 @@ There are 88 claims here. 37 of them rest on one method only, and each says so.
 | [In 2024, 93% of the tuna fishing hours that could be tracked in the Pacific tuna belt happened in places where Europe's free radar took no picture all year.](#in-2024-93-of-the-tuna-fishing-hours-that-could-be-tracked-in-the-pacific-tuna-belt-happened-in-places-where-europes-free-radar-took-no-picture-all-year) | Holds | yes | not asked yet |
 | [Of 9,746 times in 2017 to 2019 when a fishing boat in the Pacific tuna belt had probably switched its tracker off, a radar picture covered its likely path 2.2% of the time.](#of-9746-times-in-2017-to-2019-when-a-fishing-boat-in-the-pacific-tuna-belt-had-probably-switched-its-tracker-off-a-radar-picture-covered-its-likely-path-22-of-the-time) | Holds | no | not asked yet |
 | [Of the war deaths UCDP could tie to a known place, 1% to 6% a year from 2022 to 2025 happened where free radar was dark.](#of-the-war-deaths-ucdp-could-tie-to-a-known-place-1-to-6-a-year-from-2022-to-2025-happened-where-free-radar-was-dark) | Holds | no | open |
+| [Counting every war death UCDP recorded, with a known place or not, at least 6 in 10 happened where free radar was looking, in every year from 2022 to 2025.](#counting-every-war-death-ucdp-recorded-with-a-known-place-or-not-at-least-6-in-10-happened-where-free-radar-was-looking-in-every-year-from-2022-to-2025) | Holds | yes | ruled out |
 | [In 2024, 90% of the war deaths recorded at a known place in Sudan happened where free radar was dark. It was 17% in 2023 and 8% in 2025.](#in-2024-90-of-the-war-deaths-recorded-at-a-known-place-in-sudan-happened-where-free-radar-was-dark-it-was-17-in-2023-and-8-in-2025) | Holds | yes | ruled out |
-| [Sudan holds 85% of all the recorded war deaths from 2022 to 2024 that fell where free radar was dark.](#sudan-holds-85-of-all-the-recorded-war-deaths-from-2022-to-2024-that-fell-where-free-radar-was-dark) | Holds | no | open |
+| [Of the war deaths UCDP could tie to a known place, Sudan holds 85% of those from 2022 to 2024 that fell where free radar was dark.](#of-the-war-deaths-ucdp-could-tie-to-a-known-place-sudan-holds-85-of-those-from-2022-to-2024-that-fell-where-free-radar-was-dark) | Corrected | no | open |
 | [From 2022 to 2025, 53% of Sudan's 1,411 recorded single-day events had no free radar image of their place within 120 days. In 2024 it was 88%.](#from-2022-to-2025-53-of-sudans-1411-recorded-single-day-events-had-no-free-radar-image-of-their-place-within-120-days-in-2024-it-was-88) | Holds | no | partly |
 | [Among 36 crisis countries there were seven spells when at least 25% of a country's land was dark. Sudan, Chad, Libya and South Sudan each had one from 2022 Q1 to 2025 Q1. Sudan's worst quarter was 91% dark.](#among-36-crisis-countries-there-were-seven-spells-when-at-least-25-of-a-countrys-land-was-dark-sudan-chad-libya-and-south-sudan-each-had-one-from-2022-q1-to-2025-q1-sudans-worst-quarter-was-91-dark) | Holds | yes | ruled out |
 | [In 2023 and 2024 free radar took 0 images of Khartoum. The same archive holds 222 images of Kyiv from those two years.](#in-2023-and-2024-free-radar-took-0-images-of-khartoum-the-same-archive-holds-222-images-of-kyiv-from-those-two-years) | Corrected | yes | not asked yet |
@@ -957,12 +958,40 @@ There are 88 claims here. 37 of them rest on one method only, and each says so.
 - **Source:** [Sudan's state outlines, UN OCHA](https://data.humdata.org/dataset/cod-ab-sdn), read 2026-12-26 (file sdn_admin1.geojson, downloaded from HDX; licence CC BY-IGO)
 - **Second, separate check:** none; one method only. Not confirmed by a separate method. All 103,143 placed events were counted again with new code and gave 1.2%, 2.3%, 5.7% and 3.9%, but from the same list and the same archive. A second list, of incidents and not deaths, gives 3.5%, 3.0%, 2.5% and 0.7% outside Sudan for 2022 to 2025. We had said at most 3% would count as agreement, so 2022 failed. The rough step was using whole-country shares: with seven more countries split by state, which we did not plan, 2022 falls to 2.7%. With Sudan included, 4% to 11% of that list's incidents were dark each year, because it records more of Sudan.
 - **What else would give this number?** The dark places could be the ones nobody reports from. **Open.** This count can't tell. It holds only deaths that were reported and placed.
-- **A share of what?** war deaths tied to a known place. Left out: 52% of recorded deaths, which are tied only to a region, a country or a vague area.
-- **Still uncertain:** 52% of the deaths UCDP recorded from 2021 to 2025 can't be checked, because it ties them only to a region, a country or a vague area. 79% of those are in Ethiopia and Ukraine. The share for all deaths is not known.
+- **A share of what?** war deaths tied to a known place. Left out: 52% of recorded deaths, which are tied only to a region, a country or a vague area; they have their own record.
+- **Still uncertain:** 52% of the deaths UCDP recorded from 2021 to 2025 are not in this share, because it ties them only to a region, a country or a vague area. They were counted on their own on 28 December 2026: see the record on all recorded deaths.
 - **Still uncertain:** UCDP lists only what its sources reported. A place nobody reported from has no deaths in the list, and such places may be the dark ones.
 - **Still uncertain:** Known place is generous. It includes events placed within 25 km, and events placed at the centre of a district.
 - **Still uncertain:** No script was kept for two small steps: cutting UCDP's file to 2021 to 2025, and joining in the events the coarse map left out. The new count needs neither.
 - **Still uncertain:** Dark means fewer than three passes in the quarter. Pictures from paid satellites, and free photos, are not counted.
+
+### Counting every war death UCDP recorded, with a known place or not, at least 6 in 10 happened where free radar was looking, in every year from 2022 to 2025.
+
+**Holds.** Checked 2026-12-28: Rules and pass marks written and committed first (gapwatch/docs/preregistration_unplaced.md). For deaths UCDP can place, the place was hidden and the true share fell between the lowest and highest in 161 of 161 country-years.
+
+- **Where we say it:** [conflict-dark](../site/views/conflict-dark.json) page, [README.md](../README.md), [gapwatch/ledger/conflict/unplaced/README.md](../gapwatch/ledger/conflict/unplaced/README.md)
+- **6 in 10, the rest being at most 38% dark in the worst year, 2024:** [`gapwatch/ledger/conflict/unplaced/bounds.csv`](../gapwatch/ledger/conflict/unplaced/bounds.csv), max of `share_high`
+- **at most 13% of all deaths dark in 2022:** [`gapwatch/ledger/conflict/unplaced/bounds.csv`](../gapwatch/ledger/conflict/unplaced/bounds.csv), `share_high` where rule wide, area World, period 2022
+- **at most 20% of all deaths dark in 2023:** [`gapwatch/ledger/conflict/unplaced/bounds.csv`](../gapwatch/ledger/conflict/unplaced/bounds.csv), `share_high` where rule wide, area World, period 2023
+- **at most 38% of all deaths dark in 2024:** [`gapwatch/ledger/conflict/unplaced/bounds.csv`](../gapwatch/ledger/conflict/unplaced/bounds.csv), `share_high` where rule wide, area World, period 2024
+- **at most 10% of all deaths dark in 2025:** [`gapwatch/ledger/conflict/unplaced/bounds.csv`](../gapwatch/ledger/conflict/unplaced/bounds.csv), `share_high` where rule wide, area World, period 2025
+- **no dark square over any of Ukraine's 195,179 unplaced deaths in NASA's copy:** [`gapwatch/ledger/conflict/unplaced/nasa.csv`](../gapwatch/ledger/conflict/unplaced/nasa.csv), sum of `could_be_dark` where archive_copy NASA, area Ukraine
+- **nor over Ethiopia's 162,742:** [`gapwatch/ledger/conflict/unplaced/nasa.csv`](../gapwatch/ledger/conflict/unplaced/nasa.csv), sum of `could_be_dark` where archive_copy NASA, area Ethiopia
+- **195,179 deaths in Ukraine:** [`gapwatch/ledger/conflict/unplaced/nasa.csv`](../gapwatch/ledger/conflict/unplaced/nasa.csv), sum of `deaths_unplaced` where archive_copy NASA, area Ukraine
+- **162,742 deaths in Ethiopia:** [`gapwatch/ledger/conflict/unplaced/nasa.csv`](../gapwatch/ledger/conflict/unplaced/nasa.csv), sum of `deaths_unplaced` where archive_copy NASA, area Ethiopia
+- **File** [`gapwatch/ledger/conflict/unplaced/bounds.csv`](../gapwatch/ledger/conflict/unplaced/bounds.csv): made 2026-12-28 with `python gapwatch/scripts/unplaced_bounds.py gapwatch/local/ucdp/GEDEvent_v26_1.csv --regions gapwatch/local/ne_10m_admin_1_states_provinces.geojson --cache gapwatch/local/recount --out gapwatch/ledger/conflict/unplaced`; rerun 2026-12-28: Run again the same day from the same download: every number the same
+- **File** [`gapwatch/ledger/conflict/unplaced/nasa.csv`](../gapwatch/ledger/conflict/unplaced/nasa.csv): made 2026-12-28 with `python gapwatch/scripts/unplaced_nasa.py gapwatch/local/ucdp/GEDEvent_v26_1.csv --out gapwatch/ledger/conflict/unplaced/nasa.csv`; rerun 2026-12-28: Run again the same day from the same download: every number the same
+- **Source:** [UCDP Georeferenced Event Dataset, version 26.1](https://ucdp.uu.se/downloads/ged/ged261-csv.zip), read 2026-12-26 (file GEDEvent_v26_1.csv, downloaded from UCDP on 23 December 2026 and counted again today; SHA-256 61c3bf0a86374778343ba30c28a18b1fe739e2c33a76055504427eded4f8be27)
+- **Source:** [UCDP GED codebook, version 26.1](https://ucdp.uu.se/downloads/ged/ged261.pdf), read 2026-12-26 (downloaded from UCDP; the entry where_prec says what each level of place means)
+- **Source:** [Sentinel-1 GRD catalogue, Microsoft Planetary Computer](https://planetarycomputer.microsoft.com/dataset/sentinel-1-grd), read 2026-12-19 (every search from 2019 on, by script, through the catalogue's public search address)
+- **Source:** [Natural Earth country outlines, release v5.1.2](https://www.naturalearthdata.com/), read 2026-12-26 (downloaded from the project's own GitHub copy. All four files are byte for byte the ones in release v5.1.2; the code now asks for that release and checks each file's fingerprint)
+- **Second, separate check:** yes. NASA's copy of the archive, by whole countries, with other outlines and no shared counting code: at most 1.0%, 2.5%, 8.9% and 4.8% of all recorded deaths could have been dark in 2022 to 2025. That count keeps each death inside the country UCDP names, so it is tighter. The event list is the same one.
+- **What else would give this number?** All the deaths with no exact place could have been in the few dark corners. **Ruled out.** That is what the 6 in 10 already assumes. Every such death is counted as dark if any square it could have been in was dark.
+- **A share of what?** all war deaths UCDP recorded that year, placed or not. Left out: deaths no source reported.
+- **Still uncertain:** UCDP lists only what its sources reported. A place with no radar and no reporters shows nothing here.
+- **Still uncertain:** "At least 6 in 10" is the worst case. It is probably more than 9 in 10, but that rests on a rule added after the count was seen, and on UCDP being right that a death happened in Ukraine and not just over the border.
+- **Still uncertain:** One UCDP entry holds 121,848 deaths in northern Ethiopia in 2022. If that number is wrong, the shares for 2022 change.
+- **Still uncertain:** Free radar passing over does not mean that its pictures showed the harm.
 
 ### In 2024, 90% of the war deaths recorded at a known place in Sudan happened where free radar was dark. It was 17% in 2023 and 8% in 2025.
 
@@ -1008,9 +1037,9 @@ There are 88 claims here. 37 of them rest on one method only, and each says so.
 - **Still uncertain:** No second list of all war deaths has been used. ACLED keeps one, but its user agreement says software may read its data only through its own sign-in service, so we did not count it.
 - **Still uncertain:** Both lists read news reports, so some incidents will be on both. They are separate publishers, not separate witnesses.
 
-### Sudan holds 85% of all the recorded war deaths from 2022 to 2024 that fell where free radar was dark.
+### Of the war deaths UCDP could tie to a known place, Sudan holds 85% of those from 2022 to 2024 that fell where free radar was dark.
 
-**Holds.** Checked 2026-12-26: Added up the saved table by hand-written code, then compared with a new count of every placed event in every country.
+**Corrected.** Checked 2026-12-28: Added up the saved table by hand-written code, then compared with a new count of every placed event in every country. On 28 December 2026 the deaths with no exact place were counted at their lowest and highest. That showed the claim needs the words "known place", which it did not have.
 
 - **Where we say it:** [conflict-dark](../site/views/conflict-dark.json) page, [EDITORIAL.md](../EDITORIAL.md), [gapwatch/ledger/conflict/README.md](../gapwatch/ledger/conflict/README.md)
 - **8,294 dark deaths in Sudan:** [`gapwatch/ledger/conflict/exposure.csv`](../gapwatch/ledger/conflict/exposure.csv), sum of `weight_dark` where iso3 SDN
@@ -1018,19 +1047,22 @@ There are 88 claims here. 37 of them rest on one method only, and each says so.
 - **85%:** [`gapwatch/ledger/conflict/exposure.csv`](../gapwatch/ledger/conflict/exposure.csv), sum of `weight_dark` where iso3 SDN
 - **the most that any year reaches without Sudan is under 1%:** [`gapwatch/ledger/conflict/recount.csv`](../gapwatch/ledger/conflict/recount.csv), max of `share_deaths_dark` where scope World without Sudan
 - **72% of the second list's dark incidents, 2022 to 2024:** [`gapwatch/ledger/conflict/second_list/world.csv`](../gapwatch/ledger/conflict/second_list/world.csv), `dark_incidents` where method as planned, area SDN, period 2022 to 2024
+- **8,352 deaths, the fewest of all recorded dark deaths that could be Sudan's:** [`gapwatch/ledger/conflict/unplaced/bounds.csv`](../gapwatch/ledger/conflict/unplaced/bounds.csv), `unplaced_dark_low` where rule wide, area Sudan, period 2022 to 2024. 58 of the unplaced deaths, added to the 8,294 with a known place
+- **137,665 deaths, the most that could be everyone else's:** [`gapwatch/ledger/conflict/unplaced/bounds.csv`](../gapwatch/ledger/conflict/unplaced/bounds.csv), `unplaced_dark_high` where rule wide, area World without Sudan, period 2022 to 2024. added to 1,411 with a known place
 - **File** [`gapwatch/ledger/conflict/exposure.csv`](../gapwatch/ledger/conflict/exposure.csv): made 2026-12-17 with `gapwatch exposure --events gapwatch/local/ucdp/ged_2021_2025.csv --from-year 2021 --to-year 2025 --at point --part N/6 (six parts), then gapwatch exposure-merge`; rerun 2026-12-26: Sudan, 2021 to 2025: the same five rows. The other countries were counted with separate code (recount.csv)
 - **File** [`gapwatch/ledger/conflict/recount.csv`](../gapwatch/ledger/conflict/recount.csv): made 2026-12-26 with `python tools/recount.py deaths --events GEDEvent_v26_1.csv --cache local/recount`; never rerun since
 - **File** [`gapwatch/ledger/conflict/second_list/world.csv`](../gapwatch/ledger/conflict/second_list/world.csv): made 2026-12-26 with `written by the same second_list.py count command`; never rerun since
+- **File** [`gapwatch/ledger/conflict/unplaced/bounds.csv`](../gapwatch/ledger/conflict/unplaced/bounds.csv): made 2026-12-28 with `python gapwatch/scripts/unplaced_bounds.py gapwatch/local/ucdp/GEDEvent_v26_1.csv --regions gapwatch/local/ne_10m_admin_1_states_provinces.geojson --cache gapwatch/local/recount --out gapwatch/ledger/conflict/unplaced`; rerun 2026-12-28: Run again the same day from the same download: every number the same
 - **Source:** [UCDP Georeferenced Event Dataset, version 26.1](https://ucdp.uu.se/downloads/ged/ged261-csv.zip), read 2026-12-26 (file GEDEvent_v26_1.csv, downloaded from UCDP on 23 December 2026 and counted again today; SHA-256 61c3bf0a86374778343ba30c28a18b1fe739e2c33a76055504427eded4f8be27)
 - **Source:** [Sentinel-1 GRD catalogue, Microsoft Planetary Computer](https://planetarycomputer.microsoft.com/dataset/sentinel-1-grd), read 2026-12-19 (every search from 2019 on, by script, through the catalogue's public search address)
 - **Source:** [Natural Earth country outlines, release v5.1.2](https://www.naturalearthdata.com/), read 2026-12-26 (downloaded from the project's own GitHub copy. All four files are byte for byte the ones in release v5.1.2; the code now asks for that release and checks each file's fingerprint)
 - **Source:** [Insecurity Insight incident data: health care, education, aid workers, camps, explosive weapons](https://data.humdata.org/organization/insecurity-insight), read 2026-12-26 (the five worldwide incident files, downloaded from HDX; licence CC BY-SA; exact places are hidden by the publisher, the state is given)
 - **Source:** [Sudan's state outlines, UN OCHA](https://data.humdata.org/dataset/cod-ab-sdn), read 2026-12-26 (file sdn_admin1.geojson, downloaded from HDX; licence CC BY-IGO)
 - **Second, separate check:** none; one method only. The 85% has no separate check. A second list, from another publisher, agrees with the weaker point that it was mostly Sudan: Sudan holds 72% of its dark incidents from 2022 to 2024. We had said at least half would count as agreement. That list counts incidents, not deaths.
-- **What else would give this number?** Sudan could lead only because its deaths are easier to place than Ethiopia's or Ukraine's. **Open.** Most of Ethiopia's and more than half of Ukraine's deaths are not placed, so this can't be ruled out. A second list agrees only that it was mostly Sudan.
+- **What else would give this number?** Sudan could lead only because its deaths are easier to place than Ethiopia's or Ukraine's. **Open.** It can't be ruled out. Counting the deaths with no exact place at their worst case, Sudan's share could be as low as 6% or as high as 87%. A second list agrees only that it was mostly Sudan.
 - **A share of what?** placed war deaths that fell where radar was dark. Left out: deaths with no known place.
 - **Still uncertain:** Sudan is the only large war with a big dark share, but not the only country with one: Argentina 85% (one gang in one city), the Central African Republic 26% and Chad 21% of their own placed deaths.
-- **Still uncertain:** Only deaths with a known place are counted. Most of Ethiopia's and more than half of Ukraine's are not placed.
+- **Still uncertain:** Only deaths with a known place are counted. Most of Ethiopia's and more than half of Ukraine's are not placed. Counting every recorded death, Sudan's share of the dark ones could be anywhere from 6% to 87%.
 
 ### From 2022 to 2025, 53% of Sudan's 1,411 recorded single-day events had no free radar image of their place within 120 days. In 2024 it was 88%.
 
