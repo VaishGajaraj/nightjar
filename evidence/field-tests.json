@@ -1083,7 +1083,7 @@
    "how_checked": "I downloaded the event table and the maps again and ran the tool for every city: the same table, byte for byte. I counted the 527 events with my own filter: 374, 108 and 45.",
    "checked": "2026-12-26",
    "rival": {
-    "else": "A made-up place could also be narrowed to one site.",
+    "else": "A place picked at random could also be narrowed to one site.",
     "answer": "partly",
     "how": "5 of the 54 one-site results cover more than a square kilometre, so \"one site\" can be a whole road network."
    },

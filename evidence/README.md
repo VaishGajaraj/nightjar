@@ -1626,7 +1626,7 @@ There are 88 claims here. 37 of them rest on one method only, and each says so.
 - **Source:** [Eyes on Russia event table, Bellingcat and the Centre for Information Resilience, copy kept by Mauricio Foronda](https://github.com/mauforonda/ukraine), read 2026-12-26 (events.csv downloaded and filtered with separate code: 527 events, dated 16 February to 15 November 2022. This is a copy. The original table was not checked against it)
 - **Source:** [Overture Maps, release 2026-12-16.0](https://overturemaps.org/), read 2026-12-26 (map data for the three cities downloaded by script)
 - **Second, separate check:** none; one method only. One data set and one method. The project's log says a second program that shares no code gave the same figures on 23 December.
-- **What else would give this number?** A made-up place could also be narrowed to one site. **Partly.** 5 of the 54 one-site results cover more than a square kilometre, so "one site" can be a whole road network.
+- **What else would give this number?** A place picked at random could also be narrowed to one site. **Partly.** 5 of the 54 one-site results cover more than a square kilometre, so "one site" can be a whole road network.
 - **A share of what?** events that had at least one clue on the map. Left out: events with no clue on the map.
 - **Still uncertain:** This is a best case. Real analysts name fewer clues and get some wrong.
 - **Still uncertain:** The highest shares come from Mykolaiv, which has only 45 events.
