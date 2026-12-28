@@ -284,8 +284,7 @@ was itself found with that sensor. That makes us complementary, not a smaller Kh
 - A coverage flag (was any free image taken here this quarter?) would make their and
   Bellingcat's free-data screens honest about blind areas.
 - When Khthon publishes its detector's metrics, an independent check of what free data
-  could have detected on the same sites is a natural offer. That is a collaboration for the
-  owner to decide; nothing has been sent.
+  could have detected on the same sites is a natural offer.
 
 ## Fixes this asks of the existing projects
 

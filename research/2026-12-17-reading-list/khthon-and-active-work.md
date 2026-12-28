@@ -239,7 +239,7 @@ graves (geolocation from ground footage) and DRC resource conflict.
 
 - **NISAR L-band public data** (from 20 Jul 2026; full record by end-2026), NASA Earthdata / ASF. Fits sudan_radar (L-band retest of the Yale 41) and gapwatch. ASF host blocked from this machine (see log). The owner's NASA Earthdata login is still pending.
 - **Sentinel-1 restored 6-day repeat** (24 Jun 2026). Fits a gapwatch re-run from 2026 Q3. Planetary Computer STAC reachable (200).
-- **Khthon open roles and partnering:** Software/ML Engineer and GIS Specialist roles are listed "Open", with a partner page (https://khthon.org/partner). Khthon also promises to publish MGD precision/recall. A collaboration offer could be an independent free-data detectability evaluation; this is a lead only. Contacting them is the owner's decision.
+- **Khthon open roles and partnering:** Software/ML Engineer and GIS Specialist roles are listed "Open", with a partner page (https://khthon.org/partner). Khthon also promises to publish MGD precision/recall. A collaboration offer could be an independent free-data detectability evaluation.
 - **Bellingcat open code:** Turnstone (github.com/bellingcat/adsb-history), the PWTT damage tool, and the civilian-harm XGBoost notebook. These are reusable baselines. The tech-fellowship page found is the 2022 call (closed), so no open 2026 fellowship call was confirmed.
 - **Yale HRL published confirmed sets** (41 communities, Mar 2026; El Fasher facilities, Oct 2026). These are the confirmed sets behind our detection tests.
 - **EASA weekly GNSS-affected-regions page** (SIB 2022-02R4, Jul 2026). A dated reference series for adsb_ledger.
