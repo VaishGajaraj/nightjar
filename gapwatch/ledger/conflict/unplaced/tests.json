@@ -1,0 +1,103 @@
+{
+ "1_radar_count_is_right": {
+  "passed": true,
+  "rows": {
+   "World 2022": {
+    "by_square": 0.0123,
+    "saved": 0.0123,
+    "passed": true
+   },
+   "World 2023": {
+    "by_square": 0.0226,
+    "saved": 0.0227,
+    "passed": true
+   },
+   "World 2024": {
+    "by_square": 0.0562,
+    "saved": 0.0573,
+    "passed": true
+   },
+   "World 2025": {
+    "by_square": 0.0388,
+    "saved": 0.0387,
+    "passed": true
+   },
+   "Sudan 2022": {
+    "by_square": 0.2181,
+    "saved": 0.2397,
+    "passed": true
+   },
+   "Sudan 2023": {
+    "by_square": 0.1658,
+    "saved": 0.1665,
+    "passed": true
+   },
+   "Sudan 2024": {
+    "by_square": 0.8694,
+    "saved": 0.8927,
+    "passed": true
+   },
+   "Sudan 2025": {
+    "by_square": 0.081,
+    "saved": 0.0808,
+    "passed": true
+   }
+  }
+ },
+ "2_hidden_places": {
+  "passed": true,
+  "pass_mark": 0.95,
+  "region_only": {
+   "country_years": 161,
+   "true_share_between": 161,
+   "share": 1.0,
+   "all_deaths": {
+    "true": 0.0279,
+    "low": 0.0057,
+    "middle": 0.0355,
+    "high": 0.1203
+   }
+  },
+  "not_planned": {
+   "regions drawn only from events before 2021": {
+    "country_years": 161,
+    "true_share_between": 161,
+    "share": 1.0,
+    "all_deaths": {
+     "true": 0.0279,
+     "low": 0.01,
+     "middle": 0.0374,
+     "high": 0.102
+    }
+   },
+   "country only": {
+    "country_years": 161,
+    "true_share_between": 161,
+    "share": 1.0,
+    "all_deaths": {
+     "true": 0.0279,
+     "low": 0.0,
+     "middle": 0.0421,
+     "high": 0.4466
+    }
+   },
+   "country only, own land": {
+    "country_years": 161,
+    "true_share_between": 161,
+    "share": 1.0,
+    "all_deaths": {
+     "true": 0.0279,
+     "low": 0.0,
+     "middle": 0.0462,
+     "high": 0.1754
+    }
+   }
+  }
+ },
+ "3_narrow_rule_is_fair": {
+  "passed": true,
+  "pass_mark": 0.95,
+  "deaths": 474262,
+  "true_region_in_the_set": 0.9807
+ }
+}

@@ -351,3 +351,14 @@ worldwide, from the live archive. NASA's copy was read from saved job logs (`led
 | Japan 1%, South Korea 7% | Same | Holds as averages. They hide Okinawa and a quarter when South Korea was 31% dark |
 | South China Sea about half, Spratlys 79%, Paracels 98% to 100% | All 17 zones, all 31 quarters | Holds |
 | The forecast for 17 December to 3 January | First nine days laid over the live archive (`ledger/plans/forecast_test_2026-12-25.csv`) | **Failed** for North Korea and China |
+
+## 28 December 2026: the war deaths with no exact place
+
+The doubt written on 26 December was that 52% of the recorded deaths "can't be checked". They can be, as a lowest and a
+highest answer (`ledger/conflict/unplaced/`, rules written first in `docs/preregistration_unplaced.md`).
+
+| Finding | What was done | Verdict |
+|---|---|---|
+| Conflict: most wars were still in view | Lowest and highest share for all 1,157,048 deaths of 2021 to 2025, placed or not | Holds for all recorded deaths: at most 38% were dark in any year from 2022 to 2025. "Almost all" is not shown |
+| Conflict: 85% of dark deaths are Sudan's | The same, against every other country's highest | **Corrected.** True only of deaths with a known place. For all recorded deaths it could be 6% to 87% |
+| Ethiopia and Ukraine: where the unplaced deaths were | Both countries' own land, in Microsoft's copy and NASA's | No dark square in Ukraine in any quarter from 2022 to 2025, in either copy. None in Ethiopia in 2022, when 98% of its unplaced deaths of 2022 to 2025 were recorded |
