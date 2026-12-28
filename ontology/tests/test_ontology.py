@@ -144,7 +144,8 @@ def test_merge_refuses_when_main_changed_under_the_branch(store, monkeypatch):
 def test_queries_on_real_data(store):
     g = store.main()
     ctx = claim_context(g, "sudan-fire")
-    assert ctx["corrections"] and ctx["validations"][0]["scope"] == "area"
+    # the folder's log is listed as an area check; which check is oldest changes whenever a log gets a new entry
+    assert ctx["corrections"] and "area" in {v["scope"] for v in ctx["validations"]}
     assert "yale-hrl-2026-03-razing" in [s["id"] for s in ctx["sources"]]
     assert {r["finding"] for r in readiness(checked(g, "radar-crisis")) if not r["why_not"]} >= {"radar-crisis"}
     assert "radar-crisis" in source_impact(g, "mpc-sentinel-1-grd")["findings"]
