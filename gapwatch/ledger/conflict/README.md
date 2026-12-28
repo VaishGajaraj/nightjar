@@ -21,7 +21,7 @@ but 2021, before the gap, was 0.1%.)
 
 **What about the other half? (28 December 2026)** We worked out the lowest and the highest answer for the deaths with no exact
 place ([`unplaced/`](unplaced/)). Counting every recorded death, at least 6 in 10 were in view in every year from 2022
-to 2025, and it is probably more than 9 in 10. In Ethiopia and Ukraine, which hold most of the unplaced deaths, two archives agree that
+to 2025 (at worst, 38% of 2024's fell in the dark), and it is probably more than 9 in 10. In Ethiopia and Ukraine, which hold most of the unplaced deaths, two archives agree that
 free radar was passing over. But the 85% can't be stretched to all deaths: Sudan's share of every dark death
 could be anywhere from 6% to 87%. This page used to say that these deaths "can't be checked", and gave the 85% without
 "with a known place".
