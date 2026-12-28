@@ -80,3 +80,28 @@ def test_shares_add_the_deaths_with_a_place_to_those_without():
     rows = ub.table([event(6, 1.5, deaths=300)], {"wide": [(0, 0.5, 1)]}, known)
     row = next(r for r in rows if (r["area"], r["period"]) == ("World", "2023"))
     assert (row["deaths_placed"], row["deaths_unplaced"], row["share_low"], row["share_high"]) == (100, 300, 0.025, 0.775)
+
+
+def test_own_land_leaves_out_a_neighbours_region(world):
+    areas, dark = world
+    mine = [event(1, 0.5), event(1, 1.5), event(1, 2.5)]  # one stray Aland event in East
+    theirs = [event(1, 2.5, country="Bland")] * 2 + [event(1, 10.5, country="Bland")] * 3
+    events = mine + theirs
+    for e in events:
+        e["in"] = int(areas.outlines.of([e["lon"]], [e["lat"]])[0])
+    areas = ub.Areas(events, areas.outlines)
+    vague = [event(6, 0.5)]
+    assert ub.judge(vague, areas, dark, "wide")[0][2] == 1
+    assert ub.judge(vague, areas, dark, "wide, own land") == [(0, 0, 0)]
+
+
+def test_the_narrow_answer_can_be_held_inside_the_country(world):
+    areas, dark = world
+    events = [event(1, 0.5), event(1, 10.5, country="Bland")]  # the same two sides also fought abroad
+    for e in events:
+        e["in"] = int(areas.outlines.of([e["lon"]], [e["lat"]])[0])
+    areas = ub.Areas(events, areas.outlines)
+    dark[(2023, 1)][:] = False
+    dark[(2023, 1)][areas.outlines.squares[3]] = True
+    assert ub.judge([event(6, 0.5)], areas, dark, "narrow")[0][2] == 1
+    assert ub.judge([event(6, 0.5)], areas, dark, "narrow, own country") == [(0, 0, 0)]

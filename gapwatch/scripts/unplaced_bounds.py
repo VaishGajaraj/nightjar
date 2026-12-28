@@ -32,6 +32,8 @@ CELL, SOUTH, NORTH, DARK = 0.25, -60, 84, 3  # the grid of world_recount.py
 ROOT = Path(__file__).resolve().parents[2]
 YEARS = range(2021, 2026)
 PERIODS = [(str(y), {y}) for y in YEARS] + [("2022 to 2024", {2022, 2023, 2024}), ("2022 to 2025", {2022, 2023, 2024, 2025})]
+# "wide" and "narrow" were set before the count. The other two were added after seeing it; the README says why.
+RULES = ("wide", "wide, own land", "narrow", "narrow, own country")
 CLEAR = 0.05  # a country is listed by name when at least this share of its unplaced deaths could have been dark
 
 
@@ -102,12 +104,13 @@ class Areas:
 
     def __init__(self, events: list[dict], outlines: Outlines):
         self.outlines, self.regions, countries = outlines, defaultdict(set), defaultdict(Counter)
-        self.fought = defaultdict(Counter)
+        self.fought, belongs = defaultdict(Counter), defaultdict(Counter)
         for e in events:
             if e["in"] < 0:
                 continue
             if e["place"] <= 3:
                 countries[e["country"]][e["in"]] += 1
+                belongs[e["in"]][e["country"]] += 1
                 self.fought[(e["sides"], e["year"])][e["in"]] += 1
             if e["region"] and e["place"] <= 4:
                 self.regions[(e["country"], e["region"])].add(e["in"])
@@ -120,17 +123,25 @@ class Areas:
             for i, n in seen.items():
                 codes[outlines.country[i]] += n
             self.countries[name] = set(seen) | whole[codes.most_common(1)[0][0]]
+        # A country's own land: leave out each outline where UCDP puts more events under another country.
+        most = {i: n.most_common(1)[0][0] for i, n in belongs.items()}
+        self.own = {name: {i for i in mine if most.get(i, name) == name} for name, mine in self.countries.items()}
 
     def could_be(self, e: dict, rule: str, place: int | None = None) -> frozenset:
         """The outlines an event could be in. `place` pretends UCDP knew only that much."""
 
-        place = place or e["place"]
+        place, assume = place or e["place"], rule.split(",")[0]
+        within = self.countries if rule == "narrow, own country" else self.own if rule == "wide, own land" else None
         named = self.regions.get((e["country"], e["region"])) if e["region"] else None
-        if named and (place == 4 or (place == 5 and rule == "narrow")):
-            return frozenset(named)
-        if rule == "narrow" and self.fought[(e["sides"], e["year"])]:
-            return frozenset(self.fought[(e["sides"], e["year"])])
-        return frozenset(self.countries.get(e["country"], ()))
+        fought = self.fought.get((e["sides"], e["year"]))
+        if named and (place == 4 or (place == 5 and assume == "narrow")):
+            area = set(named)
+        elif assume == "narrow" and fought:
+            area = set(fought)
+        else:
+            area = self.countries.get(e["country"], set())
+        inside = area & within.get(e["country"], set()) if within else area
+        return frozenset(inside or area)
 
 
 def judge(events: list[dict], areas: Areas, dark: dict, rule: str, place: int | None = None) -> list[tuple]:
@@ -186,7 +197,7 @@ def by_country(events: list[dict], verdicts: dict) -> list[dict]:
         row = {"country": name, "deaths_unplaced": total}
         for rule, judged in verdicts.items():
             for n, k in enumerate(("low", "middle", "high")):
-                row[f"{rule}_{k}"] = round(sum(events[i]["deaths"] * judged[i][n] for i in here))
+                row[f"{rule.replace(', ', '_').replace(' ', '_')}_{k}"] = round(sum(events[i]["deaths"] * judged[i][n] for i in here))
         if total >= 100 and row["wide_high"] >= CLEAR * total:
             rows.append(row)
     return sorted(rows, key=lambda r: -r["wide_high"])
@@ -216,11 +227,12 @@ def tests(events: list[dict], areas: Areas, dark: dict, known: dict) -> dict:
     region = hidden(4, "wide", areas)
     out["2_hidden_places"] = {"passed": region["share"] >= 0.95, "pass_mark": 0.95, "region_only": region}
     old = Areas([e for e in events if e["year"] < 2021], areas.outlines)
-    out["2_hidden_places"]["not_planned"] = {"regions drawn only from events before 2021": hidden(4, "wide", old), "country only": hidden(6, "wide", areas)}
+    out["2_hidden_places"]["not_planned"] = {"regions drawn only from events before 2021": hidden(4, "wide", old), "country only": hidden(6, "wide", areas),
+                                            "country only, own land": hidden(6, "wide, own land", areas)}
     good = total = 0
     for e in sure:
         if e["year"] >= 2022 and e["in"] >= 0:
-            others = areas.fought[(e["sides"], e["year"])]
+            others = areas.fought[(e["sides"], e["year"])]  # its own event is one of these, so one more is needed
             total += e["deaths"]
             good += e["deaths"] * (others[e["in"]] > 1)
     out["3_narrow_rule_is_fair"] = {"passed": good / total >= 0.95, "pass_mark": 0.95, "deaths": total, "true_region_in_the_set": rate(good, total)}
@@ -243,7 +255,7 @@ def main(argv=None) -> int:
     dark = {(y, q): np.load(a.cache / f"{y}Q{q}.npz")["all"] < DARK for y in YEARS for q in range(1, 5)}
     areas = Areas(events, outlines)
     vague = [e for e in events if e["place"] > 3 and e["year"] in YEARS]
-    verdicts = {rule: judge(vague, areas, dark, rule) for rule in ("wide", "narrow")}
+    verdicts = {rule: judge(vague, areas, dark, rule) for rule in RULES}
     a.out.mkdir(parents=True, exist_ok=True)
     for name, rows in (("bounds.csv", table(vague, verdicts, known)), ("countries.csv", by_country(vague, verdicts))):
         with (a.out / name).open("w", newline="", encoding="utf-8") as handle:

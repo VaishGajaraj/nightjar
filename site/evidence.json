@@ -68,7 +68,7 @@
       "record": "evidence/sudan-wars.json",
       "rebuild": {
         "doc": "gapwatch/ledger/conflict/README.md",
-        "line": 215,
+        "line": 221,
         "starts": "recounted with Natural Earth's most detailed outli"
       },
       "gaps": []
@@ -80,7 +80,7 @@
       "record": "evidence/sudan-wars.json",
       "rebuild": {
         "doc": "gapwatch/ledger/conflict/README.md",
-        "line": 141,
+        "line": 147,
         "starts": "The same kept verdicts, regrouped by each event's "
       },
       "gaps": []
