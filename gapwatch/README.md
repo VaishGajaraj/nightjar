@@ -208,10 +208,9 @@ are **confirmed** for the catalogue named. Why a gap exists is not part of the r
 
 ## Design notes
 
-The shape of the report borrows from company-research products such as WireScreen
-(`research/2026-12-16-wirescreen-teardown.md`): one profile per area, flags with written
-reasons instead of unexplained scores, a source on every number, a watchlist, and changes
-since the last run.
+The shape of the report borrows from company-research products: one profile per area,
+flags with written reasons instead of unexplained scores, a source on every number, a
+watchlist, and changes since the last run.
 
 Choices made without asking, and why:
 

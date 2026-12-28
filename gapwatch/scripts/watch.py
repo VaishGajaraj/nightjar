@@ -8,7 +8,6 @@ from a zone list, or both), then compares each place's latest finished quarter w
 before. A place is listed when its share of squares below three passes crosses the dark line
 (25%) either way, or moves by 15 points or more. Writes `alerts.md` and `alerts.csv`, counts
 per place and quarter only. It never fails on an alert: an alert is news, not an error.
-This is the free first step toward the "coverage-gap alerts" path in MONETIZATION.md.
 """
 
 from __future__ import annotations
