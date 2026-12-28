@@ -4,7 +4,7 @@ studio turns a finding that has been merged into the repository into draft conte
 vertical reel (a short phone video, 1080 x 1920, voiced, with captions), a short thread
 and a newsletter section. It runs on free, open tools on any machine with Python and
 ffmpeg (a free video tool), and it never posts anything. Drafts land in
-`posts/drafts/auto/`, and each public post still needs V.'s yes on the full text.
+`posts/drafts/auto/`, and each public post still needs the author's yes on the full text.
 
 ```
 pip install -e ./common -e "./studio[voice,test]"
