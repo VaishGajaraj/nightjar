@@ -352,7 +352,16 @@
    ],
    "verdict": "holds",
    "how_checked": "I downloaded Yale's March 2026 report, rebuilt the 41 positions from it (identical), and counted the flags again with my own code from NOAA's files. Every count was the same. On a second full read the same day the names of the 2,561 files were saved, the counts were the same, and Yale's Kutum report was opened: all 14 positions match. On 28 December the other villages were added, with the rules written first, and counted twice with separate code: 1 flagged both times in North Darfur (of 135, and of 134 when distance is measured another way) and none of 26 around Kutum.",
-   "checked": "2026-12-28"
+   "checked": "2026-12-28",
+   "rival": {
+    "else": "Fires burn near villages all the time, so any village could get a flag.",
+    "answer": "partly",
+    "how": "In the same weeks it is ruled out: 1 of 135 other villages nearby was flagged, and none of 26 in Kutum. Other seasons were not tested, and a year later it was 6 of 135."
+   },
+   "share": {
+    "of": "villages Yale confirmed burned",
+    "left_out": "burned villages Yale did not name: it says at least 75 communities were attacked, and names 41"
+   }
   },
   {
    "id": "fire-flags-cloud",
@@ -420,7 +429,12 @@
    ],
    "verdict": "corrected",
    "how_checked": "I ran the full look count again for Kutum from NOAA's files: 38 to 45 clear looks a village and 2 to 7 cloudy, and the six missed villages were seen clear as often as the flagged ones. One line said the missed villages were seen clear hundreds of times; in Kutum it was about 40. Fixed.",
-   "checked": "2026-12-26"
+   "checked": "2026-12-26",
+   "rival": {
+    "else": "The fires could have been too small or too short for the sensor.",
+    "answer": "open",
+    "how": "That is the likely reason. It has not been tested."
+   }
   },
   {
    "id": "radar-test-failed",
@@ -847,7 +861,16 @@
    ],
    "verdict": "corrected",
    "how_checked": "The whole command was run again, in parts: 268 of the 288 rows are done and all 268 are the same, digit for digit. That is 22 countries in full and Australia for 2024. Australia for 2022 and 2023 stopped partway when the catalogue answered with an error, and Russia had not finished after 90 minutes.",
-   "checked": "2026-12-26"
+   "checked": "2026-12-26",
+   "rival": {
+    "else": "The photo half could come from the cloud figure we chose.",
+    "answer": "open",
+    "how": "It does. With ESA's other cloud figure Angola's 33% is about 4%. Only Guyana's is firm either way."
+   },
+   "share": {
+    "of": "each country's land, in its own worst quarter",
+    "left_out": "every country outside the 24 counted; Landsat photos are given separately"
+   }
   },
   {
    "id": "nisar-saw-crisis-countries",
@@ -912,7 +935,16 @@
    ],
    "verdict": "holds",
    "how_checked": "I compared all 108 rows with the log GitHub kept of the run that made them: all the same. I could not ask NASA's catalogue again.",
-   "checked": "2026-12-26"
+   "checked": "2026-12-26",
+   "rival": {
+    "else": "The catalogue could list looks that hold no usable picture.",
+    "answer": "open",
+    "how": "No NISAR picture has been opened here, and NASA's is the only list."
+   },
+   "share": {
+    "of": "each country's land",
+    "left_out": "nothing known"
+   }
   },
   {
    "id": "geolocate-short-list",
@@ -1049,7 +1081,16 @@
    ],
    "verdict": "holds",
    "how_checked": "I downloaded the event table and the maps again and ran the tool for every city: the same table, byte for byte. I counted the 527 events with my own filter: 374, 108 and 45.",
-   "checked": "2026-12-26"
+   "checked": "2026-12-26",
+   "rival": {
+    "else": "A made-up place could also be narrowed to one site.",
+    "answer": "partly",
+    "how": "5 of the 54 one-site results cover more than a square kilometre, so \"one site\" can be a whole road network."
+   },
+   "share": {
+    "of": "events that had at least one clue on the map",
+    "left_out": "events with no clue on the map"
+   }
   },
   {
    "id": "planted-area-follows-weather",
@@ -1133,7 +1174,12 @@
    ],
    "verdict": "corrected",
    "how_checked": "The whole radar test was run again from the public archives: every figure in the result came out the same. The names of the radar images were saved this time. Then greenness and rain were worked out for the same places and years.",
-   "checked": "2026-12-26"
+   "checked": "2026-12-26",
+   "rival": {
+    "else": "The signal could follow something that affects all land, not crops.",
+    "answer": "open",
+    "how": "It does: nearby grass, shrub and bare ground moved with the fields in all 10. That is the finding."
+   }
   },
   {
    "id": "rainfall-records-no-drift",
@@ -1211,7 +1257,12 @@
    ],
    "verdict": "failed-test",
    "how_checked": "All 20,454 daily files (17 GB) were read again and the tests run again: the table and the results came out the same, byte for byte. Then CHIRPS v3 was put in place of each record in turn.",
-   "checked": "2026-12-26"
+   "checked": "2026-12-26",
+   "rival": {
+    "else": "The test could be too small to see a rise.",
+    "answer": "open",
+    "how": "A rise of about a seventh would have been missed four times in ten."
+   }
   },
   {
    "id": "mali-gauges-thinned",
@@ -1314,7 +1365,12 @@
    ],
    "verdict": "corrected",
    "how_checked": "I read every Mali station from NOAA's archive again and counted the days with my own code: 165.1 and 37.8. The front page said most of Mali's open gauges went silent. That is wrong: it is five of six in the centre and north, and 5 of 18 in the country. Then the same area was counted in GSOD and in the CHIRPS v3 station lists. The stations stopped sending every kind of weather report, not only rain.",
-   "checked": "2026-12-26"
+   "checked": "2026-12-26",
+   "rival": {
+    "else": "The gauges could still be running, with their readings kept elsewhere.",
+    "answer": "partly",
+    "how": "The collection behind another rain record shows the same drop. Mali's weather service may hold readings it never sent out."
+   }
   },
   {
    "id": "khartoum-no-radar-images",

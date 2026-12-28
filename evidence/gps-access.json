@@ -294,7 +294,16 @@
    ],
    "verdict": "holds",
    "checked": "2026-12-26",
-   "how_checked": "All 35 days were downloaded again and counted by a separate program. The ledger rebuilt from those counts is the same, byte for byte, and a second rebuild with separate code matched all 2,904 rows. Every figure was then worked out from the ledger with separate code. The crisis list was checked against the June 2026 index: the same 36 countries and scores."
+   "how_checked": "All 35 days were downloaded again and counted by a separate program. The ledger rebuilt from those counts is the same, byte for byte, and a second rebuild with separate code matched all 2,904 rows. Every figure was then worked out from the ledger with separate code. The crisis list was checked against the June 2026 index: the same 36 countries and scores.",
+   "rival": {
+    "else": "One network could simply have few volunteers there.",
+    "answer": "partly",
+    "how": "A second network with its own receivers gives 9% where the first gives 3%, against 100% in Europe on both. Only 2025 could be compared."
+   },
+   "share": {
+    "of": "land that planes flew over, in the middle country and quarter",
+    "left_out": "days other than the 15th of each month"
+   }
   },
   {
    "id": "flight-second-network",
