@@ -54,19 +54,7 @@ All from its own pages unless noted.
 - Method: "an agent swarm" across six systems (confirmed). The company "is not publishing its exact methodology at this time", sharing with government on request (confirmed). No dataset or code linked.
 - Reuters (via GV Wire, 10 Dec 2026): Air Force restricted Platform One per two people familiar; Reuters "could not confirm" the restriction was due to the code; AIC declined to comment; DoD described "planned, highly coordinated upgrades" (confirmed on the syndicated page; the cause is unverified).
 
-### 2. Palantir: 22-point post and *The Technological Republic*
-
-- **URLs:** the post is https://x.com/PalantirTech/status/2045574398573453312 (**unreachable**: X blocks fetching). Read instead: the publisher's sample of the book (cdn.penguin.co.uk, primary text) and press coverage (TechCrunch, Fortune, Gizmodo, Al Jazeera, Torre).
-- **Date:** posted Saturday 18 April 2026 (TechCrunch, confirmed there; Gizmodo's text says Sunday while the embed shows 18 April, so minor conflict). Book: 2025 (Crown / Bodley Head) (confirmed, sample).
-- **Thesis (their words):** "Silicon Valley owes a moral debt to the country that made its rise possible." (point 1, via Gizmodo) The book's preface: "the software industry should rebuild its relationship with government." (confirmed, publisher sample)
-- **Structure:** post opens "Because we get asked a lot." then 22 numbered points (likely, via Gizmodo and Fortune; full text not read). Book: four parts, 18 chapters, from "Lost Valley" to "An Aesthetic Point of View" (confirmed, sample).
-- **Voice:** "we" is Palantir speaking for a civilisational "West"; declarative, polemical, aphoristic ("free email is not enough", via TechCrunch).
-- **Kinds of claims:** mostly moral and predictive. Predictive: "the atomic age is ending" (TechCrunch quote); hard power "will be built on software" (Torre quote). Moral-cultural: some cultures "middling, and worse, regressive and harmful" (Fortune quote); against "a vacant and hollow pluralism" (TechCrunch quote). Policy: conscription; undoing "the postwar neutering of Germany and Japan" (Torre quote). All **likely** (several outlets agree; primary post not read).
-- **Evidence cited:** none visible in the quoted points (likely). The book has its own apparatus, not checked.
-- **Commits to:** an "affirmative obligation to participate in the defense of the nation" (book preface, confirmed). On AI weapons: adversaries "will not pause to indulge in theatrical debates" (Fortune/TechCrunch), i.e. the question is who builds them, not whether (likely).
-- **Refuses:** nothing found.
-
-### 3. Anduril: "Rebooting the Arsenal of Democracy: Anduril Mission Document"
+### 2. Anduril: "Rebooting the Arsenal of Democracy: Anduril Mission Document"
 
 - **URL:** https://blog.anduril.com/rebooting-the-arsenal-of-democracy-anduril-mission-document-67fdbf442799 (Anduril's Medium blog). Companion op-ed by co-founder Trae Stephens: https://warontherocks.com/rebooting-the-arsenal-of-democracy/
 - **Date:** 6 June 2022 (confirmed, both pages).
@@ -78,7 +66,7 @@ All from its own pages unless noted.
 - **Commits to:** being one of many new companies, not the only one; continued advocacy for acquisition reform; a call to engineers: "There is no secret government silo of advanced technology that will save us if war breaks out — you must build it." (confirmed)
 - **Refuses:** nothing. It concedes "there is no reason in a liberal democracy that one should be forced to work on things that one finds objectionable." (confirmed)
 
-### 4. Helsing: Company page
+### 3. Helsing: Company page
 
 - **URL:** https://helsing.ai/en/company
 - **Date:** none shown (site copyright 2026).
@@ -90,7 +78,7 @@ All from its own pages unless noted.
 - **Commits to:** selecting customers by "quantitative and qualitative guidelines" for democracies via "transparent and standardised" processes; technology that is "understandable, transparent and auditable"; giving "sovereign democracies control" over ethical trade-offs; ethics workshops and ethics questions in hiring (confirmed).
 - **Refuses:** no named excluded customer or use; the customer guidelines themselves are not published (confirmed).
 
-### 5. Bellingcat: Who We Are, and Editorial Standards & Practices (contrast: open-source investigation)
+### 4. Bellingcat: Who We Are, and Editorial Standards & Practices (contrast: open-source investigation)
 
 - **URLs:** https://www.bellingcat.com/about/who-we-are ; https://bellingcat.com/about/editorial-standards-practices
 - **Dates:** Who We Are last modified 18 June 2026; Standards last updated 24 February 2026 (page metadata, confirmed).
@@ -102,7 +90,7 @@ All from its own pages unless noted.
 - **Commits to:** "We will always seek to be open about the methods and tools we use as well as the sources of our information." Corrections "clearly noted at the bottom of articles". Researchers "must not go beyond what is reasonably required to obtain evidence of suspected wrongdoing." (confirmed)
 - **Refuses:** generative AI for article copy, images or video; plagiarism; partners whose standards fall below its own (confirmed).
 
-### 6. Khthon: About and Methodology (contrast: humanitarian OSINT/SATINT)
+### 5. Khthon: About and Methodology (contrast: humanitarian OSINT/SATINT)
 
 - **URLs:** https://khthon.org/about/ ; https://khthon.org/methodology/
 - **Date:** About published 6 May 2026, modified 9 July 2026 (confirmed). Methodology has a version history section (confirmed).
@@ -125,9 +113,9 @@ https://forensic-architecture.org returned only a "requires JavaScript" stub to 
 
 ### What makes these documents work
 
-1. **An opening scene, not a definition.** AIC opens on the sunk fleet at Pearl Harbor; Anduril on 1960s weapons stability; Palantir on a debt Silicon Valley "owes". Each starts with a story of loss and decline before it says what the company does.
-2. **A one-line creed that can be quoted alone.** "Only superior military technology can credibly deter war." "Silicon Valley owes a moral debt..." "Locating, analysing, and reporting mass graves..." The best ones survive being screenshotted.
-3. **A named villain.** Incumbent primes and cost-plus contracts (Anduril), integrators and regulation (AIC), a "hollow pluralism" and engineers who sit out defence (Palantir). The NGOs name no villain; their adversary is unverified claims.
+1. **An opening scene, not a definition.** AIC opens on the sunk fleet at Pearl Harbor; Anduril on 1960s weapons stability. Each starts with a story of loss and decline before it says what the company does.
+2. **A one-line creed that can be quoted alone.** "Only superior military technology can credibly deter war." "Locating, analysing, and reporting mass graves..." The best ones survive being screenshotted.
+3. **A named villain.** Incumbent primes and cost-plus contracts (Anduril) and integrators and regulation (AIC). The NGOs name no villain; their adversary is unverified claims.
 4. **A call to a specific reader.** Anduril and AIC end by recruiting engineers ("you must build it"; "We're hiring."). The manifesto is a hiring document.
 5. **Proof of motion.** AIC lists FedRAMP in under 60 days and Tradewinds within three months. Bellingcat lists MH17. Khthon lists case studies. A thesis with a receipt reads stronger than a thesis alone.
 
@@ -135,7 +123,7 @@ https://forensic-architecture.org returned only a "requires JavaScript" stub to 
 
 - WWII and the "arsenal of democracy" as the reference period (AIC, Anduril).
 - China as the pacing comparison (AIC's shipbuilding line; Anduril's 16 years vs under seven).
-- Software as the new hard power (Palantir, Anduril, Helsing's "software problem").
+- Software as the new hard power (Anduril, Helsing's "software problem").
 - "We" sliding from the company to the nation. The defense companies speak as if for America or the West; the NGOs speak only for themselves.
 
 ### Where they overclaim or rely on assertion
@@ -143,8 +131,7 @@ https://forensic-architecture.org returned only a "requires JavaScript" stub to 
 - **Unsourced numbers.** AIC cites none of its historical or government figures on the page; one checked (DCHRMS) holds up against a DoD article, the rest are unverified. Anduril footnotes most but not all, and at least one footnote looks mismatched.
 - **Product claims presented as settled.** AIC says integration takes "an afternoon" and that AI's non-determinism and cost are solved, with details shared only with customers. No public evidence was found.
 - **Method withheld for the headline finding.** AIC's Iron Bank finding names its public datasets but withholds its method, so nobody outside can reproduce the 22-image figure. Bellingcat and Khthon both commit to the opposite.
-- **Moral and predictive claims without evidence.** Palantir's points ("the atomic age is ending", cultures "regressive and harmful") are assertions; nothing in the quoted points cites data.
-- **Ethics without teeth.** Helsing commits to customer guidelines for democracies but does not publish them or name an exclusion. None of the three US defense documents states a refusal.
+- **Ethics without teeth.** Helsing commits to customer guidelines for democracies but does not publish them or name an exclusion. Neither US defense document states a refusal.
 - **NGOs are not immune.** Khthon's About page uses emotive language and does not state its funding. Bellingcat's "cited by several courts" is asserted without naming them on that page.
 
 ---
@@ -160,13 +147,6 @@ https://forensic-architecture.org returned only a "requires JavaScript" stub to 
 - https://www.americanintelligence.com/news/modernizing-submarine-specifications
 - https://gvwire.com/2026/12/10/us-air-force-restricts-software-delivery-platform-after-chinese-code-discovery-sources-say/ (Reuters syndication)
 - https://www.jbsa.mil/News/News/Article/4130744/dod-to-cut-580-million-in-spending
-- https://fortune.com/2026/04/22/palantir-alex-karp-mini-manifesto-national-security-defense-tech-ai/
-- https://techcrunch.com/2026/04/19/palantir-posts-mini-manifesto-denouncing-regressive-and-harmful-cultures/
-- https://gizmodo.com/palantir-posts-very-long-x-post-denouncing-vacant-and-hollow-pluralism-2000748318
-- https://aljazeera.com/news/2026/4/21/technofacism-why-palantirs-pro-west-manifesto-has-critics-alarmed
-- https://torre.news/whats-in-palantirs-technofascist-manifesto
-- https://cdn.penguin.co.uk/dam-assets/books/9781847928528/9781847928528-sample.pdf
-- https://www.realclearpolitics.com/articles/2025/02/16/palantir_technology_and_american_republic_152368.html (review by Peter Berkowitz; not Palantir's text)
 - https://blog.anduril.com/rebooting-the-arsenal-of-democracy-anduril-mission-document-67fdbf442799
 - https://warontherocks.com/rebooting-the-arsenal-of-democracy/
 - https://acquisitiontalk.com/2022/06/anduril-releases-mission-document-rebooting-the-arsenal-of-democracy/
@@ -179,7 +159,6 @@ https://forensic-architecture.org returned only a "requires JavaScript" stub to 
 
 ## Unreachable
 
-- https://x.com/PalantirTech/status/2045574398573453312 (robots disallowed; the 22 points were read only as quoted by the press)
 - https://forensic-architecture.org/project/ (fetch returned only a JavaScript-required stub)
 - https://forensic-architecture.org/about/agency (host blocked by this session's network settings)
 - tdp.americanintelligence.com (named on AIC's page; not fetched)

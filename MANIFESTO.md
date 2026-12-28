@@ -78,5 +78,5 @@ V.
 [^11]: Sherman Lo, Zixi Liu, Lyla Ibrahim, Yu Hsuan Chen, Dennis Akos and Todd Walter, "Global Incidents of Aviation Spoofing in 2024-2025 Detected with Automatic Dependent Surveillance Broadcast", Stanford GPS Lab paper (the PDF names no venue; the file name says ION ITM 2026), sections 2 and 3.3. https://web.stanford.edu/group/scpnt/gpslab/pubs/papers/Lo_ION_ITM_2026_Observations_of_Spoofing.pdf
 [^12]: `access_ledger/results/middle_east_box_mar_apr_2025_2026.jsonl`, produced by `access_ledger/scripts/stac_count.py` against Microsoft Planetary Computer's STAC API on 16 December 2026; box 44 to 63.5 E, 25 to 39.8 N; 1 March to 30 April inclusive.
 [^13]: `sudan_radar/docs/critique.md` (pre-registered result, VV against 2021: AUC 0.21); `ROADMAP.md`.
-[^14]: `research/2026-12-16-manifestos-compared.md` (American Intelligence Corporation, Palantir, Anduril, Helsing, Bellingcat, Khthon; sources and quotes listed there).
+[^14]: `research/2026-12-16-manifestos-compared.md` (American Intelligence Corporation, Anduril, Helsing, Bellingcat, Khthon; sources and quotes listed there).
 [^15]: `adsb_ledger/results/FINDINGS.md`, findings K and N, and `adsb_ledger/results/overlap_radar.md` (adsb.lol's public daily archive, the 15th of each month from January 2024 to November 2026; "dark" means 25% or more of the country below each system's minimum).
